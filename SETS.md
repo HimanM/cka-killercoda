@@ -4,10 +4,10 @@ Each set uses one playground. Work in order. In a native launch each step has it
 
 | Set | Check | IDs |
 | --- | --- | --- |
-| [1](set-1) | Live mock | q1, q2, q3, q4, q5 |
-| [2](set-2) | Live mock | q6, q7, q8, q9, q10 |
-| [3](set-3) | Live mock | q11, q12, q13, q14, q15 |
-| [4](set-4) | Live mock | q16, q17, q18, q19, q20 |
+| [1](sets/set-1) | Live mock | q1, q2, q3, q4, q5 |
+| [2](sets/set-2) | Live mock | q6, q7, q8, q9, q10 |
+| [3](sets/set-3) | Live mock | q11, q12, q13, q14, q15 |
+| [4](sets/set-4) | Live mock | q16, q17, q18, q19, q20 |
 | [5](reviews/set-5) | Written | A1, A2, A3, A5, A6, A7 |
 | [6](reviews/set-6) | Written | A8, A9, A10, A11, A12, A13 |
 | [7](reviews/set-7) | Written | A14, A15, A16, A17, A18, A19 |
@@ -56,11 +56,11 @@ Each set uses one playground. Work in order. In a native launch each step has it
 | [50](reviews/set-50) | Written | X20a, X21b, X23b, X24b, X25a, X25b |
 | [51](reviews/set-51) | Written | X26a, X26b, X27a, X27b, m1, m2 |
 | [52](reviews/set-52) | Written | m10, m11, m12, m14 |
-| [53](set-53) | Live mock | D6, X16b, D12, N28 |
-| [54](set-54) | Live mock | W3, X15a, J6, J13 |
-| [55](set-55) | Live mock | N2, W19, S6, P16 |
-| [56](set-56) | Live mock | W7, N27, X11a, D12 |
-| [57](set-57) | Live mock | B7, B8, W13, D12 |
-| [58](set-58) | Live mock | D10, X16b, J13, N28 |
-| [59](set-59) | Live mock | X22b, X19a, X15a, J6 |
-| [60](set-60) | Live mock | N5, W19, J13, N28 |
+| [53](sets/set-53) | Live mock | D6, X16b, D12, N28 |
+| [54](sets/set-54) | Live mock | W3, X15a, J6, J13 |
+| [55](sets/set-55) | Live mock | N2, W19, S6, P16 |
+| [56](sets/set-56) | Live mock | W7, N27, X11a, D12 |
+| [57](sets/set-57) | Live mock | B7, B8, W13, D12 |
+| [58](sets/set-58) | Live mock | D10, X16b, J13, N28 |
+| [59](sets/set-59) | Live mock | X22b, X19a, X15a, J6 |
+| [60](sets/set-60) | Live mock | N5, W19, J13, N28 |

@@ -13,3 +13,67 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/G8.answer`
 
 Select **Check** after solving. For details run `verifyexam G8`. Read the prompt again with `cat ~/G8.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Do not edit status. After a spec edit, match observedGeneration to the new generation and repeat the original request.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/G8.answer`
+
+```plain
+Service web
+```{{copy}}
+
+**observed fields only**
+
+```yaml
+metadata:
+  generation: 3
+status:
+  parents:
+    - parentRef:
+        name: edge
+        sectionName: http
+      controllerName: gateway.envoyproxy.io/gatewayclass-controller
+      conditions:
+        - type: Accepted
+          status: "True"
+          observedGeneration: 3
+        - type: ResolvedRefs
+          status: "False"
+          reason: BackendNotFound
+          observedGeneration: 3
+```{{copy}}
+
+**01   Read all three identifiers**
+
+The parent is edge, its section is http and Envoy supplied the observation. Generation 3 matches the edited route. The attachment is current. A missing backend is now the first reported fault.
+
+```bash
+alias k=kubectl
+k -n cka-gw get httproute web-route -o yaml
+k -n cka-gw get svc web -o yaml
+k -n cka-gw get endpointslice -l kubernetes.io/service-name=web -o wide
+```{{copy}}
+
+**02   Choose the next action**
+
+Signal · Interpretation  
+
+BackendNotFound · Confirm the referenced kind, namespace, name and Service port. Fix the typo, then check the updated condition.  
+
+RefNotPermitted · Ask the target namespace owner for the specific permission in G7.  
+
+No fresh conditions · Read the class, controller replica count, image, watch scope and logs. Check whether the implementation owns this route.  
+
+Resolved, still no HTTP · Inspect the proxy, application logs, endpoint readiness and policy. Test a matching host.  
+
+Do not edit status. After a spec edit, match observedGeneration to the new generation and repeat the original request.
+
+</details>
+
+Terminal help: `startexam help G8`

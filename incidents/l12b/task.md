@@ -1,0 +1,37 @@
+## L12b · Unknown targets and an idle queue
+
+Repair 39   /   A queue worker must wake from zero. A CPU-only HPA with minimum zero fails validation.
+
+Adapted lab. Correct ~/queue.yaml to pass server dry-run using an External metric called queue_depth. Use minimum 1 on hosts without HPAScaleToZero. No external adapter is installed.
+
+Select **Check** after solving. For details run `verifyexam L12b`. Read the prompt again with `cat ~/L12b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+A CPU-only HPA cannot wake from zero.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+```bash
+vi ~/queue.yaml
+kubectl create --dry-run=server -f ~/queue.yaml
+```{{copy}}
+
+For this cluster use minReplicas 1 and replace metrics with
+
+```yaml
+metrics:
+- type: External
+  external:
+    metric:
+      name: queue_depth
+    target:
+      type: AverageValue
+      averageValue: '1'
+```{{copy}}
+
+</details>
+
+Terminal help: `startexam help L12b`

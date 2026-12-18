@@ -5,3 +5,30 @@ The shop/api Service selects app=apis and targets 8081. Actual Pods use app=api 
 Use the existing api Service. Wait for api and client. Record the Service IP and UID. The backend has /health and the client includes wget.
 
 Select **Check** after solving. For details run `verifyexam m9`. Read the prompt again with `cat ~/m9.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+See M14 for the prerequisites. Cases 12 and 14 use evidence in the playground. Use the manual key to score each case.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+**09   Correct a selector and target port**
+
+Record the original IP. Confirm a single port before using index zero.
+
+```bash
+kubectl -n shop get svc api -o yaml
+kubectl -n shop patch svc api --type=json -p='[
+  {"op":"replace","path":"/spec/selector/app","value":"api"},
+  {"op":"replace","path":"/spec/ports/0/targetPort","value":8080}
+]'
+kubectl -n shop get endpointslice -l kubernetes.io/service-name=api
+k -n shop get svc api -o wide
+k -n shop exec client -- wget -T 3 -O- http://api/health
+```{{copy}}
+
+</details>
+
+Terminal help: `startexam help m9`

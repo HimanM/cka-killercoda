@@ -421,6 +421,15 @@ def main():
     invoked=Path(sys.argv[0]).name
     if invoked in ('startexam','starexam','verifyexam'):
         args.insert(0,'verify' if invoked=='verifyexam' else 'start')
+    if len(args)==3 and args[0]=='start' and args[1] in ('help','solution','tip'):
+        sys.path.insert(0,str(SOURCE))
+        import labs
+        code=labs.LOOKUP.get(args[2].lower())
+        if not code:sys.exit('Unknown ID. Use startexam list.')
+        review=labs.STATE.is_file() and json.loads(labs.STATE.read_text()).get('review')
+        answers=json.loads((SOURCE/'answers/help.json').read_text())
+        print(answers[('review/' if review and 'review/'+code in answers else '')+code]['tip' if args[1]=='tip' else 'solution'])
+        return 0
     if args==['install']:
         install()
         return 0

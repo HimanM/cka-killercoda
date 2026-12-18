@@ -1,6 +1,6 @@
 {
   "title": "B2 · Recover a removed Flannel agent",
-  "description": "Fault exercise · B2",
+  "description": "Kind exercise · B2",
   "backend": {
     "imageid": "ubuntu-4GB"
   },

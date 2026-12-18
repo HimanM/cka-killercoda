@@ -11,3 +11,34 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X17b.answer`
 
 Select **Check** after solving. For details run `verifyexam X17b`. Read the prompt again with `cat ~/X17b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+allowedRoutes controls which routes may attach to a listener. ReferenceGrant authorizes a cross-namespace object reference in the destination namespace. A change to one cannot substitute for the other.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X17b.answer`
+
+```plain
+ReferenceGrant data
+```{{copy}}
+
+**Answer B   Find the permission boundary**
+
+```bash
+alias k=kubectl
+k -n data get referencegrants -o yaml
+k -n data get svc orders -o yaml
+k -n shop get httproute store -o yaml
+```{{copy}}
+
+Use N9 to add a narrow ReferenceGrant in data from HTTPRoute in shop to Service orders. Check the Service port, current conditions and a TLS request using the intended hostname.
+
+allowedRoutes controls which routes may attach to a listener. ReferenceGrant authorizes a cross-namespace object reference in the destination namespace. A change to one cannot substitute for the other.
+
+</details>
+
+Terminal help: `startexam help X17b`

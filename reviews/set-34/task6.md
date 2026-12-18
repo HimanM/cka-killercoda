@@ -11,3 +11,67 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/N21.answer`
 
 Select **Check** after solving. For details run `verifyexam N21`. Read the prompt again with `cat ~/N21.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Check a specific agent on each affected node. Test DNS and a Service from a new Pod. Going proxy-free on an existing cluster is a migration that requires its own rollback procedure.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/N21.answer`
+
+```plain
+k8sServiceHost=10.0.0.11 k8sServicePort=6443
+```{{copy}}
+
+**01   Establish the bootstrap dependency**
+
+```bash
+sudo kubeadm init --skip-phases=addon/kube-proxy
+```{{copy}}
+
+Only use this initialization on a new designated host, adding the lab’s approved initialization options. Configure kubectl using the admin instructions. Verify every node can reach the actual API endpoint directly. A virtual IP may not work until the first Service rules exist.
+
+**02   Start from the cluster-pool values in N13**
+
+```bash
+helm repo add cilium https://helm.cilium.io/
+helm repo update cilium
+helm show values cilium/cilium --version 1.20.6 | less
+vi cilium-values.yaml
+```{{copy}}
+
+Edit the N13 file. Replace its kubeProxyReplacement value once and add the endpoint fields. Keep the existing IPAM block and verified non-overlapping address pool.
+
+**top-level changes to the existing values**
+
+```yaml
+kubeProxyReplacement: true
+k8sServiceHost: "10.0.0.11"
+k8sServicePort: 6443
+```{{copy}}
+
+```bash
+helm template cilium cilium/cilium --version 1.20.6 \
+  -n kube-system -f cilium-values.yaml > /tmp/cilium.yaml
+grep -nE 'kube-proxy-replacement|10.0.0.11|cluster-pool' /tmp/cilium.yaml
+helm install cilium cilium/cilium --version 1.20.6 \
+  -n kube-system -f cilium-values.yaml
+```{{copy}}
+
+**03   Verify both allocation and forwarding**
+
+```bash
+alias k=kubectl
+k -n kube-system rollout status ds/cilium
+k get ciliumnodes
+k -n kube-system exec ds/cilium -- cilium-dbg status --verbose
+```{{copy}}
+
+Check a specific agent on each affected node. Test DNS and a Service from a new Pod. Going proxy-free on an existing cluster is a migration that requires its own rollback procedure.
+
+</details>
+
+Terminal help: `startexam help N21`

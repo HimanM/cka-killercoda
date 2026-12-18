@@ -11,3 +11,36 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X23b.answer`
 
 Select **Check** after solving. For details run `verifyexam X23b`. Read the prompt again with `cat ~/X23b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+The eviction budget applies to voluntary disruption. It cannot prevent an involuntary node outage. A scale command creates desired capacity and a readiness check proves usable capacity.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X23b.answer`
+
+```plain
+0 3
+```{{copy}}
+
+**Answer B   Restore spare capacity**
+
+```bash
+alias k=kubectl
+k -n shop get pdb -o wide
+k -n shop describe pdb api
+k -n shop scale deploy/api --replicas=3
+k -n shop rollout status deploy/api
+k -n shop get pdb api
+```{{copy}}
+
+Assume no HPA controls this workload. Confirm a third ready replica on an eligible host and at least one disruption allowed before retrying the authorized drain. After maintenance, restore the requested steady state.
+
+The eviction budget applies to voluntary disruption. It cannot prevent an involuntary node outage. A scale command creates desired capacity and a readiness check proves usable capacity.
+
+</details>
+
+Terminal help: `startexam help X23b`

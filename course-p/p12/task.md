@@ -11,3 +11,69 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/P12.answer`
 
 Select **Check** after solving. For details run `verifyexam P12`. Read the prompt again with `cat ~/P12.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Verify the same container retained its image and command while gaining the variable and request. Confirm the expected number of eligible nodes before interpreting a zero desired count as success.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/P12.answer`
+
+```plain
+-k
+```{{copy}}
+
+**Prepare the component directory**
+
+Create a directory named component and save the W11 manifest as node-agent.yaml inside it. Add the two files below and ensure namespace ops exists.
+
+**component/kustomization.yaml**
+
+```yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - node-agent.yaml
+patches:
+  - path: agent-patch.yaml
+```{{copy}}
+
+**component/agent-patch.yaml**
+
+```yaml
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: node-agent
+  namespace: ops
+spec:
+  template:
+    spec:
+      containers:
+        - name: agent
+          env:
+            - name: ENVIRONMENT
+              value: lab
+          resources:
+            requests:
+              cpu: 25m
+```{{copy}}
+
+**Render, check and install**
+
+```bash
+kubectl kustomize component > /tmp/node-agent.yaml
+kubectl apply --dry-run=server -k component
+kubectl apply -k component
+kubectl -n ops rollout status daemonset/node-agent
+kubectl -n ops get daemonset node-agent -o yaml
+```{{copy}}
+
+Verify the same container retained its image and command while gaining the variable and request. Confirm the expected number of eligible nodes before interpreting a zero desired count as success.
+
+</details>
+
+Terminal help: `startexam help P12`

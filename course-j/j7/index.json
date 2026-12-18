@@ -1,8 +1,8 @@
 {
   "title": "J7 · One node lost Service forwarding",
-  "description": "Decision exercise · J7",
+  "description": "Kind exercise · J7",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "ubuntu-4GB"
   },
   "details": {
     "intro": {

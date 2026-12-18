@@ -11,3 +11,31 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L16b.answer`
 
 Select **Check** after solving. For details run `verifyexam L16b`. Read the prompt again with `cat ~/L16b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L16b.answer`
+
+```plain
+secure store.lab
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n shop describe httproute orders
+k -n edge describe gateway edge
+```{{copy}}
+
+Check parentRefs.sectionName against the listener name, then intersect the route hostnames with store.lab. Correct the intended name and host on the route. Confirm the current generation has Accepted and ResolvedRefs true. Test the HTTPS hostname.
+
+Granting backend permission does not select a listener. Listener policy, route attachment and backend authorization are separate decisions.
+
+</details>
+
+Terminal help: `startexam help L16b`

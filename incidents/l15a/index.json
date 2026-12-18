@@ -1,0 +1,21 @@
+{
+  "title": "L15a · Find the failing virtual host",
+  "description": "Cluster exercise · L15a",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L15a · Find the failing virtual host",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

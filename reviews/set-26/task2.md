@@ -11,3 +11,32 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L29b.answer`
 
 Select **Check** after solving. For details run `verifyexam L29b`. Read the prompt again with `cat ~/L29b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L29b.answer`
+
+```plain
+UDP TCP 53
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n tools exec probe -- cat /etc/resolv.conf
+k -n tools exec probe -- nslookup kubernetes.default
+k -n kube-system get svc kube-dns -o wide
+```{{copy}}
+
+Identify the resolver actually used. Permit UDP and TCP 53 to the correct resolver path using the cluster’s policy implementation. A link-local NodeLocal cache can need a different rule. Verify a known cluster name and repeat the original application request.
+
+A successful DNS lookup says nothing about the backend port. Retest the complete path after every repair.
+
+</details>
+
+Terminal help: `startexam help L29b`

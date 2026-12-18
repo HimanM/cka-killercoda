@@ -11,3 +11,62 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/P10.answer`
 
 Select **Check** after solving. For details run `verifyexam P10`. Read the prompt again with `cat ~/P10.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+A self-signed test leaf has no automatic public trust. Use this to practice reconciliation. A production endpoint needs an appropriate trust chain and issuer policy.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/P10.answer`
+
+```plain
+Issuer Certificate Secret
+```{{copy}}
+
+**store-cert.yaml**
+
+```yaml
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: lab-self
+  namespace: shop
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: demo-store
+  namespace: shop
+spec:
+  secretName: demo-store-tls
+  dnsNames:
+    - store.lab
+  issuerRef:
+    name: lab-self
+    kind: Issuer
+    group: cert-manager.io
+```{{copy}}
+
+**Read the public output**
+
+```bash
+kubectl apply -f store-cert.yaml
+kubectl -n shop wait --for=condition=Ready issuer/lab-self --timeout=90s
+kubectl -n shop wait --for=condition=Ready certificate/demo-store \
+  --timeout=120s
+kubectl -n shop get secret demo-store-tls -o jsonpath='{.data.tls\.crt}' |
+  base64 -d | openssl x509 -noout -issuer -dates -ext subjectAltName
+```{{copy}}
+
+A working controller writes the TLS Secret named in spec.secretName. If readiness stalls, describe the Certificate and inspect CertificateRequests, the Issuer status and controller events. The DNS SAN must include store.lab.
+
+A self-signed test leaf has no automatic public trust. Use this to practice reconciliation. A production endpoint needs an appropriate trust chain and issuer policy.
+
+</details>
+
+Terminal help: `startexam help P10`

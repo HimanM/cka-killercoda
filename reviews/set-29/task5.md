@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L40a.answer`
 
 Select **Check** after solving. For details run `verifyexam L40a`. Read the prompt again with `cat ~/L40a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L40a.answer`
+
+```plain
+RequestRedirect 301
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n cka-gw get httproute -o yaml
+k apply -f force-https.yaml
+curl -I -H 'Host: app.example.com' http://127.0.0.1:8888/cart
+```{{copy}}
+
+Move the forwarding route to https first. Attach G6’s redirect-only route to http. Verify 301 and a Location pointing to HTTPS with /cart. Do not follow the redirect during this check.
+
+</details>
+
+Terminal help: `startexam help L40a`

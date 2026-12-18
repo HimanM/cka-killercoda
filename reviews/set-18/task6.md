@@ -11,3 +11,32 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L6b.answer`
 
 Select **Check** after solving. For details run `verifyexam L6b`. Read the prompt again with `cat ~/L6b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L6b.answer`
+
+```plain
+calico-node IPAM
+```{{copy}}
+
+```bash
+alias k=kubectl
+k get tigerastatus
+k -n calico-system get ds,pods -o wide
+k get ippools.crd.projectcalico.org -o yaml
+```{{copy}}
+
+Use discovery for the installed API group. Correlate sandbox errors on w2 with calico-node readiness, the enabled pools, node selectors and available blocks. Repair the observed mismatch in the owning Installation or IP pool. Verify a new Pod receives an address and passes a cross-node test.
+
+A healthy operator only proves that process is running. Verify its managed components on the affected node.
+
+</details>
+
+Terminal help: `startexam help L6b`

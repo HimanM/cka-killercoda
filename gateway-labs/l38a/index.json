@@ -1,0 +1,21 @@
+{
+  "title": "L38a · Migrate one path without losing the host",
+  "description": "Gateway exercise · L38a",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L38a · Migrate one path without losing the host",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

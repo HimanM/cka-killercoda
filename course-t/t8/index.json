@@ -1,8 +1,8 @@
 {
   "title": "T8 · Isolate a NotReady worker",
-  "description": "Decision exercise · T8",
+  "description": "Kind exercise · T8",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "ubuntu-4GB"
   },
   "details": {
     "intro": {

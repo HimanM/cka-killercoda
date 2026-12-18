@@ -5,3 +5,46 @@ Generate a new shop/web autoscaler, use two metrics and set a 300-second scale-d
 Use 2 to 8 replicas. Save ~/final.yaml. Do not install the HPA.
 
 Select **Check** after solving. For details run `verifyexam W14`. Read the prompt again with `cat ~/W14.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+For a percentage, always include %. The v1.37 command --cpu=60 selects a quantity. For an existing policy avoid a merge patch to the metrics list unless you intend to replace the list.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+**Start with a quantity and a percentage**
+
+```bash
+alias k=kubectl
+k -n shop autoscale deploy web --min=2 --max=8 \
+  --cpu=250m --memory=70% --dry-run=client -o yaml > draft.yaml
+k patch --local -f draft.yaml --type=merge \
+  -p '{"spec":{"behavior":{"scaleDown":{"stabilizationWindowSeconds":300}}}}' \
+  -o yaml > final.yaml
+k apply --dry-run=server -f final.yaml
+grep -E 'average|stabilization|type:|name:' final.yaml
+```{{copy}}
+
+Expect AverageValue with 250m for CPU and Utilization with 70 for memory. Confirm the memory requests. Use k apply -f final.yaml only when instructed to install it. For checked-in manifests, remove generated status fields.
+
+**Second case  /  which metric wins?**
+
+At four replicas, average CPU is 125m and memory is 105% of requests. CPU recommends two replicas. Memory recommends six. The larger recommendation is six, subject to the allowed range and scaling policies. A failed metric can block a downscale even if another metric suggests reducing replicas.
+
+**Third case  /  zero replicas**
+
+A CPU-only HPA cannot wake a Pod that does not exist. Kubernetes 1.37 supports a zero minimum when HPAScaleToZero is enabled on the API server and controller manager and at least one Object or External metric is supplied. Confirm the metric adapter can report it while no Pods exist.
+
+```bash
+alias k=kubectl
+k explain hpa.spec.minReplicas --api-version=autoscaling/v2
+k get apiservices | grep -E 'external.metrics|custom.metrics'
+```{{copy}}
+
+For a percentage, always include %. The v1.37 command --cpu=60 selects a quantity. For an existing policy avoid a merge patch to the metrics list unless you intend to replace the list.
+
+</details>
+
+Terminal help: `startexam help W14`

@@ -1,0 +1,47 @@
+"""Offline consistency and written-check tests. Never contact a Kubernetes cluster."""
+import json,re,subprocess,tempfile
+from pathlib import Path
+import labs,practice
+from collections import Counter
+ROOT=Path(__file__).resolve().parent
+def read(p):return json.loads(p.read_text())
+def walk(p):
+    if (p/'index.json').is_file():
+        yield p
+    else:
+        for o in read(p/'structure.json')['items']:
+            yield from walk(p/o['path'])
+if __name__=='__main__':
+    with tempfile.TemporaryDirectory() as tmp:
+        labs.HOME=Path(tmp)
+        for q,c in labs.BANK.items():
+            if c['mode']!='decision':continue
+            f=labs.HOME/(q+'.answer')
+            f.write_text('unanswered')
+            assert not labs.check(q,{}),q
+            f.write_text(c['answers'][0])
+            assert labs.check(q,{}),q
+    practice.enrich(labs.BANK)
+    folders=list(walk(ROOT))
+    assert len(folders)==len(set(folders))==448
+    assert set(folders)=={i.parent for i in ROOT.rglob('index.json')}
+    assert all((ROOT/i['path']/'structure.json').exists() for i in read(ROOT/'structure.json')['items'])
+    singles=[];steps=0
+    for p in folders:
+        o=read(p/'index.json')
+        for f in o['details']['intro'].values():assert (p/f).exists()
+        for item in o['details']['steps']:
+            q=item['title'].split()[0];task=(p/item['text']).read_text()
+            if len(o['details']['steps'])==1:
+                singles.append(q)
+                expected={'cluster':'kubernetes-kubeadm-2nodes','kind':'ubuntu-4GB','gateway':'kubernetes-kubeadm-1node-4GB','decision':'ubuntu'}.get(labs.BANK[q]['mode'],'kubernetes-kubeadm-2nodes')
+                assert o['backend']['imageid']==expected,q
+            assert labs.BANK[q]['prompt'] in task,q
+            assert task.count('</details>')==task.count('<details>')==2 and 'startexam help '+q in task,q
+            assert (p/item['verify']).read_text().strip().endswith('verifyexam '+q)
+            steps+=1
+    assert sorted(singles)==sorted(labs.BANK) and steps==726
+    for body in {f.read_text() for f in ROOT.rglob('*.sh')}:subprocess.run(['bash','-n'],input=body,text=True,check=True)
+    print(len(folders),'scenarios,',steps,'steps,',len(singles),'individual IDs')
+    print(Counter(c['mode'] for c in labs.BANK.values()))
+

@@ -11,3 +11,31 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L7b.answer`
 
 Select **Check** after solving. For details run `verifyexam L7b`. Read the prompt again with `cat ~/L7b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L7b.answer`
+
+```plain
+--runtime-endpoint info
+```{{copy}}
+
+```bash
+sudo systemctl cat kubelet
+sudo cat /var/lib/kubelet/instance-config.yaml
+sudo crictl --runtime-endpoint unix:///run/containerd/containerd.sock info
+```{{copy}}
+
+Locate the actual socket in the startup flags and runtime service. If a Docker adapter is required, verify its unit and socket separately. Correct the active kubelet setting, restart the affected service and repeat crictl against the intended endpoint. Check creation of a new sandbox.
+
+A stale crictl default can disagree with the kubelet. Match the tested socket to the process.
+
+</details>
+
+Terminal help: `startexam help L7b`

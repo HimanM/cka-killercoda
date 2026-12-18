@@ -11,3 +11,65 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/J31.answer`
 
 Select **Check** after solving. For details run `verifyexam J31`. Read the prompt again with `cat ~/J31.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+With early publication enabled in the lab, the endpoint’s A and SRV records returned while the Pod was still unready. DNS can help peers discover one another before startup completes. Keep readiness protection on normal client traffic.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/J31.answer`
+
+```plain
+_http._tcp.peers.catalog.svc.cluster.local
+```{{copy}}
+
+**01   Ask for the Service port name and protocol**
+
+Use a Pod containing dig. BusyBox nslookup builds differ in the query types they support. Replace the cluster domain if necessary.
+
+```bash
+alias k=kubectl
+k -n catalog get svc books peers -o yaml
+k -n tools exec dnsutils -- dig +short SRV \
+  _http._tcp.books.catalog.svc.cluster.local.
+k -n tools exec dnsutils -- dig +short SRV \
+  _http._tcp.peers.catalog.svc.cluster.local.
+```{{copy}}
+
+**02   Read the answers from the Ready case**
+
+**response excerpt**
+
+```yaml
+0 100 80 books.catalog.svc.cluster.local.
+0 100 80 shelf.peers.catalog.svc.cluster.local.
+```{{copy}}
+
+The fields are priority, weight, port and target. The normal Service names its virtual frontend. The headless Service names the individual backend. The named Service port is http. Asking for _web because the container port is web confuses the two layers.
+
+**03   Investigate publication during startup**
+
+```bash
+alias k=kubectl
+k -n catalog get pod shelf
+k -n catalog get svc peers -o yaml
+k -n catalog get endpointslice -l kubernetes.io/service-name=peers -o yaml
+```{{copy}}
+
+For an independent disposable experiment with an unready backend, enable early peer publication only when that is the requirement. Restore the original setting after observing the result.
+
+```bash
+alias k=kubectl
+k -n catalog patch svc peers -p '{"spec":{"publishNotReadyAddresses":true}}'
+k -n tools exec probe -- nslookup shelf.peers.catalog.svc.cluster.local.
+k -n catalog patch svc peers -p '{"spec":{"publishNotReadyAddresses":false}}'
+```{{copy}}
+
+With early publication enabled in the lab, the endpoint’s A and SRV records returned while the Pod was still unready. DNS can help peers discover one another before startup completes. Keep readiness protection on normal client traffic.
+
+</details>
+
+Terminal help: `startexam help J31`

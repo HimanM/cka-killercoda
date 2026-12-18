@@ -1,0 +1,21 @@
+{
+  "title": "L5b · Namespace failure or DNS outage",
+  "description": "Kind exercise · L5b",
+  "backend": {
+    "imageid": "ubuntu-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L5b · Namespace failure or DNS outage",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

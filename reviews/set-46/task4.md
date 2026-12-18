@@ -11,3 +11,35 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X5b.answer`
 
 Select **Check** after solving. For details run `verifyexam X5b`. Read the prompt again with `cat ~/X5b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+When one request in three fails, inspect every endpoint and port group before changing CoreDNS. Session affinity and connection reuse can hide a bad replica.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X5b.answer`
+
+```plain
+no
+```{{copy}}
+
+**Answer B   Reconstruct the ordinary path**
+
+```bash
+alias k=kubectl
+k -n tools exec probe -- nslookup api.shop
+k -n tools exec probe -- wget -T 3 -O- http://api.shop/health
+k -n tools get netpol -o yaml
+k -n shop get netpol -o yaml
+```{{copy}}
+
+A port-forward reaches a selected Pod through the API path. It cannot establish whether the client can resolve DNS, reach the Service VIP or pass the original network policy. Use J1 to compare direct Pod IP and numeric Service IP from probe.
+
+When one request in three fails, inspect every endpoint and port group before changing CoreDNS. Session affinity and connection reuse can hide a bad replica.
+
+</details>
+
+Terminal help: `startexam help X5b`

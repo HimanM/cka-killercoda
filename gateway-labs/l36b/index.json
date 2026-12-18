@@ -1,0 +1,21 @@
+{
+  "title": "L36b · An exact path and a beta header",
+  "description": "Gateway exercise · L36b",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L36b · An exact path and a beta header",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

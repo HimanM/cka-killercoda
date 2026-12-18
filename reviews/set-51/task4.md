@@ -11,3 +11,34 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X27b.answer`
 
 Select **Check** after solving. For details run `verifyexam X27b`. Read the prompt again with `cat ~/X27b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+A Bound claim proves the control plane paired two objects. Verify the device or expected application files from a real consumer before declaring recovery complete.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X27b.answer`
+
+```plain
+5Gi Retain
+```{{copy}}
+
+**Answer B   Resolve the size mismatch first**
+
+```bash
+alias k=kubectl
+k get pv db-old -o yaml
+k -n data describe pvc db-storage
+k -n data get pvc db-storage -o wide
+```{{copy}}
+
+A 5Gi PV cannot satisfy an 8Gi request. Prepare the 5Gi prebound manifest in S3. If the replacement claim already exists, verify it is unbound, unused and authorized for replacement before recreating it. Preserve the original disk. Check the reservation, volumeMode and class, then match the new claim UID.
+
+A Bound claim proves the control plane paired two objects. Verify the device or expected application files from a real consumer before declaring recovery complete.
+
+</details>
+
+Terminal help: `startexam help X27b`

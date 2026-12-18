@@ -11,3 +11,61 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/J1.answer`
 
 Select **Check** after solving. For details run `verifyexam J1`. Read the prompt again with `cat ~/J1.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/J1.answer`
+
+```plain
+8080 80
+```{{copy}}
+
+**01   Node, sandbox and network agent**
+
+```bash
+alias k=kubectl
+k get nodes
+k get pods -A -o wide | grep -Ei 'probe|web|calico|cilium|flannel|weave'
+k -n tools describe pod probe
+k get ds -A
+```{{copy}}
+
+For FailedCreatePodSandBox, inspect the affected node and its agent logs. On that host use sudo journalctl -u kubelet -n 60 and sudo ls -l /etc/cni/net.d. For an unreachable API, start with T1 and crictl on the correct control plane.
+
+**02   Pod IP, Service IP and port**
+
+```bash
+alias k=kubectl
+k -n shop get pod -l app=web -o wide
+k -n shop get svc web -o yaml
+k -n shop get endpointslice -l kubernetes.io/service-name=web -o yaml
+k -n tools exec probe -- wget -T 3 -O- http://10.244.2.8:8080/
+k -n tools exec probe -- wget -T 3 -O- http://10.96.12.30:80/
+```{{copy}}
+
+Replace both addresses. Use the listener port for the Pod and the published port for the Service. A direct success narrows the next check to selector, readiness, targetPort or service routing. Repeat across nodes if only remote backends fail.
+
+**03   Resolver and policy on both ends**
+
+```bash
+alias k=kubectl
+k -n tools exec probe -- cat /etc/resolv.conf
+k -n tools exec probe -- nslookup kubernetes.default
+k -n tools exec probe -- nslookup web.shop.svc.cluster.local
+k -n kube-system get svc kube-dns
+k -n kube-system get pods -l k8s-app=kube-dns
+k -n tools get netpol -o yaml
+k -n shop get netpol -o yaml
+```{{copy}}
+
+Use the cluster’s actual domain. A default-deny egress rule can block DNS as well as HTTP. Match the original client labels and test a denied control. A successful ping cannot prove an HTTP listener works.
+
+</details>
+
+Terminal help: `startexam help J1`

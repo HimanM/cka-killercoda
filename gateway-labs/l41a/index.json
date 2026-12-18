@@ -1,0 +1,21 @@
+{
+  "title": "L41a · Two different namespace permissions",
+  "description": "Gateway exercise · L41a",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L41a · Two different namespace permissions",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

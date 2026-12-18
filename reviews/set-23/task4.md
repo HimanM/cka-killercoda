@@ -11,3 +11,32 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L20b.answer`
 
 Select **Check** after solving. For details run `verifyexam L20b`. Read the prompt again with `cat ~/L20b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L20b.answer`
+
+```plain
+true ALL RuntimeDefault
+```{{copy}}
+
+```bash
+alias k=kubectl
+k get ns shop --show-labels
+k -n shop describe rs
+k apply --dry-run=server -f proposed-pod.yaml
+```{{copy}}
+
+Use a non-root-compatible image. Set runAsNonRoot and RuntimeDefault seccomp in the Pod securityContext. Drop ALL capabilities and disable privilege escalation for each affected container. Apply to the owning template. Check the next admitted Pod.
+
+A dry run of a Deployment can succeed while admission later rejects its Pods. Check ReplicaSet events.
+
+</details>
+
+Terminal help: `startexam help L20b`

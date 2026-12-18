@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L45a.answer`
 
 Select **Check** after solving. For details run `verifyexam L45a`. Read the prompt again with `cat ~/L45a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L45a.answer`
+
+```plain
+gateway.envoyproxy.io/gatewayclass-controller
+```{{copy}}
+
+```bash
+alias k=kubectl
+k get gatewayclass -o yaml
+k apply -f cka-eg.yaml
+k describe gatewayclass cka-eg
+```{{copy}}
+
+Use the verified controllerName in N17. This field is immutable on an existing class. Create the correct class under the assigned new name. For a different immutable gatewayClassName, provision a replacement Gateway and plan the route transition rather than patching ownership.
+
+</details>
+
+Terminal help: `startexam help L45a`

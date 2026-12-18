@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L47a.answer`
 
 Select **Check** after solving. For details run `verifyexam L47a`. Read the prompt again with `cat ~/L47a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L47a.answer`
+
+```plain
+80
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n cka-gw get svc web -o yaml
+k -n cka-gw get endpointslice -l kubernetes.io/service-name=web -o yaml
+k -n cka-gw edit httproute web-route
+```{{copy}}
+
+Set the backendRef port to the published 80. The resolved slice port can remain 8080. Verify reference conditions and a response from web through the Gateway.
+
+</details>
+
+Terminal help: `startexam help L47a`

@@ -11,3 +11,59 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/T25.answer`
 
 Select **Check** after solving. For details run `verifyexam T25`. Read the prompt again with `cat ~/T25.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+A failed etcd check describes what the API experienced. Network loss, bad client credentials and a stopped store can produce similar symptoms. Keep the database intact while you identify the cause.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/T25.answer`
+
+```plain
+etcd
+```{{copy}}
+
+**01   Keep the context and endpoint fixed**
+
+```bash
+alias k=kubectl
+k config current-context
+k config view --minify -o jsonpath='{.clusters[0].cluster.server}{"\n"}'
+k --request-timeout=9s get --raw=/version
+k --request-timeout=9s get --raw=/livez
+k --request-timeout=9s get --raw='/readyz?verbose'
+k --request-timeout=9s get --raw=/readyz/etcd
+```{{copy}}
+
+A load balancer can send separate requests to different servers. In an HA cluster, confirm the affected member using its approved endpoint and a trusted certificate for that address.
+
+**02   Compare the evidence from an isolated v1.37.0 API**
+
+Request · Observed during a single-member storage outage  
+
+/version · HTTP 200. The API process could answer a version query.  
+
+/livez · The response listed a failed etcd check. The API process was still listening.  
+
+/readyz?verbose · Both etcd and etcd-readiness failed. Other startup checks still reported success.  
+
+/readyz/etcd · HTTP 500. The storage read exceeded its deadline.  
+
+**03   Follow the failed dependency**
+
+```bash
+sudo crictl ps -a --name etcd
+sudo crictl ps -a --name kube-apiserver
+sudo grep -- '--etcd-' /etc/kubernetes/manifests/kube-apiserver.yaml
+```{{copy}}
+
+Check the configured endpoint from the control plane with T4 and compare TLS settings in T19. Read logs for connection refusal, expiry or disk errors. Recover the failed service using the intact store when possible. Repeat full readiness and the original operation.
+
+A failed etcd check describes what the API experienced. Network loss, bad client credentials and a stopped store can produce similar symptoms. Keep the database intact while you identify the cause.
+
+</details>
+
+Terminal help: `startexam help T25`

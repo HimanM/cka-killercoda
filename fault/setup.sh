@@ -2,7 +2,9 @@
 # Only a newly created kind cluster is targeted. Never use an ambient kubeconfig.
 set -euo pipefail
 umask 077
-case "$1" in B[1-6]) ;; *) exit 2;; esac
+case "$1" in B[1-6]|L[0-9]*[ab]|T[0-9]*|m[0-9]*|J[0-9]*) ;; *) exit 2;; esac
+case "$1" in L2a|L7a|L7b|L11b|L13a|L19b|L24b|L25a|L25b|L26a|L26b|L28a|L28b|T8|J2|J3|J7|J9|J28|m12) count=2;; *) count=1;; esac
+case "$1" in L24a) set -- B1;; esac
 test "$(uname -sm)" = 'Linux x86_64'
 docker info >/dev/null
 if docker info --format '{{json .SecurityOptions}}' | grep -q rootless; then
@@ -30,16 +32,32 @@ DIGEST
 chmod 700 bin/kind bin/kubectl
 sed 's@10\.244\.0\.0/16@10.77.0.0/16@g' original.yml >flannel.yaml
 grep -q 10.77.0.0/16 flannel.yaml
-kind create cluster --name exam --config "$src/cluster.yaml" --kubeconfig "$KUBECONFIG" \
+cp "$src/cluster.yaml" cluster.yaml
+if [ "$count" = 2 ]; then
+  printf 'nodes:\n- role: control-plane\n- role: worker\n' >>cluster.yaml
+fi
+kind create cluster --name exam --config cluster.yaml --kubeconfig "$KUBECONFIG" \
   --image kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
 test "$(kubectl config current-context)" = kind-exam
-test "$(kubectl get nodes -o name)" = node/exam-control-plane
+test "$(kubectl get nodes -o name | wc -l)" = "$count"
+kubectl get node exam-control-plane
+for node in $(kind get nodes --name exam); do
+  test "$(docker inspect -f '{{ index .Config.Labels "io.x-k8s.kind.cluster" }}' "$node")" = exam
+  docker inspect -f '{{.Id}}' "$node" > "$node.id"
+  if ! docker exec "$node" test -x /opt/cni/bin/bridge; then
+    curl -fLsS --retry 2 https://github.com/containernetworking/plugins/releases/download/v1.7.1/cni-plugins-linux-amd64-v1.7.1.tgz -o plugins.tgz
+    echo "1a28a0506bfe5bcdc981caf1a49eeab7e72da8321f1119b7be85f22621013098  plugins.tgz" | sha256sum -c -
+    mkdir -p plugins
+    tar -xzf plugins.tgz -C plugins ./bridge ./host-local ./portmap
+    docker cp plugins/. "$node:/opt/cni/bin/"
+  fi
+done
 kubectl get ns kube-system -o jsonpath='{.metadata.uid}' >uid
 kubectl create ns drill
 if test "$1" != B1; then
   kubectl apply -f flannel.yaml
   kubectl -n kube-flannel rollout status ds/kube-flannel-ds --timeout=180s
-  kubectl wait --for=condition=Ready node/exam-control-plane --timeout=180s
+  kubectl wait --for=condition=Ready node --all --timeout=180s
   kubectl -n kube-system rollout status deployment/coredns --timeout=180s
 fi
 kubectl -n drill run probe --image=busybox:1.36 --restart=Never -- sleep 7200
@@ -47,29 +65,3 @@ if test "$1" != B1; then
   kubectl -n drill wait --for=condition=Ready pod/probe --timeout=180s
   kubectl -n drill exec probe -- nslookup kubernetes.default
 fi
-case "$1" in
- B2)
-   kubectl -n kube-flannel delete ds kube-flannel-ds --wait=true
-   ;;
- B3)
-   kubectl -n kube-system patch svc kube-dns --type=merge -p '{"spec":{"selector":{"k8s-app":"missing-dns"}}}'
-   ;;
- B4)
-   docker exec exam-control-plane cp /etc/kubernetes/manifests/kube-apiserver.yaml /root/api.original
-   docker exec exam-control-plane grep -q -- '--etcd-servers=https://127.0.0.1:2379' /root/api.original
-   docker exec exam-control-plane sed -i 's@127.0.0.1:2379@127.0.0.1:2399@' /etc/kubernetes/manifests/kube-apiserver.yaml
-   sleep 28
-   ;;
- B5)
-   kubectl -n kube-system patch ds kube-proxy --type=merge -p '{"spec":{"template":{"spec":{"nodeSelector":{"drill.invalid/pool":"retired"}}}}}'
-   kubectl -n kube-system wait --for=delete pod -l k8s-app=kube-proxy --timeout=100s || test -z "$(kubectl -n kube-system get pod -l k8s-app=kube-proxy -o name)"
-   kubectl -n drill create deployment site --image=nginx:1.27
-   kubectl -n drill expose deployment site --port=80
-   ;;
- B6)
-   docker exec exam-control-plane mv /etc/kubernetes/manifests/kube-scheduler.yaml /root/kube-scheduler.yaml
-   sleep 30
-   kubectl -n drill run waiting --image=nginx:1.27
-   ;;
-esac
-

@@ -11,3 +11,33 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L25b.answer`
 
 Select **Check** after solving. For details run `verifyexam L25b`. Read the prompt again with `cat ~/L25b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L25b.answer`
+
+```plain
+ip route get
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n tools get pods -o wide
+k -n tools exec probe -- wget -T 3 -O- http://10.244.2.9:8080/
+ip route get 10.244.2.9
+ip -d link show
+```{{copy}}
+
+Check policy first. On the source node compare the expected remote subnet and tunnel or BGP path with the healthy node. Check return routing and the active backend’s transport. Restore the missing route advertisement or permitted peer path. Repeat both requests.
+
+Do not expand an address pool into existing host, Service or VPN ranges. An available IP can still be unroutable.
+
+</details>
+
+Terminal help: `startexam help L25b`

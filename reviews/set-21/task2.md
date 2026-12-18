@@ -11,3 +11,32 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L13b.answer`
 
 Select **Check** after solving. For details run `verifyexam L13b`. Read the prompt again with `cat ~/L13b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L13b.answer`
+
+```plain
+kubectl logs
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n shop describe pod init-shop
+k -n shop logs init-shop -c wait-db
+k -n shop get svc db -o yaml
+```{{copy}}
+
+Check the initializer’s args against the Service port, DNS and egress. Correct the owning template so it checks the published port. An ordinary initializer must finish successfully before the application starts. Watch the new Pod advance to Ready.
+
+A restartable init sidecar has different startup semantics. Read restartPolicy on that container before waiting for it to terminate.
+
+</details>
+
+Terminal help: `startexam help L13b`

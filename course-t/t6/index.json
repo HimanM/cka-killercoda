@@ -1,8 +1,8 @@
 {
   "title": "T6 · Switch storage and prove recovery",
-  "description": "Decision exercise · T6",
+  "description": "Kind exercise · T6",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "ubuntu-4GB"
   },
   "details": {
     "intro": {

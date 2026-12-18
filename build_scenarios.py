@@ -1,9 +1,10 @@
 """Build all Killercoda Markdown steps and their individual Check handlers."""
-import json,re
+import json,re,practice
 from pathlib import Path
 from collections import defaultdict
 r=Path(__file__).resolve().parent
 bank=json.loads((r/'questions.json').read_text())
+helpdata=json.loads((r/'answers/help.json').read_text())
 def write(p,s):
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text(s.rstrip()+'\n')
@@ -34,7 +35,7 @@ def slug(q):
 def generate(selection,qs,folder,title,group):
     d=r/folder
     mode=bank[qs[0]]['mode']
-    groups[group].append({'path':'../'+folder} if '/' not in folder else {'path':folder.split('/')[-1]})
+    groups[group].append({'path':folder.split('/')[-1]})
     steps=[]
     for i,q in enumerate(qs):
         c=bank[q];suffix=str(i+1) if i else ''
@@ -47,12 +48,18 @@ def generate(selection,qs,folder,title,group):
             intro+='Use only this nested cluster. In every terminal run `source ~/fault/env` and confirm `kubectl config current-context` returns `kind-exam` before working.\n\n'
         elif q in ['q16','q17','q18','q19','q20']:intro+='`cd ~/cka-mock/release`\n\n'
         intro+='Select **Check** after solving. For details run `verifyexam '+q+'`. Read the prompt again with `cat ~/'+q+'.txt`. Verify runtime behavior separately.\n'
+        a=helpdata.get('review/'+q,helpdata[q]) if group=='reviews' else helpdata[q]
+        intro+='\n<details><summary>Tip</summary>\n\n'+a['tip']+'\n\n</details>\n'
+        intro+='\n<details><summary>Solution and commands</summary>\n\n'
+        # Copy only. Never execute a repair by opening the answer.
+        solution=re.sub(r'(?m)^```$', '```{{copy}}',a['solution'])
+        intro+=solution.strip()+'\n\n</details>\n\nTerminal help: `startexam help '+q+'`\n'
         write(d/task,intro)
         write(d/verify,'#!/bin/bash\nexport PATH="$HOME/.local/bin:$PATH"\ntest -f "$HOME/.cka-start/ready" || exit 1\nexec verifyexam '+q)
         steps.append({'title':q+' · '+c['title'],'text':task,'verify':verify})
-    backend='ubuntu-4GB' if mode=='fault' else 'ubuntu' if mode=='decision' else 'kubernetes-kubeadm-2nodes'
+    backend='ubuntu-4GB' if mode=='kind' else 'ubuntu' if mode=='decision' else 'kubernetes-kubeadm-1node-4GB' if mode=='gateway' else 'kubernetes-kubeadm-2nodes'
     dump(d/'index.json',dict(title=title,description=mode.capitalize()+' exercise · '+', '.join(qs),backend=dict(imageid=backend),details=dict(intro=dict(text='intro.md',background='background.sh',foreground='foreground.sh'),steps=steps)))
-    write(d/'intro.md','## '+title+'\n\nSetup starts automatically. Wait for **Ready** in the terminal, then open the first step. Do not reinstall or rerun setup. '+('The lab creates a disposable kind cluster. Allow several minutes for image pulls. ' if mode=='fault' else '')+'If setup stops, inspect `~/.cka-start/setup.log`.')
+    write(d/'intro.md','## '+title+'\n\nSetup starts automatically. Wait for **Ready** in the terminal, then open the first step. Do not reinstall or rerun setup. '+('The lab creates a disposable kind cluster. Allow several minutes for image pulls. ' if mode=='kind' else '')+'If setup stops, inspect `~/.cka-start/setup.log`.')
     write(d/'background.sh','''#!/bin/bash
 set -eu
 umask 077
@@ -60,6 +67,13 @@ export PATH="$HOME/.local/bin:$PATH"
 mkdir "$HOME/.cka-start"
 exec >"$HOME/.cka-start/setup.log" 2>&1
 trap 'touch "$HOME/.cka-start/failed"' EXIT
+for tool in python3 git curl openssl; do
+    if ! command -v "$tool" >/dev/null; then
+        apt-get update -qq
+        DEBIAN_FRONTEND=noninteractive apt-get install -y python3 git curl openssl
+        break
+    fi
+done
 git clone --depth 1 --branch main https://github.com/HimanM/cka-killercoda.git "$HOME/cka-killercoda"
 cd "$HOME/cka-killercoda"
 python3 exam.py install
@@ -67,18 +81,21 @@ python3 exam.py install
     if kubectl --request-timeout=3s get --raw=/readyz 2>/dev/null | grep -qx ok; then break; fi
     sleep 2
 done
-''' if mode in ['mock','practical'] else '')+'startexam '+selection+''' --yes
+''' if mode in ['mock','practical','cluster','gateway'] else '')+'startexam '+selection+''' --yes
 touch "$HOME/.cka-start/ready"
 trap - EXIT
 ''')
     write(d/'foreground.sh','''#!/bin/bash
 export PATH="$HOME/.local/bin:$PATH"
 echo 'Preparing this attempt...'
-for n in $(seq 1 480); do
+for n in $(seq 1 600); do
     if test -f "$HOME/.cka-start/ready" || test -f "$HOME/.cka-start/failed"; then break; fi
     sleep 2
 done
 if test -f "$HOME/.cka-start/ready"; then
+    if test -f "$HOME/fault/env"; then
+        echo 'Use source ~/fault/env in every terminal. Check for kind-exam.'
+    fi
     echo 'Ready. Open the first step to see the question and Check button.'
     cat "$HOME/'''+qs[0]+'''.txt"
 else
@@ -89,23 +106,30 @@ for n in range(1,61):
     qs=['q'+str(j) for j in range(n*5-4,n*5+1)] if n<=4 else sets[str(n)]
     group='sets' if n<=4 or n>=53 else 'reviews'
     title='Set '+str(n)+' · '+(brief[n-1] if n<=4 else ('Live '+', '.join(qs)) if n>=53 else 'Review '+qs[0]+' to '+qs[-1])
-    path='set-'+str(n) if group=='sets' else 'reviews/set-'+str(n)
+    path=group+'/set-'+str(n)
     generate(str(n),qs,path,title,group)
     idx.append(f'| [{n}]({path}) | '+('Live mock' if group=='sets' else 'Written')+' | '+', '.join(qs)+' |')
+practice.enrich(bank)
+courses.pop('L')
+courses.update({'incidents':'L1–L23 · Workload and cluster incidents','network-labs':'L24–L33 · Network incidents','gateway-labs':'L34–L47 · Gateway incidents'})
+matrix=['# Standalone environment matrix','','Use a fresh session for each ID. In written sets the original decision version is used instead. See README for prerequisites.','','| ID | Environment | Practical task and scope |','| --- | --- | --- |']
 for q in sorted(bank,key=order):
     group=q[0];c=bank[q]
-    path=slug(q) if group=='q' else 'course-'+group.lower()+'/'+slug(q)
+    if group=='L':
+        number=order(q)[1]
+        group='incidents' if number<=23 else 'network-labs' if number<=33 else 'gateway-labs'
+    path=('course-'+group.lower() if len(group)==1 else group)+'/'+slug(q)
     generate(q,[q],path,q+' · '+c['title'],group)
+    if q in practice.CASES:matrix.append(f"| [{q}]({path}/task.md) | {c['mode']} | {c['note'].split(' Use only kind-exam.')[0].split(' Envoy Gateway is installed.')[0]} |")
     table.append(f'| [{q}]({path}/task.md) | '+c['title']+' | '+c['mode']+' | `startexam '+q+'` | `verifyexam '+q+'` |')
     if c['mode']=='decision':keys.extend(['## '+q+' · '+c['title'],c['challenge'],'`'+c['answers'][0]+'`',''])
+write(r/'ENVIRONMENTS.md','\n'.join(matrix))
 root=[]
-for g,title in courses.items():
+for g in ['sets','q','m','B','incidents','network-labs','gateway-labs','T','J','N','G','A','D','W','S','P','X','F','U','K','reviews']:
+    title=courses[g]
     group='course-'+g.lower() if len(g)==1 else g
-    if g in ('q','sets'):
-        for item in groups[g]:root.append({'path':item['path'][3:]})
-    else:
-        dump(r/group/'structure.json',dict(title=title,description=str(len(groups[g]))+' scenarios',items=groups[g]))
-        root.append({'path':group})
+    dump(r/group/'structure.json',dict(title=title,description=str(len(groups[g]))+' scenarios',items=groups[g]))
+    root.append({'path':group})
 dump(r/'structure.json',dict(items=root))
 for name,lines in [('CATALOG.md',table),('SETS.md',idx),('answers/decisions.md',keys)]:write(r/name,'\n'.join(lines))
 print('Scenarios:',sum(map(len,groups.values())))

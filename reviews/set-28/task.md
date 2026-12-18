@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L35a.answer`
 
 Select **Check** after solving. For details run `verifyexam L35a`. Read the prompt again with `cat ~/L35a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L35a.answer`
+
+```plain
+http HTTP 80 app.example.com
+```{{copy}}
+
+```bash
+alias k=kubectl
+k apply --dry-run=server -f edge-lab.yaml
+k apply -f edge-lab.yaml
+k -n cka-gw describe gateway edge
+```{{copy}}
+
+Use the first G2 document. Check gatewayClassName, listener name, hostname and protocol. Confirm listener conditions and the controller’s provisioning status. An address can remain pending on bare metal.
+
+</details>
+
+Terminal help: `startexam help L35a`

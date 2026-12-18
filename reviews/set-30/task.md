@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L41a.answer`
 
 Select **Check** after solving. For details run `verifyexam L41a`. Read the prompt again with `cat ~/L41a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L41a.answer`
+
+```plain
+Selector gateway-access=allowed
+```{{copy}}
+
+```bash
+alias k=kubectl
+k get ns apps --show-labels
+k label ns apps gateway-access=allowed
+k -n cka-gw edit gateway edge
+```{{copy}}
+
+Apply the label only when delegated that permission. Use the listener selector in G7 and set namespace cka-gw on the route’s parent. Check Accepted on the apps route and verify an unlabeled namespace cannot attach.
+
+</details>
+
+Terminal help: `startexam help L41a`

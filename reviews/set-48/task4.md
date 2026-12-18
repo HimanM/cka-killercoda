@@ -11,3 +11,36 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X12b.answer`
 
 Select **Check** after solving. For details run `verifyexam X12b`. Read the prompt again with `cat ~/X12b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+CRI manages containers, CNI sets up Pod networking and CSI connects storage. Read the failing operation in the event before selecting a component.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X12b.answer`
+
+```plain
+CSINode
+```{{copy}}
+
+**Answer B   Follow the storage plugin**
+
+```bash
+alias k=kubectl
+k -n data describe pod db-0
+k get csidrivers
+k get csinode w2 -o yaml
+k get ds -A
+k get volumeattachments
+```{{copy}}
+
+Compare the PV driver with the node’s registered drivers. Repair the node plugin’s image, placement or registration error found in its events. Verify the mount and expected files. A missing CSI driver cannot be fixed by installing a second Pod network.
+
+CRI manages containers, CNI sets up Pod networking and CSI connects storage. Read the failing operation in the event before selecting a component.
+
+</details>
+
+Terminal help: `startexam help X12b`

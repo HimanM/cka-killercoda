@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L10a.answer`
 
 Select **Check** after solving. For details run `verifyexam L10a`. Read the prompt again with `cat ~/L10a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L10a.answer`
+
+```plain
+nodeName nodeSelector
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n data describe pvc reports
+k get sc local-wait -o yaml
+k -n data get pod report -o yaml
+```{{copy}}
+
+With WaitForFirstConsumer the scheduler coordinates placement and provisioning. Replace nodeName with a matching nodeSelector in the workload template. Recreate a standalone lab Pod only if permitted. Verify the claim binds and the selected node satisfies the volume topology.
+
+</details>
+
+Terminal help: `startexam help L10a`

@@ -11,3 +11,32 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L18b.answer`
 
 Select **Check** after solving. For details run `verifyexam L18b`. Read the prompt again with `cat ~/L18b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L18b.answer`
+
+```plain
+crds.install=false
+```{{copy}}
+
+```bash
+helm show values argo/argo-cd --version 10.20.12 | grep -A6 '^crds:'
+helm template cd argo/argo-cd -n argocd --version 10.20.12 \
+  --set crds.install=false > /tmp/cd.yaml
+grep -n '^kind: CustomResourceDefinition' /tmp/cd.yaml
+```{{copy}}
+
+For this version the CRDs come from templates. Check the file is nonempty and the final grep has no matches. Confirm required CRDs are installed before any later installation. A render-only task ends at the file check.
+
+A Helm release can succeed while its controllers remain unavailable. Prove the deliverable the task asks for.
+
+</details>
+
+Terminal help: `startexam help L18b`

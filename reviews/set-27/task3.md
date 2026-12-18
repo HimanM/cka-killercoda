@@ -11,3 +11,29 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L33a.answer`
 
 Select **Check** after solving. For details run `verifyexam L33a`. Read the prompt again with `cat ~/L33a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L33a.answer`
+
+```plain
+sectionName allowedRoutes
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n edge describe gateway edge
+k -n shop get httproute orders -o yaml
+```{{copy}}
+
+Inspect the intended parent, listener name, accepted protocol, hostname overlap and allowedRoutes. Correct the mismatched field. Look for fresh Accepted=True on that parent and an increase in attachedRoutes. Verify a request with the exact host and path.
+
+</details>
+
+Terminal help: `startexam help L33a`

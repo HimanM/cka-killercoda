@@ -11,3 +11,32 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L33b.answer`
 
 Select **Check** after solving. For details run `verifyexam L33b`. Read the prompt again with `cat ~/L33b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L33b.answer`
+
+```plain
+ReferenceGrant data
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n data get svc inventory
+k -n data get referencegrant -o yaml
+k -n shop describe httproute orders
+```{{copy}}
+
+Confirm the requested Service and port. The backend owner in data grants the shop HTTPRoute access to the named Service using N9. Avoid a grant to every Service. Check ResolvedRefs and ready endpoints before retesting the original route.
+
+Fix the exact parent or reference that failed. A route can attach to one Gateway and be rejected by another.
+
+</details>
+
+Terminal help: `startexam help L33b`

@@ -11,3 +11,64 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/N26.answer`
 
 Select **Check** after solving. For details run `verifyexam N26`. Read the prompt again with `cat ~/N26.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Exact is case-sensitive. Prefix matches path elements. ImplementationSpecific delegates behavior to the controller. Verify /app, /app/orders and /apple. Presence of the Ingress API alone provides no HTTP proxy.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/N26.answer`
+
+```plain
+false ingressClassName
+```{{copy}}
+
+**01   Look for existing ownership**
+
+```bash
+alias k=kubectl
+k get ingressclass
+k get ingress -A
+k get deploy,svc -A
+helm list -A
+helm repo add traefik https://traefik.github.io/charts
+helm repo update traefik
+helm show values traefik/traefik --version 43.3.0 | less
+```{{copy}}
+
+**02   Render a reusable values file**
+
+**traefik-values.yaml**
+
+```yaml
+providers:
+  kubernetesIngress:
+    enabled: true
+ingressClass:
+  enabled: true
+  isDefaultClass: false
+  name: traefik
+```{{copy}}
+
+```bash
+helm template edge traefik/traefik --version 43.3.0 \
+  -n traefik -f traefik-values.yaml > /tmp/edge.yaml
+grep -A14 '^kind: IngressClass' /tmp/edge.yaml
+helm install edge traefik/traefik --version 43.3.0 \
+  -n traefik --create-namespace -f traefik-values.yaml
+k -n traefik get pods,svc
+k get ingressclass traefik -o yaml
+```{{copy}}
+
+**03   Bind and test**
+
+Set spec.ingressClassName to traefik in the N7 example, matching the requested port and host. For TLS, create the Secret in the Ingress namespace, list the hostname in tls.hosts and reference its secretName. Check the controller’s frontend and the application’s Service separately.
+
+Exact is case-sensitive. Prefix matches path elements. ImplementationSpecific delegates behavior to the controller. Verify /app, /app/orders and /apple. Presence of the Ingress API alone provides no HTTP proxy.
+
+</details>
+
+Terminal help: `startexam help N26`

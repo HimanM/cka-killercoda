@@ -11,3 +11,61 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/A21.answer`
 
 Select **Check** after solving. For details run `verifyexam A21`. Read the prompt again with `cat ~/A21.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+On a brand-new disposable build, certs ca creates the Kubernetes trust root and certs all handles the broader PKI. Neither operation repairs a missing scheduler.conf as directly as the scheduler kubeconfig phase.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/A21.answer`
+
+```plain
+kubeconfig scheduler
+```{{copy}}
+
+**01   Determine which credential is missing**
+
+```bash
+sudo -i
+cd /etc/kubernetes
+ls -l pki/ca.crt pki/ca.key scheduler.conf
+kubeadm certs check-expiration
+kubeadm init phase kubeconfig --help
+```{{copy}}
+
+A component kubeconfig embeds a client credential. An API serving leaf is a certificate and private key pair. If just one half remains, back up both paths and move the orphan aside before regeneration. External CA mode requires the external signing process.
+
+**02   Create only the missing client file**
+
+```bash
+kubeadm config validate --config /root/recovery.yaml
+kubeadm init phase kubeconfig scheduler --config /root/recovery.yaml
+kubectl --kubeconfig=scheduler.conf config view --minify
+```{{copy}}
+
+For other missing files the matching subphases are admin, controller-manager and kubelet. On a remote worker use T15. The admin kubeconfig copied to a previous user directory can still hold an older certificate.
+
+**03   Reload a static scheduler and confirm a new identity**
+
+```bash
+mkdir -m 700 /root/scheduler-hold
+mv manifests/kube-scheduler.yaml /root/scheduler-hold/
+crictl ps --name kube-scheduler
+```{{copy}}
+
+Wait until the old container exits. Use the configured staticPodPath. Restore exactly the file you moved, then inspect the new container and lease.
+
+```bash
+mv /root/scheduler-hold/kube-scheduler.yaml manifests/
+crictl ps -a --name kube-scheduler
+kubectl --kubeconfig=admin.conf -n kube-system get lease kube-scheduler -o yaml
+```{{copy}}
+
+On a brand-new disposable build, certs ca creates the Kubernetes trust root and certs all handles the broader PKI. Neither operation repairs a missing scheduler.conf as directly as the scheduler kubeconfig phase.
+
+</details>
+
+Terminal help: `startexam help A21`

@@ -1,0 +1,21 @@
+{
+  "title": "L21b · Keep the correct disk and class",
+  "description": "Kind exercise · L21b",
+  "backend": {
+    "imageid": "ubuntu-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L21b · Keep the correct disk and class",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

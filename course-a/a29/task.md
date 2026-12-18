@@ -5,3 +5,67 @@ The ServiceAccount reader already exists in ui. Permit it to list Pods in shop a
 ServiceAccount ui/reader is ready. Keep the grant inside shop.
 
 Select **Check** after solving. For details run `verifyexam A29`. Read the prompt again with `cat ~/A29.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the actual Pod name. An interactive logs client may also read Pod metadata. If the requirement includes that operation, add get on pods as in A4. Check existing grants before interpreting a surprising yes.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+**01   Generate a draft in the namespace holding the data**
+
+```bash
+alias k=kubectl
+k -n ui get sa reader
+k -n shop create role view-logs --verb=list --resource=pods \
+  --dry-run=client -o yaml > view-logs.yaml
+vi view-logs.yaml
+```{{copy}}
+
+**view-logs.yaml**
+
+```yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: view-logs
+  namespace: shop
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["list"]
+  - apiGroups: [""]
+    resources: ["pods/log"]
+    verbs: ["get"]
+```{{copy}}
+
+**02   Bind the original identity and test its boundary**
+
+```bash
+alias k=kubectl
+k apply -f view-logs.yaml
+k -n shop create rolebinding reader-logs --role=view-logs \
+  --serviceaccount=ui:reader
+k -n shop auth can-i list pods --as=system:serviceaccount:ui:reader
+k -n shop auth can-i get pods --subresource=log \
+  --as=system:serviceaccount:ui:reader
+k -n shop auth can-i get pods --as=system:serviceaccount:ui:reader
+k -n shop auth can-i get secrets --as=system:serviceaccount:ui:reader
+k -n data auth can-i list pods --as=system:serviceaccount:ui:reader
+```{{copy}}
+
+The expected answers are yes, yes, no, no, no. An administrator with impersonation rights can test the exact log endpoint for a known Pod and container.
+
+```bash
+alias k=kubectl
+k --as=system:serviceaccount:ui:reader \
+  get --raw='/api/v1/namespaces/shop/pods/web/log?container=nginx'
+```{{copy}}
+
+Use the actual Pod name. An interactive logs client may also read Pod metadata. If the requirement includes that operation, add get on pods as in A4. Check existing grants before interpreting a surprising yes.
+
+</details>
+
+Terminal help: `startexam help A29`

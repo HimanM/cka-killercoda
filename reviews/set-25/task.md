@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L26a.answer`
 
 Select **Check** after solving. For details run `verifyexam L26a`. Read the prompt again with `cat ~/L26a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L26a.answer`
+
+```plain
+MTU -M do
+```{{copy}}
+
+```bash
+ip -br link
+ip route get 192.0.2.12
+ping -4 -M do -s 1472 -c 2 192.0.2.12
+ping -4 -M do -s 1372 -c 2 192.0.2.12
+```{{copy}}
+
+On Linux with iputils, add 28 bytes for ordinary IPv4 and ICMP headers. These probes test 1500 and 1400 bytes on the selected path. Compare with the Pod path and overlay overhead. Verify the CNI MTU and path MTU discovery before changing anything. Retest a large application transfer.
+
+</details>
+
+Terminal help: `startexam help L26a`

@@ -11,3 +11,31 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L26b.answer`
 
 Select **Check** after solving. For details run `verifyexam L26b`. Read the prompt again with `cat ~/L26b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L26b.answer`
+
+```plain
+ip route get
+```{{copy}}
+
+```bash
+ip rule
+ip route get 10.244.2.9
+k get nodes -o custom-columns=NAME:.metadata.name,CIDR:.spec.podCIDR
+```{{copy}}
+
+Compare the chosen interface and routing table with the intended Pod network and VPN prefixes. Check plugin pools too. Correct an accidental VPN route with its owner. True CIDR collisions require planned renumbering or a clean disposable rebuild.
+
+ICMP may be filtered. A failed ping by itself cannot prove an MTU problem.
+
+</details>
+
+Terminal help: `startexam help L26b`

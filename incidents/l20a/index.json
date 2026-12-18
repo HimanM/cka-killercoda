@@ -1,0 +1,21 @@
+{
+  "title": "L20a · Sidecar paths and admission rules",
+  "description": "Cluster exercise · L20a",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L20a · Sidecar paths and admission rules",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -14,3 +14,64 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/m14.answer`
 
 Select **Check** after solving. For details run `verifyexam m14`. Read the prompt again with `cat ~/m14.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+See M14 for the prerequisites. Cases 12 and 14 use evidence in the playground. Use the manual key to score each case.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/m14.answer`
+
+```plain
+fast 8Gi df -h /data
+```{{copy}}
+
+**14   Change the default and grow the claim**
+
+The example assumes slow is the only former default. Check the actual default names before annotating. Confirm the existing claim’s class supports expansion.
+
+```bash
+kubectl get storageclass
+kubectl -n shop get pvc orders -o wide
+kubectl get sc fast -o yaml
+kubectl annotate sc fast storageclass.kubernetes.io/is-default-class=true \
+  --overwrite
+kubectl annotate sc slow storageclass.kubernetes.io/is-default-class=false \
+  --overwrite
+kubectl get sc
+kubectl -n shop patch pvc orders --type=merge \
+  -p '{"spec":{"resources":{"requests":{"storage":"8Gi"}}}}'
+kubectl -n shop describe pvc orders
+```{{copy}}
+
+**Check the requested and observed values separately**
+
+```bash
+alias k=kubectl
+k -n shop get pvc orders -o wide
+k -n shop get pvc orders -o jsonpath='{.spec.resources.requests.storage}'
+echo
+kubectl -n shop describe pvc orders
+kubectl -n shop exec orders-0 -- df -h /data
+```{{copy}}
+
+Use the actual consuming Pod and mount path. The final command assumes the existing volume is a mounted filesystem. A raw block device needs a different size check.
+
+Observed state · What to do  
+
+Request 8Gi, status 5Gi · Read the resize events. Check the actual class and the external resizer.  
+
+FileSystemResizePending · Check the consumer, node expansion support and the storage driver’s remount requirements.  
+
+Status 8Gi, file size unchanged · Confirm the exact mount path and inspect kubelet and CSI node plugin events before declaring success.  
+
+Different PV name · Stop. Verify whether another operation replaced the claim and whether the original data is still attached.  
+
+Check the original PV identity, status capacity and mounted filesystem. A new default applies to class selection. It does not move the existing claim.
+
+</details>
+
+Terminal help: `startexam help m14`

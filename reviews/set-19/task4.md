@@ -11,3 +11,32 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L8b.answer`
 
 Select **Check** after solving. For details run `verifyexam L8b`. Read the prompt again with `cat ~/L8b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L8b.answer`
+
+```plain
+kube-scheduler kube-scheduler.yaml
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n kube-system get lease kube-scheduler -o yaml
+k -n kube-system get pods -l component=kube-scheduler
+k -n shop get pod index -o yaml
+```{{copy}}
+
+Check schedulerName, gates and lease age. For a failed default scheduler, inspect the exited container on the control plane and correct the reported flag or kubeconfig path. A renewed lease followed by new binding events confirms progress.
+
+A FailedScheduling event about insufficient CPU is positive evidence that a scheduler evaluated that Pod.
+
+</details>
+
+Terminal help: `startexam help L8b`

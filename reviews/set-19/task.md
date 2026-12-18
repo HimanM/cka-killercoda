@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L7a.answer`
 
 Select **Check** after solving. For details run `verifyexam L7a`. Read the prompt again with `cat ~/L7a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L7a.answer`
+
+```plain
+kubelet renewTime
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n kube-node-lease get lease w2 -o yaml
+sudo systemctl status kubelet
+sudo journalctl -u kubelet -b -n 60 --no-pager
+```{{copy}}
+
+Run host commands on w2. If the journal names a malformed kubelet setting, restore its known-good value in the active configuration. Start kubelet and verify both a fresh renewTime and Ready=True. Avoid rejoining a node with intact identity.
+
+</details>
+
+Terminal help: `startexam help L7a`

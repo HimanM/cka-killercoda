@@ -11,3 +11,60 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/N13.answer`
 
 Select **Check** after solving. For details run `verifyexam N13`. Read the prompt again with `cat ~/N13.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use CiliumNode allocations for this IPAM mode. If kube-proxy is deliberately absent, verify the replacement configuration and direct API host and port. Do not disable admission controls to make a render pass.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/N13.answer`
+
+```plain
+false 24
+```{{copy}}
+
+**cilium-values.yaml**
+
+```yaml
+kubeProxyReplacement: false
+ipam:
+  mode: cluster-pool
+  operator:
+    clusterPoolIPv4PodCIDRList:
+      - 10.244.0.0/16
+    clusterPoolIPv4MaskSize: 24
+```{{copy}}
+
+```bash
+helm repo add cilium https://helm.cilium.io/
+helm repo update cilium
+helm template cilium cilium/cilium --version 1.20.6 \
+  -n kube-system --kube-version 1.37.0 -f cilium-values.yaml \
+  > /tmp/cilium.yaml
+grep -E 'cluster-pool-ipv4|kube-proxy-replacement' /tmp/cilium.yaml
+```{{copy}}
+
+**What the test exposed**
+
+The render contained the requested pool, mask and disabled replacement. The restricted API lab rejected a privileged init container in the agent DaemonSet. An earlier dry run also lacked cilium-secrets because a dry-run Namespace is never persisted. These errors require different responses.
+
+**Install only on an appropriate fresh lab**
+
+Confirm compatibility, kernel features, privileges, the absence of a competing Pod network and the selected IP ranges. Use the task-provided chart source during a restricted exam.
+
+```bash
+helm install cilium cilium/cilium --version 1.20.6 \
+  -n kube-system -f cilium-values.yaml
+kubectl -n kube-system rollout status ds/cilium
+kubectl get ciliumnodes -o yaml
+kubectl get nodes
+```{{copy}}
+
+Use CiliumNode allocations for this IPAM mode. If kube-proxy is deliberately absent, verify the replacement configuration and direct API host and port. Do not disable admission controls to make a render pass.
+
+</details>
+
+Terminal help: `startexam help N13`

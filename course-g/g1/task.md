@@ -11,3 +11,56 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/G1.answer`
 
 Select **Check** after solving. For details run `verifyexam G1`. Read the prompt again with `cat ~/G1.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Pod replacement removes the temporary marker. Reapply that one line if a lab Pod changes. For a path such as /health, check access logs even when the response is 404.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/G1.answer`
+
+```plain
+web api canary
+```{{copy}}
+
+**01   Separate the proxy from the applications**
+
+The controller watches Gateway API objects and configures a proxy. The proxy accepts the HTTP request and selects an upstream Service. The Service port leads to an endpoint port. Application logs tell you which backend received it.
+
+```bash
+alias k=kubectl
+k get gatewayclass cka-eg
+k create ns cka-gw
+k -n cka-gw create deploy web --image=nginx:alpine
+k -n cka-gw create deploy api --image=nginx:alpine
+k -n cka-gw create deploy canary --image=nginx:alpine
+k -n cka-gw expose deploy web --port=80
+k -n cka-gw expose deploy api --port=80
+k -n cka-gw expose deploy canary --port=80
+k -n cka-gw get svc,pods,endpointslices
+```{{copy}}
+
+Wait for one Ready Pod per Deployment. The generator reads each Deployment selector. Verify the three Services have distinct backends before changing any route.
+
+**02   Leave a different response on each backend**
+
+```bash
+echo web | k -n cka-gw exec -i deploy/web \
+  -- tee /usr/share/nginx/html/index.html
+echo api | k -n cka-gw exec -i deploy/api \
+  -- tee /usr/share/nginx/html/index.html
+echo canary | k -n cka-gw exec -i deploy/canary -- tee \
+  /usr/share/nginx/html/index.html
+k -n cka-gw logs deploy/web --tail=3
+```{{copy}}
+
+The pipe supplies a word through standard input. The remote tee writes it into nginx’s default index and echoes it back. G2 defines the route. G3 sends a request through the generated proxy. The marker only affects the index path.
+
+Pod replacement removes the temporary marker. Reapply that one line if a lab Pod changes. For a path such as /health, check access logs even when the response is 404.
+
+</details>
+
+Terminal help: `startexam help G1`

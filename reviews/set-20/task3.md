@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L11a.answer`
 
 Select **Check** after solving. For details run `verifyexam L11a`. Read the prompt again with `cat ~/L11a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L11a.answer`
+
+```plain
+pods/log get
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n shop auth can-i get pods --subresource=log \
+  --as=system:serviceaccount:shop:audit
+k -n shop get role,rolebinding
+```{{copy}}
+
+Inspect the effective binding. Grant get on pods/log in the core API group through the intended namespaced Role. Preserve existing Pod access. Repeat the check and confirm that reading Secrets is still denied.
+
+</details>
+
+Terminal help: `startexam help L11a`

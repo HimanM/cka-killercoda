@@ -1,8 +1,8 @@
 {
   "title": "m1 · Timed case 01",
-  "description": "Decision exercise · m1",
+  "description": "Kind exercise · m1",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "ubuntu-4GB"
   },
   "details": {
     "intro": {

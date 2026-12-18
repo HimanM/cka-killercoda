@@ -11,3 +11,57 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/K13.answer`
 
 Select **Check** after solving. For details run `verifyexam K13`. Read the prompt again with `cat ~/K13.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Creator Scenarios lists the synced exercises. The generic playground keeps its original left panel. Select a scenario by its ID in your creator area to get step-specific Check buttons.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/K13.answer`
+
+```plain
+verify
+```{{copy}}
+
+**01   Connect the repository**
+
+In Creator Repository add HimanM/cka-killercoda on main. Use the public deploy key provided there for GitHub Deploy keys with read-only access. Configure the GitHub webhook with the provided payload URL, JSON content type and secret. Keep the secret private.
+
+Root structure.json groups exercises by subject. Each scenario index defines Markdown instructions and a verifier for each step. The background task clones the public runner and starts the exercise. Wait for the ready message before solving.
+
+**02   Test a complete launch**
+
+Open Q15, DNS egress. Wait for the question. Skip cloning and installation. Inspect the prepared Service and policies before any edit.
+
+```bash
+cat ~/q15.txt
+k -n pathlab get svc entry
+k -n pathlab get netpol
+k -n pathlab describe netpol probe-out
+```{{copy}}
+
+Expect isolate, echo-in and probe-out. The application rule is present. Complete the DNS rule in K12. Use Check or the terminal verifier, then prove the client behavior.
+
+```bash
+verifyexam cka-mock q15
+k -n pathlab exec probe -- nslookup entry.pathlab
+k -n pathlab exec probe -- wget -T 3 -O- http://entry/
+k -n pathlab exec outsider -- wget -T 3 -O- http://entry/
+```{{copy}}
+
+**03   Diagnose a missing prompt**
+
+Read the setup log and inspect the creator debug view. If an image pull is still pending, inspect Pod events. Restart an interrupted attempt in a new session.
+
+```bash
+tail -30 ~/.cka-start/setup.log
+```{{copy}}
+
+Creator Scenarios lists the synced exercises. The generic playground keeps its original left panel. Select a scenario by its ID in your creator area to get step-specific Check buttons.
+
+</details>
+
+Terminal help: `startexam help K13`

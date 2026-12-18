@@ -11,3 +11,32 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X14a.answer`
 
 Select **Check** after solving. For details run `verifyexam X14a`. Read the prompt again with `cat ~/X14a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Changing only containerPort in YAML changes metadata. Confirm the process is actually configured to listen on the desired socket.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X14a.answer`
+
+```plain
+0.0.0.0
+```{{copy}}
+
+**Answer A   Inspect the listener**
+
+```bash
+alias k=kubectl
+k -n shop get pod server -o wide
+k -n shop exec server -c app -- ss -lnt
+k -n shop exec client -- wget -T 3 -O- http://10.244.2.9:8080/health
+```{{copy}}
+
+If ss is available and shows only 127.0.0.1:8080, the processes in the same Pod share that loopback interface. Update the workload’s documented bind setting to the intended Pod-facing address and roll it out. Test the new Pod IP from the original client.
+
+</details>
+
+Terminal help: `startexam help X14a`

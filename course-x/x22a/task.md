@@ -5,3 +5,28 @@ A   Scale shop/web from 3 to 10 replicas at 55% CPU. Save the object as /tmp/web
 The Deployment is ready to query. Use the exact file location.
 
 Select **Check** after solving. For details run `verifyexam X22a`. Read the prompt again with `cat ~/X22a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+The name of the Deployment and the name of the HPA can differ. A second HPA pointing at the same workload can produce competing decisions.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+**Answer A   Generate and stop at the requested file**
+
+```bash
+alias k=kubectl
+k -n shop get deploy web
+k -n shop autoscale deploy web --min=3 --max=10 --cpu=55% \
+  --dry-run=client -o yaml > /tmp/web-hpa.yaml
+vi /tmp/web-hpa.yaml
+k apply --dry-run=server -f /tmp/web-hpa.yaml
+```{{copy}}
+
+Remove generated status. Verify the target is Deployment/web, not a ReplicaSet. Look for type Utilization and averageUtilization 55. Leave the file in place without a live apply.
+
+</details>
+
+Terminal help: `startexam help X22a`

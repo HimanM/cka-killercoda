@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L30a.answer`
 
 Select **Check** after solving. For details run `verifyexam L30a`. Read the prompt again with `cat ~/L30a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L30a.answer`
+
+```plain
+1
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n shop get netpol allow-front -o yaml
+k get ns team-a --show-labels
+k -n shop edit netpol allow-front
+```{{copy}}
+
+Put namespaceSelector and podSelector under the same from item. Remove the second list dash before podSelector. Inspect other additive allows. Verify one allowed client, one wrong label in team-a and one matching label outside it.
+
+</details>
+
+Terminal help: `startexam help L30a`

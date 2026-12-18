@@ -1,8 +1,8 @@
 {
   "title": "T4 · Make a verifiable etcd backup",
-  "description": "Decision exercise · T4",
+  "description": "Kind exercise · T4",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "ubuntu-4GB"
   },
   "details": {
     "intro": {

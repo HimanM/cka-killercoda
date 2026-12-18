@@ -11,3 +11,35 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X20a.answer`
 
 Select **Check** after solving. For details run `verifyexam X20a`. Read the prompt again with `cat ~/X20a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+A paused rollout must be resumed before undo. If the task starts with a deliberately paused workload, confirm the intended final state before resuming it.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X20a.answer`
+
+```plain
+--to-revision=2
+```{{copy}}
+
+**Answer A   Inspect the revision before undoing it**
+
+```bash
+alias k=kubectl
+k -n shop rollout history deploy/web
+k -n shop rollout history deploy/web --revision=2
+k -n shop get rs,pods -l app=web
+k -n shop rollout undo deploy/web --to-revision=2
+k -n shop rollout status deploy/web --timeout=90s
+k -n shop get deploy web -o wide
+```{{copy}}
+
+Verify the image and application response. A rollback restores a Pod template. It cannot recover an older ConfigMap value stored under the same name. Check the live configuration separately.
+
+</details>
+
+Terminal help: `startexam help X20a`

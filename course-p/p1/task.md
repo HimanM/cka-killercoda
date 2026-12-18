@@ -5,3 +5,52 @@ The supplied chart directory is ./agent. Render it to /tmp/agent.yaml for namesp
 Work from ~/cka-mock/release. Use the supplied chart and lab.yaml.
 
 Select **Check** after solving. For details run `verifyexam P1`. Read the prompt again with `cat ~/P1.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Defaults are overridden by values files, with the last conflicting file winning. Command-line overrides take precedence. Use --set-string for an identifier like 0012. Rendered manifests and computed values can contain Secrets.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+**Separate four things with similar names**
+
+Term · Example and meaning  
+
+Chart · ./agent is a directory containing Chart.yaml, templates and defaults. A repository reference can also identify a chart.  
+
+Release · scout names one installation. The same chart may have many releases. Always specify the intended namespace.  
+
+Chart version · --version selects a packaged chart from a repository. Its appVersion describes the application separately.  
+
+Revision · Helm increments the release revision on changes. Use helm history to select a rollback target.  
+
+**Render before writing to the cluster**
+
+```bash
+helm version
+helm show chart ./agent
+helm show values ./agent
+helm lint ./agent -f lab.yaml
+helm template scout ./agent -n tools -f lab.yaml > /tmp/agent.yaml
+grep -E '^kind:|^  namespace:' /tmp/agent.yaml
+```{{copy}}
+
+If the task asks only for output, stop here. A template can render offline. The -n argument supplies the release namespace to the chart. Templates may still set another namespace explicitly or produce cluster-scoped objects.
+
+**Install and inspect**
+
+```bash
+helm install scout ./agent -n tools --create-namespace -f lab.yaml
+helm list -n tools
+helm status scout -n tools
+helm get values scout -n tools --all
+kubectl -n tools get pods,svc
+```{{copy}}
+
+Defaults are overridden by values files, with the last conflicting file winning. Command-line overrides take precedence. Use --set-string for an identifier like 0012. Rendered manifests and computed values can contain Secrets.
+
+</details>
+
+Terminal help: `startexam help P1`

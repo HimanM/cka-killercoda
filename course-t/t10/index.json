@@ -1,8 +1,8 @@
 {
   "title": "T10 · Read the last failure and measure load",
-  "description": "Decision exercise · T10",
+  "description": "Cluster exercise · T10",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

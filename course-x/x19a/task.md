@@ -5,3 +5,28 @@ A   An agent DaemonSet uses hostNetwork. Ordinary Pods resolve api.shop but this
 Update the agent DaemonSet template. Its selector intentionally has no matching nodes.
 
 Select **Check** after solving. For details run `verifyexam X19a`. Read the prompt again with `cat ~/X19a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+An ordinary nslookup demonstrates one successful query. It cannot prove that TCP fallback works. Use dig +tcp when a suitable image is available.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+**Answer A   Use the host-network DNS policy**
+
+```bash
+alias k=kubectl
+k -n ops get ds agent -o yaml
+k -n ops patch ds agent --type=merge \
+  -p '{"spec":{"template":{"spec":{"dnsPolicy":"ClusterFirstWithHostNet"}}}}'
+k -n ops rollout status ds/agent
+k -n ops get pods -o wide
+```{{copy}}
+
+Confirm the new agent’s /etc/resolv.conf and test the qualified name. This exercise assumes Linux. Keep the cluster domain and nameserver consistent with other working Pods on that node.
+
+</details>
+
+Terminal help: `startexam help X19a`

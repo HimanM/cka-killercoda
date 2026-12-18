@@ -11,3 +11,59 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/F4.answer`
 
 Select **Check** after solving. For details run `verifyexam F4`. Read the prompt again with `cat ~/F4.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Read whether the task asks for metadata.name, kind, resource type or a whole manifest. The same resource can legitimately yield four different files.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/F4.answer`
+
+```plain
+spec.group cert-manager.io
+```{{copy}}
+
+**Filter by API group**
+
+```bash
+alias k=kubectl
+k get crd -o custom-columns=GROUP:.spec.group,NAME:.metadata.name |\
+  grep '^cert-manager[.]io '
+```{{copy}}
+
+For an exact field match and a file containing just names, use the following pipeline. It ignores the header and sorts the second column.
+
+```bash
+kubectl get crd --no-headers \
+  -o custom-columns=GROUP:.spec.group,NAME:.metadata.name |
+  awk '$1=="cert-manager.io" {print $2}' | sort > /tmp/types
+wc -l /tmp/types
+```{{copy}}
+
+**Actual result with the v1.22.0 chart**
+
+```bash
+certificaterequests.cert-manager.io
+certificates.cert-manager.io
+clusterissuers.cert-manager.io
+issuers.cert-manager.io
+```{{copy}}
+
+The two excluded objects were orders.acme.cert-manager.io and challenges.acme.cert-manager.io. In P6 a broad suffix search intentionally finds both groups. Here, matching the same suffix would produce two extra lines.
+
+**Check a field definition**
+
+```bash
+kubectl explain certificate.spec.issuerRef --api-version=cert-manager.io/v1
+kubectl get crd certificates.cert-manager.io \
+  -o jsonpath='{range .spec.versions[*]}{.name}{" "}{.served}{"\n"}{end}'
+```{{copy}}
+
+Read whether the task asks for metadata.name, kind, resource type or a whole manifest. The same resource can legitimately yield four different files.
+
+</details>
+
+Terminal help: `startexam help F4`

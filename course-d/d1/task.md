@@ -11,3 +11,53 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/D1.answer`
 
 Select **Check** after solving. For details run `verifyexam D1`. Read the prompt again with `cat ~/D1.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+A Deployment selector decides which Pods it owns. A nodeSelector chooses eligible nodes. A Pod affinity labelSelector finds other Pods. Mixing up those three selectors changes the problem.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/D1.answer`
+
+```plain
+nodeSelector podAffinity podAntiAffinity topologySpreadConstraints
+```{{copy}}
+
+**Translate each sentence into a rule**
+
+What the task says · Use this field in the incoming Pod spec  
+
+Only SSD nodes · nodeSelector for equality. For sets, alternatives or comparisons, use required nodeAffinity.  
+
+Prefer SSD nodes · preferredDuringSchedulingIgnoredDuringExecution under nodeAffinity. A different node can still win.  
+
+Near a cache · podAffinity. Match labels on existing cache Pods. topologyKey decides whether near means the same host or the same zone.  
+
+Separate frontends · podAntiAffinity. Select other frontend Pods. Use a required hostname rule if sharing a host is forbidden.  
+
+Even across zones · topologySpreadConstraints. Count matching replicas per zone and constrain the size of the imbalance.  
+
+Allow a tainted worker · A matching toleration lets the scheduler consider it. Add a hard placement rule if the Pod must go there.  
+
+Wait for approval · schedulingGates delays scheduling before node selection starts.  
+
+**Find the right YAML level**
+
+```bash
+kubectl explain pod.spec.nodeSelector
+kubectl explain deployment.spec.template.spec.affinity
+kubectl explain pod.spec.topologySpreadConstraints
+kubectl get nodes -L disk,topology.kubernetes.io/zone
+kubectl -n shop get pods -o wide --show-labels
+```{{copy}}
+
+For a standalone Pod the fields live under spec. For a Deployment, DaemonSet, StatefulSet or Job use spec.template.spec. A CronJob adds another level at spec.jobTemplate.spec.template.spec. Pod labels live under the template’s metadata.
+
+A Deployment selector decides which Pods it owns. A nodeSelector chooses eligible nodes. A Pod affinity labelSelector finds other Pods. Mixing up those three selectors changes the problem.
+
+</details>
+
+Terminal help: `startexam help D1`

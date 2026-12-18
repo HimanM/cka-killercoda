@@ -11,3 +11,33 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L21b.answer`
 
 Select **Check** after solving. For details run `verifyexam L21b`. Read the prompt again with `cat ~/L21b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L21b.answer`
+
+```plain
+storageclass.kubernetes.io/is-default-class
+```{{copy}}
+
+```bash
+alias k=kubectl
+k get sc
+k describe sc fast
+k describe sc old
+k annotate sc old storageclass.kubernetes.io/is-default-class=false --overwrite
+```{{copy}}
+
+First confirm fast is already default. Change only the obsolete annotation. Generate a new test claim without specifying a class and inspect its assigned storageClassName. Existing bound claims do not migrate. An explicit empty class opts out of default provisioning.
+
+An omitted storageClassName and an empty string differ. A classless prebound claim should explicitly match the classless PV.
+
+</details>
+
+Terminal help: `startexam help L21b`

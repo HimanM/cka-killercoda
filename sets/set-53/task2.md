@@ -1,0 +1,34 @@
+## X16b · Expose a backend or alias another name
+
+B   In tools, make the DNS name catalog point to catalog.shop.svc.cluster.local. Do not create a selector or a second virtual IP.
+
+Create the alias in tools.
+
+Select **Check** after solving. For details run `verifyexam X16b`. Read the prompt again with `cat ~/X16b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Choose ClusterIP for an internal virtual address, NodePort for a node address and port, LoadBalancer for a provider frontend and ExternalName for a DNS alias. A headless Service can return backend addresses directly.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+**Answer B   Create a DNS alias**
+
+```bash
+alias k=kubectl
+k -n tools create service externalname catalog \
+  --external-name=catalog.shop.svc.cluster.local
+k -n tools patch svc catalog --type=merge -p '{"spec":{"selector":null}}'
+k -n tools get svc catalog -o yaml
+k -n tools exec probe -- nslookup catalog
+```{{copy}}
+
+The generator can add an app selector. Remove it to meet the task. Check the CNAME and target address. An ExternalName does not proxy traffic or rewrite the Host header. HTTPS can fail on a certificate name mismatch.
+
+Choose ClusterIP for an internal virtual address, NodePort for a node address and port, LoadBalancer for a provider frontend and ExternalName for a DNS alias. A headless Service can return backend addresses directly.
+
+</details>
+
+Terminal help: `startexam help X16b`

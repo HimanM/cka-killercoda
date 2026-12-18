@@ -11,3 +11,34 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X13a.answer`
 
 Select **Check** after solving. For details run `verifyexam X13a`. Read the prompt again with `cat ~/X13a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+A Ready operator and an Established CRD can coexist with a broken individual resource. Check conditions on the specific object and its generated child.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X13a.answer`
+
+```plain
+Established api-resources
+```{{copy}}
+
+**Answer A   Check the contract**
+
+```bash
+alias k=kubectl
+k api-resources --api-group=cert-manager.io
+k get crd issuers.cert-manager.io -o yaml
+k wait --for=condition=Established crd/issuers.cert-manager.io \
+  --timeout=60s
+k explain issuer --api-version=cert-manager.io/v1
+```{{copy}}
+
+If missing, install the matching CRDs through the ownership model in P9. If present, use a served version and verify the kind’s spelling. A failed wait calls for inspection of the CRD’s conditions.
+
+</details>
+
+Terminal help: `startexam help X13a`

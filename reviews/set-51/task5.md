@@ -14,3 +14,49 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/m1.answer`
 
 Select **Check** after solving. For details run `verifyexam m1`. Read the prompt again with `cat ~/m1.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/m1.answer`
+
+```plain
+--etcd-servers=https://127.0.0.1:2379 /readyz
+```{{copy}}
+
+**01   Correct the failing connection**
+
+Run as root on cp1. Replace CONTAINER_ID with the failed API server ID. Check the client listener and health before changing the file.
+
+```bash
+crictl ps -a --name kube-apiserver
+crictl logs CONTAINER_ID 2>&1 | tail -25
+grep -- '--etcd-servers' /etc/kubernetes/manifests/kube-apiserver.yaml
+grep -- '--listen-client-urls' /etc/kubernetes/manifests/etcd.yaml
+export ETCDCTL_ENDPOINTS=https://127.0.0.1:2379
+export ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt
+export ETCDCTL_CERT=/etc/kubernetes/pki/etcd/healthcheck-client.crt
+export ETCDCTL_KEY=/etc/kubernetes/pki/etcd/healthcheck-client.key
+etcdctl endpoint health
+```{{copy}}
+
+For the stated fault replace the incorrect flag with --etcd-servers=https://127.0.0.1:2379. Keep the leading YAML list dash. Preserve the exact original elsewhere.
+
+```bash
+mkdir -m 700 /root/repair
+cp -a /etc/kubernetes/manifests/kube-apiserver.yaml /root/repair/
+vi /etc/kubernetes/manifests/kube-apiserver.yaml
+diff -u /root/repair/kube-apiserver.yaml \
+  /etc/kubernetes/manifests/kube-apiserver.yaml
+crictl ps --name kube-apiserver
+kubectl --kubeconfig=/etc/kubernetes/admin.conf get --raw=/readyz
+```{{copy}}
+
+</details>
+
+Terminal help: `startexam help m1`

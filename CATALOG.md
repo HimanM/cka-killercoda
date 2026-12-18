@@ -33,12 +33,12 @@ Install once in a fresh playground. Use one ID per attempt. The ID links to the 
 | [A27](course-a/a27/task.md) | A join reaches an obsolete API endpoint | decision | `startexam A27` | `verifyexam A27` |
 | [A28](course-a/a28/task.md) | A worker failed halfway through joining | decision | `startexam A28` | `verifyexam A28` |
 | [A29](course-a/a29/task.md) | Grant access from a different namespace | practical | `startexam A29` | `verifyexam A29` |
-| [B1](course-b/b1/task.md) | Install the first Pod network | fault | `startexam B1` | `verifyexam B1` |
-| [B2](course-b/b2/task.md) | Recover a removed Flannel agent | fault | `startexam B2` | `verifyexam B2` |
-| [B3](course-b/b3/task.md) | DNS fails while the servers are healthy | fault | `startexam B3` | `verifyexam B3` |
-| [B4](course-b/b4/task.md) | Repair the API with kubectl offline | fault | `startexam B4` | `verifyexam B4` |
-| [B5](course-b/b5/task.md) | Restore forwarding for a new Service | fault | `startexam B5` | `verifyexam B5` |
-| [B6](course-b/b6/task.md) | Recover an absent scheduler | fault | `startexam B6` | `verifyexam B6` |
+| [B1](course-b/b1/task.md) | Install the first Pod network | kind | `startexam B1` | `verifyexam B1` |
+| [B2](course-b/b2/task.md) | Recover a removed Flannel agent | kind | `startexam B2` | `verifyexam B2` |
+| [B3](course-b/b3/task.md) | DNS fails while the servers are healthy | kind | `startexam B3` | `verifyexam B3` |
+| [B4](course-b/b4/task.md) | Repair the API with kubectl offline | kind | `startexam B4` | `verifyexam B4` |
+| [B5](course-b/b5/task.md) | Restore forwarding for a new Service | kind | `startexam B5` | `verifyexam B5` |
+| [B6](course-b/b6/task.md) | Recover an absent scheduler | kind | `startexam B6` | `verifyexam B6` |
 | [B7](course-b/b7/task.md) | Find the extra Cilium deny rule | practical | `startexam B7` | `verifyexam B7` |
 | [B8](course-b/b8/task.md) | Replace a broken Helm release | practical | `startexam B8` | `verifyexam B8` |
 | [D1](course-d/d1/task.md) | Choose the right placement rule | decision | `startexam D1` | `verifyexam D1` |
@@ -76,122 +76,122 @@ Install once in a fresh playground. Use one ID per attempt. The ID links to the 
 | [G6](course-g/g6/task.md) | Redirects and rewrites in working YAML | decision | `startexam G6` | `verifyexam G6` |
 | [G7](course-g/g7/task.md) | Authorize a shared Gateway narrowly | decision | `startexam G7` | `verifyexam G7` |
 | [G8](course-g/g8/task.md) | Read a controller observation in context | decision | `startexam G8` | `verifyexam G8` |
-| [J1](course-j/j1/task.md) | Network triage on one sheet | decision | `startexam J1` | `verifyexam J1` |
-| [J2](course-j/j2/task.md) | A Pod has no IP address | decision | `startexam J2` | `verifyexam J2` |
-| [J3](course-j/j3/task.md) | Flannel fails between nodes | decision | `startexam J3` | `verifyexam J3` |
+| [J1](course-j/j1/task.md) | Network triage on one sheet | cluster | `startexam J1` | `verifyexam J1` |
+| [J2](course-j/j2/task.md) | A Pod has no IP address | kind | `startexam J2` | `verifyexam J2` |
+| [J3](course-j/j3/task.md) | Flannel fails between nodes | kind | `startexam J3` | `verifyexam J3` |
 | [J4](course-j/j4/task.md) | IP allocation or a broken route? | decision | `startexam J4` | `verifyexam J4` |
 | [J5](course-j/j5/task.md) | Flannel and NetworkPolicy enforcement | decision | `startexam J5` | `verifyexam J5` |
 | [J6](course-j/j6/task.md) | Three different failures in one Service | practical | `startexam J6` | `verifyexam J6` |
-| [J7](course-j/j7/task.md) | One node lost Service forwarding | decision | `startexam J7` | `verifyexam J7` |
+| [J7](course-j/j7/task.md) | One node lost Service forwarding | kind | `startexam J7` | `verifyexam J7` |
 | [J8](course-j/j8/task.md) | No kube-proxy DaemonSet | decision | `startexam J8` | `verifyexam J8` |
-| [J9](course-j/j9/task.md) | NodePort works on one address only | decision | `startexam J9` | `verifyexam J9` |
-| [J10](course-j/j10/task.md) | A DNS timeout after isolation | decision | `startexam J10` | `verifyexam J10` |
-| [J11](course-j/j11/task.md) | CoreDNS is stuck in a forwarding loop | decision | `startexam J11` | `verifyexam J11` |
+| [J9](course-j/j9/task.md) | NodePort works on one address only | kind | `startexam J9` | `verifyexam J9` |
+| [J10](course-j/j10/task.md) | A DNS timeout after isolation | cluster | `startexam J10` | `verifyexam J10` |
+| [J11](course-j/j11/task.md) | CoreDNS is stuck in a forwarding loop | kind | `startexam J11` | `verifyexam J11` |
 | [J12](course-j/j12/task.md) | SERVFAIL, NXDOMAIN or an empty answer? | decision | `startexam J12` | `verifyexam J12` |
 | [J13](course-j/j13/task.md) | Prove whether policy is enforced | practical | `startexam J13` | `verifyexam J13` |
 | [J14](course-j/j14/task.md) | Read the results of a policy test | decision | `startexam J14` | `verifyexam J14` |
-| [J15](course-j/j15/task.md) | Run the incident from start to finish | decision | `startexam J15` | `verifyexam J15` |
+| [J15](course-j/j15/task.md) | Run the incident from start to finish | cluster | `startexam J15` | `verifyexam J15` |
 | [J26](course-j/j26/task.md) | Read a Corefile without replacing it | decision | `startexam J26` | `verifyexam J26` |
 | [J27](course-j/j27/task.md) | Find the active Service implementation | decision | `startexam J27` | `verifyexam J27` |
-| [J28](course-j/j28/task.md) | A small response works, a large one stalls | decision | `startexam J28` | `verifyexam J28` |
+| [J28](course-j/j28/task.md) | A small response works, a large one stalls | kind | `startexam J28` | `verifyexam J28` |
 | [J29](course-j/j29/task.md) | DNS works on one node only | decision | `startexam J29` | `verifyexam J29` |
 | [J30](course-j/j30/task.md) | Why an existing Service returns NXDOMAIN | decision | `startexam J30` | `verifyexam J30` |
 | [J31](course-j/j31/task.md) | Read the port and target in an SRV record | decision | `startexam J31` | `verifyexam J31` |
 | [J32](course-j/j32/task.md) | Prove a policy with three clients | practical | `startexam J32` | `verifyexam J32` |
 | [K9](course-k/k9/task.md) | Reset the right lab and retry | decision | `startexam K9` | `verifyexam K9` |
 | [K13](course-k/k13/task.md) | Publish the automatic scenarios | decision | `startexam K13` | `verifyexam K13` |
-| [L1a](course-l/l1a/task.md) | Why the new replicas cannot fit | decision | `startexam L1a` | `verifyexam L1a` |
-| [L1b](course-l/l1b/task.md) | Why the new replicas cannot fit | decision | `startexam L1b` | `verifyexam L1b` |
-| [L2a](course-l/l2a/task.md) | Scheduling filters and deliberate holds | decision | `startexam L2a` | `verifyexam L2a` |
-| [L2b](course-l/l2b/task.md) | Scheduling filters and deliberate holds | decision | `startexam L2b` | `verifyexam L2b` |
-| [L3a](course-l/l3a/task.md) | A failed start and a failed pull | decision | `startexam L3a` | `verifyexam L3a` |
-| [L3b](course-l/l3b/task.md) | A failed start and a failed pull | decision | `startexam L3b` | `verifyexam L3b` |
-| [L4a](course-l/l4a/task.md) | First fix selection, then the socket | decision | `startexam L4a` | `verifyexam L4a` |
-| [L4b](course-l/l4b/task.md) | First fix selection, then the socket | decision | `startexam L4b` | `verifyexam L4b` |
-| [L5a](course-l/l5a/task.md) | Namespace failure or DNS outage | decision | `startexam L5a` | `verifyexam L5a` |
-| [L5b](course-l/l5b/task.md) | Namespace failure or DNS outage | decision | `startexam L5b` | `verifyexam L5b` |
-| [L6a](course-l/l6a/task.md) | Two ways to lose policy connectivity | decision | `startexam L6a` | `verifyexam L6a` |
-| [L6b](course-l/l6b/task.md) | Two ways to lose policy connectivity | decision | `startexam L6b` | `verifyexam L6b` |
-| [L7a](course-l/l7a/task.md) | Read the host before changing the node | decision | `startexam L7a` | `verifyexam L7a` |
-| [L7b](course-l/l7b/task.md) | Read the host before changing the node | decision | `startexam L7b` | `verifyexam L7b` |
-| [L8a](course-l/l8a/task.md) | Static files and a silent scheduler | decision | `startexam L8a` | `verifyexam L8a` |
-| [L8b](course-l/l8b/task.md) | Static files and a silent scheduler | decision | `startexam L8b` | `verifyexam L8b` |
-| [L9a](course-l/l9a/task.md) | The API points at the wrong database | decision | `startexam L9a` | `verifyexam L9a` |
-| [L9b](course-l/l9b/task.md) | The API points at the wrong database | decision | `startexam L9b` | `verifyexam L9b` |
-| [L10a](course-l/l10a/task.md) | Binding failure or mount failure | decision | `startexam L10a` | `verifyexam L10a` |
-| [L10b](course-l/l10b/task.md) | Binding failure or mount failure | decision | `startexam L10b` | `verifyexam L10b` |
-| [L11a](course-l/l11a/task.md) | Access denied and kubelet identity | decision | `startexam L11a` | `verifyexam L11a` |
-| [L11b](course-l/l11b/task.md) | Access denied and kubelet identity | decision | `startexam L11b` | `verifyexam L11b` |
-| [L12a](course-l/l12a/task.md) | Unknown targets and an idle queue | decision | `startexam L12a` | `verifyexam L12a` |
-| [L12b](course-l/l12b/task.md) | Unknown targets and an idle queue | decision | `startexam L12b` | `verifyexam L12b` |
-| [L13a](course-l/l13a/task.md) | Missing agents and stalled initialization | decision | `startexam L13a` | `verifyexam L13a` |
-| [L13b](course-l/l13b/task.md) | Missing agents and stalled initialization | decision | `startexam L13b` | `verifyexam L13b` |
-| [L14a](course-l/l14a/task.md) | Stale values after a rollout | decision | `startexam L14a` | `verifyexam L14a` |
-| [L14b](course-l/l14b/task.md) | Stale values after a rollout | decision | `startexam L14b` | `verifyexam L14b` |
-| [L15a](course-l/l15a/task.md) | Find the failing virtual host | decision | `startexam L15a` | `verifyexam L15a` |
-| [L15b](course-l/l15b/task.md) | Find the failing virtual host | decision | `startexam L15b` | `verifyexam L15b` |
-| [L16a](course-l/l16a/task.md) | Two independent attachment checks | decision | `startexam L16a` | `verifyexam L16a` |
-| [L16b](course-l/l16b/task.md) | Two independent attachment checks | decision | `startexam L16b` | `verifyexam L16b` |
-| [L17a](course-l/l17a/task.md) | Discovery and reconciliation fail differently | decision | `startexam L17a` | `verifyexam L17a` |
-| [L17b](course-l/l17b/task.md) | Discovery and reconciliation fail differently | decision | `startexam L17b` | `verifyexam L17b` |
-| [L18a](course-l/l18a/task.md) | Argo CD packaging decisions | decision | `startexam L18a` | `verifyexam L18a` |
-| [L18b](course-l/l18b/task.md) | Argo CD packaging decisions | decision | `startexam L18b` | `verifyexam L18b` |
-| [L19a](course-l/l19a/task.md) | Drain blocked and high priority waiting | decision | `startexam L19a` | `verifyexam L19a` |
-| [L19b](course-l/l19b/task.md) | Drain blocked and high priority waiting | decision | `startexam L19b` | `verifyexam L19b` |
-| [L20a](course-l/l20a/task.md) | Sidecar paths and admission rules | decision | `startexam L20a` | `verifyexam L20a` |
-| [L20b](course-l/l20b/task.md) | Sidecar paths and admission rules | decision | `startexam L20b` | `verifyexam L20b` |
-| [L21a](course-l/l21a/task.md) | Keep the correct disk and class | decision | `startexam L21a` | `verifyexam L21a` |
-| [L21b](course-l/l21b/task.md) | Keep the correct disk and class | decision | `startexam L21b` | `verifyexam L21b` |
-| [L22a](course-l/l22a/task.md) | A certificate for the former address | decision | `startexam L22a` | `verifyexam L22a` |
-| [L23a](course-l/l23a/task.md) | The base image survives an overlay | decision | `startexam L23a` | `verifyexam L23a` |
-| [L24a](course-l/l24a/task.md) | No network after bootstrap | decision | `startexam L24a` | `verifyexam L24a` |
-| [L24b](course-l/l24b/task.md) | No network after bootstrap | decision | `startexam L24b` | `verifyexam L24b` |
-| [L25a](course-l/l25a/task.md) | IP pools and remote Pod paths | decision | `startexam L25a` | `verifyexam L25a` |
-| [L25b](course-l/l25b/task.md) | IP pools and remote Pod paths | decision | `startexam L25b` | `verifyexam L25b` |
-| [L26a](course-l/l26a/task.md) | A broken tunnel or an overlapping subnet | decision | `startexam L26a` | `verifyexam L26a` |
-| [L26b](course-l/l26b/task.md) | A broken tunnel or an overlapping subnet | decision | `startexam L26b` | `verifyexam L26b` |
-| [L27a](course-l/l27a/task.md) | Which Service field changed? | decision | `startexam L27a` | `verifyexam L27a` |
-| [L27b](course-l/l27b/task.md) | Which Service field changed? | decision | `startexam L27b` | `verifyexam L27b` |
-| [L28a](course-l/l28a/task.md) | ClusterIP and NodePort fail separately | decision | `startexam L28a` | `verifyexam L28a` |
-| [L28b](course-l/l28b/task.md) | ClusterIP and NodePort fail separately | decision | `startexam L28b` | `verifyexam L28b` |
-| [L29a](course-l/l29a/task.md) | A blocked request and a blocked lookup | decision | `startexam L29a` | `verifyexam L29a` |
-| [L29b](course-l/l29b/task.md) | A blocked request and a blocked lookup | decision | `startexam L29b` | `verifyexam L29b` |
-| [L30a](course-l/l30a/task.md) | Policy scope and leftover Flannel state | decision | `startexam L30a` | `verifyexam L30a` |
-| [L30b](course-l/l30b/task.md) | Policy scope and leftover Flannel state | decision | `startexam L30b` | `verifyexam L30b` |
-| [L31a](course-l/l31a/task.md) | No outside address and an HTTP error | decision | `startexam L31a` | `verifyexam L31a` |
-| [L31b](course-l/l31b/task.md) | No outside address and an HTTP error | decision | `startexam L31b` | `verifyexam L31b` |
-| [L32a](course-l/l32a/task.md) | Name resolution and proxy bootstrap | decision | `startexam L32a` | `verifyexam L32a` |
-| [L32b](course-l/l32b/task.md) | Name resolution and proxy bootstrap | decision | `startexam L32b` | `verifyexam L32b` |
-| [L33a](course-l/l33a/task.md) | The listener and its backend disagree | decision | `startexam L33a` | `verifyexam L33a` |
-| [L33b](course-l/l33b/task.md) | The listener and its backend disagree | decision | `startexam L33b` | `verifyexam L33b` |
-| [L34a](course-l/l34a/task.md) | Find the implementation and register its class | decision | `startexam L34a` | `verifyexam L34a` |
-| [L34b](course-l/l34b/task.md) | Find the implementation and register its class | decision | `startexam L34b` | `verifyexam L34b` |
-| [L35a](course-l/l35a/task.md) | Create the listener and attach the route | decision | `startexam L35a` | `verifyexam L35a` |
-| [L35b](course-l/l35b/task.md) | Create the listener and attach the route | decision | `startexam L35b` | `verifyexam L35b` |
-| [L36a](course-l/l36a/task.md) | An exact path and a beta header | decision | `startexam L36a` | `verifyexam L36a` |
-| [L36b](course-l/l36b/task.md) | An exact path and a beta header | decision | `startexam L36b` | `verifyexam L36b` |
-| [L37a](course-l/l37a/task.md) | Canary weights and the Service port | decision | `startexam L37a` | `verifyexam L37a` |
-| [L37b](course-l/l37b/task.md) | Canary weights and the Service port | decision | `startexam L37b` | `verifyexam L37b` |
-| [L38a](course-l/l38a/task.md) | Migrate one path without losing the host | decision | `startexam L38a` | `verifyexam L38a` |
-| [L38b](course-l/l38b/task.md) | Migrate one path without losing the host | decision | `startexam L38b` | `verifyexam L38b` |
-| [L39a](course-l/l39a/task.md) | Repair the parent and terminate TLS | decision | `startexam L39a` | `verifyexam L39a` |
-| [L39b](course-l/l39b/task.md) | Repair the parent and terminate TLS | decision | `startexam L39b` | `verifyexam L39b` |
-| [L40a](course-l/l40a/task.md) | Redirect the client or rewrite upstream | decision | `startexam L40a` | `verifyexam L40a` |
-| [L40b](course-l/l40b/task.md) | Redirect the client or rewrite upstream | decision | `startexam L40b` | `verifyexam L40b` |
-| [L41a](course-l/l41a/task.md) | Two different namespace permissions | decision | `startexam L41a` | `verifyexam L41a` |
-| [L41b](course-l/l41b/task.md) | Two different namespace permissions | decision | `startexam L41b` | `verifyexam L41b` |
-| [L42a](course-l/l42a/task.md) | Missing references and empty backends | decision | `startexam L42a` | `verifyexam L42a` |
-| [L42b](course-l/l42b/task.md) | Missing references and empty backends | decision | `startexam L42b` | `verifyexam L42b` |
-| [L43a](course-l/l43a/task.md) | Pending address or absent controller | decision | `startexam L43a` | `verifyexam L43a` |
-| [L43b](course-l/l43b/task.md) | Pending address or absent controller | decision | `startexam L43b` | `verifyexam L43b` |
-| [L44a](course-l/l44a/task.md) | Find the controller outside kube-system | decision | `startexam L44a` | `verifyexam L44a` |
-| [L44b](course-l/l44b/task.md) | Find the controller outside kube-system | decision | `startexam L44b` | `verifyexam L44b` |
-| [L45a](course-l/l45a/task.md) | Wrong identity and stale observations | decision | `startexam L45a` | `verifyexam L45a` |
-| [L45b](course-l/l45b/task.md) | Wrong identity and stale observations | decision | `startexam L45b` | `verifyexam L45b` |
-| [L46a](course-l/l46a/task.md) | Find the proxy that serves this Gateway | decision | `startexam L46a` | `verifyexam L46a` |
-| [L46b](course-l/l46b/task.md) | Find the proxy that serves this Gateway | decision | `startexam L46b` | `verifyexam L46b` |
-| [L47a](course-l/l47a/task.md) | Distinguish two port failures | decision | `startexam L47a` | `verifyexam L47a` |
-| [L47b](course-l/l47b/task.md) | Distinguish two port failures | decision | `startexam L47b` | `verifyexam L47b` |
+| [L1a](incidents/l1a/task.md) | Why the new replicas cannot fit | cluster | `startexam L1a` | `verifyexam L1a` |
+| [L1b](incidents/l1b/task.md) | Why the new replicas cannot fit | cluster | `startexam L1b` | `verifyexam L1b` |
+| [L2a](incidents/l2a/task.md) | Scheduling filters and deliberate holds | kind | `startexam L2a` | `verifyexam L2a` |
+| [L2b](incidents/l2b/task.md) | Scheduling filters and deliberate holds | cluster | `startexam L2b` | `verifyexam L2b` |
+| [L3a](incidents/l3a/task.md) | A failed start and a failed pull | cluster | `startexam L3a` | `verifyexam L3a` |
+| [L3b](incidents/l3b/task.md) | A failed start and a failed pull | cluster | `startexam L3b` | `verifyexam L3b` |
+| [L4a](incidents/l4a/task.md) | First fix selection, then the socket | cluster | `startexam L4a` | `verifyexam L4a` |
+| [L4b](incidents/l4b/task.md) | First fix selection, then the socket | cluster | `startexam L4b` | `verifyexam L4b` |
+| [L5a](incidents/l5a/task.md) | Namespace failure or DNS outage | cluster | `startexam L5a` | `verifyexam L5a` |
+| [L5b](incidents/l5b/task.md) | Namespace failure or DNS outage | kind | `startexam L5b` | `verifyexam L5b` |
+| [L6a](incidents/l6a/task.md) | Two ways to lose policy connectivity | cluster | `startexam L6a` | `verifyexam L6a` |
+| [L6b](incidents/l6b/task.md) | Two ways to lose policy connectivity | cluster | `startexam L6b` | `verifyexam L6b` |
+| [L7a](incidents/l7a/task.md) | Read the host before changing the node | kind | `startexam L7a` | `verifyexam L7a` |
+| [L7b](incidents/l7b/task.md) | Read the host before changing the node | kind | `startexam L7b` | `verifyexam L7b` |
+| [L8a](incidents/l8a/task.md) | Static files and a silent scheduler | kind | `startexam L8a` | `verifyexam L8a` |
+| [L8b](incidents/l8b/task.md) | Static files and a silent scheduler | kind | `startexam L8b` | `verifyexam L8b` |
+| [L9a](incidents/l9a/task.md) | The API points at the wrong database | kind | `startexam L9a` | `verifyexam L9a` |
+| [L9b](incidents/l9b/task.md) | The API points at the wrong database | kind | `startexam L9b` | `verifyexam L9b` |
+| [L10a](incidents/l10a/task.md) | Binding failure or mount failure | cluster | `startexam L10a` | `verifyexam L10a` |
+| [L10b](incidents/l10b/task.md) | Binding failure or mount failure | cluster | `startexam L10b` | `verifyexam L10b` |
+| [L11a](incidents/l11a/task.md) | Access denied and kubelet identity | cluster | `startexam L11a` | `verifyexam L11a` |
+| [L11b](incidents/l11b/task.md) | Access denied and kubelet identity | kind | `startexam L11b` | `verifyexam L11b` |
+| [L12a](incidents/l12a/task.md) | Unknown targets and an idle queue | cluster | `startexam L12a` | `verifyexam L12a` |
+| [L12b](incidents/l12b/task.md) | Unknown targets and an idle queue | cluster | `startexam L12b` | `verifyexam L12b` |
+| [L13a](incidents/l13a/task.md) | Missing agents and stalled initialization | kind | `startexam L13a` | `verifyexam L13a` |
+| [L13b](incidents/l13b/task.md) | Missing agents and stalled initialization | cluster | `startexam L13b` | `verifyexam L13b` |
+| [L14a](incidents/l14a/task.md) | Stale values after a rollout | cluster | `startexam L14a` | `verifyexam L14a` |
+| [L14b](incidents/l14b/task.md) | Stale values after a rollout | cluster | `startexam L14b` | `verifyexam L14b` |
+| [L15a](incidents/l15a/task.md) | Find the failing virtual host | cluster | `startexam L15a` | `verifyexam L15a` |
+| [L15b](incidents/l15b/task.md) | Find the failing virtual host | gateway | `startexam L15b` | `verifyexam L15b` |
+| [L16a](incidents/l16a/task.md) | Two independent attachment checks | gateway | `startexam L16a` | `verifyexam L16a` |
+| [L16b](incidents/l16b/task.md) | Two independent attachment checks | gateway | `startexam L16b` | `verifyexam L16b` |
+| [L17a](incidents/l17a/task.md) | Discovery and reconciliation fail differently | cluster | `startexam L17a` | `verifyexam L17a` |
+| [L17b](incidents/l17b/task.md) | Discovery and reconciliation fail differently | cluster | `startexam L17b` | `verifyexam L17b` |
+| [L18a](incidents/l18a/task.md) | Argo CD packaging decisions | cluster | `startexam L18a` | `verifyexam L18a` |
+| [L18b](incidents/l18b/task.md) | Argo CD packaging decisions | cluster | `startexam L18b` | `verifyexam L18b` |
+| [L19a](incidents/l19a/task.md) | Drain blocked and high priority waiting | cluster | `startexam L19a` | `verifyexam L19a` |
+| [L19b](incidents/l19b/task.md) | Drain blocked and high priority waiting | kind | `startexam L19b` | `verifyexam L19b` |
+| [L20a](incidents/l20a/task.md) | Sidecar paths and admission rules | cluster | `startexam L20a` | `verifyexam L20a` |
+| [L20b](incidents/l20b/task.md) | Sidecar paths and admission rules | cluster | `startexam L20b` | `verifyexam L20b` |
+| [L21a](incidents/l21a/task.md) | Keep the correct disk and class | cluster | `startexam L21a` | `verifyexam L21a` |
+| [L21b](incidents/l21b/task.md) | Keep the correct disk and class | kind | `startexam L21b` | `verifyexam L21b` |
+| [L22a](incidents/l22a/task.md) | A certificate for the former address | cluster | `startexam L22a` | `verifyexam L22a` |
+| [L23a](incidents/l23a/task.md) | The base image survives an overlay | cluster | `startexam L23a` | `verifyexam L23a` |
+| [L24a](network-labs/l24a/task.md) | No network after bootstrap | kind | `startexam L24a` | `verifyexam L24a` |
+| [L24b](network-labs/l24b/task.md) | No network after bootstrap | kind | `startexam L24b` | `verifyexam L24b` |
+| [L25a](network-labs/l25a/task.md) | IP pools and remote Pod paths | kind | `startexam L25a` | `verifyexam L25a` |
+| [L25b](network-labs/l25b/task.md) | IP pools and remote Pod paths | kind | `startexam L25b` | `verifyexam L25b` |
+| [L26a](network-labs/l26a/task.md) | A broken tunnel or an overlapping subnet | kind | `startexam L26a` | `verifyexam L26a` |
+| [L26b](network-labs/l26b/task.md) | A broken tunnel or an overlapping subnet | kind | `startexam L26b` | `verifyexam L26b` |
+| [L27a](network-labs/l27a/task.md) | Which Service field changed? | cluster | `startexam L27a` | `verifyexam L27a` |
+| [L27b](network-labs/l27b/task.md) | Which Service field changed? | cluster | `startexam L27b` | `verifyexam L27b` |
+| [L28a](network-labs/l28a/task.md) | ClusterIP and NodePort fail separately | kind | `startexam L28a` | `verifyexam L28a` |
+| [L28b](network-labs/l28b/task.md) | ClusterIP and NodePort fail separately | kind | `startexam L28b` | `verifyexam L28b` |
+| [L29a](network-labs/l29a/task.md) | A blocked request and a blocked lookup | cluster | `startexam L29a` | `verifyexam L29a` |
+| [L29b](network-labs/l29b/task.md) | A blocked request and a blocked lookup | cluster | `startexam L29b` | `verifyexam L29b` |
+| [L30a](network-labs/l30a/task.md) | Policy scope and leftover Flannel state | cluster | `startexam L30a` | `verifyexam L30a` |
+| [L30b](network-labs/l30b/task.md) | Policy scope and leftover Flannel state | kind | `startexam L30b` | `verifyexam L30b` |
+| [L31a](network-labs/l31a/task.md) | No outside address and an HTTP error | kind | `startexam L31a` | `verifyexam L31a` |
+| [L31b](network-labs/l31b/task.md) | No outside address and an HTTP error | cluster | `startexam L31b` | `verifyexam L31b` |
+| [L32a](network-labs/l32a/task.md) | Name resolution and proxy bootstrap | kind | `startexam L32a` | `verifyexam L32a` |
+| [L32b](network-labs/l32b/task.md) | Name resolution and proxy bootstrap | cluster | `startexam L32b` | `verifyexam L32b` |
+| [L33a](network-labs/l33a/task.md) | The listener and its backend disagree | gateway | `startexam L33a` | `verifyexam L33a` |
+| [L33b](network-labs/l33b/task.md) | The listener and its backend disagree | gateway | `startexam L33b` | `verifyexam L33b` |
+| [L34a](gateway-labs/l34a/task.md) | Find the implementation and register its class | gateway | `startexam L34a` | `verifyexam L34a` |
+| [L34b](gateway-labs/l34b/task.md) | Find the implementation and register its class | gateway | `startexam L34b` | `verifyexam L34b` |
+| [L35a](gateway-labs/l35a/task.md) | Create the listener and attach the route | gateway | `startexam L35a` | `verifyexam L35a` |
+| [L35b](gateway-labs/l35b/task.md) | Create the listener and attach the route | gateway | `startexam L35b` | `verifyexam L35b` |
+| [L36a](gateway-labs/l36a/task.md) | An exact path and a beta header | gateway | `startexam L36a` | `verifyexam L36a` |
+| [L36b](gateway-labs/l36b/task.md) | An exact path and a beta header | gateway | `startexam L36b` | `verifyexam L36b` |
+| [L37a](gateway-labs/l37a/task.md) | Canary weights and the Service port | gateway | `startexam L37a` | `verifyexam L37a` |
+| [L37b](gateway-labs/l37b/task.md) | Canary weights and the Service port | gateway | `startexam L37b` | `verifyexam L37b` |
+| [L38a](gateway-labs/l38a/task.md) | Migrate one path without losing the host | gateway | `startexam L38a` | `verifyexam L38a` |
+| [L38b](gateway-labs/l38b/task.md) | Migrate one path without losing the host | gateway | `startexam L38b` | `verifyexam L38b` |
+| [L39a](gateway-labs/l39a/task.md) | Repair the parent and terminate TLS | gateway | `startexam L39a` | `verifyexam L39a` |
+| [L39b](gateway-labs/l39b/task.md) | Repair the parent and terminate TLS | gateway | `startexam L39b` | `verifyexam L39b` |
+| [L40a](gateway-labs/l40a/task.md) | Redirect the client or rewrite upstream | gateway | `startexam L40a` | `verifyexam L40a` |
+| [L40b](gateway-labs/l40b/task.md) | Redirect the client or rewrite upstream | gateway | `startexam L40b` | `verifyexam L40b` |
+| [L41a](gateway-labs/l41a/task.md) | Two different namespace permissions | gateway | `startexam L41a` | `verifyexam L41a` |
+| [L41b](gateway-labs/l41b/task.md) | Two different namespace permissions | gateway | `startexam L41b` | `verifyexam L41b` |
+| [L42a](gateway-labs/l42a/task.md) | Missing references and empty backends | gateway | `startexam L42a` | `verifyexam L42a` |
+| [L42b](gateway-labs/l42b/task.md) | Missing references and empty backends | gateway | `startexam L42b` | `verifyexam L42b` |
+| [L43a](gateway-labs/l43a/task.md) | Pending address or absent controller | gateway | `startexam L43a` | `verifyexam L43a` |
+| [L43b](gateway-labs/l43b/task.md) | Pending address or absent controller | gateway | `startexam L43b` | `verifyexam L43b` |
+| [L44a](gateway-labs/l44a/task.md) | Find the controller outside kube-system | gateway | `startexam L44a` | `verifyexam L44a` |
+| [L44b](gateway-labs/l44b/task.md) | Find the controller outside kube-system | gateway | `startexam L44b` | `verifyexam L44b` |
+| [L45a](gateway-labs/l45a/task.md) | Wrong identity and stale observations | gateway | `startexam L45a` | `verifyexam L45a` |
+| [L45b](gateway-labs/l45b/task.md) | Wrong identity and stale observations | gateway | `startexam L45b` | `verifyexam L45b` |
+| [L46a](gateway-labs/l46a/task.md) | Find the proxy that serves this Gateway | gateway | `startexam L46a` | `verifyexam L46a` |
+| [L46b](gateway-labs/l46b/task.md) | Find the proxy that serves this Gateway | gateway | `startexam L46b` | `verifyexam L46b` |
+| [L47a](gateway-labs/l47a/task.md) | Distinguish two port failures | gateway | `startexam L47a` | `verifyexam L47a` |
+| [L47b](gateway-labs/l47b/task.md) | Distinguish two port failures | gateway | `startexam L47b` | `verifyexam L47b` |
 | [N1](course-n/n1/task.md) | Trace a request across nodes | decision | `startexam N1` | `verifyexam N1` |
 | [N2](course-n/n2/task.md) | Fix a Service with no traffic | practical | `startexam N2` | `verifyexam N2` |
 | [N3](course-n/n3/task.md) | Expose an app on a fixed NodePort | practical | `startexam N3` | `verifyexam N3` |
@@ -252,18 +252,18 @@ Install once in a fresh playground. Use one ID per attempt. The ID links to the 
 | [S7](course-s/s7/task.md) | Access modes, reclaim policy and data | decision | `startexam S7` | `verifyexam S7` |
 | [S8](course-s/s8/task.md) | A Bound claim still shows FailedBinding | decision | `startexam S8` | `verifyexam S8` |
 | [S9](course-s/s9/task.md) | A free local volume on the wrong node | decision | `startexam S9` | `verifyexam S9` |
-| [T1](course-t/t1/task.md) | When kubectl stops working | decision | `startexam T1` | `verifyexam T1` |
-| [T2](course-t/t2/task.md) | Repair a crashing API server | decision | `startexam T2` | `verifyexam T2` |
-| [T3](course-t/t3/task.md) | A static Pod never starts | decision | `startexam T3` | `verifyexam T3` |
-| [T4](course-t/t4/task.md) | Make a verifiable etcd backup | decision | `startexam T4` | `verifyexam T4` |
-| [T5](course-t/t5/task.md) | Restore into a fresh directory | decision | `startexam T5` | `verifyexam T5` |
-| [T6](course-t/t6/task.md) | Switch storage and prove recovery | decision | `startexam T6` | `verifyexam T6` |
+| [T1](course-t/t1/task.md) | When kubectl stops working | kind | `startexam T1` | `verifyexam T1` |
+| [T2](course-t/t2/task.md) | Repair a crashing API server | kind | `startexam T2` | `verifyexam T2` |
+| [T3](course-t/t3/task.md) | A static Pod never starts | kind | `startexam T3` | `verifyexam T3` |
+| [T4](course-t/t4/task.md) | Make a verifiable etcd backup | kind | `startexam T4` | `verifyexam T4` |
+| [T5](course-t/t5/task.md) | Restore into a fresh directory | kind | `startexam T5` | `verifyexam T5` |
+| [T6](course-t/t6/task.md) | Switch storage and prove recovery | kind | `startexam T6` | `verifyexam T6` |
 | [T7](course-t/t7/task.md) | What a successful restore looks like | decision | `startexam T7` | `verifyexam T7` |
-| [T8](course-t/t8/task.md) | Isolate a NotReady worker | decision | `startexam T8` | `verifyexam T8` |
+| [T8](course-t/t8/task.md) | Isolate a NotReady worker | kind | `startexam T8` | `verifyexam T8` |
 | [T9](course-t/t9/task.md) | Separate scheduler and controller faults | decision | `startexam T9` | `verifyexam T9` |
-| [T10](course-t/t10/task.md) | Read the last failure and measure load | decision | `startexam T10` | `verifyexam T10` |
+| [T10](course-t/t10/task.md) | Read the last failure and measure load | cluster | `startexam T10` | `verifyexam T10` |
 | [T11](course-t/t11/task.md) | An API that answers but cannot serve | decision | `startexam T11` | `verifyexam T11` |
-| [T12](course-t/t12/task.md) | Prove a Kubernetes object came back | decision | `startexam T12` | `verifyexam T12` |
+| [T12](course-t/t12/task.md) | Prove a Kubernetes object came back | kind | `startexam T12` | `verifyexam T12` |
 | [T13](course-t/t13/task.md) | Choose repair, replacement or restore | decision | `startexam T13` | `verifyexam T13` |
 | [T14](course-t/t14/task.md) | Understand a NOSPACE alarm | decision | `startexam T14` | `verifyexam T14` |
 | [T15](course-t/t15/task.md) | A broken kubelet client rotation | decision | `startexam T15` | `verifyexam T15` |
@@ -274,7 +274,7 @@ Install once in a fresh playground. Use one ID per attempt. The ID links to the 
 | [T20](course-t/t20/task.md) | When snapshot status hides damage | decision | `startexam T20` | `verifyexam T20` |
 | [T21](course-t/t21/task.md) | A healthy member serves the wrong state | decision | `startexam T21` | `verifyexam T21` |
 | [T22](course-t/t22/task.md) | Prove a full Kubernetes restore | decision | `startexam T22` | `verifyexam T22` |
-| [T23](course-t/t23/task.md) | Take a snapshot with explicit flags | decision | `startexam T23` | `verifyexam T23` |
+| [T23](course-t/t23/task.md) | Take a snapshot with explicit flags | kind | `startexam T23` | `verifyexam T23` |
 | [T24](course-t/t24/task.md) | Sign off a recovery in dependency order | decision | `startexam T24` | `verifyexam T24` |
 | [T25](course-t/t25/task.md) | The API replies while storage is down | decision | `startexam T25` | `verifyexam T25` |
 | [T26](course-t/t26/task.md) | Two identical names, two different objects | decision | `startexam T26` | `verifyexam T26` |
@@ -356,8 +356,8 @@ Install once in a fresh playground. Use one ID per attempt. The ID links to the 
 | [X26b](course-x/x26b/task.md) | One node, one Pod and one retained disk | decision | `startexam X26b` | `verifyexam X26b` |
 | [X27a](course-x/x27a/task.md) | Mount a block device or recover a claim | decision | `startexam X27a` | `verifyexam X27a` |
 | [X27b](course-x/x27b/task.md) | Mount a block device or recover a claim | decision | `startexam X27b` | `verifyexam X27b` |
-| [m1](course-m/m1/task.md) | Timed case 01 | decision | `startexam m1` | `verifyexam m1` |
-| [m2](course-m/m2/task.md) | Timed case 02 | decision | `startexam m2` | `verifyexam m2` |
+| [m1](course-m/m1/task.md) | Timed case 01 | kind | `startexam m1` | `verifyexam m1` |
+| [m2](course-m/m2/task.md) | Timed case 02 | kind | `startexam m2` | `verifyexam m2` |
 | [m3](course-m/m3/task.md) | Timed case 03 | practical | `startexam m3` | `verifyexam m3` |
 | [m4](course-m/m4/task.md) | Timed case 04 | practical | `startexam m4` | `verifyexam m4` |
 | [m5](course-m/m5/task.md) | Timed case 05 | practical | `startexam m5` | `verifyexam m5` |
@@ -365,30 +365,30 @@ Install once in a fresh playground. Use one ID per attempt. The ID links to the 
 | [m7](course-m/m7/task.md) | Timed case 07 | practical | `startexam m7` | `verifyexam m7` |
 | [m8](course-m/m8/task.md) | Timed case 08 | practical | `startexam m8` | `verifyexam m8` |
 | [m9](course-m/m9/task.md) | Timed case 09 | practical | `startexam m9` | `verifyexam m9` |
-| [m10](course-m/m10/task.md) | Timed case 10 | decision | `startexam m10` | `verifyexam m10` |
-| [m11](course-m/m11/task.md) | Timed case 11 | decision | `startexam m11` | `verifyexam m11` |
-| [m12](course-m/m12/task.md) | Timed case 12 | decision | `startexam m12` | `verifyexam m12` |
+| [m10](course-m/m10/task.md) | Timed case 10 | gateway | `startexam m10` | `verifyexam m10` |
+| [m11](course-m/m11/task.md) | Timed case 11 | gateway | `startexam m11` | `verifyexam m11` |
+| [m12](course-m/m12/task.md) | Timed case 12 | kind | `startexam m12` | `verifyexam m12` |
 | [m13](course-m/m13/task.md) | Timed case 13 | practical | `startexam m13` | `verifyexam m13` |
 | [m14](course-m/m14/task.md) | Timed case 14 | decision | `startexam m14` | `verifyexam m14` |
 | [m15](course-m/m15/task.md) | Timed case 15 | practical | `startexam m15` | `verifyexam m15` |
 | [m16](course-m/m16/task.md) | Timed case 16 | practical | `startexam m16` | `verifyexam m16` |
-| [q1](q01/task.md) | Placement | mock | `startexam q1` | `verifyexam q1` |
-| [q2](q02/task.md) | Placement | mock | `startexam q2` | `verifyexam q2` |
-| [q3](q03/task.md) | Placement | mock | `startexam q3` | `verifyexam q3` |
-| [q4](q04/task.md) | Placement | mock | `startexam q4` | `verifyexam q4` |
-| [q5](q05/task.md) | Placement | mock | `startexam q5` | `verifyexam q5` |
-| [q6](q06/task.md) | Application repair | mock | `startexam q6` | `verifyexam q6` |
-| [q7](q07/task.md) | Application repair | mock | `startexam q7` | `verifyexam q7` |
-| [q8](q08/task.md) | Application repair | mock | `startexam q8` | `verifyexam q8` |
-| [q9](q09/task.md) | Application repair | mock | `startexam q9` | `verifyexam q9` |
-| [q10](q10/task.md) | Application repair | mock | `startexam q10` | `verifyexam q10` |
-| [q11](q11/task.md) | Service traffic | mock | `startexam q11` | `verifyexam q11` |
-| [q12](q12/task.md) | Service traffic | mock | `startexam q12` | `verifyexam q12` |
-| [q13](q13/task.md) | Service traffic | mock | `startexam q13` | `verifyexam q13` |
-| [q14](q14/task.md) | Service traffic | mock | `startexam q14` | `verifyexam q14` |
-| [q15](q15/task.md) | Service traffic | mock | `startexam q15` | `verifyexam q15` |
-| [q16](q16/task.md) | Release handoff | mock | `startexam q16` | `verifyexam q16` |
-| [q17](q17/task.md) | Release handoff | mock | `startexam q17` | `verifyexam q17` |
-| [q18](q18/task.md) | Release handoff | mock | `startexam q18` | `verifyexam q18` |
-| [q19](q19/task.md) | Release handoff | mock | `startexam q19` | `verifyexam q19` |
-| [q20](q20/task.md) | Release handoff | mock | `startexam q20` | `verifyexam q20` |
+| [q1](course-q/q01/task.md) | Placement | mock | `startexam q1` | `verifyexam q1` |
+| [q2](course-q/q02/task.md) | Placement | mock | `startexam q2` | `verifyexam q2` |
+| [q3](course-q/q03/task.md) | Placement | mock | `startexam q3` | `verifyexam q3` |
+| [q4](course-q/q04/task.md) | Placement | mock | `startexam q4` | `verifyexam q4` |
+| [q5](course-q/q05/task.md) | Placement | mock | `startexam q5` | `verifyexam q5` |
+| [q6](course-q/q06/task.md) | Application repair | mock | `startexam q6` | `verifyexam q6` |
+| [q7](course-q/q07/task.md) | Application repair | mock | `startexam q7` | `verifyexam q7` |
+| [q8](course-q/q08/task.md) | Application repair | mock | `startexam q8` | `verifyexam q8` |
+| [q9](course-q/q09/task.md) | Application repair | mock | `startexam q9` | `verifyexam q9` |
+| [q10](course-q/q10/task.md) | Application repair | mock | `startexam q10` | `verifyexam q10` |
+| [q11](course-q/q11/task.md) | Service traffic | mock | `startexam q11` | `verifyexam q11` |
+| [q12](course-q/q12/task.md) | Service traffic | mock | `startexam q12` | `verifyexam q12` |
+| [q13](course-q/q13/task.md) | Service traffic | mock | `startexam q13` | `verifyexam q13` |
+| [q14](course-q/q14/task.md) | Service traffic | mock | `startexam q14` | `verifyexam q14` |
+| [q15](course-q/q15/task.md) | Service traffic | mock | `startexam q15` | `verifyexam q15` |
+| [q16](course-q/q16/task.md) | Release handoff | mock | `startexam q16` | `verifyexam q16` |
+| [q17](course-q/q17/task.md) | Release handoff | mock | `startexam q17` | `verifyexam q17` |
+| [q18](course-q/q18/task.md) | Release handoff | mock | `startexam q18` | `verifyexam q18` |
+| [q19](course-q/q19/task.md) | Release handoff | mock | `startexam q19` | `verifyexam q19` |
+| [q20](course-q/q20/task.md) | Release handoff | mock | `startexam q20` | `verifyexam q20` |

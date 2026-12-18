@@ -1,6 +1,6 @@
 {
   "title": "B3 · DNS fails while the servers are healthy",
-  "description": "Fault exercise · B3",
+  "description": "Kind exercise · B3",
   "backend": {
     "imageid": "ubuntu-4GB"
   },

@@ -11,3 +11,57 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/T21.answer`
 
 Select **Check** after solving. For details run `verifyexam T21`. Read the prompt again with `cat ~/T21.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+If the API points to another store, the local volume edit cannot fix that connection. Check the actual endpoint, context and namespace before stopping any healthy process.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/T21.answer`
+
+```plain
+may --data-dir
+```{{copy}}
+
+**Check the actual Pod and its mount**
+
+```bash
+sudo -i
+crictl ps --name etcd
+cd /etc/kubernetes/manifests
+grep -nE 'data-dir|mountPath|hostPath|path:|etcd-data' etcd.yaml
+grep -- --etcd-servers kube-apiserver.yaml
+ls -ld /var/lib/etcd /var/lib/etcd-restored
+ls -l /var/lib/etcd-restored/member/snap/db
+```{{copy}}
+
+Trace --data-dir to a container mountPath. Match that mount’s name to volumes[].name and inspect the associated hostPath. Check the live container with crictl inspect using its ID. The manifest may have changed since startup.
+
+**Worked answer for this fault**
+
+Location · Before and after  
+
+Container data directory · /var/lib/etcd in both cases.  
+
+Volume mount · The etcd-data volume is mounted at /var/lib/etcd in both cases.  
+
+Host directory · The running Pod still uses /var/lib/etcd. The intended recovered member is in /var/lib/etcd-restored.  
+
+**Switch only after confirming the recovery plan**
+
+Protect any newer writes before an authorized cutover. Quiesce writers and stop the components in T5 order. Reuse the verified restored directory if it is still pristine and matches this member. Stage the hostPath correction outside the watched directory and follow T6.
+
+```bash
+kubectl --kubeconfig=/etc/kubernetes/admin.conf get --raw=/readyz
+kubectl -n checkout get cm invoice -o jsonpath='{.data.batch}{"\n"}' \
+  --kubeconfig=/etc/kubernetes/admin.conf
+```{{copy}}
+
+If the API points to another store, the local volume edit cannot fix that connection. Check the actual endpoint, context and namespace before stopping any healthy process.
+
+</details>
+
+Terminal help: `startexam help T21`

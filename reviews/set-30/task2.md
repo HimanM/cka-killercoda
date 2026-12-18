@@ -11,3 +11,32 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L41b.answer`
 
 Select **Check** after solving. For details run `verifyexam L41b`. Read the prompt again with `cat ~/L41b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L41b.answer`
+
+```plain
+ReferenceGrant cka-gw apps
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n apps describe httproute app-route
+k apply -f web-grant.yaml
+k -n apps get httproute app-route -o yaml
+```{{copy}}
+
+The owner of web creates the G7 ReferenceGrant in cka-gw allowing HTTPRoutes from apps to the Service named web. Check ResolvedRefs and make an actual request. Attachment and backend permissions can fail independently.
+
+Keep the grant’s target name. Omitting it would extend the permission to all Services of that kind in the namespace.
+
+</details>
+
+Terminal help: `startexam help L41b`

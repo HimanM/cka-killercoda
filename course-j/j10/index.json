@@ -1,8 +1,8 @@
 {
   "title": "J10 · A DNS timeout after isolation",
-  "description": "Decision exercise · J10",
+  "description": "Cluster exercise · J10",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

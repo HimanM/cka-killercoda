@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L19a.answer`
 
 Select **Check** after solving. For details run `verifyexam L19a`. Read the prompt again with `cat ~/L19a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L19a.answer`
+
+```plain
+0 3
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n shop get pdb
+k -n shop describe pdb web
+k -n shop get pods -o wide
+```{{copy}}
+
+Two healthy minus two required leaves zero voluntary disruptions. Recover the third replica on an eligible node and check ALLOWED DISRUPTIONS. Retry the authorized drain when the budget permits. Restore scheduling after maintenance.
+
+</details>
+
+Terminal help: `startexam help L19a`

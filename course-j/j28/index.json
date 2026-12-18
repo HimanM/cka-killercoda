@@ -1,8 +1,8 @@
 {
   "title": "J28 · A small response works, a large one stalls",
-  "description": "Decision exercise · J28",
+  "description": "Kind exercise · J28",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "ubuntu-4GB"
   },
   "details": {
     "intro": {

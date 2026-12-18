@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L46a.answer`
 
 Select **Check** after solving. For details run `verifyexam L46a`. Read the prompt again with `cat ~/L46a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L46a.answer`
+
+```plain
+cka-gw edge
+```{{copy}}
+
+```bash
+alias k=kubectl
+k get svc -A -l gateway.envoyproxy.io/owning-gateway-name=edge \
+  --show-labels
+k -n envoy-gateway-system describe svc PROXY
+```{{copy}}
+
+Match the owning-gateway-namespace label to cka-gw as well as the name. Confirm selector, published ports and ready proxy Pods. Replace PROXY before running the second command. Other implementations can use different labels.
+
+</details>
+
+Terminal help: `startexam help L46a`

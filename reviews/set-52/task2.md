@@ -13,3 +13,57 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/m11.answer`
 
 Select **Check** after solving. For details run `verifyexam m11`. Read the prompt again with `cat ~/m11.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/m11.answer`
+
+```plain
+ReferenceGrant data orders
+```{{copy}}
+
+**11   Authorize the exact backend**
+
+The existing route in shop already points to orders in data. Its parent accepted it. Create the authorization in the namespace containing the referenced object. Confirm v1 is served before applying this example.
+
+```bash
+kubectl api-resources --api-group=gateway.networking.k8s.io
+```{{copy}}
+
+**grant.yaml**
+
+```yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: ReferenceGrant
+metadata:
+  name: orders-from-shop
+  namespace: data
+spec:
+  from:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      namespace: shop
+  to:
+    - group: ""
+      kind: Service
+      name: orders
+```{{copy}}
+
+```bash
+alias k=kubectl
+k apply -f grant.yaml
+kubectl -n shop describe httproute store
+kubectl -n data get svc orders
+```{{copy}}
+
+Check ResolvedRefs=True on the intended parent. The grant covers every HTTPRoute in shop referencing data/orders. It cannot select an individual source route.
+
+</details>
+
+Terminal help: `startexam help m11`

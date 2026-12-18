@@ -2,6 +2,7 @@
 import json,os,subprocess,sys,time,re,base64
 from pathlib import Path
 import exam as e
+import practice
 from exam import k,get,save,call,HOME,ROOT,TMP
 HERE=Path(__file__).resolve().parent
 BANK=json.loads((HERE/'questions.json').read_text())
@@ -18,7 +19,7 @@ def prompt(key):
         out+=['Use only the dedicated kind cluster. Run source ~/fault/env in this terminal before working.']
     else:
         out+=['Check object names and namespaces. Allow workloads time to start. Prove runtime behavior separately.']
-    out+=[f'Fresh playground after install: startexam {key}\nRead: cat ~/{key}.txt\nVerify: verifyexam {key}']
+    out+=[f'Fresh playground after install: startexam {key}\nRead: cat ~/{key}.txt\nVerify: verifyexam {key}\nHint: startexam tip {key}    Solution: startexam help {key}']
     return '\n\n'.join(x for x in out if x)+'\n'
 
 def inspect():
@@ -42,6 +43,15 @@ def primary(q):
 
 def prepare(q,state):
     c=BANK[q]
+    if c['mode']=='kind':
+        import nodes
+        return nodes.init(q,state)
+    if c['mode']=='cluster':
+        import workloads
+        return workloads.setup(q,state)
+    if c['mode']=='gateway':
+        import gateway
+        return gateway.setup(q,state)
     if c['mode']=='decision':return
     if c['mode']=='fault':
         call('bash',str(HERE/'fault/setup.sh'),q,seconds=900)
@@ -99,11 +109,14 @@ def start(sel,yes):
     if ROOT.exists() or ROOT.is_symlink():sys.exit('Attempt exists. Use a fresh playground to switch.')
     for path in [HOME/'cka-questions.txt']+[HOME/(q+ext) for q in qs for ext in ('.txt','.answer')]:
         if path.exists() or path.is_symlink():sys.exit('Existing file '+str(path))
-    state={'ids':qs,'ns':{}}
+    state={'ids':qs,'ns':{},'review':sel in SETS and 5<=int(sel)<=52}
     if BANK[qs[0]]['mode']!='decision':
         c=BANK[qs[0]]
         spaces=[ns for q in qs for ns in BANK[q].get('spaces',[])]
         if 'X16b' in qs and 'shop' not in spaces:spaces.append('shop')
+        if c['mode'] in ('cluster','gateway'):print('Fresh disposable Kubernetes lab required. Context:',k('config','current-context'))
+        if c['mode']=='gateway':print('Installs Envoy Gateway and Gateway API CRDs on this disposable cluster.')
+        if c['mode']=='kind':print('Creates a disposable kind cluster. Faults affect only newly created Docker nodes.')
         if spaces:print('Context:',k('config','current-context'),'New namespaces:',spaces)
         if primary(qs[0])=='S3':print('Creates a dummy cluster-scoped PV db-old. Never mount.')
         if c['mode']=='fault':print('Creates a disposable Docker kind cluster. Faults affect only that cluster.')
@@ -133,6 +146,15 @@ def subset(actual,want):
 
 def check(q,state):
     c=BANK[q]
+    if c['mode']=='kind':
+        import nodes
+        return nodes.check(q,state)
+    if c['mode']=='cluster':
+        import workloads
+        return workloads.check(q,state)
+    if c['mode']=='gateway':
+        import gateway
+        return gateway.check(q,state)
     if c['mode']=='decision':
         f=HOME/(q+'.answer')
         if not f.is_file() or f.is_symlink() or f.stat().st_size>2048:return False
@@ -305,10 +327,16 @@ def grade(sel):
             print('Check the requested resource, field or file.',str(err).splitlines()[0][:120] if str(err) and q!='W2' else '')
         score+=bool(ok)
         print('PASS' if ok else 'CHECK',q,BANK[q]['mode'])
+    if len(ids)==1:print('Worked answer: startexam help '+ids[0])
     print('%d/%d checks. Confirm full behavior independently.'%(score,len(ids)))
     return int(score!=len(ids))
 
 def route(action,sel,yes):
+    if sel in ('help','solution','tip'):
+        sys.exit('Use startexam help ID or startexam tip ID.')
+    previous=json.loads(STATE.read_text()) if STATE.is_file() else {}
+    review=previous.get('review') or (sel in SETS and 5<=int(sel)<=52)
+    if not review:practice.enrich(BANK)
     if action=='verify' and not sel and STATE.is_file():return grade(None)
     if sel=='list':
         for code,c in BANK.items():print(code,c['mode'],c['title'])

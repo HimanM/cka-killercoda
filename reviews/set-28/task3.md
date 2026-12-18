@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L36a.answer`
 
 Select **Check** after solving. For details run `verifyexam L36a`. Read the prompt again with `cat ~/L36a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L36a.answer`
+
+```plain
+Exact PathPrefix
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n cka-gw edit httproute web-route
+curl -i -H 'Host: app.example.com' http://127.0.0.1:8888/health
+curl -i -H 'Host: app.example.com' http://127.0.0.1:8888/health/child
+```{{copy}}
+
+Use the Exact rule and fallback in G4. Inspect access logs in api and web. An nginx backend can return 404 for a correctly routed path it does not serve. The child belongs to web.
+
+</details>
+
+Terminal help: `startexam help L36a`

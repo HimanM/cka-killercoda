@@ -1,0 +1,48 @@
+## L37a · Canary weights and the Service port
+
+Gateway 07   /   Send about one fifth of traffic to canary and the rest to web. Leave replica counts unchanged.
+
+Split cka-gw/shop between web and canary at 80/20 using backend weights. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+
+Select **Check** after solving. For details run `verifyexam L37a`. Read the prompt again with `cat ~/L37a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Inspect current generations and parent conditions. Use cat ~/gateway.txt for exact names.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+```bash
+vi repair.yaml
+kubectl apply -f repair.yaml
+```{{copy}}
+
+
+
+```yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: shop
+  namespace: cka-gw
+spec:
+  parentRefs:
+  - name: edge
+    sectionName: http
+  hostnames:
+  - app.example.com
+  rules:
+  - backendRefs:
+    - name: web
+      port: 80
+      weight: 4
+    - name: canary
+      port: 80
+      weight: 1
+```{{copy}}
+
+</details>
+
+Terminal help: `startexam help L37a`

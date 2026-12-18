@@ -11,3 +11,60 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/A9.answer`
 
 Select **Check** after solving. For details run `verifyexam A9`. Read the prompt again with `cat ~/A9.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+The embedded kubeconfig now contains private key material. Protect it like mira.key. If whoami shows admin, check which kubeconfig and user your command actually selected.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/A9.answer`
+
+```plain
+auth whoami
+```{{copy}}
+
+**Copy only the public cluster information**
+
+Read the trusted server address and copy its public CA to a private directory with the issued files. Replace https://api.lab:6443 with the observed address. Use a new mira.config file for every command below.
+
+```bash
+umask 077
+k config view --minify | grep 'server:'
+k config view --minify --flatten --raw \
+  -o jsonpath='{.clusters[0].cluster.certificate-authority-data}' |
+  base64 -d > server.crt
+openssl x509 -in server.crt -noout -subject
+```{{copy}}
+
+**Build a separate client**
+
+```bash
+alias k=kubectl
+k --kubeconfig=mira.config config set-cluster practice \
+  --server=https://api.lab:6443 --certificate-authority=server.crt \
+  --embed-certs=true
+k --kubeconfig=mira.config config set-credentials mira \
+  --client-key=mira.key --client-certificate=mira.crt --embed-certs=true
+k --kubeconfig=mira.config config set-context test \
+  --cluster=practice --user=mira --namespace=shop
+k --kubeconfig=mira.config config use-context test
+k --kubeconfig=mira.config auth whoami
+k --kubeconfig=mira.config get pods
+k --kubeconfig=mira.config auth can-i get pods --subresource=log
+k --kubeconfig=mira.config auth can-i delete pods
+k --kubeconfig=mira.config auth can-i get secrets
+k --kubeconfig=mira.config -n data get pods
+```{{copy}}
+
+**Observed answer**
+
+The signed certificate authenticated as mira. The shop Pod list worked and the three authorization checks returned yes, no and no. Listing Pods in data returned Forbidden naming mira and data. The final failure is intentional.
+
+The embedded kubeconfig now contains private key material. Protect it like mira.key. If whoami shows admin, check which kubeconfig and user your command actually selected.
+
+</details>
+
+Terminal help: `startexam help A9`

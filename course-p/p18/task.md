@@ -5,3 +5,60 @@ Finish P17. Render the final Service name into the HOST variable without hard-co
 Work from ~/cka-mock/05. Complete the west overlay and save /tmp/blue.yaml.
 
 Select **Check** after solving. For details run `verifyexam P18`. Read the prompt again with `cat ~/P18.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+The prefix transformer handles recognized Kubernetes name references. A free-form string needs an explicit replacement. The named list selectors in fieldPaths keep this patch independent of container order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+**west/kustomization.yaml**
+
+```yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: dev
+namePrefix: west-
+resources:
+  - ../base
+  - service.yaml
+patches:
+  - path: env.yaml
+configMapGenerator:
+  - name: flags
+    literals:
+      - COLOR=blue
+labels:
+  - pairs:
+      team: orders
+    includeTemplates: true
+    includeSelectors: false
+replacements:
+  - source:
+      kind: Service
+      name: web
+      fieldPath: metadata.name
+    targets:
+      - select:
+          kind: Deployment
+          name: web
+        fieldPaths:
+          - spec.template.spec.containers.[name=nginx].env.[name=HOST].value
+```{{copy}}
+
+```bash
+alias k=kubectl
+k kustomize west > /tmp/blue.yaml
+grep -E 'west-|team:|app:|COLOR|HOST|placeholder' /tmp/blue.yaml
+k apply --dry-run=server -k west
+```{{copy}}
+
+Expect HOST to contain west-web and the envFrom reference to match the generated name. The lab rendered west-flags-9cf89bh562. The name suffix depends on the input and tool version. The word placeholder should be gone.
+
+The prefix transformer handles recognized Kubernetes name references. A free-form string needs an explicit replacement. The named list selectors in fieldPaths keep this patch independent of container order.
+
+</details>
+
+Terminal help: `startexam help P18`

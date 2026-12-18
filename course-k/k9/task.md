@@ -11,3 +11,57 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/K9.answer`
 
 Select **Check** after solving. For details run `verifyexam K9`. Read the prompt again with `cat ~/K9.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+If your network policy test fails, repeat the same request before and after applying the rule. Use J13 to isolate the enforcement question.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/K9.answer`
+
+```plain
+fresh
+```{{copy}}
+
+**Diagnose before starting over**
+
+Symptom · What to do  
+
+Unexpected context · Stop. Reopen the disposable playground and verify the selected cluster and namespace.  
+
+AlreadyExists · The setup ran earlier. Reuse the existing task only if its starting state is correct. A fresh session gives the cleanest retake.  
+
+No cache assignment · Inspect kubectl -n place describe pod cache and check node readiness, taints and capacity.  
+
+ImagePullBackOff · Inspect the exact registry error. Wait for a transient pull or use a permitted equivalent image consistently.  
+
+Role forbidden · Check the current context and permissions. A restricted lab may prevent RBAC exercises.  
+
+No endpoints · Compare the live selector, template labels, Ready status and port mapping.  
+
+Both clients succeed · Verify the policy, other allow rules and the network plugin’s enforcement capability.  
+
+**Generate a practice file**
+
+In the playground terminal generate the first draft, open it in vi, edit the relevant fields, then use a server dry run. Here the ConfigMap must contain only the key env with value lab.
+
+```bash
+alias k=kubectl
+k -n repair create cm scratch --from-literal=env=lab \
+  --dry-run=client -o yaml > example.yaml
+vi example.yaml
+k apply --dry-run=server -f example.yaml
+```{{copy}}
+
+**Finish the session**
+
+Save your notes and scores before the playground expires. End the session through its controls. The four setups create separate namespaces and leave node labels and static manifests alone.
+
+If your network policy test fails, repeat the same request before and after applying the rule. Use J13 to isolate the enforcement question.
+
+</details>
+
+Terminal help: `startexam help K9`

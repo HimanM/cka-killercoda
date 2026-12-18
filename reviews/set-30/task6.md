@@ -11,3 +11,32 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L43b.answer`
 
 Select **Check** after solving. For details run `verifyexam L43b`. Read the prompt again with `cat ~/L43b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L43b.answer`
+
+```plain
+scale 1
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n envoy-gateway-system get deploy
+k -n envoy-gateway-system scale deploy/envoy-gateway --replicas=1
+k -n envoy-gateway-system rollout status deploy/envoy-gateway
+```{{copy}}
+
+Check the actual owner before scaling. Verify the class condition, listener programming and parent status refresh in order. Repeat the request. If Helm or GitOps owns the replica count, reconcile the intended source too.
+
+Forwarding to the application Service bypasses the proxy. It cannot test hostname routing or TLS termination at the Gateway.
+
+</details>
+
+Terminal help: `startexam help L43b`

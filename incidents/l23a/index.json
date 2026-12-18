@@ -1,0 +1,21 @@
+{
+  "title": "L23a · The base image survives an overlay",
+  "description": "Cluster exercise · L23a",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L23a · The base image survives an overlay",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

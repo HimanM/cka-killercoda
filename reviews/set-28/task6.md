@@ -11,3 +11,32 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L37b.answer`
 
 Select **Check** after solving. For details run `verifyexam L37b`. Read the prompt again with `cat ~/L37b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L37b.answer`
+
+```plain
+8081
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n cka-gw get svc api -o yaml
+k -n cka-gw describe httproute web-route
+k -n cka-gw edit httproute web-route
+```{{copy}}
+
+Use 8081 in the api backendRef. Verify that the slice still resolves to port 80. Recheck ResolvedRefs and the request. Do not change the listener or container to match the Service.
+
+Weights operate within one selected rule. Two competing routes with identical matches do not define a percentage split.
+
+</details>
+
+Terminal help: `startexam help L37b`

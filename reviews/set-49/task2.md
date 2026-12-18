@@ -11,3 +11,40 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X14b.answer`
 
 Select **Check** after solving. For details run `verifyexam X14b`. Read the prompt again with `cat ~/X14b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Changing only containerPort in YAML changes metadata. Confirm the process is actually configured to listen on the desired socket.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X14b.answer`
+
+```plain
+no 8080
+```{{copy}}
+
+**Answer B   Fix the conflicting sockets**
+
+```bash
+alias k=kubectl
+k -n shop logs server -c sidecar --previous
+k -n shop get pod server -o yaml
+k -n shop get deploy web -o yaml
+```{{copy}}
+
+Assume web owns this Pod. Use the supported sidecar setting to move it to 9090, preserving the app port. Adjust any sidecar probe or metrics port and wait for the rollout. Recheck both containers’ logs and readiness.
+
+Observation · Meaning  
+
+Same Pod, two containers · The network namespace and available port space are shared.  
+
+Different ordinary Pods · Each Pod can bind the same port on its own IP.  
+
+Changing only containerPort in YAML changes metadata. Confirm the process is actually configured to listen on the desired socket.
+
+</details>
+
+Terminal help: `startexam help X14b`

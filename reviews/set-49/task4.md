@@ -11,3 +11,36 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X17a.answer`
 
 Select **Check** after solving. For details run `verifyexam X17a`. Read the prompt again with `cat ~/X17a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+allowedRoutes controls which routes may attach to a listener. ReferenceGrant authorizes a cross-namespace object reference in the destination namespace. A change to one cannot substitute for the other.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X17a.answer`
+
+```plain
+sectionName secure
+```{{copy}}
+
+**Answer A   Patch one parent reference**
+
+```bash
+alias k=kubectl
+k -n shop get gateway edge -o yaml
+k -n shop get httproute store -o yaml
+k -n shop patch httproute store --type=json -p='[
+  {"op":"test","path":"/spec/parentRefs/0/sectionName","value":"public"},
+  {"op":"replace","path":"/spec/parentRefs/0/sectionName","value":"secure"}
+]'
+k -n shop describe httproute store
+```{{copy}}
+
+Confirm that the first reference names edge, the hostname intersects the listener’s hostname, the route type is allowed and the TLS Secret is usable. Check current Accepted and ResolvedRefs for the right parent.
+
+</details>
+
+Terminal help: `startexam help X17a`

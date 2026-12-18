@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L38a.answer`
 
 Select **Check** after solving. For details run `verifyexam L38a`. Read the prompt again with `cat ~/L38a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L38a.answer`
+
+```plain
+HTTPRoute /app
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n cka-gw get ingress legacy -o yaml
+k -n cka-gw get gateway edge -o yaml
+k -n cka-gw describe httproute app-route
+```{{copy}}
+
+Map the host to hostnames, Prefix to PathPrefix, and the original Service name and published port to backendRefs. Bind to http as in G2. Check /app, /app/orders and /apple at the new address. Retain the old Ingress until the requested cutover.
+
+</details>
+
+Terminal help: `startexam help L38a`

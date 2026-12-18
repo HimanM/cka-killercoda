@@ -11,3 +11,39 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X1b.answer`
 
 Select **Check** after solving. For details run `verifyexam X1b`. Read the prompt again with `cat ~/X1b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Ready is a health condition. Unschedulable is a placement decision. A stale lease is evidence of missing heartbeats. Keep those observations separate.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X1b.answer`
+
+```plain
+systemctl enable --now kubelet
+```{{copy}}
+
+**Answer B   Restore the expected service**
+
+```bash
+alias k=kubectl
+k -n kube-node-lease get lease w2 -o yaml
+ssh w2
+sudo systemctl status kubelet --no-pager
+sudo journalctl -u kubelet -b -n 50
+sudo systemctl enable --now kubelet
+exit
+k wait --for=condition=Ready node/w2 --timeout=120s
+k -n kube-node-lease get lease w2 -o yaml
+```{{copy}}
+
+Expect a new renewTime. Verify recent Pod events. If the logs say Unauthorized, investigate credentials in T15. Repeated service restarts cannot renew a missing identity.
+
+Ready is a health condition. Unschedulable is a placement decision. A stale lease is evidence of missing heartbeats. Keep those observations separate.
+
+</details>
+
+Terminal help: `startexam help X1b`

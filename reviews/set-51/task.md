@@ -11,3 +11,44 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X26a.answer`
 
 Select **Check** after solving. For details run `verifyexam X26a`. Read the prompt again with `cat ~/X26a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Retain preserves a storage asset after release. It cannot protect against application writes or disk failure. A backup still needs a separate recovery test.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X26a.answer`
+
+```plain
+ReadWriteOnce ReadWriteOncePod
+```{{copy}}
+
+**Answer A   Read the access promise**
+
+```bash
+alias k=kubectl
+k -n data get pods -o wide
+k -n data get pvc journal -o yaml
+k get pv journal-disk -o yaml
+k get csidrivers
+```{{copy}}
+
+ReadWriteOnce permits read-write mounting by a single node. Multiple Pods on that same node can use the mount. For a supported CSI installation use ReadWriteOncePod for the new claim. Confirm the CSI components support it and plan a safe migration if existing data matters.
+
+**new PVC spec fragment**
+
+```yaml
+accessModes:
+  - ReadWriteOncePod
+volumeMode: Filesystem
+resources:
+  requests:
+    storage: 2Gi
+```{{copy}}
+
+</details>
+
+Terminal help: `startexam help X26a`

@@ -11,3 +11,32 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L19b.answer`
 
 Select **Check** after solving. For details run `verifyexam L19b`. Read the prompt again with `cat ~/L19b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L19b.answer`
+
+```plain
+tolerations no
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n shop describe pod urgent
+k get priorityclass urgent -o yaml
+k describe node w2
+```{{copy}}
+
+Priority changes queue order. Never forbids evicting lower-priority Pods. Even permitted preemption cannot remove a taint. Resolve the actual constraint with an authorized toleration or approved alternative placement, then inspect Scheduled and Ready.
+
+A drain refusal protects running workloads. Force does not provide a spare replica or a valid PDB allowance.
+
+</details>
+
+Terminal help: `startexam help L19b`

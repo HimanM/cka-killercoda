@@ -11,3 +11,35 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X6a.answer`
 
 Select **Check** after solving. For details run `verifyexam X6a`. Read the prompt again with `cat ~/X6a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+A RoleBinding’s roleRef is immutable. If it points to the wrong role, plan a controlled replacement while preserving the intended subjects. Avoid adding a second grant that leaves the old privilege active.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X6a.answer`
+
+```plain
+RoleBinding reports tools
+```{{copy}}
+
+**Answer A   Bind in the destination**
+
+```bash
+alias k=kubectl
+k get clusterrole reports-view -o yaml
+k -n tools get sa audit
+k -n reports create rolebinding report-audit \
+  --clusterrole=reports-view --serviceaccount=tools:audit
+k -n reports auth can-i get pods --as="system:serviceaccount:tools:audit"
+k -n shop auth can-i get pods --as="system:serviceaccount:tools:audit"
+```{{copy}}
+
+Check the referenced role’s actual rules first. The subject lives in tools. The RoleBinding lives in reports. Other grants can affect the negative check.
+
+</details>
+
+Terminal help: `startexam help X6a`

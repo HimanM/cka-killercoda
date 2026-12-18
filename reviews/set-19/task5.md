@@ -11,3 +11,29 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L9a.answer`
 
 Select **Check** after solving. For details run `verifyexam L9a`. Read the prompt again with `cat ~/L9a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L9a.answer`
+
+```plain
+--etcd-cafile --etcd-certfile
+```{{copy}}
+
+```bash
+sudo grep -- --etcd- /etc/kubernetes/manifests/kube-apiserver.yaml
+sudo openssl x509 -in /etc/kubernetes/pki/apiserver-etcd-client.crt \
+  -noout -subject -issuer -dates
+```{{copy}}
+
+A healthcheck identity may still work when the API client has expired. Trace the client cert, key and CA through their mounts. For a managed, expired kubeadm leaf use kubeadm certs renew apiserver-etcd-client on the correct host, restart the API static Pod as in A2, then check readiness.
+
+</details>
+
+Terminal help: `startexam help L9a`

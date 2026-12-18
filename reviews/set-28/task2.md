@@ -11,3 +11,32 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L35b.answer`
 
 Select **Check** after solving. For details run `verifyexam L35b`. Read the prompt again with `cat ~/L35b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L35b.answer`
+
+```plain
+HTTPRoute web 80
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n cka-gw describe httproute web-route
+k -n cka-gw get endpointslice -l kubernetes.io/service-name=web
+curl -i -H 'Host: app.example.com' http://127.0.0.1:8888/
+```{{copy}}
+
+Apply the second G2 document after the first, or use the combined file once. Check the specific parent has Accepted=True and ResolvedRefs=True. With the G3 proxy tunnel active the body should identify web.
+
+Use the same hostname on the listener, route and test. A healthy proxy can reject a request for the wrong host.
+
+</details>
+
+Terminal help: `startexam help L35b`

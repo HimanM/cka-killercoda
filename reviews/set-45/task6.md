@@ -11,3 +11,34 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X3a.answer`
 
 Select **Check** after solving. For details run `verifyexam X3a`. Read the prompt again with `cat ~/X3a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+With top pod -A the first field is the namespace and the second is the Pod. Save both only when requested.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X3a.answer`
+
+```plain
+--sort-by=cpu --no-headers
+```{{copy}}
+
+**Answer A   Rank and inspect the same sample**
+
+```bash
+alias k=kubectl
+k -n shop top pod --sort-by=cpu --no-headers > /tmp/sample
+head -3 /tmp/sample
+head -1 /tmp/sample | awk '{print $1}' > /tmp/hot
+cat /tmp/hot
+k -n shop top pod web-abcde --containers
+```{{copy}}
+
+Use the Pod name in /tmp/hot instead of web-abcde. Check that the sample contains real metrics. A later request can show a different ranking.
+
+</details>
+
+Terminal help: `startexam help X3a`

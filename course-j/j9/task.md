@@ -2,12 +2,29 @@
 
 The external tester reaches w1:30080 but fails on w2. From w1, localhost:30080 also fails. Determine which result matters and how to repair the affected external path.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
-
-Which Service field may restrict external traffic to local endpoints, and which value does so?
-
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/J9.answer`
+In drill, make the original NodePort 30080 serve through either node. Keep one backend on the worker. Test the control-plane node address from the Ubuntu host. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
 
 Select **Check** after solving. For details run `verifyexam J9`. Read the prompt again with `cat ~/J9.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Compare externalTrafficPolicy with the locations of the endpoints.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.
+
+
+
+```bash
+kubectl -n drill edit svc web
+cat ~/node-address
+```{{copy}}
+
+Set externalTrafficPolicy to Cluster. Preserve port 30080.
+
+</details>
+
+Terminal help: `startexam help J9`

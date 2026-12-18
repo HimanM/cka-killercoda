@@ -11,3 +11,31 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L24b.answer`
 
 Select **Check** after solving. For details run `verifyexam L24b`. Read the prompt again with `cat ~/L24b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L24b.answer`
+
+```plain
+/opt/cni/bin/bridge
+```{{copy}}
+
+```bash
+sudo journalctl -u containerd --since '10 min ago' --no-pager
+sudo ls -l /opt/cni/bin/bridge
+sudo ls -l /etc/cni/net.d
+```{{copy}}
+
+Read the selected configuration and runtime binary search path. Restore the matching plugin package or repair its installer on this node. Let the failed sandbox retry. Confirm a new IP and no further creation errors.
+
+CNI configuration names a plugin type. The runtime must find a compatible executable with that name in the configured binary directories.
+
+</details>
+
+Terminal help: `startexam help L24b`

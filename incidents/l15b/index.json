@@ -1,0 +1,21 @@
+{
+  "title": "L15b · Find the failing virtual host",
+  "description": "Gateway exercise · L15b",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L15b · Find the failing virtual host",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

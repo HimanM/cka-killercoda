@@ -11,3 +11,39 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X9a.answer`
 
 Select **Check** after solving. For details run `verifyexam X9a`. Read the prompt again with `cat ~/X9a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Snapshot verification answers whether a file is consistent. Only a recovered state check answers whether it contains the object you need.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X9a.answer`
+
+```plain
+kubeadm upgrade node
+```{{copy}}
+
+**Answer A   Upgrade the additional node**
+
+```bash
+kubectl get nodes
+sudo kubeadm version -o short
+sudo kubeadm upgrade node --help
+```{{copy}}
+
+After installing the target kubeadm package on the additional host and confirming quorum and version compatibility, use the node workflow.
+
+```bash
+sudo kubeadm upgrade node
+kubectl get --raw='/readyz?verbose'
+kubectl -n kube-system get pods -o wide
+```{{copy}}
+
+Follow A8 for the drain, kubelet package change, daemon reload, restart, Ready check and uncordon. Complete one control plane at a time.
+
+</details>
+
+Terminal help: `startexam help X9a`

@@ -13,3 +13,31 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/F9.answer`
 
 Select **Check** after solving. For details run `verifyexam F9`. Read the prompt again with `cat ~/F9.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+In the real exam follow its displayed timer, tasks and allowed resources. This book and the GitHub exercises are preparation materials.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/F9.answer`
+
+```plain
+F4 T12 10
+```{{copy}}
+
+**110–120   Check each deliverable**
+
+Return to the assigned host. Compare file paths, object names, namespace, desired and available replicas, actual listener ports, data and access checks. Confirm that host settings survive a service restart where requested. Record one mistaken assumption and the command that corrected it.
+
+**Alternative sequence**
+
+Replace the packaging and traffic interval with A8, W9 and A6. Rehearse the upgrade order, PDB decision and worker join on a separate resettable cluster.
+
+In the real exam follow its displayed timer, tasks and allowed resources. This book and the GitHub exercises are preparation materials.
+
+</details>
+
+Terminal help: `startexam help F9`

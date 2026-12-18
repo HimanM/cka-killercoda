@@ -1,0 +1,21 @@
+{
+  "title": "L11a · Access denied and kubelet identity",
+  "description": "Cluster exercise · L11a",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L11a · Access denied and kubelet identity",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

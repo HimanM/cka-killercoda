@@ -5,3 +5,68 @@ Supply a directory of public settings and expose only one Secret key to a consum
 Use Pod settings with container app. Mount config read-only at /etc/app. Map only DB_PASSWORD.
 
 Select **Check** after solving. For details run `verifyexam W18`. Read the prompt again with `cat ~/W18.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Bulk import makes every suitable key available to that process. Use the individual reference above when the task restricts exposure.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+**settings.yaml**
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: settings
+  namespace: shop
+spec:
+  containers:
+    - name: app
+      image: busybox:1.36
+      command: ["sleep", "3600"]
+      env:
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: DB_PASSWORD
+      volumeMounts:
+        - name: config
+          mountPath: /etc/app
+          readOnly: true
+  volumes:
+    - name: config
+      configMap:
+        name: app-config
+```{{copy}}
+
+```bash
+alias k=kubectl
+k apply --dry-run=server -f settings.yaml
+k apply -f settings.yaml
+k -n shop describe pod settings
+k -n shop exec settings -- cat /etc/app/mode
+```{{copy}}
+
+A successful dry run cannot prove the referenced key exists. Confirm readiness and use an application health signal to test the database. A mounted ConfigMap can refresh after a delay. The database password in the environment requires a new container to pick up a changed Secret.
+
+**Alternative for an explicitly requested bulk import**
+
+**under the target container**
+
+```yaml
+envFrom:
+  - configMapRef:
+      name: app-config
+  - secretRef:
+      name: db-secret
+```{{copy}}
+
+Bulk import makes every suitable key available to that process. Use the individual reference above when the task restricts exposure.
+
+</details>
+
+Terminal help: `startexam help W18`

@@ -11,3 +11,43 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X10b.answer`
 
 Select **Check** after solving. For details run `verifyexam X10b`. Read the prompt again with `cat ~/X10b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Load-balancer backend count and etcd voter count can differ. Check the actual topology, especially with external etcd.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X10b.answer`
+
+```plain
+no 2
+```{{copy}}
+
+**Answer B   Count voting members**
+
+```bash
+etcdctl member list -w table
+etcdctl endpoint status --cluster -w table
+etcdctl endpoint health --cluster
+```{{copy}}
+
+Use the ETCDCTL settings in T4 on a healthy member. Three voters require two votes. A learner cannot supply the missing vote. Defer the restart and restore redundancy first.
+
+Voters · Minimum votes required  
+
+2 · 2. No failed voter can be tolerated.  
+
+3 · 2. One failed voter can be tolerated.  
+
+4 · 3. Still only one failed voter can be tolerated.  
+
+5 · 3. Two failures can be tolerated.  
+
+Load-balancer backend count and etcd voter count can differ. Check the actual topology, especially with external etcd.
+
+</details>
+
+Terminal help: `startexam help X10b`

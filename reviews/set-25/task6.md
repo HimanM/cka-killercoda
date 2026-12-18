@@ -11,3 +11,32 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L28b.answer`
 
 Select **Check** after solving. For details run `verifyexam L28b`. Read the prompt again with `cat ~/L28b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L28b.answer`
+
+```plain
+externalTrafficPolicy
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n shop get svc web-public -o wide
+k get nodes -o wide
+curl -m 3 -i http://192.0.2.12:30080/
+```{{copy}}
+
+Read the allocated number and protocol. Confirm the chosen address is reachable and eligible under nodePortAddresses. For externalTrafficPolicy Local, try a node with a local ready backend. Check upstream and host filtering for that exact TCP port.
+
+An iptables or eBPF path can forward packets without a user process listening on the NodePort. Do not rely on ss alone.
+
+</details>
+
+Terminal help: `startexam help L28b`

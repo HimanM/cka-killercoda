@@ -11,3 +11,53 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/P7.answer`
 
 Select **Check** after solving. For details run `verifyexam P7`. Read the prompt again with `cat ~/P7.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+The CNI supplies Pod connectivity. NetworkPolicy enforcement depends on the implementation. The CSI driver handles storage. A working CRI can run a container while networking or storage still fails.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/P7.answer`
+
+```plain
+CRI CNI CSI
+```{{copy}}
+
+**Use the event verb**
+
+Finding · Owner and evidence  
+
+CRI connection fails · Kubelet calls the container runtime over a socket. Check the runtime service, socket path and enabled CRI plugin.  
+
+FailedCreatePodSandBox · Read the full message. “Plugin failed to assign IP” points to the CNI and IP address management. A pause image pull failure belongs to the runtime.  
+
+FailedAttachVolume · Inspect the CSI controller, storage backend, VolumeAttachment and topology.  
+
+FailedMount · Inspect kubelet and the CSI node plugin. A missing ConfigMap or Secret can produce this event without CSI involvement.  
+
+**Look at the node and the objects together**
+
+```bash
+kubectl -n shop describe pod orders
+kubectl get pods -n kube-system -o wide
+kubectl get ds -A
+kubectl get csidrivers,csinodes,volumeattachments
+kubectl -n shop describe pvc orders
+# On the assigned worker
+sudo crictl info
+sudo ls -l /etc/cni/net.d /opt/cni/bin
+sudo journalctl -u kubelet -n 60 --no-pager
+```{{copy}}
+
+**Worked answer**
+
+The sandbox log says the executable bridge cannot be found in /opt/cni/bin. The intended CNI configuration references bridge and a healthy peer has that file. Restore the matching plugin package or repair its installer DaemonSet. Confirm the Pod receives an IP and a cross-node request succeeds.
+
+The CNI supplies Pod connectivity. NetworkPolicy enforcement depends on the implementation. The CSI driver handles storage. A working CRI can run a container while networking or storage still fails.
+
+</details>
+
+Terminal help: `startexam help P7`

@@ -1,6 +1,15 @@
-# CKA practice on Killercoda · Edition 10
+# CKA practice on Killercoda · Edition 11
 
 [Find any PDF ID](CATALOG.md) · [Browse 60 sets](SETS.md) · [Open the CKA playground](https://killercoda.com/playgrounds/scenario/cka) · [Creator setup](https://killercoda.com/creators/get-started)
+
+[Open the synced course](https://killercoda.com/himan-cka/) · [Incident environments](ENVIRONMENTS.md)
+
+## Practice from the left panel
+
+1. Pick a folder and an ID. The home screen contains groups only. The three incident folders cover L1–L23, L24–L33 and L34–L47. For a combined session use **Live mock sets** or **Written review sets**.
+2. Open the introduction, wait for **Ready** and advance to the question. Setup runs once in the background. For a nested cluster run `source ~/fault/env` and confirm `kind-exam`. Read the lab-specific instructions below the PDF prompt. These specify the actual namespace, node names and limitations.
+3. Open **Tip** for a clue or **Solution and commands** for a worked answer. These are expandable sections. Copy and edit commands before running them. If a panel is hidden, use `startexam tip L4a` or `startexam help L4a`. The help command prints the solution without applying it.
+4. Solve the task and press **Check**. Use `verifyexam L4a` for feedback. A failing check leaves the attempt open. Wait for reconciliation and retry after the fix.
 
 There are **388 individual IDs**. Use the exact code beside the question. Each ID has its own scenario with a left-hand question and a **Check** button. The generic CKA playground supports the same questions through the terminal.
 
@@ -35,9 +44,13 @@ Use `startexam list` to find IDs and `startexam sets` for set numbers. The earli
 | Practice | How it works |
 | --- | --- |
 | 20 original mock tasks | `q1` through `q20`. Sets 1 through 4 cover placement, repairs, traffic and release management. Each has five separately graded steps. `startexam all` starts the original 20 together. Allow 110 minutes plus review. |
-| 76 other practical tasks | A specific object, file, release, request or binding is checked. Try `D6`, `N2`, `W3`, `X22a`, `X22b`, `P15`, `m9`, `B7` or `B8`. Starter resources and files are created when needed. Sets 53–60 combine four compatible practical tasks per session. Set 57 requires Cilium. |
-| 286 written decisions | Each includes the original problem and a focused short-answer check. Sets 5 through 52 group these tasks. They test a key decision or value. They do not recreate the whole incident or prove a real repair. |
-| 6 isolated fault labs | `B1` to `B6` require a fresh Ubuntu 4 GB Docker playground. They create a disposable kind cluster with real faults. See below. |
+| 76 other practical tasks | Use the stock Kubernetes playground. Sets 53–60 combine four exercises. Set 57 requires Cilium. |
+| 40 Kubernetes and file labs | These include Service selection, policy, crash, storage, Helm and scheduling work. Some grade local files or a controller-independent object. See the environment matrix. |
+| 47 isolated kind labs | Use an Ubuntu 4GB Docker session. A new one- or two-node cluster is created for each attempt. Node changes are confined to these containers. |
+| 35 Gateway labs | Use the one-node 4GB Kubernetes environment. Setup installs checksum-checked Envoy Gateway v1.10.1 and prepares the required objects. The controller, routes, certificates and proxy traffic are checked as appropriate. |
+| 170 written standalone questions | Check a short decision or value. Sets 5–52 retain the original 286 written checkpoints, including the paper versions of some new standalone labs. Launch an individual ID outside a review set for the practical version. |
+
+**All 92 L-series IDs now have standalone exercises.** The original written scenarios remain the reference. Some conditions are modeled with a quota, editable configuration or local traffic when the external provider is unavailable. Each lab describes which result is graded. The matrix distinguishes these cases.
 
 For `X` and `L` pages, use the printed suffix, for example `X22a`, `X22b` or `L1a`. The timed paper has `m1` through `m16`. Its full [rubric](answers/timed/M3.md) includes live checks beyond the verifier. In the mock chapter follow the global `q` ID. For example, the local label B1 in mock B means `q6`. The command `startexam B1` starts the standalone Flannel exercise.
 
@@ -56,12 +69,12 @@ In a hosted scenario the initializer fetches main from this public repository. I
 ## Worked example of a written check
 
 ```bash
-startexam L1a
-cat ~/L1a.txt
-vi ~/L1a.answer
+startexam A1
+cat ~/A1.txt
+vi ~/A1.answer
 ```
 
-Write only `2100m 700m` on one line. Save, then use `verifyexam L1a` or **Check**. Use exact spelling and case. In a set put each answer in its own file. [Short-answer key](answers/decisions.md).
+Write only `subjectAltName` on one line. Save, then use `verifyexam A1` or **Check**. Use exact spelling and case. In a set put each answer in its own file. [Short-answer key](answers/decisions.md).
 
 ## One set or a whole attempt
 
@@ -89,7 +102,7 @@ During one authenticated CKA session, the two Ready nodes were controlplane and 
 
 ## Isolated break-and-repair exercises
 
-Use the corresponding native creator scenario, or a fresh Killercoda **Ubuntu 4GB** machine with system Docker, Linux amd64, Git, Python 3, curl, cgroup support and registry access. Use the same clone, installer and `cd ~` steps above. The standard CKA session I inspected had only about 2.2 GiB on its control plane. Use the dedicated image for these exercises.
+For any ID marked kind, use the corresponding native creator scenario, or a fresh Killercoda **Ubuntu 4GB** machine with system Docker, Linux amd64, Git, Python 3, curl, cgroup support and registry access. The host requires the system Docker daemon and a local Docker context. Use the same clone, installer and `cd ~` steps above. The standard CKA session I inspected had only about 2.2 GiB on its control plane. Use the dedicated image for these exercises.
 
 ```bash
 startexam B1
@@ -117,5 +130,9 @@ These are original practice problems. The checker measures specific conditions, 
 
 The installer creates three commands in /usr/local/bin for root or ~/.local/bin otherwise. For a non-root account add `export PATH="$HOME/.local/bin:$PATH"` if needed. Without installation use `python3 exam.py start D6` or `python3 exam.py verify D6` from the clone. Helm exercises use the existing Helm installation or fetch a checksum-verified official Helm 4.0.5 binary on Linux amd64 when absent. No pip packages are required.
 
-The scenario format follows [Killercoda creator documentation](https://killercoda.com/creators) and its [multi-step example](https://github.com/killercoda/scenario-examples/tree/main/kubernetes-2node-multi-step-verification). The hosted CKA inventory was checked directly. Course synchronization and the Docker fault sequence require separate hosted validation. The local rootless Docker host lacked the cgroup delegation required by kind.
+## Testing and maintenance
+
+Run `python3 test_course.py` for offline checks. It walks the published tree, validates launch images, step links, tip and solution blocks, checks shell syntax and tests written grading. Standalone overrides live in practice.py, workload preparation and grading in workloads.py, nested node labs in nodes.py and Gateway labs in gateway.py. The committed answers/help.json supplies the same text to the generator and the CLI. After editing the registry or answers run `python3 build_scenarios.py` then repeat the tests. Use a new throwaway environment for runtime testing.
+
+The scenario format follows [Killercoda creator documentation](https://killercoda.com/creators) and its [multi-step example](https://github.com/killercoda/scenario-examples/tree/main/kubernetes-2node-multi-step-verification). The hosted CKA inventory was checked directly. The offline checks do not prove all hosted behaviors. The full Docker and Gateway sequences require separate runtime validation. The local rootless Docker host lacked the cgroup delegation required by kind.
 

@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L27a.answer`
 
 Select **Check** after solving. For details run `verifyexam L27a`. Read the prompt again with `cat ~/L27a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L27a.answer`
+
+```plain
+track=stable
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n shop get svc front -o yaml
+k -n shop get pods -l app=web --show-labels
+k -n shop get endpointslice -l kubernetes.io/service-name=front
+```{{copy}}
+
+Check that stable is the approved target. Change the track value in the Service selector. Preserve app=web and the published port. Verify only the intended addresses become ready. A broad selector may send real traffic to a canary.
+
+</details>
+
+Terminal help: `startexam help L27a`

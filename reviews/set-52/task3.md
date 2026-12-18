@@ -14,3 +14,42 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/m12.answer`
 
 Select **Check** after solving. For details run `verifyexam m12`. Read the prompt again with `cat ~/m12.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/m12.answer`
+
+```plain
+systemctl enable --now containerd
+```{{copy}}
+
+**12   Restore the configured runtime**
+
+Case 12 is evidence only on Killercoda. On a prepared w2, confirm the kubelet endpoint and intended boot configuration. If the runtime fails to start, inspect its journal.
+
+```bash
+sudo systemctl status containerd kubelet --no-pager
+sudo systemctl enable --now containerd
+sudo crictl --runtime-endpoint unix:///run/containerd/containerd.sock info
+sudo journalctl -u kubelet -n 25 --no-pager
+```{{copy}}
+
+Back on the authorized administration host, verify the node and its Pods.
+
+```bash
+kubectl wait node/w2 --for=condition=Ready --timeout=120s
+kubectl -n kube-node-lease get lease w2 -o yaml
+kubectl get pods -A --field-selector spec.nodeName=w2
+```{{copy}}
+
+After the runtime is healthy kubelet may reconnect without a restart. A stale lease or NetworkPluginNotReady condition calls for a different next check.
+
+</details>
+
+Terminal help: `startexam help m12`

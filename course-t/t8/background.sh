@@ -5,6 +5,13 @@ export PATH="$HOME/.local/bin:$PATH"
 mkdir "$HOME/.cka-start"
 exec >"$HOME/.cka-start/setup.log" 2>&1
 trap 'touch "$HOME/.cka-start/failed"' EXIT
+for tool in python3 git curl openssl; do
+    if ! command -v "$tool" >/dev/null; then
+        apt-get update -qq
+        DEBIAN_FRONTEND=noninteractive apt-get install -y python3 git curl openssl
+        break
+    fi
+done
 git clone --depth 1 --branch main https://github.com/HimanM/cka-killercoda.git "$HOME/cka-killercoda"
 cd "$HOME/cka-killercoda"
 python3 exam.py install

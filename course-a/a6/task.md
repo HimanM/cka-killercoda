@@ -11,3 +11,52 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/A6.answer`
 
 Select **Check** after solving. For details run `verifyexam A6`. Read the prompt again with `cat ~/A6.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Install one suitable Pod network. Installing two overlays to fix an empty /etc/cni/net.d can leave conflicting configurations. A working kubeadm init does not prove cross-node reachability.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/A6.answer`
+
+```plain
+--control-plane-endpoint --pod-network-cidr
+```{{copy}}
+
+**Initialize the designated new host**
+
+Assume compatible kubeadm, kubelet, kubectl and a working CRI. Verify the endpoint resolves and forwards to this API node. Run the following as root on cp1 only, never as a repair of an existing cluster.
+
+```bash
+kubeadm init --apiserver-advertise-address=10.0.0.11 \
+  --control-plane-endpoint=api.lab:6443 \
+  --pod-network-cidr=10.244.0.0/16 \
+  --cri-socket=unix:///run/containerd/containerd.sock
+export KUBECONFIG=/etc/kubernetes/admin.conf
+kubectl get nodes
+kubectl apply -f /opt/lab/cni.yaml
+kubectl -n kube-system get pods -o wide
+kubeadm token create --ttl 30m --print-join-command
+```{{copy}}
+
+**Join w2**
+
+Run the generated join command as root on the worker. Preserve the token and discovery CA hash exactly. If multiple runtimes exist, append the intended --cri-socket. Keep the token out of shared logs. Return to the admin host for verification.
+
+```bash
+kubectl wait node/w2 --for=condition=Ready --timeout=180s
+kubectl -n kube-system rollout status deployment/coredns
+kubectl get nodes -o wide
+kubectl get pods -A -o wide
+```{{copy}}
+
+If the join times out, test DNS and TCP 6443 from w2. A bad discovery hash points to incorrect trust material. A node that registers but stays NotReady needs kubelet and CNI diagnostics.
+
+Install one suitable Pod network. Installing two overlays to fix an empty /etc/cni/net.d can leave conflicting configurations. A working kubeadm init does not prove cross-node reachability.
+
+</details>
+
+Terminal help: `startexam help A6`

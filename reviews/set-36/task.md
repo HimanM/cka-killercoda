@@ -11,3 +11,55 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/P9.answer`
 
 Select **Check** after solving. For details run `verifyexam P9`. Read the prompt again with `cat ~/P9.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Argo CD used crds.install. This chart uses crds.enabled. Helm accepts many unknown values without complaint. Inspect the rendered kinds before trusting a plausible-looking flag.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/P9.answer`
+
+```plain
+crds.enabled=true
+```{{copy}}
+
+**Inspect the selected release**
+
+```bash
+helm repo add jetstack https://charts.jetstack.io
+helm repo update jetstack
+helm show values jetstack/cert-manager --version "v1.22.0" | grep -A12 '^crds:'
+helm template cert-manager jetstack/cert-manager -n cert-manager \
+  --version "v1.22.0" --kube-version 1.37.0 --set crds.enabled=true \
+  > /tmp/cert-manager.yaml
+grep -c '^kind: CustomResourceDefinition' /tmp/cert-manager.yaml
+```{{copy}}
+
+In the test render six CRDs appeared. The complete set of 50 objects passed server-side dry run with the namespace present. These are measurements from this chart version. Recheck chart values whenever a task specifies another version.
+
+**Install once and verify**
+
+```bash
+helm install cert-manager jetstack/cert-manager --namespace cert-manager \
+  --create-namespace --version "v1.22.0" --set crds.enabled=true
+kubectl wait --for=condition=Established \
+  crd/certificates.cert-manager.io --timeout=60s
+kubectl -n cert-manager get deployments
+kubectl -n cert-manager rollout status deploy/cert-manager
+kubectl -n cert-manager rollout status deploy/cert-manager-webhook
+kubectl -n cert-manager rollout status deploy/cert-manager-cainjector
+kubectl api-resources --api-group=cert-manager.io
+```{{copy}}
+
+**Read the failure correctly**
+
+An unknown resource type suggests discovery or CRD registration. A webhook connection refusal means the API found the resource type but could not reach admission. A created Certificate without a ready Secret points further along the reconciliation path.
+
+Argo CD used crds.install. This chart uses crds.enabled. Helm accepts many unknown values without complaint. Inspect the rendered kinds before trusting a plausible-looking flag.
+
+</details>
+
+Terminal help: `startexam help P9`

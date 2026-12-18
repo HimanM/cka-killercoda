@@ -11,3 +11,32 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L45b.answer`
 
 Select **Check** after solving. For details run `verifyexam L45b`. Read the prompt again with `cat ~/L45b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L45b.answer`
+
+```plain
+no 5
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n cka-gw get httproute web-route -o yaml
+k -n envoy-gateway-system get deploy,pods
+k -n envoy-gateway-system logs deploy/envoy-gateway --tail=50
+```{{copy}}
+
+The answer concerns old input. Compare the matching parent, controller and condition. Restore the failed watch or rollout indicated by events. Verify observedGeneration advances to 5 or the latest generation before testing the changed path.
+
+Editing status fabricates evidence and cannot reconfigure the proxy. Repair the controller’s ability to observe the desired state.
+
+</details>
+
+Terminal help: `startexam help L45b`

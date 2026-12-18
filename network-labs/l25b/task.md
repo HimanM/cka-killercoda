@@ -1,0 +1,33 @@
+## L25b · IP pools and remote Pod paths
+
+Network 04   /   Two Pods on w1 communicate. The same client times out only against a backend on w2.
+
+Inside exam-control-plane repair the accidental route to the worker backend Pod. Leave Flannel and both original Pods intact. Test from drill/local to the worker Pod IP on 80. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+
+Select **Check** after solving. For details run `verifyexam L25b`. Read the prompt again with `cat ~/L25b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Check the route to the exact destination before changing the overlay.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.
+
+
+
+```bash
+kubectl -n drill get pods -o wide
+docker exec -it exam-control-plane bash
+ip route show type blackhole
+ip route del blackhole POD_IP/32
+exit
+```{{copy}}
+
+Replace POD_IP with the address of remote.
+
+</details>
+
+Terminal help: `startexam help L25b`

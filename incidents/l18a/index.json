@@ -1,0 +1,21 @@
+{
+  "title": "L18a · Argo CD packaging decisions",
+  "description": "Cluster exercise · L18a",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L18a · Argo CD packaging decisions",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

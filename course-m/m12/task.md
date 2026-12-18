@@ -2,15 +2,30 @@
 
 The kubelet cannot contact the configured containerd endpoint after boot. The service is disabled. Restore the intended service and verify node readiness from the administration host.
 
-Evidence exercise only. Write your plan on this playground. Do not run host or storage changes here.
-Offline evidence or prepared w2 only. The host uses containerd and the kubelet points to unix:///run/containerd/containerd.sock. The socket is missing. The service is inactive and disabled, with no current configuration error. An administrator can query the Node and Lease separately. Do not stop a working runtime.
-
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
-
-Give the systemctl command to start the runtime now and at future boots
-
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/m12.answer`
+Restore kubelet connectivity to containerd on exam-worker. Preserve runtime state. Confirm a new Pod runs on the worker. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs. This variant stops containerd. Inspect service enablement before modifying any endpoint.
 
 Select **Check** after solving. For details run `verifyexam m12`. Read the prompt again with `cat ~/m12.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Check runtime state and endpoint.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.
+
+
+
+```bash
+docker exec -it exam-worker bash
+systemctl enable --now containerd
+crictl info
+exit
+kubectl get nodes
+```{{copy}}
+
+</details>
+
+Terminal help: `startexam help m12`

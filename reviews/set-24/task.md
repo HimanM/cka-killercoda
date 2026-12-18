@@ -11,3 +11,31 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L22a.answer`
 
 Select **Check** after solving. For details run `verifyexam L22a`. Read the prompt again with `cat ~/L22a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L22a.answer`
+
+```plain
+10.0.0.12 certSANs
+```{{copy}}
+
+```bash
+sudo openssl x509 -in /etc/kubernetes/pki/apiserver.crt \
+  -noout -ext subjectAltName
+sudo kubeadm config validate --config /root/recovery.yaml
+```{{copy}}
+
+Verify the intended endpoint and all DNS aliases. Add the required SANs to the reviewed kubeadm configuration. Renewal normally retains the old attributes. Back up and move the existing leaf pair out of the way before regeneration as in A2. Reload and verify TLS using the intended name.
+
+A new root would break existing trust. Keep all still-required DNS names and the internal Service address.
+
+</details>
+
+Terminal help: `startexam help L22a`

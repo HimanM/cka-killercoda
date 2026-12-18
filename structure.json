@@ -1,64 +1,10 @@
 {
   "items": [
     {
-      "path": "q01"
+      "path": "sets"
     },
     {
-      "path": "q02"
-    },
-    {
-      "path": "q03"
-    },
-    {
-      "path": "q04"
-    },
-    {
-      "path": "q05"
-    },
-    {
-      "path": "q06"
-    },
-    {
-      "path": "q07"
-    },
-    {
-      "path": "q08"
-    },
-    {
-      "path": "q09"
-    },
-    {
-      "path": "q10"
-    },
-    {
-      "path": "q11"
-    },
-    {
-      "path": "q12"
-    },
-    {
-      "path": "q13"
-    },
-    {
-      "path": "q14"
-    },
-    {
-      "path": "q15"
-    },
-    {
-      "path": "q16"
-    },
-    {
-      "path": "q17"
-    },
-    {
-      "path": "q18"
-    },
-    {
-      "path": "q19"
-    },
-    {
-      "path": "q20"
+      "path": "course-q"
     },
     {
       "path": "course-m"
@@ -67,31 +13,43 @@
       "path": "course-b"
     },
     {
+      "path": "incidents"
+    },
+    {
+      "path": "network-labs"
+    },
+    {
+      "path": "gateway-labs"
+    },
+    {
+      "path": "course-t"
+    },
+    {
+      "path": "course-j"
+    },
+    {
+      "path": "course-n"
+    },
+    {
+      "path": "course-g"
+    },
+    {
+      "path": "course-a"
+    },
+    {
       "path": "course-d"
     },
     {
       "path": "course-w"
     },
     {
-      "path": "course-n"
-    },
-    {
-      "path": "course-j"
-    },
-    {
-      "path": "course-a"
+      "path": "course-s"
     },
     {
       "path": "course-p"
     },
     {
-      "path": "course-g"
-    },
-    {
-      "path": "course-t"
-    },
-    {
-      "path": "course-s"
+      "path": "course-x"
     },
     {
       "path": "course-f"
@@ -100,49 +58,7 @@
       "path": "course-u"
     },
     {
-      "path": "course-x"
-    },
-    {
-      "path": "course-l"
-    },
-    {
       "path": "course-k"
-    },
-    {
-      "path": "set-1"
-    },
-    {
-      "path": "set-2"
-    },
-    {
-      "path": "set-3"
-    },
-    {
-      "path": "set-4"
-    },
-    {
-      "path": "set-53"
-    },
-    {
-      "path": "set-54"
-    },
-    {
-      "path": "set-55"
-    },
-    {
-      "path": "set-56"
-    },
-    {
-      "path": "set-57"
-    },
-    {
-      "path": "set-58"
-    },
-    {
-      "path": "set-59"
-    },
-    {
-      "path": "set-60"
     },
     {
       "path": "reviews"

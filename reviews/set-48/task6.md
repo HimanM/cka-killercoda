@@ -11,3 +11,42 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X13b.answer`
 
 Select **Check** after solving. For details run `verifyexam X13b`. Read the prompt again with `cat ~/X13b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+A Ready operator and an Established CRD can coexist with a broken individual resource. Check conditions on the specific object and its generated child.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X13b.answer`
+
+```plain
+Issuer data
+```{{copy}}
+
+**Answer B   Check reference scope**
+
+```bash
+alias k=kubectl
+k -n shop get issuer lab
+k -n data get issuer lab
+k -n data describe certificate site
+k -n data get certificaterequests
+```{{copy}}
+
+An Issuer is namespaced. Create the authorized equivalent in data with the required local credentials or move the certificate request to the intended namespace if appropriate. Do not blindly duplicate a signing key. Use a ClusterIssuer only when explicitly intended.
+
+```bash
+alias k=kubectl
+k -n data wait --for=condition=Ready issuer/lab --timeout=90s
+k -n data wait --for=condition=Ready certificate/site --timeout=90s
+k -n data get certificate site -o jsonpath='{.spec.secretName}{"\n"}'
+```{{copy}}
+
+A Ready operator and an Established CRD can coexist with a broken individual resource. Check conditions on the specific object and its generated child.
+
+</details>
+
+Terminal help: `startexam help X13b`

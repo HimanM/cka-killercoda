@@ -11,3 +11,31 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L32b.answer`
 
 Select **Check** after solving. For details run `verifyexam L32b`. Read the prompt again with `cat ~/L32b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L32b.answer`
+
+```plain
+k8sServiceHost k8sServicePort
+```{{copy}}
+
+```bash
+helm get values cilium -n kube-system
+k -n kube-system get pods -o wide
+nc -vz 192.0.2.10 6443
+```{{copy}}
+
+The agent must reach the API before it can program a virtual Service. Use a directly reachable, certificate-valid endpoint and port in k8sServiceHost and k8sServicePort. Check the rendered values and upgrade the intended release. Verify agent status and the API Service from a Pod.
+
+A working TCP connection does not verify the server certificate. Keep name validation enabled.
+
+</details>
+
+Terminal help: `startexam help L32b`

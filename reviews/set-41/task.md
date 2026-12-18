@@ -11,3 +11,57 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/T14.answer`
 
 Select **Check** after solving. For details run `verifyexam T14`. Read the prompt again with `cat ~/T14.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Do not delete files under member/snap or member/wal to reclaim space. Database maintenance and filesystem cleanup solve different problems.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/T14.answer`
+
+```plain
+NOSPACE defrag
+```{{copy}}
+
+**Inspect both budgets**
+
+```bash
+df -h /var/lib/etcd
+df -i /var/lib/etcd
+etcdctl alarm list
+etcdctl endpoint status --cluster -w table
+etcdctl endpoint status -w json
+grep -E -- 'quota-backend-bytes|auto-compaction' \
+  /etc/kubernetes/manifests/etcd.yaml
+```{{copy}}
+
+Use T4’s credentials. Compare dbSize with dbSizeInUse and the configured quota. A large gap means reusable pages exist in the database file. If both approach the limit, inspect history growth and live data. An alarm on one member can affect writes cluster-wide.
+
+**Worked maintenance sequence**
+
+In a single-member practice lab, take and verify a backup elsewhere. Replace REVISION with an approved history cutoff. Compaction discards history. Defrag temporarily blocks operations.
+
+```bash
+etcdctl compact REVISION
+etcdctl defrag
+etcdctl endpoint status -w json
+# Only after reducing usage below the quota
+etcdctl alarm disarm
+etcdctl alarm list
+etcdctl endpoint health
+```{{copy}}
+
+Compaction removes older key revisions. Defragmentation returns free pages to the filesystem. For HA, use the supported maintenance plan and defragment one endpoint at a time. Check availability between members. If live data itself exceeds the budget, address the data growth first.
+
+**Confirm recovery**
+
+Read back any object whose write returned a quota error before retrying it. A write can have committed despite the returned error. Confirm alarms have cleared and a controlled API write now succeeds.
+
+Do not delete files under member/snap or member/wal to reclaim space. Database maintenance and filesystem cleanup solve different problems.
+
+</details>
+
+Terminal help: `startexam help T14`

@@ -1,6 +1,6 @@
 {
   "title": "B5 · Restore forwarding for a new Service",
-  "description": "Fault exercise · B5",
+  "description": "Kind exercise · B5",
   "backend": {
     "imageid": "ubuntu-4GB"
   },

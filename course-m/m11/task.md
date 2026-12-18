@@ -2,14 +2,42 @@
 
 Route shop/store targets data/orders. Its attachment succeeds but status reports RefNotPermitted. Authorize HTTPRoutes from shop to reference only that Service in data.
 
-Use the supplied scenario evidence. No Gateway controller is required.
-
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
-
-Give the permission kind, its namespace and the permitted target name
-
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/m11.answer`
+Add a ReferenceGrant in the backend namespace. Authorize only the source namespace’s HTTPRoutes to access the single target Service. Keep route and parent unchanged. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
 
 Select **Check** after solving. For details run `verifyexam m11`. Read the prompt again with `cat ~/m11.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Inspect current generations and parent conditions. Use cat ~/gateway.txt for exact names.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+```bash
+vi grant.yaml
+kubectl apply -f grant.yaml
+```{{copy}}
+
+
+
+```yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: ReferenceGrant
+metadata:
+  name: allow
+  namespace: data
+spec:
+  from:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    namespace: shop
+  to:
+  - group: ''
+    kind: Service
+    name: orders
+```{{copy}}
+
+</details>
+
+Terminal help: `startexam help m11`

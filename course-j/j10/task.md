@@ -2,12 +2,56 @@
 
 Only clients in tools time out after a new policy. A direct Service IP works. A Pod in shop resolves the same name. Another worker uses a local resolver address. Decide whether to edit CoreDNS.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
-
-Give the two transports to allow for DNS and the port, datagrams first
-
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/J10.answer`
+Repair only policy in tools. Preserve isolation. Permit tools/probe (role=client) DNS on UDP/TCP 53 and HTTP to shop/api on TCP 8080. Deny direct HTTP to shop/private. Preserve the existing policies in shop.
 
 Select **Check** after solving. For details run `verifyexam J10`. Read the prompt again with `cat ~/J10.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Inspect both directions. DNS and application traffic are separate.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+```bash
+vi policy.yaml
+kubectl apply -f policy.yaml
+kubectl -n tools exec probe -- wget -T 3 -O- http://api.shop/
+```{{copy}}
+
+
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: repair
+  namespace: tools
+spec:
+  podSelector:
+    matchLabels:
+      role: client
+  policyTypes:
+  - Egress
+  egress:
+  - ports:
+    - protocol: TCP
+      port: 53
+    - protocol: UDP
+      port: 53
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: shop
+      podSelector:
+        matchLabels:
+          app: api
+    ports:
+    - protocol: TCP
+      port: 8080
+```{{copy}}
+
+</details>
+
+Terminal help: `startexam help J10`

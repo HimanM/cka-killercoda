@@ -11,3 +11,69 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/S1.answer`
 
 Select **Check** after solving. For details run `verifyexam S1`. Read the prompt again with `cat ~/S1.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Apply default-test.yaml and inspect spec.storageClassName. Expect fast. A Pending claim may be normal until a Pod uses it. Omission requests default behavior. An explicit empty string opts out of class selection.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/S1.answer`
+
+```plain
+WaitForFirstConsumer true Retain
+```{{copy}}
+
+**Choose how and when to provision**
+
+**fast.yaml**
+
+```yaml
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: fast
+provisioner: disk.lab.example
+reclaimPolicy: Retain
+allowVolumeExpansion: true
+volumeBindingMode: WaitForFirstConsumer
+```{{copy}}
+
+Replace the illustrative provisioner with the installed driver’s exact name. Some drivers require parameters. Delayed binding allows the scheduler to account for the consuming Pod’s topology before provisioning.
+
+```bash
+kubectl get csidrivers
+kubectl get storageclass
+kubectl apply -f fast.yaml
+k annotate storageclass fast storageclass.kubernetes.io/is-default-class=true \
+  --overwrite
+k annotate storageclass slow storageclass.kubernetes.io/is-default-class=false \
+  --overwrite
+kubectl get storageclass
+```{{copy}}
+
+**Prove the default was used**
+
+**default-test.yaml**
+
+```yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sample
+  namespace: shop
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+```{{copy}}
+
+Apply default-test.yaml and inspect spec.storageClassName. Expect fast. A Pending claim may be normal until a Pod uses it. Omission requests default behavior. An explicit empty string opts out of class selection.
+
+</details>
+
+Terminal help: `startexam help S1`

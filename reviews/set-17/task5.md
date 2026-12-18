@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L3a.answer`
 
 Select **Check** after solving. For details run `verifyexam L3a`. Read the prompt again with `cat ~/L3a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L3a.answer`
+
+```plain
+--previous
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n shop logs checkout -c app --previous
+k -n shop describe pod checkout
+k -n shop get deploy checkout -o yaml
+```{{copy}}
+
+Compare lastState, exit code and the previous error. If the executable is valid but the path argument names the wrong config file, edit the Deployment’s args to match the mounted file. Check the new Pod’s Ready state and watch its restart count.
+
+</details>
+
+Terminal help: `startexam help L3a`

@@ -11,3 +11,58 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/A20.answer`
 
 Select **Check** after solving. For details run `verifyexam A20`. Read the prompt again with `cat ~/A20.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+A running kubelet can immediately start any manifest written into its watched path. Keep API writers held during an offline restore.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/A20.answer`
+
+```plain
+wait-control-plane
+```{{copy}}
+
+**01   Preflight and images**
+
+```bash
+kubeadm init phase preflight --help
+kubeadm config images list --config /root/recovery.yaml
+crictl images
+ss -lntp
+```{{copy}}
+
+Use the preflight phase for an intended new build. On an existing host, occupied ports and surviving files can belong to the correct cluster. Resolve an unavailable image or runtime first. Pull missing approved images with kubeadm config images pull --config /root/recovery.yaml when appropriate.
+
+**02   Trust and client identities**
+
+Check that the existing cluster CA, front proxy CA, etcd CA and service-account signing material agree with the retained configuration. See A21 for generating an individual missing kubeconfig. Do not generate a replacement root during ordinary leaf recovery.
+
+**03   Storage and static manifests**
+
+```bash
+kubeadm init phase etcd local --config /root/recovery.yaml --dry-run
+kubeadm init phase control-plane apiserver \
+  --config /root/recovery.yaml --dry-run
+```{{copy}}
+
+A dry run previews the desired definition. Verify dataDir, original peer and client URLs, certificates and host mounts. For an external store skip local etcd. With lost data use T4-T6 before permitting writers. Regenerate only the confirmed missing file by repeating its phase without --dry-run.
+
+**04   Start the reader and wait**
+
+```bash
+systemctl status kubelet
+crictl ps -a
+kubectl --kubeconfig=/etc/kubernetes/admin.conf get --raw='/readyz?verbose'
+```{{copy}}
+
+If local kubelet files were lost, review the node and kubelet documents before kubeadm init phase kubelet-start --config /root/recovery.yaml. This writes settings and restarts kubelet. wait-control-plane waits for health. Inspect exited containers if it times out.
+
+A running kubelet can immediately start any manifest written into its watched path. Keep API writers held during an offline restore.
+
+</details>
+
+Terminal help: `startexam help A20`

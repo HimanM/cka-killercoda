@@ -11,3 +11,29 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L8a.answer`
 
 Select **Check** after solving. For details run `verifyexam L8a`. Read the prompt again with `cat ~/L8a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L8a.answer`
+
+```plain
+staticPodPath
+```{{copy}}
+
+```bash
+sudo grep staticPodPath /var/lib/kubelet/config.yaml
+sudo ls -la /etc/kubernetes/manifests
+sudo journalctl -u kubelet -n 50 --no-pager
+```{{copy}}
+
+Confirm the active kubelet config path. If a manifest disappeared after an edit, compare the protected copy against the expected address, trust paths and mounts. Restore only the missing file. Observe local containers before waiting for the mirror Pod.
+
+</details>
+
+Terminal help: `startexam help L8a`

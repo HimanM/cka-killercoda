@@ -11,3 +11,74 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/G4.answer`
 
 Select **Check** after solving. For details run `verifyexam G4`. Read the prompt again with `cat ~/G4.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use k -n cka-gw edit httproute web-route. Keep exactly one rules key. Inspect Accepted, ResolvedRefs and both backend logs. The next two drills use this same baseline.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/G4.answer`
+
+```plain
+Exact weight
+```{{copy}}
+
+**01   An exact path wins over a prefix**
+
+**replace spec.rules**
+
+```yaml
+rules:
+  - matches:
+      - path: {type: Exact, value: /health}
+    backendRefs:
+      - name: api
+        port: 80
+  - backendRefs:
+      - name: web
+        port: 80
+```{{copy}}
+
+The first rule matches /health. Its child /health/live falls to the default prefix. Confirm the distinction in the backend logs.
+
+**02   A header selects a preview**
+
+**replace spec.rules**
+
+```yaml
+rules:
+  - matches:
+      - headers:
+          - name: X-Version
+            value: beta
+    backendRefs:
+      - name: canary
+        port: 80
+  - backendRefs:
+      - name: web
+        port: 80
+```{{copy}}
+
+**03   Split traffic within one rule**
+
+**replace spec.rules**
+
+```yaml
+rules:
+  - backendRefs:
+      - name: web
+        port: 80
+        weight: 80
+      - name: canary
+        port: 80
+        weight: 20
+```{{copy}}
+
+Use k -n cka-gw edit httproute web-route. Keep exactly one rules key. Inspect Accepted, ResolvedRefs and both backend logs. The next two drills use this same baseline.
+
+</details>
+
+Terminal help: `startexam help G4`

@@ -2,12 +2,31 @@
 
 A Flannel VXLAN cluster has a 1500-byte IPv4 underlay. A remote HTTP health check succeeds. A large response from the same server hangs. The same transfer works locally. Test the path before blaming DNS or changing the application.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
-
-Assuming 50 bytes VXLAN overhead, give the inner MTU then IPv4 ICMP payload size for a full-size probe
-
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/J28.answer`
+Adapted lab. Repair the interface MTU inside exam-worker. Use the underlay MTU minus 50 bytes for IPv4 VXLAN. Verify the corrected flannel.1 setting. This lab grades the interface, not an external WAN. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
 
 Select **Check** after solving. For details run `verifyexam J28`. Read the prompt again with `cat ~/J28.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Subtract the VXLAN overhead from this node’s underlay MTU.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.
+
+
+
+```bash
+docker exec -it exam-worker bash
+cat /sys/class/net/eth0/mtu
+ip link set flannel.1 mtu CORRECT_MTU
+exit
+```{{copy}}
+
+Replace CORRECT_MTU with the printed value minus 50.
+
+</details>
+
+Terminal help: `startexam help J28`

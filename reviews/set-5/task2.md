@@ -11,3 +11,59 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/A2.answer`
 
 Select **Check** after solving. For details run `verifyexam A2`. Read the prompt again with `cat ~/A2.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+A missing scheduler.conf calls for kubeadm init phase kubeconfig scheduler with the verified config. A missing CA key requires its original backup or a planned trust migration. A new CA breaks existing trust.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/A2.answer`
+
+```plain
+renew certs
+```{{copy}}
+
+**Case A   The certificate still exists**
+
+```bash
+sudo -i
+cd /etc/kubernetes
+mkdir -m 700 /root/pki-repair
+cp -a pki manifests /root/pki-repair/
+kubeadm certs check-expiration
+kubeadm certs renew apiserver
+openssl verify -CAfile pki/ca.crt pki/apiserver.crt
+```{{copy}}
+
+**Case B   The leaf pair is absent**
+
+Start with the same protected backup. Verify that the supplied config preserves the original endpoint, advertise address, service subnet, SANs and certificate directory. If half a pair remains, move the orphan into protected storage after identifying it. Use the relevant phase only.
+
+```bash
+kubeadm config validate --config /root/original.yaml
+kubeadm init phase certs apiserver --config /root/original.yaml
+openssl x509 -in pki/apiserver.crt -noout -dates -ext subjectAltName
+openssl verify -CAfile pki/ca.crt pki/apiserver.crt
+```{{copy}}
+
+**Reload the consumer**
+
+In this single-control-plane lab the API will briefly go down. Inspect crictl ps until the old container is gone before returning the manifest. Wait for a new container ID and confirm readiness.
+
+```bash
+mv manifests/kube-apiserver.yaml /root/pki-repair/
+crictl ps --name kube-apiserver
+# Continue only once the old container has stopped
+mv /root/pki-repair/kube-apiserver.yaml manifests/
+crictl ps --name kube-apiserver
+kubectl --kubeconfig=/etc/kubernetes/admin.conf get --raw=/readyz
+```{{copy}}
+
+A missing scheduler.conf calls for kubeadm init phase kubeconfig scheduler with the verified config. A missing CA key requires its original backup or a planned trust migration. A new CA breaks existing trust.
+
+</details>
+
+Terminal help: `startexam help A2`

@@ -11,3 +11,58 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/S8.answer`
 
 Select **Check** after solving. For details run `verifyexam S8`. Read the prompt again with `cat ~/S8.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+The included PV has a fictional CSI driver. It demonstrates the real binding controller without attaching a disk. Never attach the fixture to a workload or claim that the exercise proved file recovery.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/S8.answer`
+
+```plain
+no claimRef.uid
+```{{copy}}
+
+**01   Compare current state and event history**
+
+```bash
+alias k=kubectl
+k -n data describe pvc db-storage
+k get pv db-old -o wide
+k -n data get pvc db-storage -o yaml
+k -n data get events --sort-by=.metadata.creationTimestamp
+```{{copy}}
+
+Observed sequence · What the binder knew  
+
+Released, Pending · The former claim was gone. The retained volume still carried its old claimRef, so the controller reported a conflict.  
+
+Available, Pending · After the verified stale reference was cleared, the volume was available. The next claim reconciliation had yet to run.  
+
+Bound, Bound · The new claim had reconciled. The earlier warning was still visible in describe.  
+
+**02   Compare identities before taking action**
+
+```bash
+alias k=kubectl
+k get pv db-old -o jsonpath='{.metadata.uid}{"\n"}'
+k get pv db-old -o jsonpath='{.spec.csi.volumeHandle}{"\n"}'
+k get pv db-old -o jsonpath='{.spec.claimRef.uid}{"\n"}'
+k -n data get pvc db-storage -o jsonpath='{.metadata.uid}{"\n"}'
+k -n data get pvc db-storage -o jsonpath='{.spec.volumeName}{"\n"}'
+```{{copy}}
+
+Compare the PV UID and backend handle to the original inventory. Compare the third output with the fourth. They must identify the same claim. The last answer should be db-old. Use the actual source field on a non-CSI volume.
+
+**03   Decide what remains**
+
+In the lab, the PV UID remained fd674d5f… and both claim identifiers began 9e7c6823. Both resources were Bound. Leave the reservation in place. In a real recovery, verify the contents using an approved read-only inspection before restarting the database.
+
+The included PV has a fictional CSI driver. It demonstrates the real binding controller without attaching a disk. Never attach the fixture to a workload or claim that the exercise proved file recovery.
+
+</details>
+
+Terminal help: `startexam help S8`

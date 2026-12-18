@@ -14,3 +14,37 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/m2.answer`
 
 Select **Check** after solving. For details run `verifyexam m2`. Read the prompt again with `cat ~/m2.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/m2.answer`
+
+```plain
+etcdctl snapshot save etcdutl snapshot status
+```{{copy}}
+
+**02   Save and verify without a restart**
+
+If this is a new terminal, repeat the four exports above. Stop if before.db exists. Check the revision and checksum.
+
+```bash
+umask 077
+install -d -m 700 /var/backups/cka
+cd /var/backups/cka
+test ! -e before.db && etcdctl snapshot save before.db
+etcdutl snapshot status before.db -w table
+sha256sum before.db > before.sha256
+sha256sum -c before.sha256
+```{{copy}}
+
+The snapshot task ends with the verified file. Do not stop etcd or restore it for question 02.
+
+</details>
+
+Terminal help: `startexam help m2`

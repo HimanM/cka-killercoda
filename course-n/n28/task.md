@@ -5,3 +5,61 @@ Continue N27. A client needs shelf.peers.catalog.svc.cluster.local to resolve to
 Create Pod shelf with named port web on 80. The two Services exist.
 
 Select **Check** after solving. For details run `verifyexam N28`. Read the prompt again with `cat ~/N28.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+One Ready backend means peers and shelf.peers return the same Pod address. The books name should return its Service IP. If both names resolve but only the direct request works, check J7. A DNS answer alone proves no HTTP exchange.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+**shelf.yaml**
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: shelf
+  namespace: catalog
+  labels:
+    app: books
+spec:
+  hostname: shelf
+  subdomain: peers
+  containers:
+    - name: nginx
+      image: nginx:1.27
+      ports:
+        - name: web
+          containerPort: 80
+```{{copy}}
+
+**01   Check what the controller published**
+
+```bash
+alias k=kubectl
+k apply -f shelf.yaml
+k -n catalog wait pod/shelf --for=condition=Ready --timeout=90s
+k -n catalog get pod shelf -o wide
+k -n catalog get endpointslice -l kubernetes.io/service-name=peers -o yaml
+```{{copy}}
+
+The Pod label joins both Services. Its hostname and subdomain supply an individual DNS name under the matching headless Service. Check the hostname, address and ready condition in the slice. Use the actual cluster domain in the next queries.
+
+**02   Compare the virtual IP, endpoint and application**
+
+```bash
+alias k=kubectl
+k -n tools exec probe -- nslookup books.catalog
+k -n tools exec probe -- nslookup peers.catalog
+k -n tools exec probe -- nslookup shelf.peers.catalog.svc.cluster.local.
+k -n tools exec probe -- wget -T 3 -O- http://books.catalog/
+k -n tools exec probe -- wget -T 3 -O- http://peers.catalog/
+```{{copy}}
+
+One Ready backend means peers and shelf.peers return the same Pod address. The books name should return its Service IP. If both names resolve but only the direct request works, check J7. A DNS answer alone proves no HTTP exchange.
+
+</details>
+
+Terminal help: `startexam help N28`

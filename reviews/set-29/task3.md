@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L39a.answer`
 
 Select **Check** after solving. For details run `verifyexam L39a`. Read the prompt again with `cat ~/L39a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L39a.answer`
+
+```plain
+sectionName http
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n cka-gw get gateway edge -o yaml
+k -n cka-gw edit httproute web-route
+k -n cka-gw describe httproute web-route
+```{{copy}}
+
+Change parentRefs[0].sectionName to http for the intended parent. Verify the current condition for that parent. A Service named web is unrelated to a listener named http.
+
+</details>
+
+Terminal help: `startexam help L39a`

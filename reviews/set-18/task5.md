@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L6a.answer`
 
 Select **Check** after solving. For details run `verifyexam L6a`. Read the prompt again with `cat ~/L6a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L6a.answer`
+
+```plain
+egress client
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n tools get netpol -o yaml
+k -n shop get netpol -o yaml
+k get ns tools shop --show-labels
+```{{copy}}
+
+Identify all policies selecting each endpoint. If the source is egress-isolated it also needs permission to reach the destination Pod port. Restore the narrow egress path and the actual DNS path. Confirm one intended client succeeds and a control client still fails.
+
+</details>
+
+Terminal help: `startexam help L6a`

@@ -11,3 +11,34 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X25b.answer`
 
 Select **Check** after solving. For details run `verifyexam X25b`. Read the prompt again with `cat ~/X25b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+WaitForFirstConsumer is a timing rule. The empty class is a provisioning choice. Diagnose those separately.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X25b.answer`
+
+```plain
+""
+```{{copy}}
+
+**Answer B   Request a classless volume**
+
+**inside the PVC spec**
+
+```yaml
+storageClassName: ""
+volumeName: scratch-old
+```{{copy}}
+
+Confirm scratch-old is classless, available and compatible with the requested size, volumeMode and access modes. An omitted field may acquire the default class. The empty string requests no class.
+
+WaitForFirstConsumer is a timing rule. The empty class is a provisioning choice. Diagnose those separately.
+
+</details>
+
+Terminal help: `startexam help X25b`

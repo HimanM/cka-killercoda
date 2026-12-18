@@ -11,3 +11,62 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/T8.answer`
 
 Select **Check** after solving. For details run `verifyexam T8`. Read the prompt again with `cat ~/T8.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/T8.answer`
+
+```plain
+kube-node-lease renewTime
+```{{copy}}
+
+**Start from the working API**
+
+```bash
+kubectl describe node w2
+kubectl -n kube-node-lease get lease w2 -o yaml
+kubectl get pods -A --field-selector spec.nodeName=w2 -o wide
+```{{copy}}
+
+Ready=Unknown with an old lease suggests the node stopped reporting. Ready=False with a fresh lease means kubelet can still describe a problem. Record the condition message. Connect to w2 from base for the next checks.
+
+```bash
+sudo -i
+systemctl is-active kubelet containerd
+journalctl -u kubelet -b --no-pager -n 80
+crictl --runtime-endpoint unix:///run/containerd/containerd.sock info
+swapon --show
+df -h
+df -i
+```{{copy}}
+
+Evidence · Repair for this finding  
+
+Socket absent · Read containerd logs. Correct its configuration or start the intended runtime. Verify the socket against kubelet flags.  
+
+NetworkPluginNotReady · Check CNI configuration, binaries and the node agent. Compare a working node with the same role.  
+
+Swap rejected · If the lab requires swap off and memory allows, use swapoff -a and correct the specific boot entry.  
+
+Unauthorized · Inspect kubelet.conf, its referenced client certificate and clock. Check pending CSRs before considering rejoin.  
+
+**Worked result**
+
+This node had a disabled containerd service and the configured socket did not exist. Start it with systemctl enable --now containerd if it is meant to start at boot. Confirm crictl info succeeds and check the node from the administration host.
+
+```bash
+kubectl wait node/w2 --for=condition=Ready --timeout=120s
+kubectl get pods -A --field-selector spec.nodeName=w2
+```{{copy}}
+
+A node can be Ready and still be cordoned. Check spec.unschedulable and the maintenance plan before changing its scheduling state.
+
+</details>
+
+Terminal help: `startexam help T8`

@@ -11,3 +11,35 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X8b.answer`
 
 Select **Check** after solving. For details run `verifyexam X8b`. Read the prompt again with `cat ~/X8b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+A reachable IP is insufficient when the TLS identity or CA pin is wrong. Never disable discovery verification as a shortcut around an endpoint mismatch.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X8b.answer`
+
+```plain
+kube-public cluster-info
+```{{copy}}
+
+**Answer B   Compare three independent values**
+
+```bash
+kubectl -n kube-public get cm cluster-info \
+  -o jsonpath='{.data.kubeconfig}' | grep 'server:'
+kubectl -n kube-system get cm kubeadm-config \
+  -o jsonpath='{.data.ClusterConfiguration}' | grep controlPlaneEndpoint
+kubectl config view --minify | grep 'server:'
+```{{copy}}
+
+Compare those values with the command and the intended stable endpoint. If only the command is stale, obtain a corrected command from the healthy control plane. If the discovery record is stale, reconcile the intended endpoint, certificate SANs and published discovery through the cluster’s bootstrap procedure.
+
+A reachable IP is insufficient when the TLS identity or CA pin is wrong. Never disable discovery verification as a shortcut around an endpoint mismatch.
+
+</details>
+
+Terminal help: `startexam help X8b`

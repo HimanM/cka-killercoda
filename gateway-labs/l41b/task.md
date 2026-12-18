@@ -1,0 +1,43 @@
+## L41b · Two different namespace permissions
+
+Gateway 16   /   That route now needs the Service web in cka-gw. The parent accepts it but backend access is denied.
+
+Add a ReferenceGrant in the backend namespace. Authorize only the source namespace’s HTTPRoutes to access the single target Service. Keep route and parent unchanged. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+
+Select **Check** after solving. For details run `verifyexam L41b`. Read the prompt again with `cat ~/L41b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Inspect current generations and parent conditions. Use cat ~/gateway.txt for exact names.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+```bash
+vi grant.yaml
+kubectl apply -f grant.yaml
+```{{copy}}
+
+
+
+```yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: ReferenceGrant
+metadata:
+  name: allow
+  namespace: cka-gw
+spec:
+  from:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    namespace: apps
+  to:
+  - group: ''
+    kind: Service
+    name: web
+```{{copy}}
+
+</details>
+
+Terminal help: `startexam help L41b`

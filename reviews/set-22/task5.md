@@ -11,3 +11,29 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L18a.answer`
 
 Select **Check** after solving. For details run `verifyexam L18a`. Read the prompt again with `cat ~/L18a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L18a.answer`
+
+```plain
+helm get manifest
+```{{copy}}
+
+```bash
+helm get values cd -n argocd -a | less
+helm get manifest cd -n argocd | less
+helm history cd -n argocd
+```{{copy}}
+
+Compare the stored values with helm show values for the exact chart version. Locate the owning workload and correct key. Render the adjusted release, inspect replicas and any autoscaler, then upgrade only when requested. Check revision and live rollout.
+
+</details>
+
+Terminal help: `startexam help L18a`

@@ -11,3 +11,57 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/A5.answer`
 
 Select **Check** after solving. For details run `verifyexam A5`. Read the prompt again with `cat ~/A5.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Docker Engine alone does not expose CRI. A lab that specifies cri-dockerd needs its adapter socket and service. Match the endpoint in kubeadm, kubelet and crictl.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/A5.answer`
+
+```plain
+net.ipv4.ip_forward SystemdCgroup
+```{{copy}}
+
+**Inspect first**
+
+```bash
+sudo -i
+uname -r
+ip -br address
+ip route
+swapon --show
+stat -fc %T /sys/fs/cgroup
+containerd --version
+systemctl status containerd --no-pager
+grep -nE 'disabled_plugins|SystemdCgroup' /etc/containerd/config.toml
+```{{copy}}
+
+Choose a non-overlapping Pod CIDR, Service CIDR and host network. Confirm the hostname and machine identifiers are unique. Apply the lab swap policy and the kernel modules required by the chosen CNI. A blanket swap change can exhaust memory on a busy host.
+
+**Configure the required forwarding**
+
+```bash
+printf 'net.ipv4.ip_forward = 1\n' > /etc/sysctl.d/90-k8s-lab.conf
+sysctl -p /etc/sysctl.d/90-k8s-lab.conf
+systemctl enable --now containerd
+crictl --runtime-endpoint unix:///run/containerd/containerd.sock info
+kubeadm config images list
+```{{copy}}
+
+If CRI is disabled, back up the runtime configuration. Enable the CRI plugin and set SystemdCgroup = true in the installed version’s runc options when required. The table path differs between containerd 1.x and 2.x. Restart the runtime after an actual edit and repeat the CRI test.
+
+Signal · Meaning  
+
+RuntimeReady true · Kubelet can use the CRI service to manage containers.  
+
+NetworkReady false · On a new node the CNI may still be absent. Recheck after networking is installed.  
+
+Docker Engine alone does not expose CRI. A lab that specifies cri-dockerd needs its adapter socket and service. Match the endpoint in kubeadm, kubelet and crictl.
+
+</details>
+
+Terminal help: `startexam help A5`

@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L13a.answer`
 
 Select **Check** after solving. For details run `verifyexam L13a`. Read the prompt again with `cat ~/L13a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L13a.answer`
+
+```plain
+desiredNumberScheduled
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n ops describe ds node-agent
+k get nodes --show-labels
+k describe node w2
+```{{copy}}
+
+Separate eligibility from readiness. Compare the template selector and required affinity with w2 and inspect its taints. Correct the intended selector or add only an authorized toleration. Desired should reflect eligible nodes. Check the agent on w2 becomes Ready.
+
+</details>
+
+Terminal help: `startexam help L13a`

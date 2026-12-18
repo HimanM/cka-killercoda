@@ -5,3 +5,34 @@ B   Requests for /api succeed. Requests for /api/orders hit the default backend 
 Repair Ingress store in place for store.lab/api.
 
 Select **Check** after solving. For details run `verifyexam X18b`. Read the prompt again with `cat ~/X18b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Prefix is element-wise matching. It does not strip /api from the forwarded request. Rewriting is a separate controller-specific operation in Ingress.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+**Answer B   Preserve element boundaries**
+
+```bash
+alias k=kubectl
+k -n shop edit ingress store
+```{{copy}}
+
+Set path to /api and pathType to Prefix under the correct host. Preserve all other rules. For an HTTP listener at the example address compare the three paths.
+
+```bash
+curl -si -m 4 -H 'Host: store.lab' http://10.0.0.80/api
+curl -si -m 4 -H 'Host: store.lab' http://10.0.0.80/api/orders
+curl -si -m 4 -H 'Host: store.lab' http://10.0.0.80/apix
+```{{copy}}
+
+The first two should reach the selected backend. The third should reach a different rule or the default handler. Distinguish the backend by its body or logs. An app may return 404 after correct routing.
+
+Prefix is element-wise matching. It does not strip /api from the forwarded request. Rewriting is a separate controller-specific operation in Ingress.
+
+</details>
+
+Terminal help: `startexam help X18b`

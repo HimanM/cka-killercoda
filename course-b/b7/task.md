@@ -5,3 +5,52 @@ In namespace cilium-drill the standard ingress policy allows role=client to app=
 Requires CiliumNetworkPolicy v2 and a policy-enforcing Cilium installation. Use the regular CKA playground.
 
 Select **Check** after solving. For details run `verifyexam B7`. Read the prompt again with `cat ~/B7.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+No CNI replacement is required. This fault is confined to the new namespace. In an automatic session omit the startexam line.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+**01   Inspect both policy APIs**
+
+```bash
+startexam B7
+k -n cilium-drill get pods --show-labels
+k -n cilium-drill get netpol,cnp
+k -n cilium-drill get cnp retired -o yaml
+k -n cilium-drill get netpol protect -o yaml
+```{{copy}}
+
+Use the regular CKA playground with CiliumNetworkPolicy installed. The Cilium ingressDeny selects the same API Pods and blocks the very client that the standard rule permits. An explicit Cilium deny has precedence over an allow.
+
+**02   Compare the same two requests**
+
+```bash
+alias k=kubectl
+k -n cilium-drill exec good -- wget -T 3 -O- http://api/health
+k -n cilium-drill exec bad -- wget -T 3 -O- http://api/health
+```{{copy}}
+
+Confirm the server is Ready and api has a ready endpoint. Before repair both calls should fail. Check whether the names resolve before treating a failure as enforcement evidence.
+
+**03   Remove only the retired rule**
+
+```bash
+alias k=kubectl
+k -n cilium-drill delete cnp retired
+k -n cilium-drill get netpol protect
+k -n cilium-drill exec good -- wget -T 3 -O- http://api/health
+k -n cilium-drill exec bad -- wget -T 3 -O- http://api/health
+verifyexam B7
+```{{copy}}
+
+Expect ok from good and a failed connection from bad. The verifier sends both requests. Allow time for endpoint policy updates. Keep the original Kubernetes policy in place.
+
+No CNI replacement is required. This fault is confined to the new namespace. In an automatic session omit the startexam line.
+
+</details>
+
+Terminal help: `startexam help B7`

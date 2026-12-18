@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L20a.answer`
 
 Select **Check** after solving. For details run `verifyexam L20a`. Read the prompt again with `cat ~/L20a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L20a.answer`
+
+```plain
+emptyDir volumeMounts
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n shop get pod logger -o yaml
+k -n shop exec logger -c writer -- ls -l /var/log
+k -n shop exec logger -c reader -- ls -l /logs
+```{{copy}}
+
+Compare volume names and filenames. Both containers need the same volume. Mount paths may differ. Point the reader at /logs/app.log if the writer appends to /var/log/app.log on that shared mount. Verify a fresh entry in reader logs.
+
+</details>
+
+Terminal help: `startexam help L20a`

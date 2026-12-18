@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L37a.answer`
 
 Select **Check** after solving. For details run `verifyexam L37a`. Read the prompt again with `cat ~/L37a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L37a.answer`
+
+```plain
+4 1
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n cka-gw edit httproute web-route
+k -n cka-gw get httproute web-route -o yaml
+curl -H 'Host: app.example.com' http://127.0.0.1:8888/
+```{{copy}}
+
+Set backendRefs for web:80 and canary:80 in a single rule. Assign weights 80 and 20. Repeat the request with the Up arrow. The configured fraction is 20 divided by 100. A short random sample need not match it exactly.
+
+</details>
+
+Terminal help: `startexam help L37a`

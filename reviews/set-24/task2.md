@@ -11,3 +11,33 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L23a.answer`
 
 Select **Check** after solving. For details run `verifyexam L23a`. Read the prompt again with `cat ~/L23a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L23a.answer`
+
+```plain
+west- dev 1.29
+```{{copy}}
+
+```bash
+alias k=kubectl
+k kustomize base > /tmp/base.yaml
+k kustomize west > /tmp/west.yaml
+diff -u /tmp/base.yaml /tmp/west.yaml
+vi west/kustomization.yaml
+```{{copy}}
+
+Select the intended overlay directory. Set namespace to dev and namePrefix to west-. Under images use name nginx and newTag "1.29". The image match uses the repository name. Inspect the generated Deployment and Service, then repeat the base render to prove it stayed unchanged.
+
+A kubeconfig namespace is a client default. Set the Kustomization namespace when the rendered file itself must contain that field.
+
+</details>
+
+Terminal help: `startexam help L23a`

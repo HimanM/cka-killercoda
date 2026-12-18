@@ -11,3 +11,53 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/N1.answer`
 
 Select **Check** after solving. For details run `verifyexam N1`. Read the prompt again with `cat ~/N1.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+A successful ping cannot prove TCP access. Use the requested protocol and port. Pod CIDRs may be managed by the CNI outside Node.spec.podCIDR.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/N1.answer`
+
+```plain
+PodIP
+```{{copy}}
+
+**Build a test ladder**
+
+```bash
+kubectl -n shop get pods -o wide --show-labels
+kubectl -n shop get svc api -o wide
+kubectl -n shop get endpointslice -l kubernetes.io/service-name=api -o yaml
+kubectl -n shop get networkpolicy
+kubectl get nodes -o custom-columns=NODE:.metadata.name,NET:.spec.podCIDR
+```{{copy}}
+
+Use the actual addresses. Here the app listens on 8080 and Service port 80 maps to it. Repeat the test from the same source so that policy and DNS search paths stay constant.
+
+```bash
+alias k=kubectl
+k -n shop exec client -- curl -sS -m 3 http://10.244.1.7:8080/health
+k -n shop exec client -- curl -sS -m 3 http://10.244.2.9:8080/health
+k -n shop exec client -- curl -sS -m 3 http://10.96.2.4:80/health
+k -n shop exec client -- curl -sS -m 3 http://api.shop.svc.cluster.local/health
+```{{copy}}
+
+First failure · Likely next step  
+
+All Pod IPs · Check process binding, port, Pod readiness, policy and source egress.  
+
+Only remote Pod IP · Confirm remote listener works locally. Inspect both nodes’ CNI agents, routes and encapsulation rules.  
+
+Only Service IP · Compare EndpointSlice addresses, port and ready conditions. Inspect kube-proxy or its replacement.  
+
+Only DNS name · Inspect resolv.conf, DNS Service and egress for TCP and UDP 53.  
+
+A successful ping cannot prove TCP access. Use the requested protocol and port. Pod CIDRs may be managed by the CNI outside Node.spec.podCIDR.
+
+</details>
+
+Terminal help: `startexam help N1`

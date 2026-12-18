@@ -1,6 +1,6 @@
 {
   "title": "B6 · Recover an absent scheduler",
-  "description": "Fault exercise · B6",
+  "description": "Kind exercise · B6",
   "backend": {
     "imageid": "ubuntu-4GB"
   },

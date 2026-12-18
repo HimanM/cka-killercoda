@@ -11,3 +11,37 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X11b.answer`
 
 Select **Check** after solving. For details run `verifyexam X11b`. Read the prompt again with `cat ~/X11b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+diff returns status 1 when differences exist. In a timed task that can be the intended result. Status 2 indicates an error. Keep manifests on standard output and diagnostics separate.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X11b.answer`
+
+```plain
+no 256Mi
+```{{copy}}
+
+Copy the P5 overlay with cp -r overlays/prod overlays/guarded. Append the JSON patch item from P11 to the guarded copy’s patches list. Render both variants.
+
+**Answer B   Compare rendered output**
+
+```bash
+kubectl kustomize overlays/prod > /tmp/prod.out
+kubectl kustomize overlays/guarded > /tmp/guarded.out
+diff -u /tmp/prod.out /tmp/guarded.out
+grep -nE 'memory:|runtime-|replicas:|image:' /tmp/guarded.out
+kubectl apply --dry-run=server -k overlays/guarded
+```{{copy}}
+
+Expect four replicas and nginx:1.28. Compare the generated ConfigMap name with the Pod template’s configMapRef. Inspect the original container name before trusting a positional patch.
+
+diff returns status 1 when differences exist. In a timed task that can be the intended result. Status 2 indicates an error. Keep manifests on standard output and diagnostics separate.
+
+</details>
+
+Terminal help: `startexam help X11b`

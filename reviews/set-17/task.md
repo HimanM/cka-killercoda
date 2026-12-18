@@ -11,3 +11,29 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L1a.answer`
 
 Select **Check** after solving. For details run `verifyexam L1a`. Read the prompt again with `cat ~/L1a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L1a.answer`
+
+```plain
+2100m 700m
+```{{copy}}
+
+```bash
+alias k=kubectl
+k describe node w2
+k -n shop describe pod web-3
+```{{copy}}
+
+The scheduler has 2100m left for requests. Three copies need 2700m. Check each eligible worker and any sidecars. If explicitly asked to divide this budget equally, the ceiling is 700m each before headroom. Confirm new Pods receive nodes.
+
+</details>
+
+Terminal help: `startexam help L1a`

@@ -5,3 +5,75 @@ Build the agent chart used in P1, P8 and X11. Save the four files shown below. U
 Work from ~/cka-mock/release. Create an application chart agent version 0.1.0 with image nginx:1.27, release-based names and lab.yaml setting replicas to two.
 
 Select **Check** after solving. For details run `verifyexam P13`. Read the prompt again with `cat ~/P13.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Save the final block as agent/templates/deploy.yaml. From the parent directory, run helm lint ./agent -f lab.yaml and helm template scout ./agent -n tools -f lab.yaml. Expect two replicas of nginx:1.27.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+```bash
+mkdir -p agent/templates
+vi agent/Chart.yaml
+```{{copy}}
+
+**agent/Chart.yaml**
+
+```yaml
+apiVersion: v2
+name: agent
+version: 0.1.0
+appVersion: "1.27"
+```{{copy}}
+
+**agent/values.yaml**
+
+```yaml
+replicas: 1
+image:
+  repository: nginx
+  tag: "1.27"
+```{{copy}}
+
+**lab.yaml**
+
+```yaml
+replicas: 2
+```{{copy}}
+
+```bash
+vi agent/templates/deploy.yaml
+```{{copy}}
+
+**agent/templates/deploy.yaml**
+
+```bash
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}
+    spec:
+      containers:
+        - name: app
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          ports:
+            - containerPort: 80
+```{{copy}}
+
+Save the final block as agent/templates/deploy.yaml. From the parent directory, run helm lint ./agent -f lab.yaml and helm template scout ./agent -n tools -f lab.yaml. Expect two replicas of nginx:1.27.
+
+</details>
+
+Terminal help: `startexam help P13`

@@ -11,3 +11,56 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/J27.answer`
 
 Select **Check** after solving. For details run `verifyexam J27`. Read the prompt again with `cat ~/J27.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Reading rules is diagnostic. Flushing rules or forcing a different proxy mode can break unrelated connectivity and erase the evidence.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/J27.answer`
+
+```plain
+kube-proxy cilium
+```{{copy}}
+
+**01   Read desired configuration and running state**
+
+```bash
+alias k=kubectl
+k -n kube-system get ds kube-proxy -o wide
+k -n kube-system get cm kube-proxy -o yaml
+k -n kube-system get pod -l k8s-app=kube-proxy -o wide
+k -n kube-system logs kube-proxy-abcde --tail=60
+```{{copy}}
+
+Substitute the actual Pod name. Compare the startup log to the configured mode. A missing DaemonSet can be expected when another implementation provides Service translation. Verify that owner before restoring any component.
+
+Mode · Where to look  
+
+iptables · Read the NAT rules with iptables-save -t nat. Search for the virtual IP and follow the corresponding Service and endpoint chains.  
+
+nftables · Read nft list ruleset. Native kube-proxy nftables became stable in v1.33 and requires a compatible Linux kernel, at least 5.13. Check the active backend and host firewall.  
+
+IPVS · Inspect the virtual server and real servers with ipvsadm -Ln where installed. Also inspect supporting iptables rules. This mode has been deprecated since v1.35.  
+
+eBPF replacement · Use the implementation’s status and Service maps on the affected agent. J8 shows the Cilium commands. Do not infer missing connectivity from absent iptables chains.  
+
+**02   Compare the same backend inventory**
+
+```bash
+alias k=kubectl
+k -n shop get svc web -o wide
+k -n shop get endpointslices -l kubernetes.io/service-name=web -o yaml
+sudo iptables-save -t nat | grep -F 10.96.12.30
+```{{copy}}
+
+Use the last command only for an iptables path with that actual IP. If the agent cannot watch the API, repair its connectivity or identity, confirm synchronization and repeat the same client request.
+
+Reading rules is diagnostic. Flushing rules or forcing a different proxy mode can break unrelated connectivity and erase the evidence.
+
+</details>
+
+Terminal help: `startexam help J27`

@@ -11,3 +11,54 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/T1.answer`
 
 Select **Check** after solving. For details run `verifyexam T1`. Read the prompt again with `cat ~/T1.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/T1.answer`
+
+```plain
+crictl /readyz
+```{{copy}}
+
+**Compare two clients before changing the server**
+
+```bash
+kubectl config view --minify | grep server
+kubectl --request-timeout=4s get --raw='/readyz?verbose'
+sudo -i
+export KUBECONFIG=/etc/kubernetes/admin.conf
+kubectl config view --minify | grep server
+kubectl --request-timeout=4s get --raw='/readyz?verbose'
+ss -lntp | grep -E ':(6443|2379|2380|10250)\b'
+crictl ps -a
+```{{copy}}
+
+Observation · Next discriminating check  
+
+Admin works · Compare endpoints and CA data. A dead load balancer may affect only the remote client.  
+
+No 6443 listener · Read the last API container logs. If no container exists, inspect kubelet and the static Pod directory.  
+
+Timeout · Check the resolved address, route, firewall and load balancer. A timeout alone cannot identify a crashed process.  
+
+TLS error · Check UTC time, issuer, expiry and SAN against the host in the server URL.  
+
+401 / 403 · Inspect the presented identity. A 403 can also be an anonymous request or an admission denial. Read the message.  
+
+readyz fails etcd · Compare the API server’s etcd URL and client certificates with a direct etcd health check.  
+
+**Worked finding**
+
+The ordinary kubeconfig points at 127.0.0.1:6444. The supplied admin configuration succeeds on 6443. Back up the affected user config, correct only its named cluster’s server URL using the trusted endpoint and repeat the request as that user.
+
+A successful /livez means the configured liveness checks passed. A successful /readyz tells you it can serve requests. Finish by repeating the original operation.
+
+</details>
+
+Terminal help: `startexam help T1`

@@ -11,3 +11,44 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X2a.answer`
 
 Select **Check** after solving. For details run `verifyexam X2a`. Read the prompt again with `cat ~/X2a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+2380 is normally peer traffic. A healthy store behind a wrong URL needs a client correction. Restoring an older database would lose writes.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X2a.answer`
+
+```plain
+crictl ps -a /readyz
+```{{copy}}
+
+**Answer A   Recover the process**
+
+```bash
+sudo -i
+crictl ps -a --name kube-apiserver
+diff -u /root/known/kube-apiserver.yaml \
+  /etc/kubernetes/manifests/kube-apiserver.yaml
+mkdir -m 700 /root/api
+cp -a /etc/kubernetes/manifests/kube-apiserver.yaml /root/api/before
+cp -a /etc/kubernetes/manifests/kube-apiserver.yaml /root/api/new
+vi /root/api/new
+diff -u /etc/kubernetes/manifests/kube-apiserver.yaml /root/api/new
+```{{copy}}
+
+Read crictl logs for the exited ID. After confirming only the invalid flag changed, place the revised file at the original path. Monitor the container and check readiness.
+
+```bash
+cp -a /root/api/new /etc/kubernetes/manifests/kube-apiserver.yaml
+crictl ps --name kube-apiserver
+export KUBECONFIG=/etc/kubernetes/admin.conf
+kubectl get --raw='/readyz?verbose'
+```{{copy}}
+
+</details>
+
+Terminal help: `startexam help X2a`

@@ -5,3 +5,57 @@ Isolate role=client Pods in tools for egress. Allow direct CoreDNS access and co
 Create client-egress. The server and clients are supplied.
 
 Select **Check** after solving. For details run `verifyexam N6`. Read the prompt again with `cat ~/N6.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Keep DNS and app destinations in distinct rules so that each has its own ports. For Service traffic, test the real path too. Address translation and node-local DNS can change what a plugin sees.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+**client-egress.yaml**
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: client-egress
+  namespace: tools
+spec:
+  podSelector:
+    matchLabels:
+      role: client
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: shop
+          podSelector:
+            matchLabels:
+              app: api
+      ports:
+        - {protocol: TCP, port: 8080}
+```{{copy}}
+
+**Check both directions**
+
+Apply with kubectl apply -f client-egress.yaml. From a selected Pod, resolve api.shop, then test the API Pod IP on 8080. A direct request to another previously reachable Pod should time out. Confirm the server’s ingress rule also permits this client.
+
+Keep DNS and app destinations in distinct rules so that each has its own ports. For Service traffic, test the real path too. Address translation and node-local DNS can change what a plugin sees.
+
+</details>
+
+Terminal help: `startexam help N6`

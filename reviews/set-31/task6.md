@@ -11,3 +11,32 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L46b.answer`
 
 Select **Check** after solving. For details run `verifyexam L46b`. Read the prompt again with `cat ~/L46b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L46b.answer`
+
+```plain
+controller
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n cka-gw get httproute -o yaml
+k -n envoy-gateway-system get deploy,pods
+k -n envoy-gateway-system describe deploy envoy-gateway
+```{{copy}}
+
+The proxy can keep serving its last configuration. Repair the controller’s reported startup, image or access error. Wait for the new parent condition and a successful request to the new route. Repeat the old request to check for regression.
+
+Inspect controller logs for reconciliation errors and proxy logs for individual requests. The two processes answer different questions.
+
+</details>
+
+Terminal help: `startexam help L46b`

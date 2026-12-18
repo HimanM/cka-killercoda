@@ -1,8 +1,8 @@
 {
   "title": "J15 · Run the incident from start to finish",
-  "description": "Decision exercise · J15",
+  "description": "Cluster exercise · J15",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

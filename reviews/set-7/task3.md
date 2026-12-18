@@ -11,3 +11,57 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/A16.answer`
 
 Select **Check** after solving. For details run `verifyexam A16`. Read the prompt again with `cat ~/A16.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+A missing ConfigMap after an interrupted installation can justify a reviewed upload-config subphase. A missing original CA calls for a recovery decision before any certificate generation.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/A16.answer`
+
+```plain
+/readyz kubeadm-config
+```{{copy}}
+
+**Inspect before resuming**
+
+```bash
+sudo -i
+kubeadm init --help | head -48
+crictl ps -a
+export KUBECONFIG=/etc/kubernetes/admin.conf
+kubectl get --raw='/readyz?verbose'
+kubectl -n kube-system get cm kubeadm-config kubelet-config
+kubectl get nodes --show-labels
+kubectl -n kube-public get cm cluster-info
+kubectl -n kube-system get deploy,ds
+```{{copy}}
+
+Phase or checkpoint · Evidence to compare with the intended setup  
+
+preflight through certs · Host prerequisites pass. Original CA and component identities match the configuration and endpoints.  
+
+kubeconfig through control-plane · Expected clients, etcd manifest and component manifests exist. A12 shows how to replace one missing file.  
+
+kubelet-start and wait-control-plane · Kubelet reads the right config, runtime is healthy and readiness checks succeed.  
+
+upload-config and upload-certs · Required ConfigMaps exist. Shared certificate upload is optional and sensitive.  
+
+mark-control-plane and bootstrap-token · Expected labels and taint are present. Verify discovery through A15.  
+
+kubelet-finalize · Inspect the client certificate symlink and rotating kubeconfig before touching credentials. See T15.  
+
+addon and show-join-command · Verify CoreDNS and the intended Service routing design. Regenerate a short-lived join command if needed.  
+
+**Second host   Recover identity first**
+
+Find trusted off-host copies and any surviving control-plane peers. Recover original keys, encryption settings and a verified database together. Without a surviving store or usable snapshot, previous API objects cannot be reconstructed by init. A fresh build creates a new cluster and requires an explicit rebuild plan.
+
+A missing ConfigMap after an interrupted installation can justify a reviewed upload-config subphase. A missing original CA calls for a recovery decision before any certificate generation.
+
+</details>
+
+Terminal help: `startexam help A16`

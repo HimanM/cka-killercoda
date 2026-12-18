@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L2a.answer`
 
 Select **Check** after solving. For details run `verifyexam L2a`. Read the prompt again with `cat ~/L2a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L2a.answer`
+
+```plain
+dedicated=batch:NoSchedule Equal
+```{{copy}}
+
+```bash
+alias k=kubectl
+k get nodes -L disk
+k describe node w2
+k -n shop edit deploy batch
+```{{copy}}
+
+Keep nodeSelector.disk set to ssd. Add a toleration under spec.template.spec with key dedicated, operator Equal, value batch and effect NoSchedule. Check the eventual node with k -n shop get pod -o wide. A toleration permits placement without selecting a host.
+
+</details>
+
+Terminal help: `startexam help L2a`

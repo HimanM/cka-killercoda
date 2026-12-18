@@ -11,3 +11,32 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L1b.answer`
 
 Select **Check** after solving. For details run `verifyexam L1b`. Read the prompt again with `cat ~/L1b.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L1b.answer`
+
+```plain
+0 1
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n shop describe deploy web
+k -n shop edit deploy web
+k -n shop rollout status deploy/web --timeout=90s
+```{{copy}}
+
+Set maxSurge to 0 and maxUnavailable to 1 under spec.strategy.rollingUpdate. One old Pod can then release its slot. Wait for actual termination and check readiness before expecting the next replacement. Preserve stricter availability requirements by adding capacity instead.
+
+Check individual nodes. Two separate 400m gaps cannot hold one Pod requesting 700m.
+
+</details>
+
+Terminal help: `startexam help L1b`

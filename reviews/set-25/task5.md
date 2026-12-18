@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L28a.answer`
 
 Select **Check** after solving. For details run `verifyexam L28a`. Read the prompt again with `cat ~/L28a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L28a.answer`
+
+```plain
+kube-proxy w2
+```{{copy}}
+
+```bash
+alias k=kubectl
+k -n shop get svc web -o yaml
+k -n kube-system get pod -o wide --field-selector spec.nodeName=w2
+k -n shop get endpointslice -l kubernetes.io/service-name=web -o yaml
+```{{copy}}
+
+If internalTrafficPolicy is Local and w2 has no local ready backend, this is expected. Otherwise find the active Service implementation. Compare its synchronized backend set and errors with a healthy worker. Restore the agent or its API access, then test the original client.
+
+</details>
+
+Terminal help: `startexam help L28a`

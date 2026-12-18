@@ -5,3 +5,35 @@ From tools/probe only api.shop resolves. Repair HEALTH_URL in tools/probe-client
 Check the new Deployment template and make the HTTP call from probe. Wait for api, probe and probe-client. There is no api Service in tools. Read HEALTH_URL before editing.
 
 Select **Check** after solving. For details run `verifyexam m15`. Read the prompt again with `cat ~/m15.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+See M14 for the prerequisites. Cases 12 and 14 use evidence in the playground. Use the manual key to score each case.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+**15   Correct the caller in its own namespace**
+
+The short name api starts in tools. The target Service is in shop. First reproduce the scope difference. The first query is expected to fail in this exercise.
+
+```bash
+kubectl -n tools exec probe -- nslookup api
+kubectl -n tools exec probe -- nslookup api.shop
+kubectl -n tools exec probe -- wget -T 3 -qO- http://api.shop/health
+```{{copy}}
+
+This caller expects the full endpoint in HEALTH_URL. Update the Deployment, then inspect the replacement environment and test the exact address from the original probe.
+
+```bash
+kubectl -n tools set env deploy/probe-client HEALTH_URL=http://api.shop/health
+kubectl -n tools rollout status deploy/probe-client
+k -n tools exec deploy/probe-client -- printenv HEALTH_URL
+```{{copy}}
+
+Expect http://api.shop/health. The probe and the configured caller serve different purposes. Both checks matter.
+
+</details>
+
+Terminal help: `startexam help m15`

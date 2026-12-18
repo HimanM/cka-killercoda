@@ -11,3 +11,30 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/L34a.answer`
 
 Select **Check** after solving. For details run `verifyexam L34a`. Read the prompt again with `cat ~/L34a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use the evidence in the question. Enter only the values in the requested order.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/L34a.answer`
+
+```plain
+api-resources GatewayClass
+```{{copy}}
+
+```bash
+alias k=kubectl
+k api-resources --api-group=gateway.networking.k8s.io
+k get gatewayclass -o wide
+k get deploy,ds,sts -A
+```{{copy}}
+
+Match each class’s spec.controllerName to the installed implementation. A CRD makes the kind discoverable. The class condition records whether a controller has accepted responsibility. Record both names.
+
+</details>
+
+Terminal help: `startexam help L34a`

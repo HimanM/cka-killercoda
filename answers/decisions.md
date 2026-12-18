@@ -206,18 +206,6 @@ Name the listener field enabling cross-namespace routes and the kind authorizing
 Accepted=True and ResolvedRefs=False with BackendNotFound for web. Which backend kind and name should be checked?
 `Service web`
 
-## J1 · Network triage on one sheet
-Backend listens on 8080. Give the two numeric ports to test, direct Pod then Service
-`8080 80`
-
-## J2 · A Pod has no IP address
-Which interface handles sandbox network setup, and which runtime handles it on a containerd worker?
-`CNI containerd`
-
-## J3 · Flannel fails between nodes
-Which interface parameter should you compare if only large transfers stall?
-`MTU`
-
 ## J4 · IP allocation or a broken route?
 Address allocator acronym, then Linux command to list IPv4 routes
 `IPAM ip route`
@@ -226,25 +214,9 @@ Address allocator acronym, then Linux command to list IPv4 routes
 Does standalone Flannel enforce standard NetworkPolicy? Reply yes or no
 `no`
 
-## J7 · One node lost Service forwarding
-In a conventional kubeadm cluster which node agent installs Service forwarding rules?
-`kube-proxy`
-
 ## J8 · No kube-proxy DaemonSet
 With Cilium proxy replacement, which DaemonSet should you inspect instead?
 `cilium`
-
-## J9 · NodePort works on one address only
-Which Service field may restrict external traffic to local endpoints, and which value does so?
-`externalTrafficPolicy Local`
-
-## J10 · A DNS timeout after isolation
-Give the two transports to allow for DNS and the port, datagrams first
-`UDP TCP 53`
-
-## J11 · CoreDNS is stuck in a forwarding loop
-CoreDNS plugin detecting recursive forwarding and stanza that selects the upstream
-`loop forward`
 
 ## J12 · SERVFAIL, NXDOMAIN or an empty answer?
 What DNS code indicates a nonexistent name? Which code indicates a server failure?
@@ -254,10 +226,6 @@ What DNS code indicates a nonexistent name? Which code indicates a server failur
 The only allow selects good. Give expected results for good then bad using allow or deny
 `allow deny`
 
-## J15 · Run the incident from start to finish
-Give the port to check at the backend, and both policy directions, caller first
-`8080 egress ingress`
-
 ## J26 · Read a Corefile without replacing it
 Corefile plugin for internal discovery followed by the upstream forwarding plugin
 `kubernetes forward`
@@ -265,10 +233,6 @@ Corefile plugin for internal discovery followed by the upstream forwarding plugi
 ## J27 · Find the active Service implementation
 Which kube-system DaemonSet should be checked first in standard kubeadm, then which common eBPF replacement?
 `kube-proxy cilium`
-
-## J28 · A small response works, a large one stalls
-Assuming 50 bytes VXLAN overhead, give the inner MTU then IPv4 ICMP payload size for a full-size probe
-`1450 1422`
 
 ## J29 · DNS works on one node only
 The file listing resolvers in a Pod and the conventional DNS Service in kube-system
@@ -289,374 +253,6 @@ Safest way to obtain a pristine attempt, reuse or fresh?
 ## K13 · Publish the automatic scenarios
 Which field of a scenario step names the script that drives the Check button?
 `verify`
-
-## L1a · Why the new replicas cannot fit
-Give remaining CPU and the equal per-replica maximum in millicores with units
-`2100m 700m`
-
-## L1b · Why the new replicas cannot fit
-Give integer maxSurge then maxUnavailable
-`0 1`
-
-## L2a · Scheduling filters and deliberate holds
-Give the matching taint string and exact toleration operator
-`dedicated=batch:NoSchedule Equal`
-
-## L2b · Scheduling filters and deliberate holds
-Name the Pod spec array that must keep the other gate
-`schedulingGates`
-
-## L3a · A failed start and a failed pull
-Flag to read the preceding container instance
-`--previous`
-
-## L3b · A failed start and a failed pull
-Which Pod section records registry pull failures before logs exist?
-`Events`
-
-## L4a · First fix selection, then the socket
-Give the required selector in key=value form
-`app=catalog`
-
-## L4b · First fix selection, then the socket
-Give the Service field and numeric target
-`targetPort 8080`
-
-## L5a · Namespace failure or DNS outage
-Shortest namespace-qualified DNS name for this caller
-`api.shop`
-
-## L5b · Namespace failure or DNS outage
-Which Deployment and namespace normally supply those ready DNS endpoints?
-`coredns kube-system`
-
-## L6a · Two ways to lose policy connectivity
-Name the missing direction and the side on which it applies, client or server
-`egress client`
-
-## L6b · Two ways to lose policy connectivity
-Name the standard Calico node DaemonSet and IP allocation subsystem acronym
-`calico-node IPAM`
-
-## L7a · Read the host before changing the node
-Give the systemd service and the Lease spec field used to confirm recovery
-`kubelet renewTime`
-
-## L7b · Read the host before changing the node
-Give the crictl flag for choosing a socket and command for reporting runtime information
-`--runtime-endpoint info`
-
-## L8a · Static files and a silent scheduler
-Name the kubelet configuration field governing the watched directory
-`staticPodPath`
-
-## L8b · Static files and a silent scheduler
-Give the component to inspect and its default static manifest filename
-`kube-scheduler kube-scheduler.yaml`
-
-## L9a · The API points at the wrong database
-Give the API server flags for etcd CA and client certificate, in order
-`--etcd-cafile --etcd-certfile`
-
-## L9b · The API points at the wrong database
-Name the API server argument that controls the datastore URLs
-`--etcd-servers`
-
-## L10a · Binding failure or mount failure
-Give the bypassing field then the exact-match scheduling alternative
-`nodeName nodeSelector`
-
-## L10b · Binding failure or mount failure
-After binding, which node agent coordinates mounting through the storage interface? Give agent and interface acronym
-`kubelet CSI`
-
-## L11a · Access denied and kubelet identity
-Give the RBAC subresource and required read verb
-`pods/log get`
-
-## L11b · Access denied and kubelet identity
-Give the current kubelet client PEM symlink basename
-`kubelet-client-current.pem`
-
-## L12a · Unknown targets and an idle queue
-Give the sidecar resources subfield required for utilization, in dot notation from requests
-`requests.cpu`
-
-## L12b · Unknown targets and an idle queue
-Two metric types permitting scale to zero with the feature enabled, alphabetical order
-`External Object`
-
-## L13a · Missing agents and stalled initialization
-Give the DaemonSet status field for desired coverage
-`desiredNumberScheduled`
-
-## L13b · Missing agents and stalled initialization
-Give the two-word kubectl operation for reading the initializer output
-`kubectl logs`
-
-## L14a · Stale values after a rollout
-Name the container termination reason for an OOM then the Pod-level eviction reason
-`OOMKilled Evicted`
-
-## L14b · Stale values after a rollout
-Which two-word kubectl operation refreshes env-based configuration in Deployment Pods?
-`rollout restart`
-
-## L15a · Find the failing virtual host
-Which HTTP header and URL component identify the virtual route?
-`Host path`
-
-## L15b · Find the failing virtual host
-Name the TLS handshake extension acronym selecting the host, then certificate name extension acronym
-`SNI SAN`
-
-## L16a · Two independent attachment checks
-Which listener field governs permission to attach from shop?
-`allowedRoutes`
-
-## L16b · Two independent attachment checks
-Give the required sectionName and matching hostname
-`secure store.lab`
-
-## L17a · Discovery and reconciliation fail differently
-Which boolean in each CRD version determines whether clients can call it?
-`served`
-
-## L17b · Discovery and reconciliation fail differently
-Which cert-manager resource kind normally follows a Certificate when issuance starts?
-`CertificateRequest`
-
-## L18a · Argo CD packaging decisions
-Which three-word Helm command shows the deployed manifests?
-`helm get manifest`
-
-## L18b · Argo CD packaging decisions
-Give the Argo CD value to prevent installing templated CRDs
-`crds.install=false`
-
-## L19a · Drain blocked and high priority waiting
-How many disruptions are allowed and how many Ready replicas allow one eviction?
-`0 3`
-
-## L19b · Drain blocked and high priority waiting
-Which Pod array permits matching taints? Does priority replace it? Give the field then yes/no
-`tolerations no`
-
-## L20a · Sidecar paths and admission rules
-Name the shared ephemeral volume type and the container field mapping paths
-`emptyDir volumeMounts`
-
-## L20b · Sidecar paths and admission rules
-Give runAsNonRoot, the capabilities drop entry and the runtime default seccomp type
-`true ALL RuntimeDefault`
-
-## L21a · Keep the correct disk and class
-Name the stale PV spec reference field and identity key within it
-`claimRef uid`
-
-## L21b · Keep the correct disk and class
-Which StorageClass annotation controls default selection?
-`storageclass.kubernetes.io/is-default-class`
-
-## L22a · A certificate for the former address
-Give the missing IP and the kubeadm apiServer field for extra SANs
-`10.0.0.12 certSANs`
-
-## L23a · The base image survives an overlay
-Give the desired namePrefix, namespace and newTag
-`west- dev 1.29`
-
-## L24a · No network after bootstrap
-Which standard directory should be checked for primary network configuration before installing another plugin?
-`/etc/cni/net.d`
-
-## L24b · No network after bootstrap
-Give the missing plugin binary path in the standard CNI directory
-`/opt/cni/bin/bridge`
-
-## L25a · IP pools and remote Pod paths
-Give the allocation subsystem acronym and Node spec field containing one assigned network range
-`IPAM podCIDR`
-
-## L25b · IP pools and remote Pod paths
-Give the Linux command prefix for looking up the remote Pod IP route
-`ip route get`
-
-## L26a · A broken tunnel or an overlapping subnet
-Interface property and IPv4 ping flag pair for prohibiting fragmentation
-`MTU -M do`
-
-## L26b · A broken tunnel or an overlapping subnet
-Which three command words reveal the winning route to the Pod?
-`ip route get`
-
-## L27a · Which Service field changed?
-Give the updated selector key=value
-`track=stable`
-
-## L27b · Which Service field changed?
-Give the Service field and corrected named target
-`targetPort web`
-
-## L28a · ClusterIP and NodePort fail separately
-Which agent should be checked on a kube-proxy-based node, and which node?
-`kube-proxy w2`
-
-## L28b · ClusterIP and NodePort fail separately
-Give the Service spec field governing node-local external traffic
-`externalTrafficPolicy`
-
-## L29a · A blocked request and a blocked lookup
-Give the two policy directions in connection order, then the server port
-`egress ingress 8080`
-
-## L29b · A blocked request and a blocked lookup
-Give protocol names and destination port needed for normal DNS, UDP first
-`UDP TCP 53`
-
-## L30a · Policy scope and leftover Flannel state
-How many peer list entries should contain both the namespace and Pod selectors?
-`1`
-
-## L30b · Policy scope and leftover Flannel state
-Give the standard path containing old CNI config and the previous plugin name
-`/etc/cni/net.d flannel`
-
-## L31a · No outside address and an HTTP error
-Which Service status path would contain a provisioned address? Start at status
-`status.loadBalancer.ingress`
-
-## L31b · No outside address and an HTTP error
-Which status suggests route mismatch then which suggests upstream unavailability?
-`404 503`
-
-## L32a · Name resolution and proxy bootstrap
-Give the previous-log flag and plugin detecting recursion
-`--previous loop`
-
-## L32b · Name resolution and proxy bootstrap
-Which two Cilium Helm keys select a direct API endpoint, host first?
-`k8sServiceHost k8sServicePort`
-
-## L33a · The listener and its backend disagree
-Name the parent reference field selecting a listener and listener field authorizing namespaces
-`sectionName allowedRoutes`
-
-## L33b · The listener and its backend disagree
-Which permission object and target namespace are needed?
-`ReferenceGrant data`
-
-## L34a · Find the implementation and register its class
-Which kubectl command word lists API resources and which kind records the controller name?
-`api-resources GatewayClass`
-
-## L34b · Find the implementation and register its class
-Give the default Envoy Gateway controllerName for the new class
-`gateway.envoyproxy.io/gatewayclass-controller`
-
-## L35a · Create the listener and attach the route
-Give listener name, protocol, port and hostname
-`http HTTP 80 app.example.com`
-
-## L35b · Create the listener and attach the route
-Give route kind, backend name and Service port
-`HTTPRoute web 80`
-
-## L36a · An exact path and a beta header
-Give the path match type for the health rule and fallback match type for slash
-`Exact PathPrefix`
-
-## L36b · An exact path and a beta header
-Give the HTTPRoute match list key, header name and value
-`headers X-Version beta`
-
-## L37a · Canary weights and the Service port
-Give minimum integer weights for web then canary
-`4 1`
-
-## L37b · Canary weights and the Service port
-Give the correct backend reference port
-`8081`
-
-## L38a · Migrate one path without losing the host
-Give the replacement route kind and the original path
-`HTTPRoute /app`
-
-## L38b · Migrate one path without losing the host
-Give the missing HTTP header name and its baseline host
-`Host app.example.com`
-
-## L39a · Repair the parent and terminate TLS
-Give the parent field and corrected listener
-`sectionName http`
-
-## L39b · Repair the parent and terminate TLS
-Give listener TLS mode and certificate Secret name
-`Terminate edge-tls`
-
-## L40a · Redirect the client or rewrite upstream
-Give filter type and HTTP permanent redirect status supported by the v1 baseline
-`RequestRedirect 301`
-
-## L40b · Redirect the client or rewrite upstream
-Give filter type and prefix replacement type
-`URLRewrite ReplacePrefixMatch`
-
-## L41a · Two different namespace permissions
-Give the allowedRoutes namespaces.from value and label in key=value form
-`Selector gateway-access=allowed`
-
-## L41b · Two different namespace permissions
-Give the authorization kind, target namespace and source namespace
-`ReferenceGrant cka-gw apps`
-
-## L42a · Missing references and empty backends
-Give the corrected backend name
-`web`
-
-## L42b · Missing references and empty backends
-The backend Pods have app=web. Give the repaired selector in key=value form
-`app=web`
-
-## L43a · Pending address or absent controller
-Give the kubectl subcommand for a temporary local tunnel
-`port-forward`
-
-## L43b · Pending address or absent controller
-Give the kubectl operation and the minimal positive target replica count
-`scale 1`
-
-## L44a · Find the controller outside kube-system
-Give the short kubectl flag for listing objects across all namespaces
-`-A`
-
-## L44b · Find the controller outside kube-system
-Which GatewayClass spec field must match the running implementation?
-`controllerName`
-
-## L45a · Wrong identity and stale observations
-Give the standard Envoy Gateway controllerName for the replacement
-`gateway.envoyproxy.io/gatewayclass-controller`
-
-## L45b · Wrong identity and stale observations
-Can this True condition be trusted? Give yes/no and the generation it must report
-`no 5`
-
-## L46a · Find the proxy that serves this Gateway
-Give the owning Gateway namespace and name in that order
-`cka-gw edge`
-
-## L46b · Find the proxy that serves this Gateway
-Which component reconciles new routes, controller or proxy?
-`controller`
-
-## L47a · Distinguish two port failures
-Give the correct numeric route backend port
-`80`
-
-## L47b · Distinguish two port failures
-Which path remains unverified, internal or external?
-`external`
 
 ## N1 · Trace a request across nodes
 After testing a local Pod, which numeric address avoids DNS and Service translation on the remote worker? Use PodIP or ClusterIP
@@ -814,53 +410,17 @@ The new UID matches both sides and both objects are Bound. Patch again? Give yes
 The volume is on host two. Give its binding mode and eligible hostname
 `WaitForFirstConsumer two`
 
-## T1 · When kubectl stops working
-Local runtime CLI for failed API containers, then API readiness endpoint
-`crictl /readyz`
-
-## T2 · Repair a crashing API server
-Confirmed client listener is 2379. Give the corrected complete API server flag
-`--etcd-servers=https://127.0.0.1:2379`
-
-## T3 · A static Pod never starts
-Kubelet config field controlling its watched static manifest directory
-`staticPodPath`
-
-## T4 · Make a verifiable etcd backup
-Give the two three-word commands for online capture and offline status in etcd 3.6
-`etcdctl snapshot save etcdutl snapshot status`
-
-## T5 · Restore into a fresh directory
-Give the etcdutl restore flags that advance revision and invalidate stale watches
-`--bump-revision --mark-compacted`
-
-## T6 · Switch storage and prove recovery
-Which volume field points to the restored directory on the host? Use dot notation starting with hostPath
-`hostPath.path`
-
 ## T7 · What a successful restore looks like
 Choose the stronger proof of restored state, endpoint health or a pre-snapshot marker. Reply health or marker
 `marker`
-
-## T8 · Isolate a NotReady worker
-Namespace of the node heartbeat and advancing field within Lease spec
-`kube-node-lease renewTime`
 
 ## T9 · Separate scheduler and controller faults
 Component to inspect for absent ReplicaSets, then for unassigned Pods with no scheduler events
 `kube-controller-manager kube-scheduler`
 
-## T10 · Read the last failure and measure load
-Log flag for a prior instance, then sort flag for busiest Pod
-`--previous --sort-by=cpu`
-
 ## T11 · An API that answers but cannot serve
 Full verbose API readiness path including query string
 `/readyz?verbose`
-
-## T12 · Prove a Kubernetes object came back
-Expected recovered color and the kubectl verb for changing one field to test a write
-`blue patch`
 
 ## T13 · Choose repair, replacement or restore
 Can the two live members still commit? Give yes/no and required quorum size
@@ -901,10 +461,6 @@ Expected invoice batch, then directory flag in the etcd command to trace through
 ## T22 · Prove a full Kubernetes restore
 Name the object identity field to record before snapshot and after restore. Use dot notation
 `metadata.uid`
-
-## T23 · Take a snapshot with explicit flags
-Environment variable conflicting with an explicit etcdctl --endpoints flag
-`ETCDCTL_ENDPOINTS`
 
 ## T24 · Sign off a recovery in dependency order
 Give the readiness endpoint and the DNS Service name to verify after recovery
@@ -1121,26 +677,6 @@ Give the container array key and path key for raw block access
 ## X27b · Mount a block device or recover a claim
 Give the maximum compatible request and reclaim policy that protects this volume
 `5Gi Retain`
-
-## m1 · Timed case 01
-Give the complete corrected datastore flag and the readiness endpoint
-`--etcd-servers=https://127.0.0.1:2379 /readyz`
-
-## m2 · Timed case 02
-Give the three-word live save command followed by the offline status command for etcd 3.6
-`etcdctl snapshot save etcdutl snapshot status`
-
-## m10 · Timed case 10
-Name the two Gateway API kinds to create and the backend Service port
-`Gateway HTTPRoute 80`
-
-## m11 · Timed case 11
-Give the permission kind, its namespace and the permitted target name
-`ReferenceGrant data orders`
-
-## m12 · Timed case 12
-Give the systemctl command to start the runtime now and at future boots
-`systemctl enable --now containerd`
 
 ## m14 · Timed case 14
 Give the new sole default class, target claim size and in-Pod command to check mounted capacity

@@ -1,8 +1,8 @@
 {
   "title": "J3 · Flannel fails between nodes",
-  "description": "Decision exercise · J3",
+  "description": "Kind exercise · J3",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "ubuntu-4GB"
   },
   "details": {
     "intro": {

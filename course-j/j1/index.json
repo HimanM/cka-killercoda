@@ -1,8 +1,8 @@
 {
   "title": "J1 · Network triage on one sheet",
-  "description": "Decision exercise · J1",
+  "description": "Cluster exercise · J1",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -5,3 +5,58 @@ Run shop/encoder on a node that has disk SSD or NVMe and at least eight accelera
 Create encoder using two required node affinity terms in shop. Pending is acceptable.
 
 Select **Check** after solving. For details run `verifyexam D3`. Read the prompt again with `cat ~/D3.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Within one term, expressions mean AND. Separate terms mean OR. An additional nodeSelector applies to the entire result. If disk=ssd must always hold, do not leave an independent overflow alternative.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+**encoder.yaml**
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: encoder
+  namespace: shop
+spec:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: disk
+                operator: In
+                values: ["ssd", "nvme"]
+              - key: lab.example/units
+                operator: Gt
+                values: ["7"]
+          - matchExpressions:
+              - key: pool
+                operator: In
+                values: ["overflow"]
+  containers:
+    - name: encoder
+      image: nginx:1.27
+```{{copy}}
+
+**Work the logic by hand**
+
+Candidate · Result before taints and resource checks  
+
+ssd, 8, main · Eligible through the first term. Both expressions match.  
+
+nvme, 4, main · Ineligible. The disk matches but 4 is not greater than 7.  
+
+hdd, 1, overflow · Eligible through the second term. The first term may fail.  
+
+ssd, units absent · Fails the first term. A missing value cannot pass Gt.  
+
+Within one term, expressions mean AND. Separate terms mean OR. An additional nodeSelector applies to the entire result. If disk=ssd must always hold, do not leave an independent overflow alternative.
+
+</details>
+
+Terminal help: `startexam help D3`

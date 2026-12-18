@@ -1,0 +1,21 @@
+{
+  "title": "L8a · Static files and a silent scheduler",
+  "description": "Kind exercise · L8a",
+  "backend": {
+    "imageid": "ubuntu-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L8a · Static files and a silent scheduler",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

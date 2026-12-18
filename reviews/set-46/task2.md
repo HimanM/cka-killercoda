@@ -11,3 +11,33 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 `vi ~/X4a.answer`
 
 Select **Check** after solving. For details run `verifyexam X4a`. Read the prompt again with `cat ~/X4a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Use --previous for the last terminated instance of one container in the same Pod. A replacement Pod from a rollout has a different history.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+Save this line in `~/X4a.answer`
+
+```plain
+--previous -F
+```{{copy}}
+
+**Answer A   Pin both the container and the instance**
+
+```bash
+alias k=kubectl
+k -n shop get pod checkout -o wide
+k -n shop logs checkout -c app --previous > /tmp/app.previous
+grep -F '[fatal]' /tmp/app.previous > /tmp/last-fatal
+wc -l /tmp/last-fatal
+```{{copy}}
+
+Use a fixed-string match because brackets have special meaning in a regular expression. If the previous instance is unavailable, check restart counts and the Pod UID before treating the result as an empty log.
+
+</details>
+
+Terminal help: `startexam help X4a`

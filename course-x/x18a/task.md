@@ -5,3 +5,29 @@ A   Two Ingress controllers are installed. A new object was admitted with no cla
 Repair Ingress store in place for store.lab/api.
 
 Select **Check** after solving. For details run `verifyexam X18a`. Read the prompt again with `cat ~/X18a.txt`. Verify runtime behavior separately.
+
+<details><summary>Tip</summary>
+
+Prefix is element-wise matching. It does not strip /api from the forwarded request. Rewriting is a separate controller-specific operation in Ingress.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+**Answer A   Confirm the class and set it explicitly**
+
+```bash
+alias k=kubectl
+k get ingressclass -o wide
+k get ingressclass public -o yaml
+k -n shop describe ingress store
+k -n shop patch ingress store --type=merge \
+  -p '{"spec":{"ingressClassName":"public"}}'
+k -n shop get ingress store -o wide
+```{{copy}}
+
+Verify the controller watches this class and namespace. Inspect events and actual frontend reachability. A populated address alone is insufficient.
+
+</details>
+
+Terminal help: `startexam help X18a`

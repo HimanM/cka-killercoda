@@ -1,6 +1,6 @@
 {
   "title": "B1 · Install the first Pod network",
-  "description": "Fault exercise · B1",
+  "description": "Kind exercise · B1",
   "backend": {
     "imageid": "ubuntu-4GB"
   },

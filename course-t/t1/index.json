@@ -1,8 +1,8 @@
 {
   "title": "T1 · When kubectl stops working",
-  "description": "Decision exercise · T1",
+  "description": "Kind exercise · T1",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "ubuntu-4GB"
   },
   "details": {
     "intro": {

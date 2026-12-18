@@ -1,6 +1,6 @@
 {
   "title": "B4 · Repair the API with kubectl offline",
-  "description": "Fault exercise · B4",
+  "description": "Kind exercise · B4",
   "backend": {
     "imageid": "ubuntu-4GB"
   },
