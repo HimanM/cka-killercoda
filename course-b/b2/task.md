@@ -21,13 +21,13 @@ Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` firs
 ```bash
 kubectl apply -f ~/fault/flannel.yaml
 kubectl -n kube-flannel rollout status ds/kube-flannel-ds
-kubectl -n drill exec probe -- nslookup kubernetes.default
+kubectl -n drill exec probe -- nslookup kubernetes.default.svc.cluster.local
 ```{{copy}}
 
 
 ```bash
 kubectl -n drill run fresh --image=busybox:1.36 --restart=Never -- sleep 3600
-kubectl -n drill exec fresh -- nslookup kubernetes.default
+kubectl -n drill exec fresh -- nslookup kubernetes.default.svc.cluster.local
 ```{{copy}}
 
 </details>

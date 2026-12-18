@@ -63,5 +63,13 @@ fi
 kubectl -n drill run probe --image=busybox:1.36 --restart=Never -- sleep 7200
 if test "$1" != B1; then
   kubectl -n drill wait --for=condition=Ready pod/probe --timeout=180s
-  kubectl -n drill exec probe -- nslookup kubernetes.default
+  # BusyBox may skip the search path for a partially qualified name.
+  for attempt in $(seq 1 15); do
+    if kubectl --request-timeout=8s -n drill exec probe -- nslookup kubernetes.default.svc.cluster.local; then
+      exit 0
+    fi
+    sleep 2
+  done
+  echo 'DNS failed on the new cluster before any fault was applied.' >&2
+  exit 1
 fi

@@ -40,7 +40,8 @@ def etcd_tools():
 def snap(q):
     return '/var/backups/cka/'+('direct' if q=='T23' else 'before')+'.db'
 def init(q,s):
-    call('bash',str(HERE/'fault/setup.sh'),q,seconds=950)
+    if subprocess.run(['bash',str(HERE/'fault/setup.sh'),q],timeout=950).returncode:
+        raise RuntimeError('Nested cluster setup failed. See the preceding output.')
     active();require(health(),'Missing baseline API')
     if q in ('B1','L24a'):
         require(not get('ds/kube-flannel-ds','kube-flannel',True),'CNI already exists')
@@ -173,10 +174,10 @@ def check(q,s):
         cp('test','-s','/var/lib/etcd/member/snap/db')
         return get('cm/release','shop')['data']['color']=='blue' and get('pod/etcd-'+CP,'kube-system')['spec']['volumes'] and any(x.get('hostPath',{}).get('path') not in (None,'/var/lib/etcd') and x['name']=='etcd-data' for x in get('pod/etcd-'+CP,'kube-system')['spec']['volumes'])
     if not ready('probe','drill'):return False
-    k('-n','drill','exec','probe','--','nslookup','kubernetes.default')
+    k('-n','drill','exec','probe','--','nslookup','kubernetes.default.svc.cluster.local')
     if q in ('B1','L24a','B2','L30b'):
         if q in ('B2','L30b'):
-            k('-n','drill','exec','fresh','--','nslookup','kubernetes.default')
+            k('-n','drill','exec','fresh','--','nslookup','kubernetes.default.svc.cluster.local')
         return get('ds/kube-flannel-ds','kube-flannel')['status']['numberReady']==1
     if q in ('B3','L5b'):return get('svc/kube-dns','kube-system')['metadata']['uid']==s['dns']
     if q in ('L32a','J11'):return 'forward . 127.0.0.1' not in get('cm/coredns','kube-system')['data']['Corefile'] and rolled('coredns','kube-system',get('deploy/coredns','kube-system')['spec']['replicas'])
@@ -186,7 +187,7 @@ def check(q,s):
     if q in ('L7a','L7b','m12','T8','L11b'):
         return ready('waiting','drill') and s['lease']!=lease() and worker('systemctl','is-active','kubelet')=='active' and worker('systemctl','is-active','containerd')=='active'
     if q in ('L24b','J2','L25a'):
-        return ready('waiting','drill') and bool(k('-n','drill','exec','waiting','--','nslookup','kubernetes.default'))
+        return ready('waiting','drill') and bool(k('-n','drill','exec','waiting','--','nslookup','kubernetes.default.svc.cluster.local'))
     if q=='L13a':return get('ds/agent','drill')['status']['numberReady']==2
     if q in ('L2a','L19b'):
         t=get('deploy/batch','drill')['spec']['template']['spec']

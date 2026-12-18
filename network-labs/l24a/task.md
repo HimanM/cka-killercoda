@@ -21,7 +21,7 @@ Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` firs
 ```bash
 kubectl apply -f ~/fault/flannel.yaml
 kubectl -n kube-flannel rollout status ds/kube-flannel-ds
-kubectl -n drill exec probe -- nslookup kubernetes.default
+kubectl -n drill exec probe -- nslookup kubernetes.default.svc.cluster.local
 ```{{copy}}
 
 </details>

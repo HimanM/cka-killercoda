@@ -7,7 +7,7 @@ test "$(kubectl get --raw=/readyz)" = ok
 kubectl wait --for=condition=Ready node/exam-control-plane --timeout=4s
 test "$(kubectl -n kube-flannel get ds kube-flannel-ds -o jsonpath='{.status.numberReady}')" = 1
 kubectl -n drill wait --for=condition=Ready pod/probe --timeout=5s
-kubectl -n drill exec probe -- nslookup kubernetes.default
+kubectl -n drill exec probe -- nslookup kubernetes.default.svc.cluster.local
 case "$1" in
  B1|B2) kubectl -n kube-flannel rollout status ds/kube-flannel-ds --timeout=4s ;;
  B3) test "$(kubectl -n kube-system get svc kube-dns -o jsonpath='{.spec.selector.k8s-app}')" = kube-dns ;;

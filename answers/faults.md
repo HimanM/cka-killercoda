@@ -38,7 +38,7 @@ kubectl -n kube-flannel rollout status ds/kube-flannel-ds
 kubectl wait node/exam-control-plane --for=condition=Ready --timeout=180s
 kubectl -n kube-system rollout status deploy/coredns
 kubectl -n drill get pod probe -o wide
-kubectl -n drill exec probe -- nslookup kubernetes.default
+kubectl -n drill exec probe -- nslookup kubernetes.default.svc.cluster.local
 verifyexam B1
 ```
 
@@ -83,7 +83,7 @@ The manifest contains the same network definition used at bootstrap. Reapplying 
 k -n drill run fresh --image=busybox:1.36 --restart=Never -- sleep 600
 k -n drill wait pod/fresh --for=condition=Ready --timeout=120s
 k -n drill get pods -o wide
-k -n drill exec fresh -- nslookup kubernetes.default
+k -n drill exec fresh -- nslookup kubernetes.default.svc.cluster.local
 verifyexam B2
 ```
 
@@ -131,7 +131,7 @@ Change the value under spec.selector. Editing metadata.labels would merely chang
 
 ```bash
 k -n kube-system get endpointslice -l kubernetes.io/service-name=kube-dns
-k -n drill exec probe -- nslookup kubernetes.default
+k -n drill exec probe -- cat /etc/resolv.conf
 k -n drill exec probe -- nslookup kubernetes.default.svc.cluster.local
 verifyexam B3
 ```

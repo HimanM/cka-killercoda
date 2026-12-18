@@ -20,7 +20,7 @@ Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` firs
 
 ```bash
 kubectl -n kube-system edit svc kube-dns
-kubectl -n drill exec probe -- nslookup kubernetes.default
+kubectl -n drill exec probe -- nslookup kubernetes.default.svc.cluster.local
 ```{{copy}}
 
 Set spec.selector.k8s-app to kube-dns.

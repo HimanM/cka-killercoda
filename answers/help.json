@@ -993,15 +993,15 @@
   },
   "B1": {
     "tip": "Check node readiness and the Flannel DaemonSet.",
-    "solution": "Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.\n\n\n\n```bash\nkubectl apply -f ~/fault/flannel.yaml\nkubectl -n kube-flannel rollout status ds/kube-flannel-ds\nkubectl -n drill exec probe -- nslookup kubernetes.default\n```\n"
+    "solution": "Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.\n\n\n\n```bash\nkubectl apply -f ~/fault/flannel.yaml\nkubectl -n kube-flannel rollout status ds/kube-flannel-ds\nkubectl -n drill exec probe -- nslookup kubernetes.default.svc.cluster.local\n```\n"
   },
   "B2": {
     "tip": "Check node readiness and the Flannel DaemonSet.",
-    "solution": "Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.\n\n\n\n```bash\nkubectl apply -f ~/fault/flannel.yaml\nkubectl -n kube-flannel rollout status ds/kube-flannel-ds\nkubectl -n drill exec probe -- nslookup kubernetes.default\n```\n\n\n```bash\nkubectl -n drill run fresh --image=busybox:1.36 --restart=Never -- sleep 3600\nkubectl -n drill exec fresh -- nslookup kubernetes.default\n```\n"
+    "solution": "Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.\n\n\n\n```bash\nkubectl apply -f ~/fault/flannel.yaml\nkubectl -n kube-flannel rollout status ds/kube-flannel-ds\nkubectl -n drill exec probe -- nslookup kubernetes.default.svc.cluster.local\n```\n\n\n```bash\nkubectl -n drill run fresh --image=busybox:1.36 --restart=Never -- sleep 3600\nkubectl -n drill exec fresh -- nslookup kubernetes.default.svc.cluster.local\n```\n"
   },
   "B3": {
     "tip": "Compare the DNS Service selector to CoreDNS labels.",
-    "solution": "Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.\n\n\n\n```bash\nkubectl -n kube-system edit svc kube-dns\nkubectl -n drill exec probe -- nslookup kubernetes.default\n```\n\nSet spec.selector.k8s-app to kube-dns."
+    "solution": "Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.\n\n\n\n```bash\nkubectl -n kube-system edit svc kube-dns\nkubectl -n drill exec probe -- nslookup kubernetes.default.svc.cluster.local\n```\n\nSet spec.selector.k8s-app to kube-dns."
   },
   "B4": {
     "tip": "Inspect the latest stopped container and compare the known-good manifest.",
@@ -1193,7 +1193,7 @@
   },
   "L5b": {
     "tip": "Compare the DNS Service selector to CoreDNS labels.",
-    "solution": "Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.\n\n\n\n```bash\nkubectl -n kube-system edit svc kube-dns\nkubectl -n drill exec probe -- nslookup kubernetes.default\n```\n\nSet spec.selector.k8s-app to kube-dns."
+    "solution": "Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.\n\n\n\n```bash\nkubectl -n kube-system edit svc kube-dns\nkubectl -n drill exec probe -- nslookup kubernetes.default.svc.cluster.local\n```\n\nSet spec.selector.k8s-app to kube-dns."
   },
   "review/L6a": {
     "solution": "Save this line in `~/L6a.answer`\n\n```plain\negress client\n```\n\n```bash\nalias k=kubectl\nk -n tools get netpol -o yaml\nk -n shop get netpol -o yaml\nk get ns tools shop --show-labels\n```\n\nIdentify all policies selecting each endpoint. If the source is egress-isolated it also needs permission to reach the destination Pod port. Restore the narrow egress path and the actual DNS path. Confirm one intended client succeeds and a control client still fails.",
@@ -1473,7 +1473,7 @@
   },
   "L24a": {
     "tip": "Check node readiness and the Flannel DaemonSet.",
-    "solution": "Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.\n\n\n\n```bash\nkubectl apply -f ~/fault/flannel.yaml\nkubectl -n kube-flannel rollout status ds/kube-flannel-ds\nkubectl -n drill exec probe -- nslookup kubernetes.default\n```\n"
+    "solution": "Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.\n\n\n\n```bash\nkubectl apply -f ~/fault/flannel.yaml\nkubectl -n kube-flannel rollout status ds/kube-flannel-ds\nkubectl -n drill exec probe -- nslookup kubernetes.default.svc.cluster.local\n```\n"
   },
   "review/L24b": {
     "solution": "Save this line in `~/L24b.answer`\n\n```plain\n/opt/cni/bin/bridge\n```\n\n```bash\nsudo journalctl -u containerd --since '10 min ago' --no-pager\nsudo ls -l /opt/cni/bin/bridge\nsudo ls -l /etc/cni/net.d\n```\n\nRead the selected configuration and runtime binary search path. Restore the matching plugin package or repair its installer on this node. Let the failed sandbox retry. Confirm a new IP and no further creation errors.\n\nCNI configuration names a plugin type. The runtime must find a compatible executable with that name in the configured binary directories.",
@@ -1577,7 +1577,7 @@
   },
   "L30b": {
     "tip": "Check node readiness and the Flannel DaemonSet.",
-    "solution": "Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.\n\n\n\n```bash\nkubectl apply -f ~/fault/flannel.yaml\nkubectl -n kube-flannel rollout status ds/kube-flannel-ds\nkubectl -n drill exec probe -- nslookup kubernetes.default\n```\n\n\n```bash\nkubectl -n drill run fresh --image=busybox:1.36 --restart=Never -- sleep 3600\nkubectl -n drill exec fresh -- nslookup kubernetes.default\n```\n"
+    "solution": "Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.\n\n\n\n```bash\nkubectl apply -f ~/fault/flannel.yaml\nkubectl -n kube-flannel rollout status ds/kube-flannel-ds\nkubectl -n drill exec probe -- nslookup kubernetes.default.svc.cluster.local\n```\n\n\n```bash\nkubectl -n drill run fresh --image=busybox:1.36 --restart=Never -- sleep 3600\nkubectl -n drill exec fresh -- nslookup kubernetes.default.svc.cluster.local\n```\n"
   },
   "review/L31a": {
     "solution": "Save this line in `~/L31a.answer`\n\n```plain\nstatus.loadBalancer.ingress\n```\n\n```bash\nalias k=kubectl\nk -n shop describe svc public\nk -n shop get svc public -o yaml\nk get deploy,ds -A\n```\n\nLook for provider events, class selection, address pools, quotas and a compatible controller. In a bare lab without a provider, prove local connectivity via k -n shop port-forward svc/public 8080:80 and a second terminal. Record the missing external dependency.",

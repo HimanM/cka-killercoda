@@ -174,7 +174,7 @@ def check(q,state):
         n='cilium-drill'
         if get('ciliumnetworkpolicy/retired',n,True) or not subset(get('netpol/protect',n),c['setup'][-2]):return False
         for who in ('good','bad'):
-            k('-n',n,'exec',who,'--','nslookup','api')
+            k('-n',n,'exec',who,'--','nslookup','api.cilium-drill.svc.cluster.local')
             resp=subprocess.run(['kubectl','-n',n,'exec',who,'--','wget','-T','3','-O-','http://api/health'],text=True,capture_output=True,timeout=10)
             if who=='good' and (resp.returncode or resp.stdout.strip()!='ok'):return False
             if who=='bad' and (not resp.returncode or not re.search('timed out|timeout|refused',resp.stderr,re.I)):return False
