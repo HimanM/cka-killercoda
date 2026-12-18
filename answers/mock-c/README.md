@@ -101,6 +101,6 @@ k -n pathlab exec outsider -- nslookup entry.pathlab
 k -n pathlab exec outsider -- wget -T 3 -O- http://entry/
 ```
 
-For q14 alone, use only the first rule. For q15 keep that rule and add DNS. With the complete set both clients should resolve entry. Only probe should receive the page. Check J10 if DNS fails.
+For q14 alone, use only the first rule and test HTTP against the numeric Service IP. DNS is still isolated. For q15 keep that rule and add DNS. Both clients should resolve entry. Only probe should receive the page.
 
 > **Tip** Keep isolate. Allowed traffic is additive across policies in the same direction. Score policy fields and observed traffic separately.
