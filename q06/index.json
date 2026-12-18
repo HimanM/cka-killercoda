@@ -1,6 +1,9 @@
 {
-  "title": "Q06 · Service repair",
-  "description": "CKA practice with automatic setup and object checks",
+  "title": "q6 · Application repair",
+  "description": "Mock exercise · q6",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
   "details": {
     "intro": {
       "text": "intro.md",
@@ -9,13 +12,10 @@
     },
     "steps": [
       {
-        "title": "Q06 · Service repair",
+        "title": "q6 · Application repair",
         "text": "task.md",
         "verify": "verify.sh"
       }
     ]
-  },
-  "backend": {
-    "imageid": "kubernetes-kubeadm-2nodes"
   }
 }

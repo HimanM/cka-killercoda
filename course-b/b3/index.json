@@ -1,0 +1,21 @@
+{
+  "title": "B3 · DNS fails while the servers are healthy",
+  "description": "Fault exercise · B3",
+  "backend": {
+    "imageid": "ubuntu-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "B3 · DNS fails while the servers are healthy",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

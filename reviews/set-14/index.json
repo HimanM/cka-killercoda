@@ -1,0 +1,46 @@
+{
+  "title": "Set 14 · Review J4 to J10",
+  "description": "Decision exercise · J4, J5, J7, J8, J9, J10",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J4 · IP allocation or a broken route?",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "J5 · Flannel and NetworkPolicy enforcement",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "J7 · One node lost Service forwarding",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "J8 · No kube-proxy DaemonSet",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "J9 · NodePort works on one address only",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "J10 · A DNS timeout after isolation",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

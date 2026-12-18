@@ -1,0 +1,21 @@
+{
+  "title": "X17a · A route attaches to the wrong listener",
+  "description": "Decision exercise · X17a",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X17a · A route attaches to the wrong listener",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

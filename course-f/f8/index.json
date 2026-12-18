@@ -1,0 +1,21 @@
+{
+  "title": "F8 · Change one field and preserve the rest",
+  "description": "Decision exercise · F8",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "F8 · Change one field and preserve the rest",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

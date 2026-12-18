@@ -1,0 +1,21 @@
+{
+  "title": "W5 · Choose the right health probe",
+  "description": "Decision exercise · W5",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W5 · Choose the right health probe",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

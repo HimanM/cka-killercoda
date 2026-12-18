@@ -1,9 +1,7 @@
-Work in **place**. Read `cat ~/cka-questions.txt` in the terminal.
-
-## Q5 · Topology spread
+## q5 · Placement
 
 Add a hostname topology spread constraint to front with maxSkew 1, ScheduleAnyway and matchLabels app=front. Preserve the earlier anti-affinity when doing the whole set.
 
-Check with `verifyexam cka-mock q5`.
+Use Deployment Pod templates. Wait for cache to be scheduled before Q1. Do not change nodes.
 
-Use **Check** or `verifyexam cka-mock q5` to grade this attempt. Test actual behavior separately. A matching policy can pass even if the network does not enforce it.
+Select **Check** after solving. For details run `verifyexam q5`. Read the prompt again with `cat ~/q5.txt`. Verify runtime behavior separately.

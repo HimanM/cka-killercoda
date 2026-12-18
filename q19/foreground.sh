@@ -1,13 +1,13 @@
 #!/bin/bash
 export PATH="$HOME/.local/bin:$PATH"
-echo 'Preparing the playground. Wait for the question text.'
-for n in {1..180}; do
+echo 'Preparing this attempt...'
+for n in $(seq 1 480); do
     if test -f "$HOME/.cka-start/ready" || test -f "$HOME/.cka-start/failed"; then break; fi
     sleep 2
 done
 if test -f "$HOME/.cka-start/ready"; then
-    cat "$HOME/cka-questions.txt"
+    echo 'Ready. Open the first step to see the question and Check button.'
+    cat "$HOME/q19.txt"
 else
-    echo 'Setup failed or timed out. Check the creator debug view and ~/.cka-start/setup.log'
-    tail -20 "$HOME/.cka-start/setup.log"
+    tail -15 "$HOME/.cka-start/setup.log"
 fi

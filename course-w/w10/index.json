@@ -1,0 +1,21 @@
+{
+  "title": "W10 · Run a scheduled job once on demand",
+  "description": "Practical exercise · W10",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W10 · Run a scheduled job once on demand",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

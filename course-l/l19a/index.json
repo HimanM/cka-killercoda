@@ -1,0 +1,21 @@
+{
+  "title": "L19a · Drain blocked and high priority waiting",
+  "description": "Decision exercise · L19a",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L19a · Drain blocked and high priority waiting",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "N24 · Select the right exposure mechanism",
+  "description": "Decision exercise · N24",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N24 · Select the right exposure mechanism",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

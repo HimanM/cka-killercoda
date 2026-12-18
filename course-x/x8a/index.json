@@ -1,0 +1,21 @@
+{
+  "title": "X8a · Replace a join token or a stale address",
+  "description": "Decision exercise · X8a",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X8a · Replace a join token or a stale address",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

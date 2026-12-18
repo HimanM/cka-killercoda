@@ -1,0 +1,21 @@
+{
+  "title": "X5b · The request works on only one path",
+  "description": "Decision exercise · X5b",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X5b · The request works on only one path",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

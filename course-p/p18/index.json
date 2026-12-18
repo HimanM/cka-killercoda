@@ -1,0 +1,21 @@
+{
+  "title": "P18 · Replace a value after adding a prefix",
+  "description": "Practical exercise · P18",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "P18 · Replace a value after adding a prefix",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

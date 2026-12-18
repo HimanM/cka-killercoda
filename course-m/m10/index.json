@@ -1,0 +1,21 @@
+{
+  "title": "m10 · Timed case 10",
+  "description": "Decision exercise · m10",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "m10 · Timed case 10",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

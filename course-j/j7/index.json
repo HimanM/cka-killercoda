@@ -1,0 +1,21 @@
+{
+  "title": "J7 · One node lost Service forwarding",
+  "description": "Decision exercise · J7",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J7 · One node lost Service forwarding",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

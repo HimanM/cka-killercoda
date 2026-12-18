@@ -1,0 +1,21 @@
+{
+  "title": "D17 · The tainted zone still counts",
+  "description": "Decision exercise · D17",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "D17 · The tainted zone still counts",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

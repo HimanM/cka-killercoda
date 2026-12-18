@@ -1,0 +1,21 @@
+{
+  "title": "L34b · Find the implementation and register its class",
+  "description": "Decision exercise · L34b",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L34b · Find the implementation and register its class",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

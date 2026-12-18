@@ -1,0 +1,21 @@
+{
+  "title": "S2 · Bind an existing volume and mount it",
+  "description": "Decision exercise · S2",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "S2 · Bind an existing volume and mount it",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "T21 · A healthy member serves the wrong state",
+  "description": "Decision exercise · T21",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T21 · A healthy member serves the wrong state",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

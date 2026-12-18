@@ -1,0 +1,21 @@
+{
+  "title": "A16 · Resume init from a known checkpoint",
+  "description": "Decision exercise · A16",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A16 · Resume init from a known checkpoint",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

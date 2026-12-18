@@ -399,77 +399,6 @@ def verify(sel):
     return 0 if score==len(qs) else 1
 
 SOURCE = Path(__file__).resolve().parent
-TIMED = ['m'+str(i) for i in range(1,17)]
-
-def timed(sel,yes):
-    i=int(sel[1:])
-    source=SOURCE/'timed'/('%02d'%i)
-    dest=ROOT/('%02d'%i)
-    text=(source/'question.txt').read_text()
-    qfile=HOME/(sel+'.txt')
-    if qfile.is_file() and qfile.read_text()==text:
-        print(text)
-        return
-    for f in (qfile,ROOT,HOME/'cka-questions.txt'):
-        if f.exists() or f.is_symlink():
-            sys.exit('Previous attempt or existing path. Start a fresh playground.')
-    if i==4 and not has_helm():
-        if not yes and input('Install checksum-verified Helm 4.0.5 for Linux amd64? Type START: ')!='START':
-            sys.exit('Cancelled.')
-        ensure_helm()
-    spaces={3:['shop','data'],6:['shop'],7:['shop','tools'],8:['data'],9:['shop'],
-            10:['shop'],11:['shop','data'],13:['shop'],15:['shop','tools'],16:['shop']}.get(i,[])
-    mode='Files and question only.'
-    if spaces:
-        context=k('config','current-context')
-        cluster=get('ns/kube-system')['metadata']['uid']
-        if i in [10,11]:
-            try:
-                gc=get('gatewayclass/public')
-                ok=any(c['type']=='Accepted' and c['status']=='True' for c in gc['status']['conditions'])
-                if not ok or 'gateway.networking.k8s.io/v1' not in k('api-versions').split():
-                    raise ValueError('missing v1 or accepted class')
-            except (KeyError,ValueError,RuntimeError) as e:
-                print('Gateway prerequisite unavailable:',str(e)[:140])
-                spaces=[]
-                mode='Offline Gateway exercise. Use the supplied files. No objects created.'
-        if spaces:
-            mode='Prepared namespaces: '+', '.join(spaces)+'. Check readiness before timing.'
-    if spaces:
-        print('Context:',context,'  New namespaces:',', '.join(spaces))
-        for ns in spaces:
-            if get('ns/'+ns,optional=True):
-                sys.exit('Existing namespace '+ns+'. Use a fresh playground.')
-        if i==8:
-            print('Also creates one dummy cluster-scoped PV db-old. Never mount it.')
-            if get('pv/db-old',optional=True) or get('pvc','data',True).get('items'):
-                sys.exit('Existing storage. Use a fresh playground.')
-        if not yes and input('Disposable playground only. Type START to continue: ')!='START':
-            sys.exit('Cancelled.')
-        if k('config','current-context')!=context or get('ns/kube-system')['metadata']['uid']!=cluster:
-            sys.exit('Cluster or context changed. Aborting.')
-    ROOT.mkdir(mode=0o700)
-    dest.mkdir()
-    for path in sorted(source.rglob('*.yaml')):
-        save(dest/path.relative_to(source),path.read_text())
-    for ns in spaces:
-        k('create','ns',ns)
-        for attempt in range(30):
-            if get('sa/default',ns,True):
-                break
-            time.sleep(1)
-        else:
-            raise RuntimeError('No default ServiceAccount in '+ns)
-    if spaces:
-        for path in sorted(dest.glob('*.yaml')):
-            print(k('create','-f','-',data=path.read_text()))
-    save(qfile,text)
-    save(HOME/'cka-questions.txt',mode+'\n\n'+text)
-    print(mode)
-    print(text)
-    print('Files:',dest)
-
-
 
 def install():
     target=Path('/usr/local/bin') if os.geteuid()==0 else HOME/'.local/bin'
@@ -495,18 +424,19 @@ def main():
     if args==['install']:
         install()
         return 0
+    if args and args[0] in ('start','verify') and args[1:2]!=['cka-mock']:
+        args.insert(1,'cka-mock')
     parser=argparse.ArgumentParser(description='Disposable CKA playground practice')
     parser.add_argument('action',choices=['start','verify'])
     parser.add_argument('course',choices=['cka-mock'])
-    parser.add_argument('selection',nargs='?',help='1 to 4, q1 to q20, all or m1 to m16')
+    parser.add_argument('selection',nargs='?',help='PDF ID, set number, all, list, sets or inspect')
     parser.add_argument('--yes',action='store_true',help='Confirm a disposable cluster without the START prompt')
     opt=parser.parse_args(args)
-    if opt.selection in TIMED:
-        if opt.action=='verify':
-            print('Timed cases use the manual rubric in answers/timed/M3.md and worked answers M4 to M12.')
-            return 2
-        timed(opt.selection,opt.yes)
-        return 0
+    sys.path.insert(0,str(SOURCE))
+    import labs
+    result=labs.route(opt.action,opt.selection,opt.yes)
+    if result is not None:return result
+    if opt.selection:opt.selection=opt.selection.lower()
     if opt.action=='verify':
         return verify(opt.selection)
     start(opt.selection or '1',opt.yes)

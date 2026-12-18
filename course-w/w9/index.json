@@ -1,0 +1,21 @@
+{
+  "title": "W9 · Protect availability during a drain",
+  "description": "Practical exercise · W9",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W9 · Protect availability during a drain",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "N19 · Read ports as paths between peers",
+  "description": "Decision exercise · N19",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N19 · Read ports as paths between peers",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

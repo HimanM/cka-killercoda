@@ -1,0 +1,46 @@
+{
+  "title": "Set 16 · Review J28 to K13",
+  "description": "Decision exercise · J28, J29, J30, J31, K9, K13",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J28 · A small response works, a large one stalls",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "J29 · DNS works on one node only",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "J30 · Why an existing Service returns NXDOMAIN",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "J31 · Read the port and target in an SRV record",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "K9 · Reset the right lab and retry",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "K13 · Publish the automatic scenarios",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

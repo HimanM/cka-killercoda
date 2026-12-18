@@ -1,0 +1,21 @@
+{
+  "title": "T27 · Only the stopped member’s database survives",
+  "description": "Decision exercise · T27",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T27 · Only the stopped member’s database survives",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

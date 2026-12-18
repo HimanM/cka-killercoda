@@ -1,0 +1,21 @@
+{
+  "title": "A4 · Grant only the access requested",
+  "description": "Practical exercise · A4",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A4 · Grant only the access requested",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

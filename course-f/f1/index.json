@@ -1,0 +1,21 @@
+{
+  "title": "F1 · The first minute on a host",
+  "description": "Practical exercise · F1",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "F1 · The first minute on a host",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

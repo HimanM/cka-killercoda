@@ -1,0 +1,21 @@
+{
+  "title": "A8 · Upgrade without skipping a minor",
+  "description": "Decision exercise · A8",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A8 · Upgrade without skipping a minor",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

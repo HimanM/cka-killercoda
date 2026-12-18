@@ -1,0 +1,21 @@
+{
+  "title": "A11 · Reconstruct a reviewed kubeadm file",
+  "description": "Decision exercise · A11",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A11 · Reconstruct a reviewed kubeadm file",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

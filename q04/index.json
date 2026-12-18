@@ -1,6 +1,9 @@
 {
-  "title": "Q04 · Toleration",
-  "description": "CKA practice with automatic setup and object checks",
+  "title": "q4 · Placement",
+  "description": "Mock exercise · q4",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
   "details": {
     "intro": {
       "text": "intro.md",
@@ -9,13 +12,10 @@
     },
     "steps": [
       {
-        "title": "Q04 · Toleration",
+        "title": "q4 · Placement",
         "text": "task.md",
         "verify": "verify.sh"
       }
     ]
-  },
-  "backend": {
-    "imageid": "kubernetes-kubeadm-2nodes"
   }
 }

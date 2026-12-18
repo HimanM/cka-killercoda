@@ -1,0 +1,21 @@
+{
+  "title": "P10 · Prove an operator created a Secret",
+  "description": "Decision exercise · P10",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "P10 · Prove an operator created a Secret",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

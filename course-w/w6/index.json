@@ -1,0 +1,21 @@
+{
+  "title": "W6 · Combine placement and admission rules",
+  "description": "Practical exercise · W6",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W6 · Combine placement and admission rules",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

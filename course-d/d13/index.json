@@ -1,0 +1,21 @@
+{
+  "title": "D13 · Why replica three stays Pending",
+  "description": "Decision exercise · D13",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "D13 · Why replica three stays Pending",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

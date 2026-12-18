@@ -1,0 +1,21 @@
+{
+  "title": "N12 · Choose addresses and ports by caller",
+  "description": "Decision exercise · N12",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N12 · Choose addresses and ports by caller",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

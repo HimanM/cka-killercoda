@@ -1,0 +1,21 @@
+{
+  "title": "F2 · Build and inspect YAML",
+  "description": "Practical exercise · F2",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "F2 · Build and inspect YAML",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

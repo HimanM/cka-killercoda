@@ -1,0 +1,21 @@
+{
+  "title": "N23 · Give an external database a Service name",
+  "description": "Practical exercise · N23",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N23 · Give an external database a Service name",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

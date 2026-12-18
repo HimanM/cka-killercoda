@@ -1,0 +1,21 @@
+{
+  "title": "L10a · Binding failure or mount failure",
+  "description": "Decision exercise · L10a",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L10a · Binding failure or mount failure",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

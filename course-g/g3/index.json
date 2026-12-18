@@ -1,0 +1,21 @@
+{
+  "title": "G3 · Test the proxy without a public IP",
+  "description": "Decision exercise · G3",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "G3 · Test the proxy without a public IP",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

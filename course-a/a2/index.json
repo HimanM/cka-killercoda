@@ -1,0 +1,21 @@
+{
+  "title": "A2 · Renew or recover a missing leaf",
+  "description": "Decision exercise · A2",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A2 · Renew or recover a missing leaf",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

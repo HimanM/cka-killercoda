@@ -1,0 +1,21 @@
+{
+  "title": "G4 · Design matches before assigning weights",
+  "description": "Decision exercise · G4",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "G4 · Design matches before assigning weights",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

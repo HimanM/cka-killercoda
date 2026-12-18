@@ -1,0 +1,46 @@
+{
+  "title": "Set 26 · Review L29a to L31b",
+  "description": "Decision exercise · L29a, L29b, L30a, L30b, L31a, L31b",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L29a · A blocked request and a blocked lookup",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "L29b · A blocked request and a blocked lookup",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "L30a · Policy scope and leftover Flannel state",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "L30b · Policy scope and leftover Flannel state",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "L31a · No outside address and an HTTP error",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "L31b · No outside address and an HTTP error",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

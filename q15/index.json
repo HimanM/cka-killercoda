@@ -1,6 +1,9 @@
 {
-  "title": "Q15 · DNS egress",
-  "description": "CKA practice with automatic setup and object checks",
+  "title": "q15 · Service traffic",
+  "description": "Mock exercise · q15",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
   "details": {
     "intro": {
       "text": "intro.md",
@@ -9,13 +12,10 @@
     },
     "steps": [
       {
-        "title": "Q15 · DNS egress",
+        "title": "q15 · Service traffic",
         "text": "task.md",
         "verify": "verify.sh"
       }
     ]
-  },
-  "backend": {
-    "imageid": "kubernetes-kubeadm-2nodes"
   }
 }

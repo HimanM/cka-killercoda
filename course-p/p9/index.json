@@ -1,0 +1,21 @@
+{
+  "title": "P9 · Install cert-manager from a pinned chart",
+  "description": "Decision exercise · P9",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "P9 · Install cert-manager from a pinned chart",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

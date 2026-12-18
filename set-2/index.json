@@ -1,6 +1,9 @@
 {
   "title": "Set 2 · Application repair",
-  "description": "CKA practice with automatic setup and object checks",
+  "description": "Mock exercise · q6, q7, q8, q9, q10",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
   "details": {
     "intro": {
       "text": "intro.md",
@@ -9,13 +12,30 @@
     },
     "steps": [
       {
-        "title": "Set 2 · Application repair",
+        "title": "q6 · Application repair",
         "text": "task.md",
         "verify": "verify.sh"
+      },
+      {
+        "title": "q7 · Application repair",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "q8 · Application repair",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "q9 · Application repair",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "q10 · Application repair",
+        "text": "task5.md",
+        "verify": "verify5.sh"
       }
     ]
-  },
-  "backend": {
-    "imageid": "kubernetes-kubeadm-2nodes"
   }
 }

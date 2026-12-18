@@ -1,0 +1,21 @@
+{
+  "title": "B4 · Repair the API with kubectl offline",
+  "description": "Fault exercise · B4",
+  "backend": {
+    "imageid": "ubuntu-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "B4 · Repair the API with kubectl offline",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

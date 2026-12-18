@@ -1,0 +1,36 @@
+{
+  "title": "Set 57 · Live B7, B8, W13, D12",
+  "description": "Practical exercise · B7, B8, W13, D12",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "B7 · Find the extra Cilium deny rule",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "B8 · Replace a broken Helm release",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "W13 · Repair an existing HPA without replacing it",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "D12 · LimitRange, quota and failed admission",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      }
+    ]
+  }
+}

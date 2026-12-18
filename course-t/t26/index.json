@@ -1,0 +1,21 @@
+{
+  "title": "T26 · Two identical names, two different objects",
+  "description": "Decision exercise · T26",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T26 · Two identical names, two different objects",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

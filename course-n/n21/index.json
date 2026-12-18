@@ -1,0 +1,21 @@
+{
+  "title": "N21 · Cilium before the first Service works",
+  "description": "Decision exercise · N21",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N21 · Cilium before the first Service works",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

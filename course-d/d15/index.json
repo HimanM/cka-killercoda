@@ -1,0 +1,21 @@
+{
+  "title": "D15 · The other Pod can block placement",
+  "description": "Decision exercise · D15",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "D15 · The other Pod can block placement",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

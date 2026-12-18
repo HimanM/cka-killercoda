@@ -1,6 +1,9 @@
 {
-  "title": "Q16 · Helm install",
-  "description": "CKA practice with automatic setup and object checks",
+  "title": "q16 · Release handoff",
+  "description": "Mock exercise · q16",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
   "details": {
     "intro": {
       "text": "intro.md",
@@ -9,13 +12,10 @@
     },
     "steps": [
       {
-        "title": "Q16 · Helm install",
+        "title": "q16 · Release handoff",
         "text": "task.md",
         "verify": "verify.sh"
       }
     ]
-  },
-  "backend": {
-    "imageid": "kubernetes-kubeadm-2nodes"
   }
 }

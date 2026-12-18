@@ -1,0 +1,21 @@
+{
+  "title": "F7 · Type less without hiding the command",
+  "description": "Decision exercise · F7",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "F7 · Type less without hiding the command",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

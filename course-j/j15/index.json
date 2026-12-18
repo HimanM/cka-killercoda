@@ -1,0 +1,21 @@
+{
+  "title": "J15 · Run the incident from start to finish",
+  "description": "Decision exercise · J15",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J15 · Run the incident from start to finish",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

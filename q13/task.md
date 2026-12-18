@@ -1,9 +1,7 @@
-Work in **pathlab**. Read `cat ~/cka-questions.txt` in the terminal.
-
-## Q13 · Echo ingress
+## q13 · Service traffic
 
 Create echo-in, ingress only. Select app=echo, allow only role=probe from the same namespace on TCP port 80. Use matchLabels. Preserve isolate.
 
-Check with `verifyexam cka-mock q13`.
+Keep both clients and isolate. The DNS exercise assumes the standard kube-dns labels and a policy-capable cluster.
 
-Use **Check** or `verifyexam cka-mock q13` to grade this attempt. Test actual behavior separately. A matching policy can pass even if the network does not enforce it.
+Select **Check** after solving. For details run `verifyexam q13`. Read the prompt again with `cat ~/q13.txt`. Verify runtime behavior separately.

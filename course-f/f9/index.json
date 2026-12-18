@@ -1,0 +1,21 @@
+{
+  "title": "F9 · A second two-hour rehearsal",
+  "description": "Decision exercise · F9",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "F9 · A second two-hour rehearsal",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

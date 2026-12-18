@@ -1,0 +1,21 @@
+{
+  "title": "J3 · Flannel fails between nodes",
+  "description": "Decision exercise · J3",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J3 · Flannel fails between nodes",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

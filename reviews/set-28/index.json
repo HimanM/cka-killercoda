@@ -1,0 +1,46 @@
+{
+  "title": "Set 28 · Review L35a to L37b",
+  "description": "Decision exercise · L35a, L35b, L36a, L36b, L37a, L37b",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L35a · Create the listener and attach the route",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "L35b · Create the listener and attach the route",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "L36a · An exact path and a beta header",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "L36b · An exact path and a beta header",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "L37a · Canary weights and the Service port",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "L37b · Canary weights and the Service port",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

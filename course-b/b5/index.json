@@ -1,0 +1,21 @@
+{
+  "title": "B5 · Restore forwarding for a new Service",
+  "description": "Fault exercise · B5",
+  "backend": {
+    "imageid": "ubuntu-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "B5 · Restore forwarding for a new Service",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

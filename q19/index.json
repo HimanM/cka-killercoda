@@ -1,6 +1,9 @@
 {
-  "title": "Q19 · Render an overlay",
-  "description": "CKA practice with automatic setup and object checks",
+  "title": "q19 · Release handoff",
+  "description": "Mock exercise · q19",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
   "details": {
     "intro": {
       "text": "intro.md",
@@ -9,13 +12,10 @@
     },
     "steps": [
       {
-        "title": "Q19 · Render an overlay",
+        "title": "q19 · Release handoff",
         "text": "task.md",
         "verify": "verify.sh"
       }
     ]
-  },
-  "backend": {
-    "imageid": "kubernetes-kubeadm-2nodes"
   }
 }

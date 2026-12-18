@@ -1,0 +1,21 @@
+{
+  "title": "P12 · Install a node component with Kustomize",
+  "description": "Decision exercise · P12",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "P12 · Install a node component with Kustomize",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

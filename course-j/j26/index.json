@@ -1,0 +1,21 @@
+{
+  "title": "J26 · Read a Corefile without replacing it",
+  "description": "Decision exercise · J26",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J26 · Read a Corefile without replacing it",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

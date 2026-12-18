@@ -1,0 +1,21 @@
+{
+  "title": "F10 · Draft five resources under time pressure",
+  "description": "Decision exercise · F10",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "F10 · Draft five resources under time pressure",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

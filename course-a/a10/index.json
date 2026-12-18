@@ -1,0 +1,21 @@
+{
+  "title": "A10 · Where kubeadm configuration comes from",
+  "description": "Decision exercise · A10",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A10 · Where kubeadm configuration comes from",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

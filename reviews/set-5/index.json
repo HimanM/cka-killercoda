@@ -1,0 +1,46 @@
+{
+  "title": "Set 5 · Review A1 to A7",
+  "description": "Decision exercise · A1, A2, A3, A5, A6, A7",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A1 · Read the certificate chain",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "A2 · Renew or recover a missing leaf",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "A3 · Request a user certificate",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "A5 · Prepare Linux and the runtime",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "A6 · Bootstrap and join with kubeadm",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "A7 · Add a highly available control plane",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

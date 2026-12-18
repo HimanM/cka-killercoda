@@ -1,0 +1,21 @@
+{
+  "title": "L8b · Static files and a silent scheduler",
+  "description": "Decision exercise · L8b",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L8b · Static files and a silent scheduler",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "T8 · Isolate a NotReady worker",
+  "description": "Decision exercise · T8",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T8 · Isolate a NotReady worker",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

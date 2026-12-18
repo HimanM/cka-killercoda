@@ -1,0 +1,21 @@
+{
+  "title": "T9 · Separate scheduler and controller faults",
+  "description": "Decision exercise · T9",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T9 · Separate scheduler and controller faults",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

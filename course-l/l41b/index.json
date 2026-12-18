@@ -1,0 +1,21 @@
+{
+  "title": "L41b · Two different namespace permissions",
+  "description": "Decision exercise · L41b",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L41b · Two different namespace permissions",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

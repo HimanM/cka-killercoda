@@ -1,0 +1,21 @@
+{
+  "title": "J28 · A small response works, a large one stalls",
+  "description": "Decision exercise · J28",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J28 · A small response works, a large one stalls",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

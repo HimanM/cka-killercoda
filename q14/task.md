@@ -1,9 +1,7 @@
-Work in **pathlab**. Read `cat ~/cka-questions.txt` in the terminal.
-
-## Q14 · Application egress
+## q14 · Service traffic
 
 Create Egress-only policy probe-out for role=probe. Use one rule allowing app=echo in the same namespace on TCP 80. Keep isolate. DNS is a separate rule in q15.
 
-Check with `verifyexam cka-mock q14`.
+Keep both clients and isolate. The DNS exercise assumes the standard kube-dns labels and a policy-capable cluster.
 
-Use **Check** or `verifyexam cka-mock q14` to grade this attempt. Test actual behavior separately. A matching policy can pass even if the network does not enforce it.
+Select **Check** after solving. For details run `verifyexam q14`. Read the prompt again with `cat ~/q14.txt`. Verify runtime behavior separately.

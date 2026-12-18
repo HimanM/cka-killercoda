@@ -1,6 +1,9 @@
 {
-  "title": "Q13 · Echo ingress",
-  "description": "CKA practice with automatic setup and object checks",
+  "title": "q13 · Service traffic",
+  "description": "Mock exercise · q13",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
   "details": {
     "intro": {
       "text": "intro.md",
@@ -9,13 +12,10 @@
     },
     "steps": [
       {
-        "title": "Q13 · Echo ingress",
+        "title": "q13 · Service traffic",
         "text": "task.md",
         "verify": "verify.sh"
       }
     ]
-  },
-  "backend": {
-    "imageid": "kubernetes-kubeadm-2nodes"
   }
 }

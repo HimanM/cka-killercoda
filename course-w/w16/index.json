@@ -1,0 +1,21 @@
+{
+  "title": "W16 · Calculate two different replica budgets",
+  "description": "Decision exercise · W16",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W16 · Calculate two different replica budgets",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Set 35 · Review N22 to P7",
+  "description": "Decision exercise · N22, N24, N26, P3, P6, P7",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N22 · Replace a CNI without guessing what survived",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "N24 · Select the right exposure mechanism",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "N26 · Install an Ingress controller deliberately",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "P3 · Repair a failed Helm revision",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "P6 · Install an operator and prove it works",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "P7 · Identify the failing extension",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

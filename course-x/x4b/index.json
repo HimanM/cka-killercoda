@@ -1,0 +1,21 @@
+{
+  "title": "X4b · Retrieve the right log stream",
+  "description": "Decision exercise · X4b",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X4b · Retrieve the right log stream",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

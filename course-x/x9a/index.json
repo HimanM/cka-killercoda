@@ -1,0 +1,21 @@
+{
+  "title": "X9a · Maintain a cluster without losing evidence",
+  "description": "Decision exercise · X9a",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X9a · Maintain a cluster without losing evidence",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

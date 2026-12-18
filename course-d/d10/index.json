@@ -1,0 +1,21 @@
+{
+  "title": "D10 · Remove one scheduling gate safely",
+  "description": "Practical exercise · D10",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "D10 · Remove one scheduling gate safely",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

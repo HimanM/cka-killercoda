@@ -1,0 +1,21 @@
+{
+  "title": "T19 · Diagnose an unhealthy etcd TLS client",
+  "description": "Decision exercise · T19",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T19 · Diagnose an unhealthy etcd TLS client",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

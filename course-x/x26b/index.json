@@ -1,0 +1,21 @@
+{
+  "title": "X26b · One node, one Pod and one retained disk",
+  "description": "Decision exercise · X26b",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X26b · One node, one Pod and one retained disk",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

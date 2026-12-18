@@ -1,0 +1,46 @@
+{
+  "title": "Set 46 · Review X3b to X7a",
+  "description": "Decision exercise · X3b, X4a, X4b, X5b, X6a, X7a",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X3b · Find the busiest workload accurately",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "X4a · Retrieve the right log stream",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "X4b · Retrieve the right log stream",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "X5b · The request works on only one path",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "X6a · Grant access without widening scope",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "X7a · Prepare the right runtime socket",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

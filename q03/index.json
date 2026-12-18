@@ -1,6 +1,9 @@
 {
-  "title": "Q03 · Preferred anti-affinity",
-  "description": "CKA practice with automatic setup and object checks",
+  "title": "q3 · Placement",
+  "description": "Mock exercise · q3",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
   "details": {
     "intro": {
       "text": "intro.md",
@@ -9,13 +12,10 @@
     },
     "steps": [
       {
-        "title": "Q03 · Preferred anti-affinity",
+        "title": "q3 · Placement",
         "text": "task.md",
         "verify": "verify.sh"
       }
     ]
-  },
-  "backend": {
-    "imageid": "kubernetes-kubeadm-2nodes"
   }
 }

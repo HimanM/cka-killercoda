@@ -1,1 +1,3 @@
-Use this disposable control plane. Wait until the question appears. The environment prepares itself. Do not run the installer again. Allow time for Pods to start.
+## Set 2 · Application repair
+
+Setup starts automatically. Wait for **Ready** in the terminal, then open the first step. Do not reinstall or rerun setup. If setup stops, inspect `~/.cka-start/setup.log`.

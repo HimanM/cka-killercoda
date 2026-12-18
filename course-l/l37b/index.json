@@ -1,0 +1,21 @@
+{
+  "title": "L37b · Canary weights and the Service port",
+  "description": "Decision exercise · L37b",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L37b · Canary weights and the Service port",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

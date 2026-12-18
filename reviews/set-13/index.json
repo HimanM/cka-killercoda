@@ -1,0 +1,46 @@
+{
+  "title": "Set 13 · Review G6 to J3",
+  "description": "Decision exercise · G6, G7, G8, J1, J2, J3",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "G6 · Redirects and rewrites in working YAML",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "G7 · Authorize a shared Gateway narrowly",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "G8 · Read a controller observation in context",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "J1 · Network triage on one sheet",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "J2 · A Pod has no IP address",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "J3 · Flannel fails between nodes",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

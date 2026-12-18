@@ -1,0 +1,21 @@
+{
+  "title": "A14 · Build a disposable CA and client",
+  "description": "Decision exercise · A14",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A14 · Build a disposable CA and client",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

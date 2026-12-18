@@ -1,0 +1,46 @@
+{
+  "title": "Set 50 · Review X20a to X25b",
+  "description": "Decision exercise · X20a, X21b, X23b, X24b, X25a, X25b",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X20a · Stop a bad rollout and pause a good one",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "X21b · Update a key without exposing a Secret",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "X23b · Startup failures and blocked maintenance",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "X24b · Place replicas without violating admission",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "X25a · Delayed provisioning and an empty class",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "X25b · Delayed provisioning and an empty class",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

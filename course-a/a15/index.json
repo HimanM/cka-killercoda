@@ -1,0 +1,21 @@
+{
+  "title": "A15 · Repair discovery after partial bootstrap",
+  "description": "Decision exercise · A15",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A15 · Repair discovery after partial bootstrap",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

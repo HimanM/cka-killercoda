@@ -1,0 +1,21 @@
+{
+  "title": "W21 · Find the CPU added at admission",
+  "description": "Decision exercise · W21",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W21 · Find the CPU added at admission",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

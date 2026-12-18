@@ -1,0 +1,46 @@
+{
+  "title": "Set 37 · Review P20 to S2",
+  "description": "Decision exercise · P20, P21, P22, P23, S1, S2",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "P20 · The failed release contains the right image",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "P21 · Rollback creates another revision",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "P22 · A patch succeeds without matching anything",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "P23 · Generate a Secret and update the right Pod",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "S1 · Choose a default StorageClass",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "S2 · Bind an existing volume and mount it",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

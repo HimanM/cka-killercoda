@@ -1,0 +1,21 @@
+{
+  "title": "L46a · Find the proxy that serves this Gateway",
+  "description": "Decision exercise · L46a",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L46a · Find the proxy that serves this Gateway",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

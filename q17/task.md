@@ -1,11 +1,9 @@
-Work in **release-lab**. Read `cat ~/cka-questions.txt` in the terminal.
-
-First run `cd ~/cka-mock/release`.
-
-## Q17 · Helm upgrade
+## q17 · Release handoff
 
 Upgrade beacon to nginx:1.29 using ./agent. Retain two replicas without passing lab.yaml again. Confirm that release revision two is deployed.
 
-Check with `verifyexam cka-mock q17`.
+Work from ~/cka-mock/release. Use the starter chart there. Use a fresh lab for a new attempt.
 
-Use **Check** or `verifyexam cka-mock q17` to grade this attempt. Test actual behavior separately. A matching policy can pass even if the network does not enforce it.
+`cd ~/cka-mock/release`
+
+Select **Check** after solving. For details run `verifyexam q17`. Read the prompt again with `cat ~/q17.txt`. Verify runtime behavior separately.

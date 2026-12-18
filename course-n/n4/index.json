@@ -1,0 +1,21 @@
+{
+  "title": "N4 · Diagnose CoreDNS by scope",
+  "description": "Decision exercise · N4",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N4 · Diagnose CoreDNS by scope",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

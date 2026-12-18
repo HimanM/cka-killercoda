@@ -1,0 +1,21 @@
+{
+  "title": "W19 · Repair admission without lowering policy",
+  "description": "Practical exercise · W19",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W19 · Repair admission without lowering policy",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

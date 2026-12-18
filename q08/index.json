@@ -1,6 +1,9 @@
 {
-  "title": "Q08 · RBAC",
-  "description": "CKA practice with automatic setup and object checks",
+  "title": "q8 · Application repair",
+  "description": "Mock exercise · q8",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
   "details": {
     "intro": {
       "text": "intro.md",
@@ -9,13 +12,10 @@
     },
     "steps": [
       {
-        "title": "Q08 · RBAC",
+        "title": "q8 · Application repair",
         "text": "task.md",
         "verify": "verify.sh"
       }
     ]
-  },
-  "backend": {
-    "imageid": "kubernetes-kubeadm-2nodes"
   }
 }

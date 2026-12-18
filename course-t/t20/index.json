@@ -1,0 +1,21 @@
+{
+  "title": "T20 · When snapshot status hides damage",
+  "description": "Decision exercise · T20",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T20 · When snapshot status hides damage",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

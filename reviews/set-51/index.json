@@ -1,0 +1,46 @@
+{
+  "title": "Set 51 · Review X26a to m2",
+  "description": "Decision exercise · X26a, X26b, X27a, X27b, m1, m2",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X26a · One node, one Pod and one retained disk",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "X26b · One node, one Pod and one retained disk",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "X27a · Mount a block device or recover a claim",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "X27b · Mount a block device or recover a claim",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "m1 · Timed case 01",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "m2 · Timed case 02",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "X12a · CNI, CRI or CSI on the same node?",
+  "description": "Decision exercise · X12a",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X12a · CNI, CRI or CSI on the same node?",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Set 23 · Review L19a to L21b",
+  "description": "Decision exercise · L19a, L19b, L20a, L20b, L21a, L21b",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L19a · Drain blocked and high priority waiting",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "L19b · Drain blocked and high priority waiting",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "L20a · Sidecar paths and admission rules",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "L20b · Sidecar paths and admission rules",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "L21a · Keep the correct disk and class",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "L21b · Keep the correct disk and class",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

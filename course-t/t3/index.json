@@ -1,0 +1,21 @@
+{
+  "title": "T3 · A static Pod never starts",
+  "description": "Decision exercise · T3",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T3 · A static Pod never starts",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Set 42 · Review T20 to T25",
+  "description": "Decision exercise · T20, T21, T22, T23, T24, T25",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T20 · When snapshot status hides damage",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "T21 · A healthy member serves the wrong state",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "T22 · Prove a full Kubernetes restore",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "T23 · Take a snapshot with explicit flags",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "T24 · Sign off a recovery in dependency order",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "T25 · The API replies while storage is down",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

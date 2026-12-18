@@ -1,0 +1,21 @@
+{
+  "title": "T5 · Restore into a fresh directory",
+  "description": "Decision exercise · T5",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T5 · Restore into a fresh directory",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

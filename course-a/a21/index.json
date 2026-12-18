@@ -1,0 +1,21 @@
+{
+  "title": "A21 · Replace one missing component identity",
+  "description": "Decision exercise · A21",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A21 · Replace one missing component identity",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

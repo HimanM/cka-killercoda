@@ -1,6 +1,9 @@
 {
-  "title": "Q07 · ConfigMap reference",
-  "description": "CKA practice with automatic setup and object checks",
+  "title": "q7 · Application repair",
+  "description": "Mock exercise · q7",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
   "details": {
     "intro": {
       "text": "intro.md",
@@ -9,13 +12,10 @@
     },
     "steps": [
       {
-        "title": "Q07 · ConfigMap reference",
+        "title": "q7 · Application repair",
         "text": "task.md",
         "verify": "verify.sh"
       }
     ]
-  },
-  "backend": {
-    "imageid": "kubernetes-kubeadm-2nodes"
   }
 }

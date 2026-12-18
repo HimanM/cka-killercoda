@@ -1,0 +1,21 @@
+{
+  "title": "X22a · Create an HPA or edit one in place",
+  "description": "Practical exercise · X22a",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X22a · Create an HPA or edit one in place",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

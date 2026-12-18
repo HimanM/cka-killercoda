@@ -1,0 +1,21 @@
+{
+  "title": "W13 · Repair an existing HPA without replacing it",
+  "description": "Practical exercise · W13",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W13 · Repair an existing HPA without replacing it",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

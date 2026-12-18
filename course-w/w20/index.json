@@ -1,0 +1,21 @@
+{
+  "title": "W20 · CPU peaks during initialization",
+  "description": "Decision exercise · W20",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W20 · CPU peaks during initialization",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

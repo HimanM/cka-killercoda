@@ -1,0 +1,21 @@
+{
+  "title": "N9 · Resolve cross-namespace references",
+  "description": "Decision exercise · N9",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N9 · Resolve cross-namespace references",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

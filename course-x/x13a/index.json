@@ -1,0 +1,21 @@
+{
+  "title": "X13a · An API exists but nothing reconciles",
+  "description": "Decision exercise · X13a",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X13a · An API exists but nothing reconciles",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

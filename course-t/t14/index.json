@@ -1,0 +1,21 @@
+{
+  "title": "T14 · Understand a NOSPACE alarm",
+  "description": "Decision exercise · T14",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T14 · Understand a NOSPACE alarm",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

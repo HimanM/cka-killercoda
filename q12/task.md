@@ -1,9 +1,7 @@
-Work in **pathlab**. Read `cat ~/cka-questions.txt` in the terminal.
-
-## Q12 · Target port
+## q12 · Service traffic
 
 Keep entry on TCP 80 and set its numeric targetPort to 80. Verify the endpoint port and inspect backend readiness.
 
-Check with `verifyexam cka-mock q12`.
+Keep both clients and isolate. The DNS exercise assumes the standard kube-dns labels and a policy-capable cluster.
 
-Use **Check** or `verifyexam cka-mock q12` to grade this attempt. Test actual behavior separately. A matching policy can pass even if the network does not enforce it.
+Select **Check** after solving. For details run `verifyexam q12`. Read the prompt again with `cat ~/q12.txt`. Verify runtime behavior separately.

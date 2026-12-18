@@ -1,0 +1,21 @@
+{
+  "title": "J2 · A Pod has no IP address",
+  "description": "Decision exercise · J2",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J2 · A Pod has no IP address",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

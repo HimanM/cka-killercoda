@@ -1,18 +1,6 @@
 {
   "items": [
     {
-      "path": "set-1"
-    },
-    {
-      "path": "set-2"
-    },
-    {
-      "path": "set-3"
-    },
-    {
-      "path": "set-4"
-    },
-    {
       "path": "q01"
     },
     {
@@ -71,6 +59,93 @@
     },
     {
       "path": "q20"
+    },
+    {
+      "path": "course-m"
+    },
+    {
+      "path": "course-b"
+    },
+    {
+      "path": "course-d"
+    },
+    {
+      "path": "course-w"
+    },
+    {
+      "path": "course-n"
+    },
+    {
+      "path": "course-j"
+    },
+    {
+      "path": "course-a"
+    },
+    {
+      "path": "course-p"
+    },
+    {
+      "path": "course-g"
+    },
+    {
+      "path": "course-t"
+    },
+    {
+      "path": "course-s"
+    },
+    {
+      "path": "course-f"
+    },
+    {
+      "path": "course-u"
+    },
+    {
+      "path": "course-x"
+    },
+    {
+      "path": "course-l"
+    },
+    {
+      "path": "course-k"
+    },
+    {
+      "path": "set-1"
+    },
+    {
+      "path": "set-2"
+    },
+    {
+      "path": "set-3"
+    },
+    {
+      "path": "set-4"
+    },
+    {
+      "path": "set-53"
+    },
+    {
+      "path": "set-54"
+    },
+    {
+      "path": "set-55"
+    },
+    {
+      "path": "set-56"
+    },
+    {
+      "path": "set-57"
+    },
+    {
+      "path": "set-58"
+    },
+    {
+      "path": "set-59"
+    },
+    {
+      "path": "set-60"
+    },
+    {
+      "path": "reviews"
     }
   ]
 }

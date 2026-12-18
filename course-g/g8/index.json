@@ -1,0 +1,21 @@
+{
+  "title": "G8 · Read a controller observation in context",
+  "description": "Decision exercise · G8",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "G8 · Read a controller observation in context",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

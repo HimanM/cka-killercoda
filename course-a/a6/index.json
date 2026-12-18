@@ -1,0 +1,21 @@
+{
+  "title": "A6 · Bootstrap and join with kubeadm",
+  "description": "Decision exercise · A6",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A6 · Bootstrap and join with kubeadm",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

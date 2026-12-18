@@ -1,0 +1,21 @@
+{
+  "title": "P16 · When chart metadata looks stale",
+  "description": "Practical exercise · P16",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "P16 · When chart metadata looks stale",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

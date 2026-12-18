@@ -1,0 +1,21 @@
+{
+  "title": "S5 · Build a local PV with node affinity",
+  "description": "Decision exercise · S5",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "S5 · Build a local PV with node affinity",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

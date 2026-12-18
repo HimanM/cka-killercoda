@@ -1,0 +1,46 @@
+{
+  "title": "Set 49 · Review X14a to X19b",
+  "description": "Decision exercise · X14a, X14b, X15b, X17a, X17b, X19b",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X14a · Localhost or the Pod network?",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "X14b · Localhost or the Pod network?",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "X15b · Policy directions and port translation",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "X17a · A route attaches to the wrong listener",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "X17b · A route attaches to the wrong listener",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "X19b · A resolver works only for some clients",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

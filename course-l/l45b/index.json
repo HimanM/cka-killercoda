@@ -1,0 +1,21 @@
+{
+  "title": "L45b · Wrong identity and stale observations",
+  "description": "Decision exercise · L45b",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L45b · Wrong identity and stale observations",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "J6 · Three different failures in one Service",
+  "description": "Practical exercise · J6",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J6 · Three different failures in one Service",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

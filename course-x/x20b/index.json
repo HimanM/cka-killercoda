@@ -1,0 +1,21 @@
+{
+  "title": "X20b · Stop a bad rollout and pause a good one",
+  "description": "Practical exercise · X20b",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X20b · Stop a bad rollout and pause a good one",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

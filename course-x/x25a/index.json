@@ -1,0 +1,21 @@
+{
+  "title": "X25a · Delayed provisioning and an empty class",
+  "description": "Decision exercise · X25a",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X25a · Delayed provisioning and an empty class",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

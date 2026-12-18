@@ -1,0 +1,21 @@
+{
+  "title": "P19 · A harmless label breaks an upgrade",
+  "description": "Decision exercise · P19",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "P19 · A harmless label breaks an upgrade",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

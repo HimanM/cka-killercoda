@@ -1,0 +1,21 @@
+{
+  "title": "X19a · A resolver works only for some clients",
+  "description": "Practical exercise · X19a",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X19a · A resolver works only for some clients",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "L7a · Read the host before changing the node",
+  "description": "Decision exercise · L7a",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L7a · Read the host before changing the node",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

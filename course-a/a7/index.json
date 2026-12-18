@@ -1,0 +1,21 @@
+{
+  "title": "A7 · Add a highly available control plane",
+  "description": "Decision exercise · A7",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A7 · Add a highly available control plane",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

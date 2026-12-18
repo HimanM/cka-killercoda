@@ -1,0 +1,21 @@
+{
+  "title": "W7 · Recover a shared-log sidecar",
+  "description": "Practical exercise · W7",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W7 · Recover a shared-log sidecar",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

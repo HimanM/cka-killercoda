@@ -1,0 +1,21 @@
+{
+  "title": "B2 · Recover a removed Flannel agent",
+  "description": "Fault exercise · B2",
+  "backend": {
+    "imageid": "ubuntu-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "B2 · Recover a removed Flannel agent",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

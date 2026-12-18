@@ -1,0 +1,21 @@
+{
+  "title": "J1 · Network triage on one sheet",
+  "description": "Decision exercise · J1",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J1 · Network triage on one sheet",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

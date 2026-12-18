@@ -1,6 +1,9 @@
 {
-  "title": "Q02 · Required Pod affinity",
-  "description": "CKA practice with automatic setup and object checks",
+  "title": "q2 · Placement",
+  "description": "Mock exercise · q2",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
   "details": {
     "intro": {
       "text": "intro.md",
@@ -9,13 +12,10 @@
     },
     "steps": [
       {
-        "title": "Q02 · Required Pod affinity",
+        "title": "q2 · Placement",
         "text": "task.md",
         "verify": "verify.sh"
       }
     ]
-  },
-  "backend": {
-    "imageid": "kubernetes-kubeadm-2nodes"
   }
 }

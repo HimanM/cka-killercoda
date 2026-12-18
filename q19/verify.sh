@@ -1,3 +1,4 @@
 #!/bin/bash
 export PATH="$HOME/.local/bin:$PATH"
-verifyexam cka-mock q19
+test -f "$HOME/.cka-start/ready" || exit 1
+exec verifyexam q19

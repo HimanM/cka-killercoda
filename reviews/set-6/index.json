@@ -1,0 +1,46 @@
+{
+  "title": "Set 6 · Review A8 to A13",
+  "description": "Decision exercise · A8, A9, A10, A11, A12, A13",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A8 · Upgrade without skipping a minor",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "A9 · Log in with the certificate you issued",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "A10 · Where kubeadm configuration comes from",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "A11 · Reconstruct a reviewed kubeadm file",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "A12 · Choose the narrowest kubeadm phase",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "A13 · Back up the host and its trust chain",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

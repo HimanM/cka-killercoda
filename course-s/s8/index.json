@@ -1,0 +1,21 @@
+{
+  "title": "S8 · A Bound claim still shows FailedBinding",
+  "description": "Decision exercise · S8",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "S8 · A Bound claim still shows FailedBinding",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

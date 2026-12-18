@@ -1,0 +1,21 @@
+{
+  "title": "m5 · Timed case 05",
+  "description": "Practical exercise · m5",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "m5 · Timed case 05",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

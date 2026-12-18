@@ -1,0 +1,21 @@
+{
+  "title": "J4 · IP allocation or a broken route?",
+  "description": "Decision exercise · J4",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J4 · IP allocation or a broken route?",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

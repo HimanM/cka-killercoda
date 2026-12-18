@@ -1,0 +1,21 @@
+{
+  "title": "G2 · A complete HTTP routing baseline",
+  "description": "Decision exercise · G2",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "G2 · A complete HTTP routing baseline",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

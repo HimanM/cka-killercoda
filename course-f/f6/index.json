@@ -1,0 +1,21 @@
+{
+  "title": "F6 · Six shortcuts worth rehearsing",
+  "description": "Decision exercise · F6",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "F6 · Six shortcuts worth rehearsing",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "T4 · Make a verifiable etcd backup",
+  "description": "Decision exercise · T4",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T4 · Make a verifiable etcd backup",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

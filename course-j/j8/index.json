@@ -1,0 +1,21 @@
+{
+  "title": "J8 · No kube-proxy DaemonSet",
+  "description": "Decision exercise · J8",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J8 · No kube-proxy DaemonSet",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "W8 · Set priority without forcing preemption",
+  "description": "Decision exercise · W8",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W8 · Set priority without forcing preemption",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Set 56 · Live W7, N27, X11a, D12",
+  "description": "Practical exercise · W7, N27, X11a, D12",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W7 · Recover a shared-log sidecar",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "N27 · Build a DNS lab with two Service types",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "X11a · Render Helm and Kustomize under time pressure",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "D12 · LimitRange, quota and failed admission",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      }
+    ]
+  }
+}

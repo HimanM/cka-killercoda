@@ -1,0 +1,21 @@
+{
+  "title": "L17b · Discovery and reconciliation fail differently",
+  "description": "Decision exercise · L17b",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L17b · Discovery and reconciliation fail differently",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "W11 · Deployment, DaemonSet or StatefulSet",
+  "description": "Decision exercise · W11",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W11 · Deployment, DaemonSet or StatefulSet",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

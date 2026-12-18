@@ -1,0 +1,21 @@
+{
+  "title": "L33b · The listener and its backend disagree",
+  "description": "Decision exercise · L33b",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L33b · The listener and its backend disagree",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

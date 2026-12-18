@@ -1,0 +1,21 @@
+{
+  "title": "T12 · Prove a Kubernetes object came back",
+  "description": "Decision exercise · T12",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T12 · Prove a Kubernetes object came back",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

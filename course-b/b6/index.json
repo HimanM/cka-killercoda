@@ -1,0 +1,21 @@
+{
+  "title": "B6 · Recover an absent scheduler",
+  "description": "Fault exercise · B6",
+  "backend": {
+    "imageid": "ubuntu-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "B6 · Recover an absent scheduler",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

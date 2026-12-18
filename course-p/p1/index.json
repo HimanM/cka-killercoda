@@ -1,0 +1,21 @@
+{
+  "title": "P1 · Choose a Helm operation",
+  "description": "Practical exercise · P1",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "P1 · Choose a Helm operation",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

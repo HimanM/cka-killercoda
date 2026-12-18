@@ -1,0 +1,21 @@
+{
+  "title": "L5a · Namespace failure or DNS outage",
+  "description": "Decision exercise · L5a",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L5a · Namespace failure or DNS outage",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

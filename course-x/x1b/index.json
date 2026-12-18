@@ -1,0 +1,21 @@
+{
+  "title": "X1b · A worker stops accepting Pods",
+  "description": "Decision exercise · X1b",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X1b · A worker stops accepting Pods",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

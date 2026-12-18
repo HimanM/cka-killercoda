@@ -1,0 +1,21 @@
+{
+  "title": "A3 · Request a user certificate",
+  "description": "Decision exercise · A3",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A3 · Request a user certificate",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "W17 · Admission, QoS and a missing replica",
+  "description": "Decision exercise · W17",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W17 · Admission, QoS and a missing replica",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

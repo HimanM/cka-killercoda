@@ -1,0 +1,21 @@
+{
+  "title": "N27 · Build a DNS lab with two Service types",
+  "description": "Practical exercise · N27",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N27 · Build a DNS lab with two Service types",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

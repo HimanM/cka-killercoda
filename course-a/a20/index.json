@@ -1,0 +1,21 @@
+{
+  "title": "A20 · Resume bootstrap through the first API response",
+  "description": "Decision exercise · A20",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A20 · Resume bootstrap through the first API response",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

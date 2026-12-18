@@ -1,0 +1,21 @@
+{
+  "title": "G5 · Move TLS termination to the listener",
+  "description": "Decision exercise · G5",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "G5 · Move TLS termination to the listener",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

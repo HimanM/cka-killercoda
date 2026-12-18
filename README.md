@@ -1,135 +1,121 @@
-# CKA practice on Killercoda
+# CKA practice on Killercoda · Edition 10
 
-Start a single question, a five-question mock or all 20 graded tasks. Each start prepares the Kubernetes objects and writes the questions to the control-plane home directory. A separate 16-case timed paper includes worked solutions and a manual scoring guide. All tasks are original practice exercises.
+[Find any PDF ID](CATALOG.md) · [Browse 60 sets](SETS.md) · [Open the CKA playground](https://killercoda.com/playgrounds/scenario/cka) · [Creator setup](https://killercoda.com/creators/get-started)
 
-## Start in a fresh playground
+There are **388 individual IDs**. Use the exact code beside the question. Each ID has its own scenario with a left-hand question and a **Check** button. The generic CKA playground supports the same questions through the terminal.
 
-1. Open the [Killercoda CKA playground](https://killercoda.com/playgrounds/scenario/cka). Wait for the terminal. Stay on the control plane, using the same account throughout.
-2. Check that the context belongs to this disposable lab. Run these commands once per session.
+## Start by ID in a CKA playground
+
+Open a **fresh disposable** session. On the control plane, install once and leave the clone in place.
 
 ```bash
-kubectl config current-context
-kubectl get nodes
 git clone --depth 1 https://github.com/HimanM/cka-killercoda.git
 cd cka-killercoda
 python3 exam.py install
+cd ~
+startexam inspect
 ```
 
-3. Choose **one** start command. For example, to attempt the placement set, run the following and type `START` when prompted.
+Choose **one** ID. For example, this starts the broken Service from PDF lesson J6.
 
 ```bash
-startexam cka-mock 1
+startexam J6
 ```
 
-4. Wait for initial Pods to become Ready. Read the task, make the changes yourself, then check your work.
+Check the displayed context and type `START` when prompted. Wait for initial Pods to pull images. Read the question, make the repair and verify.
 
 ```bash
+cat ~/J6.txt
+kubectl -n trace-one get pods,svc
+verifyexam J6
+```
+
+Use `startexam list` to find IDs and `startexam sets` for set numbers. The earlier syntax `startexam cka-mock q1` and `starexam cka-mock 1` still works. Choose a new session to switch exercises. Reopening a question within the current attempt preserves your changes. For a fresh version use a new playground and clone again. There is no automatic reset or removal of prior lab data.
+
+| Practice | How it works |
+| --- | --- |
+| 20 original mock tasks | `q1` through `q20`. Sets 1 through 4 cover placement, repairs, traffic and release management. Each has five separately graded steps. `startexam all` starts the original 20 together. Allow 110 minutes plus review. |
+| 76 other practical tasks | A specific object, file, release, request or binding is checked. Try `D6`, `N2`, `W3`, `X22a`, `X22b`, `P15`, `m9`, `B7` or `B8`. Starter resources and files are created when needed. Sets 53–60 combine four compatible practical tasks per session. Set 57 requires Cilium. |
+| 286 written decisions | Each includes the original problem and a focused short-answer check. Sets 5 through 52 group these tasks. They test a key decision or value. They do not recreate the whole incident or prove a real repair. |
+| 6 isolated fault labs | `B1` to `B6` require a fresh Ubuntu 4 GB Docker playground. They create a disposable kind cluster with real faults. See below. |
+
+For `X` and `L` pages, use the printed suffix, for example `X22a`, `X22b` or `L1a`. The timed paper has `m1` through `m16`. Its full [rubric](answers/timed/M3.md) includes live checks beyond the verifier. In the mock chapter follow the global `q` ID. For example, the local label B1 in mock B means `q6`. The command `startexam B1` starts the standalone Flannel exercise.
+
+## Left panel and Check button
+
+A shell command cannot change the instructions of Killercoda’s generic playground. To get the native interface the repository owner connects this course once.
+
+1. Follow [Get Started as a Creator](https://killercoda.com/creators/get-started). In Creator Repository choose `HimanM/cka-killercoda` and `main`. Use your own repository if you forked it.
+2. Add the public deploy key shown by Killercoda under GitHub repository Settings → Deploy keys, with read-only access. Configure a push webhook with the payload URL, JSON content type and secret shown in Creator Repository. Keep the webhook secret out of chat and Git.
+3. Open [Creator Scenarios](https://killercoda.com/creator/scenarios) and check synchronization. Use the repository root. The top-level `structure.json` includes individual tasks, sets, chapter groups and fault labs. Look at [creator debug](https://killercoda.com/creator/debug) for sync or startup issues.
+4. Open a set or navigate to a chapter and select an ID. Wait for **Ready**, then advance from the introduction. Each step shows one question. Setup installs the launcher and prepares the attempt in the background. Skip the manual clone and `startexam` in this mode.
+5. Solve the task and click **Check**. Each step calls its own verifier. Exit code 0 passes. A failure leaves the step available for another attempt. Use `verifyexam q1` or the printed ID for more detail. On setup failure use `tail -30 ~/.cka-start/setup.log`.
+
+In a hosted scenario the initializer fetches main from this public repository. If maintaining a fork, change the clone URL in `build_scenarios.py`, regenerate with `python3 build_scenarios.py` and push the resulting files to your repository.
+
+## Worked example of a written check
+
+```bash
+startexam L1a
+cat ~/L1a.txt
+vi ~/L1a.answer
+```
+
+Write only `2100m 700m` on one line. Save, then use `verifyexam L1a` or **Check**. Use exact spelling and case. In a set put each answer in its own file. [Short-answer key](answers/decisions.md).
+
+## One set or a whole attempt
+
+```bash
+startexam 3
 cat ~/cka-questions.txt
-cat ~/q1.txt
-kubectl -n place get pods -o wide
-verifyexam cka-mock q1
-verifyexam cka-mock 1
+cat ~/q11.txt
+verifyexam q11
+verifyexam 3
 ```
 
-For **just q1**, use `startexam cka-mock q1` in step 3. The spelling `starexam` works too. Keep the clone in place during the attempt. You can run the commands from any directory after installation. To switch sets or retry from scratch, open a fresh playground. Reopening an initialized question shows the prompt and preserves your changes.
+Run the checks after working. `verifyexam` checks every question in the current attempt. Set 4 uses `cd ~/cka-mock/release`. The setup includes the agent chart, starter values and earlier revisions for individual questions. File exercises use the specified paths. For relative files use your home directory unless a question names another folder. Use `alias k=kubectl` for the manual commands in the book.
 
-## Choose a set
+**Worked keys** · [Placement](answers/mock-a/README.md) · [Repairs](answers/mock-b/README.md) · [Traffic](answers/mock-c/README.md) · [Releases](answers/mock-d/README.md) · [Timed paper](answers/timed) · [Fault labs](answers/faults.md)
 
-| Start | Content | Namespace | Suggested time |
-| --- | --- | --- | --- |
-| `startexam cka-mock 1` | q1–q5 · placement | place | 30 min |
-| `startexam cka-mock 2` | q6–q10 · application repair | repair | 30 min |
-| `startexam cka-mock 3` | q11–q15 · Service traffic | pathlab | 25 min |
-| `startexam cka-mock 4` | q16–q20 · Helm, Kustomize and HPA | release-lab | 25 min |
-| `startexam cka-mock all` | all four sets | all four | 110 min + review |
+## What runs on the hosted cluster
 
-Work through each set in order. Free Killercoda sessions last up to an hour. Split the sets across sessions if needed. For q16–q20, run `cd ~/cka-mock/release` after starting. The chart, values and prerequisite revisions for your chosen task are created automatically. In q15 the earlier egress rule is present already. Do not recreate the clients or install a CNI.
+During one authenticated CKA session, the two Ready nodes were controlplane and node01 on Kubernetes 1.37.1, Ubuntu 24.04.5 and containerd 2.2.1. Only the worker accepted ordinary Pods. The Cilium 1.20.3 Helm release used VXLAN, cluster-pool IPAM and kube-proxy replacement. CoreDNS had two Pods. The default local-path class delayed binding and did not allow expansion. Metrics Server, GatewayClass and an IngressClass were absent. Helm 4.3.0, Kustomize 5.8.1 and Python 3.12.3 were installed. Use `startexam inspect` to check your own session.
 
-## Start or verify one question
+- `B7` creates a namespace-scoped Cilium deny conflict. Repair the policy in cilium-drill. Leave the installed CNI intact.
+- `B8` installs a disposable, incorrect Helm release in courier-lab for removal and replacement.
+- `D6` can legitimately leave the second replica Pending. The grader inspects hard anti-affinity.
+- A valid HPA does not prove that CPU metrics are available. Check actual runtime behavior separately. Ingress object validation can run without an ingress controller.
+- `S3` and `m8` create a dummy cluster-scoped Retain PV, db-old, for binding only. Never mount this fixture. No live default storage class changes are needed.
 
-Use the start column only after step 2 in a fresh session. Within a set, go straight to the read column. The checker evaluates only initialized questions.
+## Isolated break-and-repair exercises
 
-| Task | Start alone | Read | Grade |
-| --- | --- | --- | --- |
-| [Q1 · Node selector](q01/task.md) | `startexam cka-mock q1` | `cat ~/q1.txt` | `verifyexam cka-mock q1` |
-| [Q2 · Required Pod affinity](q02/task.md) | `startexam cka-mock q2` | `cat ~/q2.txt` | `verifyexam cka-mock q2` |
-| [Q3 · Preferred anti-affinity](q03/task.md) | `startexam cka-mock q3` | `cat ~/q3.txt` | `verifyexam cka-mock q3` |
-| [Q4 · Toleration](q04/task.md) | `startexam cka-mock q4` | `cat ~/q4.txt` | `verifyexam cka-mock q4` |
-| [Q5 · Topology spread](q05/task.md) | `startexam cka-mock q5` | `cat ~/q5.txt` | `verifyexam cka-mock q5` |
-| [Q6 · Service repair](q06/task.md) | `startexam cka-mock q6` | `cat ~/q6.txt` | `verifyexam cka-mock q6` |
-| [Q7 · ConfigMap reference](q07/task.md) | `startexam cka-mock q7` | `cat ~/q7.txt` | `verifyexam cka-mock q7` |
-| [Q8 · RBAC](q08/task.md) | `startexam cka-mock q8` | `cat ~/q8.txt` | `verifyexam cka-mock q8` |
-| [Q9 · Web ingress](q09/task.md) | `startexam cka-mock q9` | `cat ~/q9.txt` | `verifyexam cka-mock q9` |
-| [Q10 · Container resources](q10/task.md) | `startexam cka-mock q10` | `cat ~/q10.txt` | `verifyexam cka-mock q10` |
-| [Q11 · Service selector](q11/task.md) | `startexam cka-mock q11` | `cat ~/q11.txt` | `verifyexam cka-mock q11` |
-| [Q12 · Target port](q12/task.md) | `startexam cka-mock q12` | `cat ~/q12.txt` | `verifyexam cka-mock q12` |
-| [Q13 · Echo ingress](q13/task.md) | `startexam cka-mock q13` | `cat ~/q13.txt` | `verifyexam cka-mock q13` |
-| [Q14 · Application egress](q14/task.md) | `startexam cka-mock q14` | `cat ~/q14.txt` | `verifyexam cka-mock q14` |
-| [Q15 · DNS egress](q15/task.md) | `startexam cka-mock q15` | `cat ~/q15.txt` | `verifyexam cka-mock q15` |
-| [Q16 · Helm install](q16/task.md) | `startexam cka-mock q16` | `cat ~/q16.txt` | `verifyexam cka-mock q16` |
-| [Q17 · Helm upgrade](q17/task.md) | `startexam cka-mock q17` | `cat ~/q17.txt` | `verifyexam cka-mock q17` |
-| [Q18 · Kustomize base](q18/task.md) | `startexam cka-mock q18` | `cat ~/q18.txt` | `verifyexam cka-mock q18` |
-| [Q19 · Render an overlay](q19/task.md) | `startexam cka-mock q19` | `cat ~/q19.txt` | `verifyexam cka-mock q19` |
-| [Q20 · Draft an HPA](q20/task.md) | `startexam cka-mock q20` | `cat ~/q20.txt` | `verifyexam cka-mock q20` |
-
-## Read the score
-
-`verifyexam cka-mock` checks the whole current attempt. Use `verifyexam cka-mock 3` for the traffic set or `verifyexam cka-mock all` for a combined attempt. A successful check prints PASS. CHECK means an expected condition was missing or unreadable. Look at the error, inspect the object, repair it and run the same checker again. The verifier returns zero only when all selected checks pass.
-
-The grader checks requested object fields, identities, Helm history and rendered files. It uses a server dry run for q20. It does not deploy your proposed HPA. It cannot prove that Pods ran, that a controller reconciled, or that traffic took the intended path. Check these separately. In the appropriate set, run the same client tests before and after changes.
+Use the corresponding native creator scenario, or a fresh Killercoda **Ubuntu 4GB** machine with system Docker, Linux amd64, Git, Python 3, curl, cgroup support and registry access. Use the same clone, installer and `cd ~` steps above. The standard CKA session I inspected had only about 2.2 GiB on its control plane. Use the dedicated image for these exercises.
 
 ```bash
-kubectl -n repair exec good -- wget -T 3 -O- http://front/
-kubectl -n repair exec bad -- wget -T 3 -O- http://front/
-kubectl -n pathlab exec probe -- nslookup entry.pathlab
-kubectl -n pathlab exec probe -- wget -T 3 -O- http://entry/
-kubectl -n pathlab exec outsider -- wget -T 3 -O- http://entry/
+startexam B1
+source ~/fault/env
+kubectl config current-context
+cat ~/B1.txt
 ```
 
-After the policies are in place, good and probe should receive the page. Bad and outsider should fail on HTTP. A failed baseline invalidates a negative test. Flannel alone does not enforce NetworkPolicy. Check for an enforcing component before scoring traffic. DNS rules assume standard kube-dns labels.
+Wait for completion. The only expected context is `kind-exam`. Always run the source command in a new terminal. Use `verifyexam B1` when finished. In native mode skip the start command. End the disposable playground to discard the environment.
 
-**Worked answers** · [Placement](answers/mock-a/README.md) · [Repairs](answers/mock-b/README.md) · [Traffic](answers/mock-c/README.md) · [Releases](answers/mock-d/README.md). The examples use `k` for kubectl. Type `alias k=kubectl` in your interactive shell if needed.
+| ID | Initial condition |
+| --- | --- |
+| B1 | Primary CNI missing. Install the supplied pinned Flannel manifest. |
+| B2 | The original Flannel DaemonSet was removed after a successful baseline. |
+| B3 | Healthy DNS servers with broken Service selection. |
+| B4 | API static Pod points to the wrong datastore port. |
+| B5 | kube-proxy no longer covers the training node. |
+| B6 | The scheduler manifest has been displaced. |
 
-## Timed paper
+The initializer sets an isolated kubeconfig, verifies the fresh cluster identity and uses a separate Docker node. Downloads of kind, kubectl and the Flannel manifest are checksum-pinned. The node image is digest-pinned. Setup can take several minutes. The Flannel CIDR is 10.77.0.0/16. Do not run the repair commands against the outer Kubernetes cluster. Do not replace Cilium on the stock playground.
 
-These are independent tasks with a [manual rubric](answers/timed/M3.md) and [worked solutions](answers/timed). After step 2 choose one row. Timing excludes setup. The launcher writes the case into your home directory and any supporting files into `~/cka-mock/NN`. It creates the required namespaces and starting objects on supported clusters. For m5, use `cd ~/cka-mock/05`.
+## Limits and maintenance
 
-| Case | Start | Read | Mode |
-| --- | --- | --- | --- |
-| [M01 · API refusal](timed/01/question.txt) | `startexam cka-mock m1` | `cat ~/m1.txt` | Evidence only |
-| [M02 · etcd snapshot](timed/02/question.txt) | `startexam cka-mock m2` | `cat ~/m2.txt` | Evidence only |
-| [M03 · RBAC](timed/03/question.txt) | `startexam cka-mock m3` | `cat ~/m3.txt` | Live objects |
-| [M04 · Helm render](timed/04/question.txt) | `startexam cka-mock m4` | `cat ~/m4.txt` | Helm and chart access |
-| [M05 · Kustomize](timed/05/question.txt) | `startexam cka-mock m5` | `cat ~/m5.txt` | Local files |
-| [M06 · Autoscaling](timed/06/question.txt) | `startexam cka-mock m6` | `cat ~/m6.txt` | Metrics needed |
-| [M07 · NetworkPolicy](timed/07/question.txt) | `startexam cka-mock m7` | `cat ~/m7.txt` | Enforcement needed |
-| [M08 · Retained volume](timed/08/question.txt) | `startexam cka-mock m8` | `cat ~/m8.txt` | Dummy PV, binding only |
-| [M09 · Service repair](timed/09/question.txt) | `startexam cka-mock m9` | `cat ~/m9.txt` | Live objects |
-| [M10 · Gateway](timed/10/question.txt) | `startexam cka-mock m10` | `cat ~/m10.txt` | Gateway or offline |
-| [M11 · ReferenceGrant](timed/11/question.txt) | `startexam cka-mock m11` | `cat ~/m11.txt` | Gateway or offline |
-| [M12 · Runtime](timed/12/question.txt) | `startexam cka-mock m12` | `cat ~/m12.txt` | Evidence only |
-| [M13 · Shared logs](timed/13/question.txt) | `startexam cka-mock m13` | `cat ~/m13.txt` | Live objects |
-| [M14 · Expansion](timed/14/question.txt) | `startexam cka-mock m14` | `cat ~/m14.txt` | Evidence only |
-| [M15 · DNS](timed/15/question.txt) | `startexam cka-mock m15` | `cat ~/m15.txt` | Live objects |
-| [M16 · Previous logs](timed/16/question.txt) | `startexam cka-mock m16` | `cat ~/m16.txt` | Metrics for CPU |
+These are original practice problems. The checker measures specific conditions, sometimes using the book’s exact names, list shapes and formatting. Other valid solutions can require manual review. It does not award the certification provider’s score. Live behavior still needs separate proof. Keep the original namespace and account. A failed setup may leave a partial disposable lab. A fresh session is the cleanest retry.
 
-The launcher never breaks the control plane, stops a runtime or modifies default storage classes. For evidence cases write the procedure and compare your reasoning with the key. Case m8 creates a cluster-scoped PV named db-old with a fictitious driver. Never mount it. Cases m10 and m11 fall back to files if an accepted public GatewayClass and the v1 API are unavailable. A controller and working data path are needed for live results. Do not count unavailable checks as passed.
+The installer creates three commands in /usr/local/bin for root or ~/.local/bin otherwise. For a non-root account add `export PATH="$HOME/.local/bin:$PATH"` if needed. Without installation use `python3 exam.py start D6` or `python3 exam.py verify D6` from the clone. Helm exercises use the existing Helm installation or fetch a checksum-verified official Helm 4.0.5 binary on Linux amd64 when absent. No pip packages are required.
 
-## Optional creator setup for automatic launch
+The scenario format follows [Killercoda creator documentation](https://killercoda.com/creators) and its [multi-step example](https://github.com/killercoda/scenario-examples/tree/main/kubernetes-2node-multi-step-verification). The hosted CKA inventory was checked directly. Course synchronization and the Docker fault sequence require separate hosted validation. The local rootless Docker host lacked the cgroup delegation required by kind.
 
-You can use the playground commands immediately. To show the labs in your own Killercoda profile, follow the [creator setup](https://killercoda.com/creators/get-started).
-
-1. Sign in to [Creator scenarios](https://killercoda.com/creator/scenarios) and add the GitHub repository `HimanM/cka-killercoda` on `main`. If you are a different owner, connect your fork. Follow the GitHub access and sync instructions shown there.
-2. Keep the repository root as the source. The root `structure.json` lists four sets and twenty individual scenarios. Wait for sync and inspect the [creator debug view](https://killercoda.com/creator/debug) if any scenario is missing.
-3. Open **Q15 · DNS egress** for a smoke test. Wait for the prompt. The background initializer installs the launcher and creates the starting state automatically. Skip the clone and installer in a native scenario.
-4. Run `cat ~/q15.txt` and `kubectl -n pathlab get netpol`. You should see isolate, echo-in and probe-out. After completing the task, use **Check** or `verifyexam cka-mock q15`. Review `~/.cka-start/setup.log` if the question never appears.
-5. For maintainers, edit `exam.py` and regenerate the scenario directories with `python3 build_scenarios.py`. Review the changes before pushing. Each scenario includes its own initializer and requires no GitHub token. The timed paper uses the clone workflow.
-
-## Requirements and troubleshooting
-
-- Use only disposable Kubernetes practice clusters. The launcher needs Python 3.8+, kubectl and permission to create the lab objects. Git is needed for cloning. No pip modules are required.
-- Installation refuses to overwrite commands. Root installs under `/usr/local/bin`. For a non-root account use `export PATH="$HOME/.local/bin:$PATH"` if needed. From the clone you can also run `python3 exam.py start cka-mock q1` and `python3 exam.py verify cka-mock q1` without installing commands.
-- For release exercises use Helm 3.19 or 4 and kubectl with Kustomize. If Helm is missing on Linux amd64 the release initializer downloads the [official Helm 4.0.5 archive](https://get.helm.sh/helm-v4.0.5-linux-amd64.tar.gz), verifies its [SHA-256](https://get.helm.sh/helm-v4.0.5-linux-amd64.tar.gz.sha256sum) and installs only the binary. Existing Helm installations are preserved.
-- Keep the original context, namespaces and home directory. Existing namespaces or conflicting question files stop setup. Interrupted setup can leave partial resources. Use a new session for a clean retry. There is no automatic deletion. The launcher never edits node labels, static manifests, CNI configuration or etcd.
-- Image pulls take time. Check `kubectl get pods -A` and describe a waiting Pod before starting the timer. Hostnames, DNS implementations, image access and network policy support vary between playgrounds.
-- Local validation used a Kubernetes 1.37 API and simulated node assignment. The hosted creator sync and worker traffic require a live Killercoda session.

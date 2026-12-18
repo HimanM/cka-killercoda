@@ -1,0 +1,21 @@
+{
+  "title": "N14 · Read EndpointSlices and proxy behavior",
+  "description": "Decision exercise · N14",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N14 · Read EndpointSlices and proxy behavior",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "T17 · Fix the client before touching the API",
+  "description": "Decision exercise · T17",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T17 · Fix the client before touching the API",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

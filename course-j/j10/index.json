@@ -1,0 +1,21 @@
+{
+  "title": "J10 · A DNS timeout after isolation",
+  "description": "Decision exercise · J10",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J10 · A DNS timeout after isolation",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

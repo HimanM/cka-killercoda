@@ -1,0 +1,21 @@
+{
+  "title": "T6 · Switch storage and prove recovery",
+  "description": "Decision exercise · T6",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T6 · Switch storage and prove recovery",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

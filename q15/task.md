@@ -1,9 +1,7 @@
-Work in **pathlab**. Read `cat ~/cka-questions.txt` in the terminal.
-
-## Q15 · DNS egress
+## q15 · Service traffic
 
 In probe-out allow role=probe to reach only Pods labeled k8s-app=kube-dns in kube-system on UDP and TCP 53. Use matchLabels and one combined peer. Keep the app=echo TCP 80 rule. Verify probe and outsider.
 
-Check with `verifyexam cka-mock q15`.
+Keep both clients and isolate. The DNS exercise assumes the standard kube-dns labels and a policy-capable cluster.
 
-Use **Check** or `verifyexam cka-mock q15` to grade this attempt. Test actual behavior separately. A matching policy can pass even if the network does not enforce it.
+Select **Check** after solving. For details run `verifyexam q15`. Read the prompt again with `cat ~/q15.txt`. Verify runtime behavior separately.

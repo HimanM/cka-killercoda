@@ -1,0 +1,21 @@
+{
+  "title": "X21b · Update a key without exposing a Secret",
+  "description": "Decision exercise · X21b",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X21b · Update a key without exposing a Secret",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

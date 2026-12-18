@@ -1,0 +1,21 @@
+{
+  "title": "A26 · From CSR approval to a working client",
+  "description": "Decision exercise · A26",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A26 · From CSR approval to a working client",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

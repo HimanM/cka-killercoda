@@ -1,0 +1,46 @@
+{
+  "title": "Set 41 · Review T14 to T19",
+  "description": "Decision exercise · T14, T15, T16, T17, T18, T19",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T14 · Understand a NOSPACE alarm",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "T15 · A broken kubelet client rotation",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "T16 · When a Deployment has zero ready Pods",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "T17 · Fix the client before touching the API",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "T18 · Read one failure at a time",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "T19 · Diagnose an unhealthy etcd TLS client",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Set 9 · Review A26 to D8",
+  "description": "Decision exercise · A26, A27, A28, D1, D4, D8",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A26 · From CSR approval to a working client",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "A27 · A join reaches an obsolete API endpoint",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "A28 · A worker failed halfway through joining",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "D1 · Choose the right placement rule",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "D4 · Preferred affinity and operators",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "D8 · Taints, tolerations and dedicated nodes",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

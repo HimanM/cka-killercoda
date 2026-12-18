@@ -1,0 +1,21 @@
+{
+  "title": "S6 · One claim for each stable replica",
+  "description": "Practical exercise · S6",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "S6 · One claim for each stable replica",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

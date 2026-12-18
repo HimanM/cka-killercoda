@@ -1,0 +1,21 @@
+{
+  "title": "L13b · Missing agents and stalled initialization",
+  "description": "Decision exercise · L13b",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L13b · Missing agents and stalled initialization",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

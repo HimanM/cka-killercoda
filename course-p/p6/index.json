@@ -1,0 +1,21 @@
+{
+  "title": "P6 · Install an operator and prove it works",
+  "description": "Decision exercise · P6",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "P6 · Install an operator and prove it works",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,6 +1,9 @@
 {
-  "title": "Q05 · Topology spread",
-  "description": "CKA practice with automatic setup and object checks",
+  "title": "q5 · Placement",
+  "description": "Mock exercise · q5",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
   "details": {
     "intro": {
       "text": "intro.md",
@@ -9,13 +12,10 @@
     },
     "steps": [
       {
-        "title": "Q05 · Topology spread",
+        "title": "q5 · Placement",
         "text": "task.md",
         "verify": "verify.sh"
       }
     ]
-  },
-  "backend": {
-    "imageid": "kubernetes-kubeadm-2nodes"
   }
 }

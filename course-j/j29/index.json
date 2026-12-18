@@ -1,0 +1,21 @@
+{
+  "title": "J29 · DNS works on one node only",
+  "description": "Decision exercise · J29",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J29 · DNS works on one node only",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

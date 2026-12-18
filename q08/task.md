@@ -1,9 +1,7 @@
-Work in **repair**. Read `cat ~/cka-questions.txt` in the terminal.
-
-## Q8 · RBAC
+## q8 · Application repair
 
 Create Role observe with one rule for get and list on core Pods only. Bind it to ServiceAccount audit via RoleBinding audit-read. Confirm Pod list and denied Secret read.
 
-Check with `verifyexam cka-mock q8`.
+Keep the original web Deployment and clients. Verify the intended behavior in addition to the object.
 
-Use **Check** or `verifyexam cka-mock q8` to grade this attempt. Test actual behavior separately. A matching policy can pass even if the network does not enforce it.
+Select **Check** after solving. For details run `verifyexam q8`. Read the prompt again with `cat ~/q8.txt`. Verify runtime behavior separately.

@@ -1,6 +1,9 @@
 {
-  "title": "Q12 · Target port",
-  "description": "CKA practice with automatic setup and object checks",
+  "title": "q12 · Service traffic",
+  "description": "Mock exercise · q12",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
   "details": {
     "intro": {
       "text": "intro.md",
@@ -9,13 +12,10 @@
     },
     "steps": [
       {
-        "title": "Q12 · Target port",
+        "title": "q12 · Service traffic",
         "text": "task.md",
         "verify": "verify.sh"
       }
     ]
-  },
-  "backend": {
-    "imageid": "kubernetes-kubeadm-2nodes"
   }
 }

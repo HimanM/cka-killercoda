@@ -1,0 +1,46 @@
+{
+  "title": "Set 34 · Review N16 to N21",
+  "description": "Decision exercise · N16, N17, N18, N19, N20, N21",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N16 · Route one gRPC method",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "N17 · Install a Gateway controller in a lab",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "N18 · Map the address before testing it",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "N19 · Read ports as paths between peers",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "N20 · Choose one CNI installation path",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "N21 · Cilium before the first Service works",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

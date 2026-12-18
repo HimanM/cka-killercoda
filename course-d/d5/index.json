@@ -1,0 +1,21 @@
+{
+  "title": "D5 · Pod affinity for a nearby dependency",
+  "description": "Practical exercise · D5",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "D5 · Pod affinity for a nearby dependency",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

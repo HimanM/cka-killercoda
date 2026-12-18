@@ -1,0 +1,21 @@
+{
+  "title": "A17 · Find the file a component actually reads",
+  "description": "Decision exercise · A17",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A17 · Find the file a component actually reads",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

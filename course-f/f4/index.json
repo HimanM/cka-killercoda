@@ -1,0 +1,21 @@
+{
+  "title": "F4 · Extract exact answers without a header",
+  "description": "Decision exercise · F4",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "F4 · Extract exact answers without a header",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "D2 · Node selectors and node labels",
+  "description": "Practical exercise · D2",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "D2 · Node selectors and node labels",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

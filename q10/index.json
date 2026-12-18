@@ -1,6 +1,9 @@
 {
-  "title": "Q10 · Container resources",
-  "description": "CKA practice with automatic setup and object checks",
+  "title": "q10 · Application repair",
+  "description": "Mock exercise · q10",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
   "details": {
     "intro": {
       "text": "intro.md",
@@ -9,13 +12,10 @@
     },
     "steps": [
       {
-        "title": "Q10 · Container resources",
+        "title": "q10 · Application repair",
         "text": "task.md",
         "verify": "verify.sh"
       }
     ]
-  },
-  "backend": {
-    "imageid": "kubernetes-kubeadm-2nodes"
   }
 }

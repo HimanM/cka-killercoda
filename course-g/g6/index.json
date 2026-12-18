@@ -1,0 +1,21 @@
+{
+  "title": "G6 · Redirects and rewrites in working YAML",
+  "description": "Decision exercise · G6",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "G6 · Redirects and rewrites in working YAML",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

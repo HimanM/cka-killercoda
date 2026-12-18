@@ -1,0 +1,21 @@
+{
+  "title": "T2 · Repair a crashing API server",
+  "description": "Decision exercise · T2",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T2 · Repair a crashing API server",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

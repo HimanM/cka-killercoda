@@ -1,0 +1,21 @@
+{
+  "title": "L16b · Two independent attachment checks",
+  "description": "Decision exercise · L16b",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L16b · Two independent attachment checks",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

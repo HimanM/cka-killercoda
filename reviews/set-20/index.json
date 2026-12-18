@@ -1,0 +1,46 @@
+{
+  "title": "Set 20 · Review L10a to L12b",
+  "description": "Decision exercise · L10a, L10b, L11a, L11b, L12a, L12b",
+  "backend": {
+    "imageid": "ubuntu"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L10a · Binding failure or mount failure",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "L10b · Binding failure or mount failure",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "L11a · Access denied and kubelet identity",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "L11b · Access denied and kubelet identity",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "L12a · Unknown targets and an idle queue",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "L12b · Unknown targets and an idle queue",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}
