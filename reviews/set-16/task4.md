@@ -43,7 +43,7 @@ k -n tools exec dnsutils -- dig +short SRV \
 
 **response excerpt**
 
-```yaml
+```plain
 0 100 80 books.catalog.svc.cluster.local.
 0 100 80 shelf.peers.catalog.svc.cluster.local.
 ```{{copy}}

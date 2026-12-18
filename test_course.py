@@ -26,6 +26,8 @@ if __name__=='__main__':
     assert len(folders)==len(set(folders))==448
     assert set(folders)=={i.parent for i in ROOT.rglob('index.json')}
     assert all((ROOT/i['path']/'structure.json').exists() for i in read(ROOT/'structure.json')['items'])
+    native=set(re.findall(r'\[Open\]\(https://killercoda.com/himan-cka/course/([^)]*)\)',(ROOT/'CATALOG.md').read_text()+(ROOT/'SETS.md').read_text()))
+    assert native=={str(path.relative_to(ROOT)) for path in folders}
     singles=[];steps=0
     for p in folders:
         o=read(p/'index.json')

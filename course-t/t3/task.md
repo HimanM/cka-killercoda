@@ -22,13 +22,14 @@ Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` firs
 docker exec -it exam-control-plane bash
 crictl ps -a --name kube-apiserver
 cd /etc/kubernetes/manifests
+grep -- --listen-client-urls etcd.yaml
 diff -u /root/api.original kube-apiserver.yaml
 cp /root/api.original kube-apiserver.yaml
 exit
 kubectl get --raw=/readyz
 ```{{copy}}
 
-If the manifest is missing the diff reports it. Inspect the original before copying.
+If the manifest is missing the diff reports it. Inspect the original before copying. Wait for the kubelet to recreate the static Pod. Retry the readiness check until it returns ok. If it still fails, inspect the newest container logs.
 
 </details>
 

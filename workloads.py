@@ -103,6 +103,10 @@ def setup(q,s):
             create(policy('isolate','shop',{},['Ingress']))
             src=dict(namespaceSelector=dict(matchLabels={'kubernetes.io/metadata.name':'tools'}),podSelector=dict(matchLabels={'role':'client'}))
             create(policy('allow','shop',{'app':'api'},['Ingress'],ingress=[{'from':[src],'ports':[dict(port=8080)]}]))
+            # Ingress must not mask an over-broad egress rule. Prove access before isolation.
+            create(policy('control','shop',{'app':'private'},['Ingress'],ingress=[{'from':[src],'ports':[dict(port=8080)]}]))
+            until(lambda:request('tools','probe','http://'+s['private']+':8080/')=='private','private backend control')
+            s['shop_rules']={o['metadata']['name']:o['spec'] for o in get('netpol','shop')['items']}
             create(policy('isolate','tools',{},['Egress']))
             rule={'ports':[dict(port=53,protocol=p) for p in ('TCP','UDP')]}
             if q in ('J10','L29b'):
@@ -196,12 +200,21 @@ def check(q,s):
     if q in SERVICES:
         name='web' if q=='J1' else 'catalog'
         o=obj('svc/'+name);p=o['spec']['ports'][0]
-        return same(o,s) and p['port']==80 and (q!='L27b' or p['targetPort']=='web') and request('tools','probe','http://'+name+'.shop/')=='ok'
+        if not same(o,s) or p['port']!=80 or (q=='L27b' and p['targetPort']!='web'):return False
+        if not o['spec'].get('selector') or not ready(name):return False
+        if not all(obj('pod/'+name)['metadata']['labels'].get(key)==v for key,v in o['spec']['selector'].items()):return False
+        for attempt in range(2):
+            if attempt:time.sleep(1)
+            if request('tools','probe','http://'+name+'.shop/')=='ok':return True
+        return False
     if q=='L5a':
         return rolled('probe-client','tools') and k('-n','tools','exec','deploy/probe-client','--','printenv','HEALTH_URL')=='http://api.shop/' and 'ok' in k('-n','tools','logs','deploy/probe-client','--tail=10').splitlines()
     if q=='L30a':
         return same(obj('netpol/allow'),s) and request('team-a','good','http://api.shop/')=='ok' and all(denied(n,c,'http://api.shop/') for n,c in [('team-a','bad'),('team-b','good')])
     if q in POLICIES:
+        if 'shop_rules' in s:
+            if {o['metadata']['name']:o['spec'] for o in get('netpol','shop')['items']}!=s['shop_rules']:return False
+            if not ready('private') or obj('pod/private')['status']['podIP']!=s['private']:return False
         rules=[p for o in get('netpol','tools')['items'] for e in o['spec'].get('egress',[]) for p in e.get('ports',[])]
         return (all({'port':53,'protocol':proto} in rules for proto in ('TCP','UDP')) and not get('netpol/isolate','tools')['spec'].get('egress') and not obj('netpol/isolate')['spec'].get('ingress') and request('tools','probe','http://api.shop/')=='ok' and denied('tools','probe','http://'+s['private']+':8080/'))
     if q=='L1b':

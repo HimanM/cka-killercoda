@@ -15,12 +15,14 @@ Compare the Service target with the actual container port.
 <details><summary>Solution and commands</summary>
 
 ```bash
-kubectl -n shop get pod catalog -o yaml
-kubectl -n shop edit svc catalog
-kubectl -n tools exec probe -- wget -O- http://catalog.shop/
+kubectl -n shop get pod catalog --show-labels
+kubectl -n shop get svc catalog -o yaml
+kubectl -n shop patch svc catalog --type=merge -p '{"spec":{"ports":[{"port":80,"targetPort":"web"}]}}'
+kubectl -n shop get endpointslice
+kubectl -n tools exec probe -- wget -T 3 -O- http://catalog.shop/
 ```{{copy}}
 
-Leave port 80. Set targetPort to 8080 for L4b or web for L27b.
+Alternatively, use kubectl -n shop edit svc catalog and set spec.ports[0].targetPort to web. Keep port 80. The endpoint can appear before the Service starts forwarding. Retry the last request from the same client until it returns ok.
 
 </details>
 

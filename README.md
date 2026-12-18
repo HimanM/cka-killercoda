@@ -1,8 +1,17 @@
-# CKA practice on Killercoda · Edition 11
+# CKA practice on Killercoda · Edition 12
 
 [Find any PDF ID](CATALOG.md) · [Browse 60 sets](SETS.md) · [Open the CKA playground](https://killercoda.com/playgrounds/scenario/cka) · [Creator setup](https://killercoda.com/creators/get-started)
 
 [Open the synced course](https://killercoda.com/himan-cka/) · [Incident environments](ENVIRONMENTS.md)
+
+In the [ID index](CATALOG.md) and [set index](SETS.md), **Open** goes directly to Killercoda. Opening a scenario can start its timer. Pick one at a time. The PDF links use the same paths.
+
+## Two hosted examples
+
+- **[L4a · Empty EndpointSlice](https://killercoda.com/himan-cka/course/incidents/l4a)** started on two Kubernetes 1.37.1 nodes with Cilium. After the Service selected the right Pod, the address appeared before the first successful HTTP request. Retry the request from the original client after reconciliation. The expected body is `ok`.
+- **[B4 · API recovery](https://killercoda.com/himan-cka/course/course-b/b4)** runs in an isolated kind node. Check the endpoint in both manifests. The API can briefly reject readiness requests during restart. Wait for `kubectl get --raw=/readyz` to return `ok` before submitting.
+
+Both tests failed verification before repair and passed through Check after repair. B4 was rerun inside the same hosted session after fixing the startup DNS check. Other combinations have varying test coverage.
 
 ## Practice from the left panel
 

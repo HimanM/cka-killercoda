@@ -37,7 +37,7 @@ In a disposable v1.37.0 API server, stopping its single etcd member produced the
 
 **response excerpt**
 
-```yaml
+```plain
 [+]ping ok
 [+]log ok
 [-]etcd failed: reason withheld

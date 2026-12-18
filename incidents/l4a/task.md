@@ -15,13 +15,14 @@ Compare the Service selector with the labels on the live Pod.
 <details><summary>Solution and commands</summary>
 
 ```bash
-kubectl -n shop get pod --show-labels
-kubectl -n shop edit svc catalog
+kubectl -n shop get pod catalog --show-labels
+kubectl -n shop get svc catalog -o yaml
+kubectl -n shop patch svc catalog --type=merge -p '{"spec":{"selector":{"app":"catalog"}}}'
 kubectl -n shop get endpointslice
-kubectl -n tools exec probe -- wget -O- http://catalog.shop/
+kubectl -n tools exec probe -- wget -T 3 -O- http://catalog.shop/
 ```{{copy}}
 
-Set spec.selector.app to catalog. For L27a change track to stable.
+Alternatively, use kubectl -n shop edit svc catalog and set spec.selector.app to catalog. Keep port 80. The endpoint can appear before the Service starts forwarding. Retry the last request from the same client until it returns ok.
 
 </details>
 

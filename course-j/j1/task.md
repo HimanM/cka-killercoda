@@ -15,11 +15,14 @@ Read the labels in shop. Test from tools/probe.
 <details><summary>Solution and commands</summary>
 
 ```bash
-kubectl -n shop edit svc web
-kubectl -n tools exec probe -- wget -O- http://web.shop/
+kubectl -n shop get pod web --show-labels
+kubectl -n shop get svc web -o yaml
+kubectl -n shop patch svc web --type=merge -p '{"spec":{"selector":{"app":"web"}}}'
+kubectl -n shop get endpointslice
+kubectl -n tools exec probe -- wget -T 3 -O- http://web.shop/
 ```{{copy}}
 
-Set spec.selector.app to web.
+Alternatively, use kubectl -n shop edit svc web and set spec.selector.app to web. Keep port 80. The endpoint can appear before the Service starts forwarding. Retry the last request from the same client until it returns ok.
 
 </details>
 

@@ -26,9 +26,10 @@ dump(r/'sets.json',sets)
 groups=defaultdict(list)
 courses={'q':'Single mock questions','m':'Timed paper','B':'Break and repair','D':'Scheduling','W':'Workloads','N':'Services and networking','J':'Network troubleshooting','A':'Administration and access','P':'Helm and Kustomize','G':'Gateway API','T':'Recovery','S':'Storage','F':'Exam techniques','U':'Quick access','X':'Curriculum pairs','L':'Incident drills','K':'Killercoda practice','sets':'Live mock sets','reviews':'Written review sets'}
 brief=['Placement','Application repair','Service traffic','Release handoff']
-table=['# Find a question by PDF ID','','Install once in a fresh playground. Use one ID per attempt. The ID links to the question text. For the native left panel, open the matching scenario in the synced creator area.','','| ID | Topic | Check | Start | Verify |','| --- | --- | --- | --- | --- |']
+def launch(path):return 'https://killercoda.com/himan-cka/course/'+path
+table=['# Find a question by PDF ID','','Choose **Open** for the native lab with automatic setup. To read the question here, select its ID. The last two columns apply to a terminal installation.','','| ID | Course | Topic | Check | Start | Verify |','| --- | --- | --- | --- | --- | --- |']
 keys=['# Short answer key','','Use the exact values shown, separated by spaces. These are checkpoints. Consult the named PDF lesson for the complete solution.','']
-idx=['# Mock sets','','Each set uses one playground. Work in order. In a native launch each step has its own Check button. In the terminal run `startexam 1` for the first set and `verifyexam 1` to check the set.','','| Set | Check | IDs |','| --- | --- | --- |']
+idx=['# Mock sets','','Choose Open to start a set in its own playground. The number links to the source files. Work in order. In a native launch each step has its own Check button. In the terminal run `startexam 1` for the first set and `verifyexam 1` to check the set.','','| Set | Course | Check | IDs |','| --- | --- | --- | --- |']
 def slug(q):
     if q.startswith('q'):return 'q%02d'%int(q[1:])
     return q.lower()
@@ -108,7 +109,7 @@ for n in range(1,61):
     title='Set '+str(n)+' · '+(brief[n-1] if n<=4 else ('Live '+', '.join(qs)) if n>=53 else 'Review '+qs[0]+' to '+qs[-1])
     path=group+'/set-'+str(n)
     generate(str(n),qs,path,title,group)
-    idx.append(f'| [{n}]({path}) | '+('Live mock' if group=='sets' else 'Written')+' | '+', '.join(qs)+' |')
+    idx.append(f'| [{n}]({path}) | [Open]({launch(path)}) | '+('Live mock' if group=='sets' else 'Written')+' | '+', '.join(qs)+' |')
 practice.enrich(bank)
 courses.pop('L')
 courses.update({'incidents':'L1–L23 · Workload and cluster incidents','network-labs':'L24–L33 · Network incidents','gateway-labs':'L34–L47 · Gateway incidents'})
@@ -121,7 +122,7 @@ for q in sorted(bank,key=order):
     path=('course-'+group.lower() if len(group)==1 else group)+'/'+slug(q)
     generate(q,[q],path,q+' · '+c['title'],group)
     if q in practice.CASES:matrix.append(f"| [{q}]({path}/task.md) | {c['mode']} | {c['note'].split(' Use only kind-exam.')[0].split(' Envoy Gateway is installed.')[0]} |")
-    table.append(f'| [{q}]({path}/task.md) | '+c['title']+' | '+c['mode']+' | `startexam '+q+'` | `verifyexam '+q+'` |')
+    table.append(f'| [{q}]({path}/task.md) | [Open]({launch(path)}) | '+c['title']+' | '+c['mode']+' | `startexam '+q+'` | `verifyexam '+q+'` |')
     if c['mode']=='decision':keys.extend(['## '+q+' · '+c['title'],c['challenge'],'`'+c['answers'][0]+'`',''])
 write(r/'ENVIRONMENTS.md','\n'.join(matrix))
 root=[]
