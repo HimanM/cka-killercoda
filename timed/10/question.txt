@@ -1,0 +1,13 @@
+10    admin   /   9 min
+
+Fresh CKA playground after installation: startexam cka-mock m10
+Read: cat ~/m10.txt
+Files: ~/cka-mock/10
+
+BEFORE TIMING
+With an accepted public GatewayClass, wait for api. It serves /api/health. Otherwise draft the solution from the saved files and leave live checks unscored.
+
+TASK
+On the public GatewayClass, build shop/edge and an HTTPRoute for store.lab/api. The backend is shop/api on Service port 80. Preserve the URL and demonstrate a successful response.
+
+Manual grading: answers/timed/M3.md and M4 through M12.

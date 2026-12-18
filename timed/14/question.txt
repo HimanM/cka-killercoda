@@ -1,0 +1,14 @@
+14    admin   /   6 min
+
+Fresh CKA playground after installation: startexam cka-mock m14
+Read: cat ~/m14.txt
+Files: ~/cka-mock/14
+
+BEFORE TIMING
+Evidence exercise only. Write your plan on this playground. Do not run host or storage changes here.
+Use an existing CSI training environment or plan this case on paper. Initially slow is the sole default, fast allows volume expansion, and shop/orders uses fast. The current 5Gi filesystem is mounted at /data on shop/orders-0. The driver supports online filesystem growth. Capture both UIDs and verify a known data marker first. Never change default classes on a shared cluster for this exercise.
+
+TASK
+Make fast the only default StorageClass. Both fast and slow exist. Grow the fast-class shop/orders claim from 5Gi to 8Gi. Preserve the original claim, data and PV. Expansion is supported.
+
+Manual grading: answers/timed/M3.md and M4 through M12.

@@ -1,0 +1,13 @@
+05    admin   /   8 min
+
+Fresh CKA playground after installation: startexam cka-mock m5
+Read: cat ~/m5.txt
+Files: ~/cka-mock/05
+
+BEFORE TIMING
+Use cd ~/cka-mock/05 and record checksums of both base files before editing.
+
+TASK
+In 05, use the supplied base directory to create overlays/prod for prod with four replicas and nginx:1.28. Render to /tmp/prod.yaml. Keep the base intact.
+
+Manual grading: answers/timed/M3.md and M4 through M12.

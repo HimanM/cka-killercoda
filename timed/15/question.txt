@@ -1,0 +1,13 @@
+15    admin   /   4 min
+
+Fresh CKA playground after installation: startexam cka-mock m15
+Read: cat ~/m15.txt
+Files: ~/cka-mock/15
+
+BEFORE TIMING
+Wait for api, probe and probe-client. There is no api Service in tools. Read HEALTH_URL before editing.
+
+TASK
+From tools/probe only api.shop resolves. Repair HEALTH_URL in tools/probe-client to use the full /health URL. Verify HTTP from probe. Keep CoreDNS unchanged.
+
+Manual grading: answers/timed/M3.md and M4 through M12.

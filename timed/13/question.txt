@@ -1,0 +1,13 @@
+13    admin   /   6 min
+
+Fresh CKA playground after installation: startexam cka-mock m13
+Read: cat ~/m13.txt
+Files: ~/cka-mock/13
+
+BEFORE TIMING
+Namespace shop is ready. Use BusyBox 1.36. No logger should exist.
+
+TASK
+Create shop/logger with a writer and a reader that share a log through an emptyDir. Stream the writer’s lines through reader’s standard output and confirm the file survives a single container restart.
+
+Manual grading: answers/timed/M3.md and M4 through M12.

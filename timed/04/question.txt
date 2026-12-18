@@ -1,0 +1,13 @@
+04    admin   /   8 min
+
+Fresh CKA playground after installation: startexam cka-mock m4
+Read: cat ~/m4.txt
+Files: ~/cka-mock/04
+
+BEFORE TIMING
+Helm must be available and have repository access. Record the starting release list for ops. An absent namespace is acceptable for a local template operation.
+
+TASK
+Render chart argo/argo-cd version 10.20.12 for release fleet in ops. Save /tmp/fleet.yaml. No CRDs may appear. Leave the release list unchanged.
+
+Manual grading: answers/timed/M3.md and M4 through M12.

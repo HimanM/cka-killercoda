@@ -1,0 +1,21 @@
+{
+  "title": "Set 1 · Placement",
+  "description": "CKA practice with automatic setup and object checks",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "Set 1 · Placement",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  }
+}

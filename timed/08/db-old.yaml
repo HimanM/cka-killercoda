@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: db-old
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+  - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: archive
+  csi:
+    driver: example.invalid
+    volumeHandle: fixture-db-old
+  claimRef:
+    apiVersion: v1
+    kind: PersistentVolumeClaim
+    name: retired
+    namespace: data
+    uid: 11111111-1111-4111-8111-111111111111

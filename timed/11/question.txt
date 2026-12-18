@@ -1,0 +1,13 @@
+11    admin   /   6 min
+
+Fresh CKA playground after installation: startexam cka-mock m11
+Read: cat ~/m11.txt
+Files: ~/cka-mock/11
+
+BEFORE TIMING
+With an accepted public GatewayClass, check the parent and denial. Use the served ReferenceGrant API. Otherwise use the files offline.
+
+TASK
+Route shop/store targets data/orders. Its attachment succeeds but status reports RefNotPermitted. Authorize HTTPRoutes from shop to reference only that Service in data.
+
+Manual grading: answers/timed/M3.md and M4 through M12.

@@ -1,0 +1,21 @@
+{
+  "title": "Q18 · Kustomize base",
+  "description": "CKA practice with automatic setup and object checks",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "Q18 · Kustomize base",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  }
+}

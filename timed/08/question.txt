@@ -1,0 +1,13 @@
+08    admin   /   7 min
+
+Fresh CKA playground after installation: startexam cka-mock m8
+Read: cat ~/m8.txt
+Files: ~/cka-mock/08
+
+BEFORE TIMING
+Wait for Released. The example.invalid CSI driver is fictional. Never mount this PV. Check binding only and describe data checks separately.
+
+TASK
+Rebind Released PV db-old to data/db-storage. The old claim is gone. The 5Gi archive-class volume has Retain and ReadWriteOnce. Preserve the disk and its files.
+
+Manual grading: answers/timed/M3.md and M4 through M12.

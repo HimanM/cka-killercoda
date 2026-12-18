@@ -1,0 +1,14 @@
+12    w2   /   7 min
+
+Fresh CKA playground after installation: startexam cka-mock m12
+Read: cat ~/m12.txt
+Files: ~/cka-mock/12
+
+BEFORE TIMING
+Evidence exercise only. Write your plan on this playground. Do not run host or storage changes here.
+Offline evidence or prepared w2 only. The host uses containerd and the kubelet points to unix:///run/containerd/containerd.sock. The socket is missing. The service is inactive and disabled, with no current configuration error. An administrator can query the Node and Lease separately. Do not stop a working runtime.
+
+TASK
+The kubelet cannot contact the configured containerd endpoint after boot. The service is disabled. Restore the intended service and verify node readiness from the administration host.
+
+Manual grading: answers/timed/M3.md and M4 through M12.

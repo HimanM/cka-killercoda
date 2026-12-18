@@ -1,0 +1,10 @@
+spec:
+  template:
+    spec:
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  role: cache
+              topologyKey: kubernetes.io/hostname

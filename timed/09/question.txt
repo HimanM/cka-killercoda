@@ -1,0 +1,13 @@
+09    admin   /   8 min
+
+Fresh CKA playground after installation: startexam cka-mock m9
+Read: cat ~/m9.txt
+Files: ~/cka-mock/09
+
+BEFORE TIMING
+Wait for api and client. Record the Service IP and UID. The backend has /health and the client includes wget.
+
+TASK
+The shop/api Service selects app=apis and targets 8081. Actual Pods use app=api and listen on 8080. Preserve port 80 and the ClusterIP. Prove /health works from shop/client.
+
+Manual grading: answers/timed/M3.md and M4 through M12.

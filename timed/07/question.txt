@@ -1,0 +1,13 @@
+07    admin   /   8 min
+
+Fresh CKA playground after installation: startexam cka-mock m7
+Read: cat ~/m7.txt
+Files: ~/cka-mock/07
+
+BEFORE TIMING
+Check tools/good, tools/wrong and shop/local against the server Pod on TCP 8080 before isolating it. The server provides /health. Full credit needs policy enforcement.
+
+TASK
+Isolate ingress to shop Pods labeled app=api. Allow only role=client Pods in tools on TCP 8080. Leave egress and all other Pods unchanged. No earlier policy selects these servers.
+
+Manual grading: answers/timed/M3.md and M4 through M12.

@@ -1,0 +1,21 @@
+{
+  "title": "Q10 · Container resources",
+  "description": "CKA practice with automatic setup and object checks",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "Q10 · Container resources",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  }
+}

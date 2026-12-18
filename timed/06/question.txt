@@ -1,0 +1,13 @@
+06    admin   /   7 min
+
+Fresh CKA playground after installation: startexam cka-mock m6
+Read: cat ~/m6.txt
+Files: ~/cka-mock/06
+
+BEFORE TIMING
+Wait for both web replicas and check for CPU metrics. Leave the metrics system unchanged.
+
+TASK
+The shop/web Deployment has two replicas and no CPU requests. Set 200m per nginx container. Configure scaling from 2 to 6 at 60% average CPU and delay scale-down with a 300-second stabilization window.
+
+Manual grading: answers/timed/M3.md and M4 through M12.

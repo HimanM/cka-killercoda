@@ -1,0 +1,1 @@
+Use this disposable control plane. Wait until the question appears. The environment prepares itself. Do not run the installer again. Allow time for Pods to start. If Helm is missing the initializer downloads the official Linux amd64 Helm 4.0.5 archive and checks its SHA-256 before installation.

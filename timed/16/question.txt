@@ -1,0 +1,13 @@
+16    admin   /   4 min
+
+Fresh CKA playground after installation: startexam cka-mock m16
+Read: cat ~/m16.txt
+Files: ~/cka-mock/16
+
+BEFORE TIMING
+Wait for checkout to restart. Its missing file is intentional. Inspect the previous log before any repair. The baseline Pod keeps a stable metrics target. If metrics are missing leave that check unscored.
+
+TASK
+Save the previous logs of container app in shop/checkout to /tmp/previous.log. Identify the last termination reason, then find the Pod using the most CPU in shop.
+
+Manual grading: answers/timed/M3.md and M4 through M12.

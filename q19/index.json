@@ -1,0 +1,21 @@
+{
+  "title": "Q19 · Render an overlay",
+  "description": "CKA practice with automatic setup and object checks",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "Q19 · Render an overlay",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  }
+}
