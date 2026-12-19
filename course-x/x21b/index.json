@@ -1,6 +1,6 @@
 {
   "title": "X21b · Update a key without exposing a Secret",
-  "description": "Decision exercise · X21b",
+  "description": "Written checkpoint · X21b",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

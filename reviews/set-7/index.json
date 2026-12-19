@@ -1,6 +1,6 @@
 {
   "title": "Set 7 · Review A14 to A19",
-  "description": "Decision exercise · A14, A15, A16, A17, A18, A19",
+  "description": "Written checkpoint · A14, A15, A16, A17, A18, A19",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -1,8 +1,8 @@
 {
   "title": "L9b · The API points at the wrong database",
-  "description": "Kind exercise · L9b",
+  "description": "Native two-node lab · L9b",
   "backend": {
-    "imageid": "ubuntu-4GB"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

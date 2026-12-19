@@ -1,6 +1,6 @@
 {
   "title": "G6 · Redirects and rewrites in working YAML",
-  "description": "Decision exercise · G6",
+  "description": "Written checkpoint · G6",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

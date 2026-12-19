@@ -1,53 +1,31 @@
 ## X2a · API refusal or storage failure?
 
-A   Local port 6443 refuses connections. The API container exits with an unknown flag. A known-good copy of the same host’s manifest exists in /root/known. Prove which line changed and repair only that line.
+Native two-node lab. Use controlplane and the original kubeadm files in /root/cka-recovery. Restore the API without changing the data or CA. This is a fresh incident. A startup error can leave port 6443 closed.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
-
-Local runtime command to list all containers and the readiness path after repair
-
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X2a.answer`
+Use the machines and files in this session. Inspect the current state before making changes.
 
 Select **Check** after solving. For details run `verifyexam X2a`. Read the prompt again with `cat ~/X2a.txt`. Verify runtime behavior separately.
 
 <details><summary>Tip</summary>
 
-2380 is normally peer traffic. A healthy store behind a wrong URL needs a client correction. Restoring an older database would lose writes.
+Use crictl while the API is unavailable. Compare the local manifest with the saved original.
 
 </details>
 
 <details><summary>Solution and commands</summary>
 
-Save this line in `~/X2a.answer`
-
-```plain
-crictl ps -a /readyz
-```{{copy}}
-
-**Answer A   Recover the process**
-
 ```bash
-sudo -i
 crictl ps -a --name kube-apiserver
-diff -u /root/known/kube-apiserver.yaml \
-  /etc/kubernetes/manifests/kube-apiserver.yaml
-mkdir -m 700 /root/api
-cp -a /etc/kubernetes/manifests/kube-apiserver.yaml /root/api/before
-cp -a /etc/kubernetes/manifests/kube-apiserver.yaml /root/api/new
-vi /root/api/new
-diff -u /etc/kubernetes/manifests/kube-apiserver.yaml /root/api/new
+cd /etc/kubernetes/manifests
+ls /root/cka-recovery
+grep -- --listen-client-urls etcd.yaml
+diff -u /root/cka-recovery/kube-apiserver.yaml kube-apiserver.yaml
+cp /root/cka-recovery/kube-apiserver.yaml kube-apiserver.yaml
+kubectl --request-timeout=8s get --raw=/readyz
+kubectl -n cka-proof get cm original
 ```{{copy}}
 
-Read crictl logs for the exited ID. After confirming only the invalid flag changed, place the revised file at the original path. Monitor the container and check readiness.
-
-```bash
-cp -a /root/api/new /etc/kubernetes/manifests/kube-apiserver.yaml
-crictl ps --name kube-apiserver
-export KUBECONFIG=/etc/kubernetes/admin.conf
-kubectl get --raw='/readyz?verbose'
-```{{copy}}
+A missing file also explains a failed diff. Restore only the known-good API manifest. Allow the static Pod to restart. Keep backup copies outside the watched directory.
 
 </details>
 

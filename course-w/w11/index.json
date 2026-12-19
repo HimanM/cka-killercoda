@@ -1,6 +1,6 @@
 {
   "title": "W11 · Deployment, DaemonSet or StatefulSet",
-  "description": "Decision exercise · W11",
+  "description": "Written checkpoint · W11",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

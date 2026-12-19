@@ -1,6 +1,6 @@
 {
   "title": "G8 · Read a controller observation in context",
-  "description": "Decision exercise · G8",
+  "description": "Written checkpoint · G8",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

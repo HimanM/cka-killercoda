@@ -1,6 +1,6 @@
 {
   "title": "T27 · Only the stopped member’s database survives",
-  "description": "Decision exercise · T27",
+  "description": "Native two-node lab · T27",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

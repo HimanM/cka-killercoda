@@ -1,6 +1,6 @@
 {
   "title": "Set 40 · Review T8 to T13",
-  "description": "Decision exercise · T8, T9, T10, T11, T12, T13",
+  "description": "Written checkpoint · T8, T9, T10, T11, T12, T13",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -1,6 +1,6 @@
 {
   "title": "Set 31 · Review L44a to L46b",
-  "description": "Decision exercise · L44a, L44b, L45a, L45b, L46a, L46b",
+  "description": "Written checkpoint · L44a, L44b, L45a, L45b, L46a, L46b",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

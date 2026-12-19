@@ -1,6 +1,6 @@
 {
   "title": "P19 · A harmless label breaks an upgrade",
-  "description": "Decision exercise · P19",
+  "description": "Cluster exercise · P19",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

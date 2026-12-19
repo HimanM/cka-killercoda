@@ -1,6 +1,6 @@
 {
   "title": "A5 · Prepare Linux and the runtime",
-  "description": "Decision exercise · A5",
+  "description": "Written checkpoint · A5",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

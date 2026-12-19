@@ -1,8 +1,8 @@
 {
   "title": "T8 · Isolate a NotReady worker",
-  "description": "Kind exercise · T8",
+  "description": "Native two-node lab · T8",
   "backend": {
-    "imageid": "ubuntu-4GB"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

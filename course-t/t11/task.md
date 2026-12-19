@@ -1,48 +1,41 @@
 ## T11 · An API that answers but cannot serve
 
-A client reaches port 6443. kubectl returns InternalError for /readyz. The first two lines say ping and log are OK. Is this an authorization failure, a dead endpoint or an unhealthy dependency?
+Native two-node lab. On controlplane the local storage process fails after a configuration edit. Recover full API readiness. Preserve the original data, PKI and cka-proof/original. A known-good copy is in /root/cka-recovery.
 
-Native two-node Killercoda incident. Work as root on controlplane. Recover local etcd and full API readiness. Inspect /root/cka-recovery for displaced files. Preserve the original data, certificates and cka-proof/original. The API may stop answering even /version during a prolonged outage.
+Use the machines and files in this session. Inspect the current state before making changes.
 
 Select **Check** after solving. For details run `verifyexam T11`. Read the prompt again with `cat ~/T11.txt`. Verify runtime behavior separately.
 
 <details><summary>Tip</summary>
 
-Compare the static manifest directory with the running containers on controlplane. A failed API can hide its own mirror Pods.
+Inspect the newest exited etcd container. Compare the live manifest with the saved original.
 
 </details>
 
 <details><summary>Solution and commands</summary>
 
-On controlplane, inspect the local processes and the API dependency.
+Inspect the local processes when the API cannot serve storage requests.
 
 ```bash
-kubectl --request-timeout=5s get --raw=/version
-kubectl --request-timeout=9s get --raw='/readyz?verbose'
+kubectl --request-timeout=9s get --raw=/readyz/etcd
 crictl ps -a --name etcd
-crictl ps -a --name kube-apiserver
-ls /etc/kubernetes/manifests
-ls /root/cka-recovery
-grep -- --data-dir /root/cka-recovery/etcd.yaml
+crictl logs CONTAINER_ID
+cd /etc/kubernetes/manifests
+diff -u /root/cka-recovery/etcd.yaml etcd.yaml
 ```{{copy}}
 
-The kubelet stopped watching the displaced manifest. The existing database is intact. Restore the file only if the destination is missing.
+Use the newest failed etcd container ID. The unknown flag prevents startup. Confirm that only the data directory flag spelling changed. Preserve the directory and all certificates.
 
 ```bash
-mv -n /root/cka-recovery/etcd.yaml /etc/kubernetes/manifests/
+cp /root/cka-recovery/etcd.yaml etcd.yaml
 crictl ps --name etcd
-```{{copy}}
-
-Wait for the kubelet to recreate etcd. Give the API time to reconnect, then run these checks again if needed.
-
-```bash
-kubectl get --raw=/readyz/etcd
-kubectl get --raw=/readyz
+kubectl --request-timeout=9s get --raw=/readyz/etcd
+kubectl --request-timeout=9s get --raw=/readyz
 kubectl -n cka-proof get cm original -o yaml
 kubectl get nodes
 ```{{copy}}
 
-Both readiness probes must return ok. The original ConfigMap must still hold state=before. Do not run kubeadm reset or recreate the database.
+Allow a minute for reconciliation. Both probes must return ok. Check the original marker still holds state=before.
 
 </details>
 

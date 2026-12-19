@@ -1,6 +1,6 @@
 {
   "title": "Set 22 · Review L16a to L18b",
-  "description": "Decision exercise · L16a, L16b, L17a, L17b, L18a, L18b",
+  "description": "Written checkpoint · L16a, L16b, L17a, L17b, L18a, L18b",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

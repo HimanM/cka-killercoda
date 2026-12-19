@@ -1,6 +1,6 @@
 {
   "title": "X10a · High availability under partial failure",
-  "description": "Decision exercise · X10a",
+  "description": "Written checkpoint · X10a",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

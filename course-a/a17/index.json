@@ -1,6 +1,6 @@
 {
   "title": "A17 · Find the file a component actually reads",
-  "description": "Decision exercise · A17",
+  "description": "Written checkpoint · A17",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

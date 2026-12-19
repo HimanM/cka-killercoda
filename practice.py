@@ -28,7 +28,7 @@ node('L28a J7 B5','Restore kube-proxy placement. Prove drill/probe can reach the
 node('L2a L19b','exam-worker represents w2. Get the batch Deployment in drill running there. Keep disk=ssd, dedicated=batch:NoSchedule and the existing scheduling requirements. Add only a precise toleration.')
 node('L13a','Two nodes have pool=monitor. Make the agent DaemonSet cover both without changing either node. Retain its selector.')
 node('L21b','Set fast as the only default StorageClass. Preserve slow and the original bound drill/history claim and volume.')
-node('T4 m2 T23','Inside exam-control-plane, use the local etcd client and kubeadm PKI. Write the requested snapshot and a matching sha256sum file by appending .sha256 to its name. For T23 restore offline into /var/backups/cka/test. Do not restart the API.')
+node('T4 m2 T23','Inside exam-control-plane, use the local etcd client and kubeadm PKI. Write the requested snapshot and a matching sha256sum file by appending .sha256 to its name. Keep both the API and etcd running.')
 node('T5 T6 T12','The local member is exam-control-plane. Inspect the actual peer URL in its manifest. Restore /var/backups/cka/before.db inside that node to a NEW directory. Point the static Pod hostPath there. Retain /var/lib/etcd and recover shop/release color=blue. Use revision bump and mark-compacted for the Kubernetes watch cache.')
 local('L1b','In shop, finish the web rollout with three updated replicas. Keep the three-slot quota. Allow zero surge and at most one unavailable.')
 local('L2b','Remove only queue.example/approved on shop/job. Preserve queue.example/security and the Pod UID.')
@@ -80,11 +80,20 @@ edge('L15b','Repair the certificate reference on the second HTTPS listener secur
 edge('m10','Use GatewayClass public. Create shop/edge and shop/store with listener http on 80, host store.lab and PathPrefix /api to api:80.')
 local('T25 T11','Native two-node Killercoda incident. Work as root on controlplane. Recover local etcd and full API readiness. Inspect /root/cka-recovery for displaced files. Preserve the original data, certificates and cka-proof/original. The API may stop answering even /version during a prolonged outage.')
 def enrich(bank):
+    for q,ns in {'P2':'ops','m4':'ops','P4':'prod','P5':'prod','m5':'prod','P17':'dev','P18':'dev'}.items():
+        bank[q]['spaces']=[ns]
+    for q in ('P2','m4'):
+        bank[q]['note']='Use the supplied ~/cka-mock/argo-cd-10.20.12.tgz in place of the repository reference. Check compares the complete resource inventory and the release list in ops. Do not install anything.'
+    bank['P17']['note']='Work from ~/cka-mock/05. Build west with COLOR=blue, envFrom and a replacement from the Service name to HOST. Check the complete render. The full overlay is in the solution.'
     for q,(mode,task) in CASES.items():
         item=bank[q]
         item['mode']=mode
         item['title']=item['title'].split('  /  ')[0]
         item['note']=task
+        if q in NATIVE:
+            # Keep paper IPs, alternate hostnames and synthetic symptoms out of the live instructions.
+            item['prompt']=task
+            item['note']='Use the machines and files in this session. Inspect the current state before making changes.'
         if mode==K:
             item['note']+=' Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.'
         if mode==G:
@@ -92,8 +101,8 @@ def enrich(bank):
         if q in ('L4a','L4b','L27a','L27b','J1'):
             item['note']='Repair the existing Service '+('web' if q=='J1' else 'catalog')+' in shop. Preserve port 80. Test from tools/probe.'+(' Keep a named target port.' if q=='L27b' else '')
         if q=='L2b':item['note']+=' The remaining gate deliberately keeps this Pod unscheduled.'
-        if q in ('L7b','m12'):item['note']+=' This variant stops containerd. Inspect service enablement before modifying any endpoint.'
-        if q in ('L11b','L9b','L7a'):item['note']+=' The injected condition uses a local configuration or service failure. Trust the live evidence over the paper symptom.'
+        if mode==K and q in ('L7b','m12'):item['note']+=' This variant stops containerd. Inspect service enablement before modifying any endpoint.'
+        if mode==K and q in ('L11b','L9b','L7a'):item['note']+=' The injected condition uses a local configuration or service failure. Trust the live evidence over the paper symptom.'
         if q=='T10':item['note']+=' Only the restart and log capture are graded. Use ~/previous.log for this variant.'
         if q in ('L6b','L32b','L15a','L31b','L26a','J28','L1a','L12b','L22a','L18b','L23a','L31a'):item['note']='Adapted lab. '+item['note']
 
@@ -113,3 +122,16 @@ local('L17b','cert-manager is installed. Diagnose Certificate shop/site. Correct
 local('L6b','Offline Calico configuration case. Inspect ~/events.txt then fix node selection in ~/calico-node.yaml so the DaemonSet covers the listed worker. Validate locally. Do not install Calico.')
 local('L32b','Offline bootstrap case. Inspect ~/bootstrap.txt. Correct ~/values.yaml for direct API access without reintroducing kube-proxy. Use unquoted keys. Do not replace the outer CNI.')
 
+
+local('P3','In tools, restore scout revision 3 via Helm rollback. Preserve both Deployment UIDs and the untouched dev release. Check grades Helm history and the live template. Inspect Pod readiness separately.')
+local('P20','The working release is already installed in flight. Use ~/cka-mock/release. Trigger the failed upgrade to 1.29 using bad. Keep the live Deployment on 1.28. Leave the failed revision for inspection.')
+local('P21','Start with the failed upgrade already recorded. Use ~/cka-mock/release. Roll back pilot to 1 in flight, upgrade with agent and retain the Deployment UID, selector and two replicas.')
+local('P11','Use ~/cka-mock/05. Update overlays/prod only. Keep the CPU request, generated MODE, four replicas and image. Render to /tmp/final.yaml.')
+local('P19','Use ~/cka-mock/05. The blue version is already installed. The west overlay now contains green and an invalid selector change. Repair the overlay and apply it. Keep the existing Deployment and original Service selector.')
+local('P22','Use ~/cka-mock/05. Repair overlays/miss. Preserve the existing ConfigMap reference, replicas and image. Save the corrected render in /tmp/after.yaml.')
+local('P23','Use ~/cka-mock/05. Build vault for dev. Generate login from password with dummy content lab-only and no newline. Prefix names with demo- and retain the hash. Check renders the overlay without applying it.')
+
+# Native recovery runs after the original written sets have been generated.
+NATIVE=json.loads((HERE/'recovery.json').read_text())
+for _q,_task in NATIVE.items():
+    CASES[_q]=(S,'Native two-node lab. '+_task)

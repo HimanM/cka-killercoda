@@ -1,6 +1,6 @@
 {
   "title": "S4 · Expand a claim and diagnose Pending",
-  "description": "Decision exercise · S4",
+  "description": "Written checkpoint · S4",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

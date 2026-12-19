@@ -1,6 +1,6 @@
 {
   "title": "Set 38 · Review S4 to T1",
-  "description": "Decision exercise · S4, S5, S7, S8, S9, T1",
+  "description": "Written checkpoint · S4, S5, S7, S8, S9, T1",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -1,6 +1,6 @@
 {
   "title": "P11 · Patch by name or by position",
-  "description": "Decision exercise · P11",
+  "description": "Cluster exercise · P11",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

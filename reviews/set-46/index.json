@@ -1,6 +1,6 @@
 {
   "title": "Set 46 · Review X3b to X7a",
-  "description": "Decision exercise · X3b, X4a, X4b, X5b, X6a, X7a",
+  "description": "Written checkpoint · X3b, X4a, X4b, X5b, X6a, X7a",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

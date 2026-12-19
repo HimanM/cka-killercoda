@@ -2,39 +2,26 @@
 
 From the P4 base, set DB_PASSWORD on nginx in dev. Use a generated Secret and keep its reference current.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
-
-Kustomize generator key followed by the Pod key for referencing one generated Secret key
-
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/P23.answer`
+Use ~/cka-mock/05. Build vault for dev. Generate login from password with dummy content lab-only and no newline. Prefix names with demo- and retain the hash. Check renders the overlay without applying it.
 
 Select **Check** after solving. For details run `verifyexam P23`. Read the prompt again with `cat ~/P23.txt`. Verify runtime behavior separately.
 
 <details><summary>Tip</summary>
 
-Match the two names. Change the dummy password and render again. The suffix changes in both places. The patch matches shop before the overlay sets dev. Keep real secrets out of Git.
+Use an unprefixed reference. Kustomize rewrites it to the generated Secret name.
 
 </details>
 
 <details><summary>Solution and commands</summary>
 
-Save this line in `~/P23.answer`
-
-```plain
-secretGenerator secretKeyRef
-```{{copy}}
-
-**01   Create the files under vault beside base**
-
 ```bash
+cd ~/cka-mock/05
 mkdir vault
 umask 077
 printf %s lab-only > vault/password
 ```{{copy}}
 
-**vault/kustomization.yaml**
+Save vault/kustomization.yaml
 
 ```yaml
 apiVersion: kustomize.config.k8s.io/v1beta1
@@ -51,7 +38,7 @@ patches:
   - path: inject-patch.yaml
 ```{{copy}}
 
-**vault/inject-patch.yaml**
+Save vault/inject-patch.yaml
 
 ```yaml
 apiVersion: apps/v1
@@ -72,15 +59,9 @@ spec:
                   key: password
 ```{{copy}}
 
-**02   Compare the generated name and reference**
-
 ```bash
-alias k=kubectl
-k kustomize vault | grep 'name: demo-login-'
-k apply --dry-run=server -k vault
+kubectl apply --dry-run=server -k vault
 ```{{copy}}
-
-Match the two names. Change the dummy password and render again. The suffix changes in both places. The patch matches shop before the overlay sets dev. Keep real secrets out of Git.
 
 </details>
 

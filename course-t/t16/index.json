@@ -1,6 +1,6 @@
 {
   "title": "T16 · When a Deployment has zero ready Pods",
-  "description": "Decision exercise · T16",
+  "description": "Native two-node lab · T16",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

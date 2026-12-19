@@ -1,66 +1,30 @@
 ## T14 · Understand a NOSPACE alarm
 
-The API can read existing objects but new writes intermittently fail. The API log contains “database space exceeded.” Host free disk space is ample. Diagnose the difference between a full backend quota and a full filesystem.
+Native two-node lab. A dedicated etcd member on 127.0.0.1:16379 has a real quota alarm. Only scratch is disposable. Keep marker, recover writes and put write-test=ok. Stay off the Kubernetes datastore.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
-
-etcd alarm name for quota exhaustion, then the maintenance operation that returns unused space to the filesystem
-
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/T14.answer`
+Use the machines and files in this session. Inspect the current state before making changes.
 
 Select **Check** after solving. For details run `verifyexam T14`. Read the prompt again with `cat ~/T14.txt`. Verify runtime behavior separately.
 
 <details><summary>Tip</summary>
 
-Do not delete files under member/snap or member/wal to reclaim space. Database maintenance and filesystem cleanup solve different problems.
+Inspect the alarm and current revision. Free data before disarming.
 
 </details>
 
 <details><summary>Solution and commands</summary>
 
-Save this line in `~/T14.answer`
-
-```plain
-NOSPACE defrag
-```{{copy}}
-
-**Inspect both budgets**
-
 ```bash
-df -h /var/lib/etcd
-df -i /var/lib/etcd
-etcdctl alarm list
-etcdctl endpoint status --cluster -w table
-etcdctl endpoint status -w json
-grep -E -- 'quota-backend-bytes|auto-compaction' \
-  /etc/kubernetes/manifests/etcd.yaml
+etcdctl --endpoints=127.0.0.1:16379 alarm list
+etcdctl --endpoints=127.0.0.1:16379 del scratch
+etcdctl --endpoints=127.0.0.1:16379 endpoint status -w json
+etcdctl --endpoints=127.0.0.1:16379 compact REVISION
+etcdctl --endpoints=127.0.0.1:16379 defrag
+etcdctl --endpoints=127.0.0.1:16379 alarm disarm
+etcdctl --endpoints=127.0.0.1:16379 put write-test ok
 ```{{copy}}
 
-Use T4’s credentials. Compare dbSize with dbSizeInUse and the configured quota. A large gap means reusable pages exist in the database file. If both approach the limit, inspect history growth and live data. An alarm on one member can affect writes cluster-wide.
-
-**Worked maintenance sequence**
-
-In a single-member practice lab, take and verify a backup elsewhere. Replace REVISION with an approved history cutoff. Compaction discards history. Defrag temporarily blocks operations.
-
-```bash
-etcdctl compact REVISION
-etcdctl defrag
-etcdctl endpoint status -w json
-# Only after reducing usage below the quota
-etcdctl alarm disarm
-etcdctl alarm list
-etcdctl endpoint health
-```{{copy}}
-
-Compaction removes older key revisions. Defragmentation returns free pages to the filesystem. For HA, use the supported maintenance plan and defragment one endpoint at a time. Check availability between members. If live data itself exceeds the budget, address the data growth first.
-
-**Confirm recovery**
-
-Read back any object whose write returned a quota error before retrying it. A write can have committed despite the returned error. Confirm alarms have cleared and a controlled API write now succeeds.
-
-Do not delete files under member/snap or member/wal to reclaim space. Database maintenance and filesystem cleanup solve different problems.
+Replace REVISION with the header revision after deletion. Defragmentation can block requests. Only the isolated training member is in scope.
 
 </details>
 

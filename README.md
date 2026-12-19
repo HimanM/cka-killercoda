@@ -1,4 +1,4 @@
-# CKA practice on Killercoda · Edition 12
+# CKA practice on Killercoda · Edition 13
 
 [Find any PDF ID](CATALOG.md) · [Browse 60 sets](SETS.md) · [Open the CKA playground](https://killercoda.com/playgrounds/scenario/cka) · [Creator setup](https://killercoda.com/creators/get-started)
 
@@ -15,7 +15,13 @@ Both tests failed verification before repair and passed through Check after repa
 
 ## Native recovery labs
 
-[T25](https://killercoda.com/himan-cka/course/course-t/t25) and [T11](https://killercoda.com/himan-cka/course/course-t/t11) now run on the actual two-node kubeadm playground. Start fresh, wait for setup, then use crictl on controlplane even if kubectl cannot connect. Setup temporarily moves the local etcd static Pod manifest outside the watched directory. Grading requires the original data and a working API. Never run a host repair on a production system.
+[T25](https://killercoda.com/himan-cka/course/course-t/t25) and [T11](https://killercoda.com/himan-cka/course/course-t/t11) now run on the actual two-node kubeadm playground. Start fresh, wait for setup, then use crictl on controlplane even if kubectl cannot connect. T25 temporarily moves the etcd manifest outside the watched directory. T11 stages an invalid startup flag and saves the original manifest. Grading requires the original data and a working API. Never run a host repair on a production system.
+
+I verified T25 on the published course. Before repair, the API served a version response but failed its etcd readiness probe. Check rejected the attempt. After restoring the manifest, both nodes reported Ready, both readiness probes returned ok and Check completed the scenario. An old ubuntu session keeps its original image. End it and open a fresh session.
+
+All 28 standalone T exercises use **kubernetes-kubeadm-2nodes**. T1–T3 interrupt API service. T8 and T28 stop the worker kubelet. T15 models a lost client link. T4 and T23 start with a functioning cluster so you can take a live snapshot. T5 and T26 start with a snapshot and changed data. T13 and T14 use separate loopback etcd members for quorum and quota practice. T17 and T19 stage client problems. Some tasks require evidence from a healthy service. Check the [matrix](ENVIRONMENTS.md) before starting.
+
+Host changes are for a disposable Killercoda session only. Setup checks the runtime, the two Ready nodes and the local kubeadm identity. Work on controlplane unless the question specifies ssh node01. Keep original files in /root/cka-recovery outside the watched manifest directory. Wait for Ready in the terminal even if kubectl fails. An early setup error is recorded in ~/.cka-start/setup.log. Reopen a fresh scenario for the next attempt.
 
 All written reviews use a two-node Kubernetes shell. They remain explicitly labeled written checks and do not inject the described failures.
 
@@ -60,10 +66,10 @@ Use `startexam list` to find IDs and `startexam sets` for set numbers. The earli
 | --- | --- |
 | 20 original mock tasks | `q1` through `q20`. Sets 1 through 4 cover placement, repairs, traffic and release management. Each has five separately graded steps. `startexam all` starts the original 20 together. Allow 110 minutes plus review. |
 | 76 other practical tasks | Use the stock Kubernetes playground. Sets 53–60 combine four exercises. Set 57 requires Cilium. |
-| 42 Kubernetes and file labs | These include Service selection, policy, crash, storage, Helm and scheduling work. Some grade local files or a controller-independent object. See the environment matrix. |
-| 47 isolated kind labs | Use an Ubuntu 4GB Docker session. A new one- or two-node cluster is created for each attempt. Node changes are confined to these containers. |
+| 88 Kubernetes and file labs | These include Service selection, policy, crash, storage, Helm and scheduling work. Some grade local files or a controller-independent object. See the environment matrix. |
+| 28 isolated kind labs | Use an Ubuntu 4GB Docker session. A new one- or two-node cluster is created for each attempt. Node changes are confined to these containers. |
 | 35 Gateway labs | Use the one-node 4GB Kubernetes environment. Setup installs checksum-checked Envoy Gateway v1.10.1 and prepares the required objects. The controller, routes, certificates and proxy traffic are checked as appropriate. |
-| 168 written standalone questions | Check a short decision or value. Sets 5–52 retain the original 286 written checkpoints, including the paper versions of some new standalone labs. Launch an individual ID outside a review set for the practical version. |
+| 141 written standalone questions | Check a short decision or value. Sets 5–52 retain the original 286 written checkpoints, including the paper versions of some new standalone labs. Launch an individual ID outside a review set for the practical version. |
 
 **All 92 L-series IDs now have standalone exercises.** The original written scenarios remain the reference. Some conditions are modeled with a quota, editable configuration or local traffic when the external provider is unavailable. Each lab describes which result is graded. The matrix distinguishes these cases.
 
@@ -147,7 +153,7 @@ The installer creates three commands in /usr/local/bin for root or ~/.local/bin 
 
 ## Testing and maintenance
 
-Run `python3 test_course.py` for offline checks. It walks the published tree, validates launch images, step links, tip and solution blocks, checks shell syntax and tests written grading. Standalone overrides live in practice.py, workload preparation and grading in workloads.py, nested node labs in nodes.py and Gateway labs in gateway.py. The committed answers/help.json supplies the same text to the generator and the CLI. After editing the registry or answers run `python3 build_scenarios.py` then repeat the tests. Use a new throwaway environment for runtime testing.
+Run `python3 test_course.py` for offline checks. It walks the published tree, validates launch images, step links, tip and solution blocks, checks shell syntax and tests written grading. Standalone overrides live in practice.py, workload preparation and grading in workloads.py, recovery.py, native_control.py, secondary.py and packaging_labs.py, nested node labs in nodes.py and Gateway labs in gateway.py. The committed answers/help.json supplies the same text to the generator and the CLI. After editing the registry or answers run `python3 build_scenarios.py` then repeat the tests. Use a new throwaway environment for runtime testing.
 
 The scenario format follows [Killercoda creator documentation](https://killercoda.com/creators) and its [multi-step example](https://github.com/killercoda/scenario-examples/tree/main/kubernetes-2node-multi-step-verification). The hosted CKA inventory was checked directly. The offline checks do not prove all hosted behaviors. The full Docker and Gateway sequences require separate runtime validation. The local rootless Docker host lacked the cgroup delegation required by kind.
 

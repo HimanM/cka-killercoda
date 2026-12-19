@@ -1,6 +1,6 @@
 {
   "title": "Set 45 · Review W21 to X3a",
-  "description": "Decision exercise · W21, X1a, X1b, X2a, X2b, X3a",
+  "description": "Written checkpoint · W21, X1a, X1b, X2a, X2b, X3a",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -1,6 +1,6 @@
 {
   "title": "X24b · Place replicas without violating admission",
-  "description": "Decision exercise · X24b",
+  "description": "Written checkpoint · X24b",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

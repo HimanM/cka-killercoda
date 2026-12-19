@@ -1,6 +1,6 @@
 {
   "title": "P9 · Install cert-manager from a pinned chart",
-  "description": "Decision exercise · P9",
+  "description": "Written checkpoint · P9",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

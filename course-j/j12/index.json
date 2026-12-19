@@ -1,6 +1,6 @@
 {
   "title": "J12 · SERVFAIL, NXDOMAIN or an empty answer?",
-  "description": "Decision exercise · J12",
+  "description": "Written checkpoint · J12",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

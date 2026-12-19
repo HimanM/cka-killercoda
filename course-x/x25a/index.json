@@ -1,6 +1,6 @@
 {
   "title": "X25a · Delayed provisioning and an empty class",
-  "description": "Decision exercise · X25a",
+  "description": "Written checkpoint · X25a",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -1,6 +1,6 @@
 {
   "title": "A14 · Build a disposable CA and client",
-  "description": "Decision exercise · A14",
+  "description": "Written checkpoint · A14",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

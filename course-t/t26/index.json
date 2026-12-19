@@ -1,6 +1,6 @@
 {
   "title": "T26 · Two identical names, two different objects",
-  "description": "Decision exercise · T26",
+  "description": "Native two-node lab · T26",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -1,6 +1,6 @@
 {
   "title": "Set 27 · Review L32a to L34b",
-  "description": "Decision exercise · L32a, L32b, L33a, L33b, L34a, L34b",
+  "description": "Written checkpoint · L32a, L32b, L33a, L33b, L34a, L34b",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

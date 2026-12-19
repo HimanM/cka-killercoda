@@ -1,6 +1,6 @@
 {
   "title": "P12 · Install a node component with Kustomize",
-  "description": "Decision exercise · P12",
+  "description": "Written checkpoint · P12",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

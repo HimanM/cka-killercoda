@@ -1,6 +1,6 @@
 {
   "title": "G3 · Test the proxy without a public IP",
-  "description": "Decision exercise · G3",
+  "description": "Written checkpoint · G3",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

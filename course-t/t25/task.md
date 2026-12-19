@@ -1,8 +1,8 @@
 ## T25 · The API replies while storage is down
 
-A version request succeeds on cp1. Another administrator reports a failing API health check. Decide whether to edit the client configuration, restart the API server or investigate its storage connection. You have administrator access.
+Native two-node lab. Work on controlplane. Recover full API readiness. Inspect /root/cka-recovery and preserve the original data, PKI and cka-proof/original. The API can stop answering during a prolonged outage.
 
-Native two-node Killercoda incident. Work as root on controlplane. Recover local etcd and full API readiness. Inspect /root/cka-recovery for displaced files. Preserve the original data, certificates and cka-proof/original. The API may stop answering even /version during a prolonged outage.
+Use the machines and files in this session. Inspect the current state before making changes.
 
 Select **Check** after solving. For details run `verifyexam T25`. Read the prompt again with `cat ~/T25.txt`. Verify runtime behavior separately.
 
@@ -33,11 +33,11 @@ mv -n /root/cka-recovery/etcd.yaml /etc/kubernetes/manifests/
 crictl ps --name etcd
 ```{{copy}}
 
-Wait for the kubelet to recreate etcd. Give the API time to reconnect, then run these checks again if needed.
+Wait for etcd to appear in crictl ps. Reconciliation can take a minute. Repeat readiness checks before querying objects.
 
 ```bash
-kubectl get --raw=/readyz/etcd
-kubectl get --raw=/readyz
+kubectl --request-timeout=9s get --raw=/readyz/etcd
+kubectl --request-timeout=9s get --raw=/readyz
 kubectl -n cka-proof get cm original -o yaml
 kubectl get nodes
 ```{{copy}}

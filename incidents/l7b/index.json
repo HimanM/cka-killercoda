@@ -1,8 +1,8 @@
 {
   "title": "L7b · Read the host before changing the node",
-  "description": "Kind exercise · L7b",
+  "description": "Native two-node lab · L7b",
   "backend": {
-    "imageid": "ubuntu-4GB"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -1,6 +1,6 @@
 {
   "title": "P14 · Check Helm syntax in twenty seconds",
-  "description": "Decision exercise · P14",
+  "description": "Written checkpoint · P14",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

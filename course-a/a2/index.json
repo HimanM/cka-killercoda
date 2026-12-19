@@ -1,6 +1,6 @@
 {
   "title": "A2 · Renew or recover a missing leaf",
-  "description": "Decision exercise · A2",
+  "description": "Written checkpoint · A2",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

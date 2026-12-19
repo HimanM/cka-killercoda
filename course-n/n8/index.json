@@ -1,6 +1,6 @@
 {
   "title": "N8 · Build a Gateway and attach a route",
-  "description": "Decision exercise · N8",
+  "description": "Written checkpoint · N8",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

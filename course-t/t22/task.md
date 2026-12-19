@@ -1,69 +1,47 @@
 ## T22 · Prove a full Kubernetes restore
 
-Your lab has one local member, an authenticated etcd client, a fresh checkout namespace and authorization for a recovery rehearsal. Show that a snapshot restores an earlier object and that the recovered API accepts a new write.
+Native two-node lab. Restore /var/backups/cka/before.db into a new directory with revision bump and compaction. Use the real controlplane peer URL. Keep /var/lib/etcd. Recover the original checkout/invoice with batch=may. Create post-check in checkout with ok=yes after recovery.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
-
-Name the object identity field to record before snapshot and after restore. Use dot notation
-
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/T22.answer`
+Use the machines and files in this session. Inspect the current state before making changes.
 
 Select **Check** after solving. For details run `verifyexam T22`. Read the prompt again with `cat ~/T22.txt`. Verify runtime behavior separately.
 
 <details><summary>Tip</summary>
 
-The observed answers were ok, may and after. The marker proved which state returned. The new ConfigMap proved writes worked. Only create a verification object when the lab authorizes it.
+Keep both originals. Change only the hostPath once the old processes have stopped.
 
 </details>
 
 <details><summary>Solution and commands</summary>
 
-Save this line in `~/T22.answer`
-
-```plain
-metadata.uid
+```bash
+cd /etc/kubernetes/manifests
+grep -E -- '--name=|--initial-advertise-peer-urls=' etcd.yaml
+mv kube-apiserver.yaml /root/cka-recovery/api.hold
+mv etcd.yaml /root/cka-recovery/etcd.hold
+crictl ps
 ```{{copy}}
 
-**01   Establish two distinguishable states**
-
-Use the same root session and the verified TLS environment from T4. Store the files on an approved protected filesystem. Use fresh file paths.
+Wait for both old containers to stop. Replace PEER_URL twice using the exact URL from grep.
 
 ```bash
-export KUBECONFIG=/etc/kubernetes/admin.conf
-kubectl -n checkout create cm invoice --from-literal=batch=may
-cd /var/backups/cka
-umask 077
-etcdctl snapshot save may.db
-etcdutl snapshot status may.db -w table
-sha256sum may.db > may.sha256
-kubectl -n checkout patch cm invoice --type=merge \
-  -p '{"data":{"batch":"june"}}'
-kubectl -n checkout get cm invoice -o jsonpath='{.data.batch}{"\n"}'
+etcdutl snapshot restore /var/backups/cka/before.db --name=controlplane --initial-cluster=controlplane=PEER_URL --initial-advertise-peer-urls=PEER_URL --bump-revision=1000000000 --mark-compacted --data-dir=/var/lib/etcd-restored
+cd /root/cka-recovery
+sed 's@path: /var/lib/etcd$@path: /var/lib/etcd-restored@' etcd.hold > etcd.new
+diff -u etcd.hold etcd.new
 ```{{copy}}
 
-Expect june. Protect the checksum separately. Use T5-T6 for a kubeadm lab, substituting may.db and may.sha256 and the actual member identity. Keep the old state available. On the isolated test host the API and etcd were independent processes.
-
-**02   Measure before starting the API**
+Confirm that only the host path changed. Wait for etcd to run before copying api.hold.
 
 ```bash
-etcdctl endpoint health
-etcdctl endpoint status -w json
-```{{copy}}
-
-The snapshot was at revision 212. Immediately after restart, before other writers connected, the member’s header revision was 1000000212. A later check can show a higher value. The revision does not give a wall-clock time.
-
-**03   Start the API and verify read and write**
-
-```bash
+cp etcd.new /etc/kubernetes/manifests/etcd.yaml
+crictl ps --name etcd
+cp api.hold /etc/kubernetes/manifests/kube-apiserver.yaml
 kubectl get --raw=/readyz
-kubectl -n checkout get cm invoice -o jsonpath='{.data.batch}{"\n"}'
-kubectl -n checkout create cm check --from-literal=note=after
-kubectl -n checkout get cm check -o jsonpath='{.data.note}{"\n"}'
+kubectl -n checkout get cm invoice -o yaml
+kubectl -n checkout create cm post-check --from-literal=ok=yes
+kubectl -n checkout get cm post-check -o yaml
 ```{{copy}}
-
-The observed answers were ok, may and after. The marker proved which state returned. The new ConfigMap proved writes worked. Only create a verification object when the lab authorizes it.
 
 </details>
 

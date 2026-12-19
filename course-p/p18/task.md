@@ -14,6 +14,10 @@ The prefix transformer handles recognized Kubernetes name references. A free-for
 
 <details><summary>Solution and commands</summary>
 
+```bash
+cd ~/cka-mock/05
+```{{copy}}
+
 **west/kustomization.yaml**
 
 ```yaml

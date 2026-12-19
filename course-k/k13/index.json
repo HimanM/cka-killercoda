@@ -1,6 +1,6 @@
 {
   "title": "K13 · Publish the automatic scenarios",
-  "description": "Decision exercise · K13",
+  "description": "Written checkpoint · K13",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

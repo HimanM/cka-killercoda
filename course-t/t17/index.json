@@ -1,6 +1,6 @@
 {
   "title": "T17 · Fix the client before touching the API",
-  "description": "Decision exercise · T17",
+  "description": "Native two-node lab · T17",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -47,18 +47,6 @@ k -n ops get deploy pilot \
 cat -A /tmp/pilot-image
 ```{{copy}}
 
-**Alternative task   Explicit rollback**
-
-If the task instead requests revision one, inspect that revision and use the actual rollback command.
-
-```bash
-helm get manifest pilot -n ops --revision 1 | grep 'image:'
-helm rollback pilot 1 -n ops
-helm history pilot -n ops
-```{{copy}}
-
-The metadata mismatch alone does not call for a rollback. In this example rollback restores nginx:1.28 as a new release revision. Inspect the application afterward.
-
 </details>
 
 Terminal help: `startexam help P16`

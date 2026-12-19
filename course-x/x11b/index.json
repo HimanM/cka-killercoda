@@ -1,6 +1,6 @@
 {
   "title": "X11b · Render Helm and Kustomize under time pressure",
-  "description": "Decision exercise · X11b",
+  "description": "Written checkpoint · X11b",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

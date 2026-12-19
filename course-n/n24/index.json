@@ -1,6 +1,6 @@
 {
   "title": "N24 · Select the right exposure mechanism",
-  "description": "Decision exercise · N24",
+  "description": "Written checkpoint · N24",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

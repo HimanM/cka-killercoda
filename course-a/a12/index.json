@@ -1,6 +1,6 @@
 {
   "title": "A12 · Choose the narrowest kubeadm phase",
-  "description": "Decision exercise · A12",
+  "description": "Written checkpoint · A12",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

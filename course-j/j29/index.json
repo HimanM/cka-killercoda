@@ -1,6 +1,6 @@
 {
   "title": "J29 · DNS works on one node only",
-  "description": "Decision exercise · J29",
+  "description": "Written checkpoint · J29",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

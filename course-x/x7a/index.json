@@ -1,6 +1,6 @@
 {
   "title": "X7a · Prepare the right runtime socket",
-  "description": "Decision exercise · X7a",
+  "description": "Written checkpoint · X7a",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

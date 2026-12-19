@@ -1,8 +1,8 @@
 {
   "title": "T12 · Prove a Kubernetes object came back",
-  "description": "Kind exercise · T12",
+  "description": "Native two-node lab · T12",
   "backend": {
-    "imageid": "ubuntu-4GB"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

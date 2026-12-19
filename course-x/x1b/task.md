@@ -1,48 +1,33 @@
 ## X1b · A worker stops accepting Pods
 
-B   The node now shows Unknown. The API is healthy. The lease has stopped advancing and the worker’s runtime is healthy. On w2, kubelet is inactive after boot.
+Native two-node lab. Worker w2 is node01. Use ssh node01. Restore the original worker, a renewing lease and cka-proof/waiting. Keep the worker registration and data intact.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
-
-Give the systemctl command to enable kubelet persistently and start it now
-
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X1b.answer`
+Use the machines and files in this session. Inspect the current state before making changes.
 
 Select **Check** after solving. For details run `verifyexam X1b`. Read the prompt again with `cat ~/X1b.txt`. Verify runtime behavior separately.
 
 <details><summary>Tip</summary>
 
-Ready is a health condition. Unschedulable is a placement decision. A stale lease is evidence of missing heartbeats. Keep those observations separate.
+Check the lease and inspect both worker services before choosing one.
 
 </details>
 
 <details><summary>Solution and commands</summary>
 
-Save this line in `~/X1b.answer`
-
-```plain
-systemctl enable --now kubelet
-```{{copy}}
-
-**Answer B   Restore the expected service**
-
 ```bash
-alias k=kubectl
-k -n kube-node-lease get lease w2 -o yaml
-ssh w2
-sudo systemctl status kubelet --no-pager
-sudo journalctl -u kubelet -b -n 50
-sudo systemctl enable --now kubelet
+kubectl get nodes
+kubectl -n kube-node-lease get lease node01 -o yaml
+ssh node01
+systemctl is-active kubelet containerd
+journalctl -u kubelet -n 12 --no-pager
+systemctl start kubelet
 exit
-k wait --for=condition=Ready node/w2 --timeout=120s
-k -n kube-node-lease get lease w2 -o yaml
+kubectl wait node/node01 --for=condition=Ready --timeout=120s
+kubectl -n kube-node-lease get lease node01 -o yaml
+kubectl -n cka-proof get pod waiting -o wide
 ```{{copy}}
 
-Expect a new renewTime. Verify recent Pod events. If the logs say Unauthorized, investigate credentials in T15. Repeated service restarts cannot renew a missing identity.
-
-Ready is a health condition. Unschedulable is a placement decision. A stale lease is evidence of missing heartbeats. Keep those observations separate.
+Compare renewTime before and after. A cached Ready condition alone is weak evidence. Allow the worker time to pull the test image.
 
 </details>
 

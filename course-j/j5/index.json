@@ -1,6 +1,6 @@
 {
   "title": "J5 · Flannel and NetworkPolicy enforcement",
-  "description": "Decision exercise · J5",
+  "description": "Written checkpoint · J5",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

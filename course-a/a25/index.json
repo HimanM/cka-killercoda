@@ -1,6 +1,6 @@
 {
   "title": "A25 · Choose the command for a missing phase",
-  "description": "Decision exercise · A25",
+  "description": "Written checkpoint · A25",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -1,6 +1,6 @@
 {
   "title": "X17b · A route attaches to the wrong listener",
-  "description": "Decision exercise · X17b",
+  "description": "Written checkpoint · X17b",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

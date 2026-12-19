@@ -1,6 +1,6 @@
 {
   "title": "m14 · Timed case 14",
-  "description": "Decision exercise · m14",
+  "description": "Written checkpoint · m14",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

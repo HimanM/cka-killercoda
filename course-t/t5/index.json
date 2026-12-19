@@ -1,8 +1,8 @@
 {
   "title": "T5 · Restore into a fresh directory",
-  "description": "Kind exercise · T5",
+  "description": "Native two-node lab · T5",
   "backend": {
-    "imageid": "ubuntu-4GB"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

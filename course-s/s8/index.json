@@ -1,6 +1,6 @@
 {
   "title": "S8 · A Bound claim still shows FailedBinding",
-  "description": "Decision exercise · S8",
+  "description": "Written checkpoint · S8",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

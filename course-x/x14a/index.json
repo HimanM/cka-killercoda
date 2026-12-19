@@ -1,6 +1,6 @@
 {
   "title": "X14a · Localhost or the Pod network?",
-  "description": "Decision exercise · X14a",
+  "description": "Written checkpoint · X14a",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

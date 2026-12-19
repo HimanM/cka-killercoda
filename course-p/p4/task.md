@@ -14,17 +14,18 @@ kubectl kustomize prints output. kubectl apply -k overlays/prod changes live sta
 
 <details><summary>Solution and commands</summary>
 
+```bash
+cd ~/cka-mock/05
+```{{copy}}
+
 **Build the tree**
 
-Use base/web.yaml from F2. Create base/kustomization.yaml and overlays/prod/kustomization.yaml. Resource paths are resolved relative to the kustomization file that lists them.
+The base is already supplied. Keep both base files unchanged. Create overlays/prod/kustomization.yaml. Resource paths are resolved relative to the kustomization file that lists them.
 
-**base/kustomization.yaml**
 
-```yaml
-apiVersion: kustomize.config.k8s.io/v1beta1
-kind: Kustomization
-resources:
-  - web.yaml
+
+```bash
+mkdir -p overlays/prod
 ```{{copy}}
 
 **overlays/prod/kustomization.yaml**

@@ -1,6 +1,6 @@
 {
   "title": "F9 · A second two-hour rehearsal",
-  "description": "Decision exercise · F9",
+  "description": "Written checkpoint · F9",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -1,6 +1,6 @@
 {
   "title": "T25 · The API replies while storage is down",
-  "description": "Cluster exercise · T25",
+  "description": "Native two-node lab · T25",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

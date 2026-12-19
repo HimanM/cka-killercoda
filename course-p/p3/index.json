@@ -1,6 +1,6 @@
 {
   "title": "P3 · Repair a failed Helm revision",
-  "description": "Decision exercise · P3",
+  "description": "Cluster exercise · P3",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

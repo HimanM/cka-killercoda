@@ -1,6 +1,6 @@
 {
   "title": "W17 · Admission, QoS and a missing replica",
-  "description": "Decision exercise · W17",
+  "description": "Written checkpoint · W17",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

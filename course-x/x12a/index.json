@@ -1,6 +1,6 @@
 {
   "title": "X12a · CNI, CRI or CSI on the same node?",
-  "description": "Decision exercise · X12a",
+  "description": "Written checkpoint · X12a",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

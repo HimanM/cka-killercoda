@@ -1,6 +1,6 @@
 {
   "title": "X3a · Find the busiest workload accurately",
-  "description": "Decision exercise · X3a",
+  "description": "Written checkpoint · X3a",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

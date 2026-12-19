@@ -68,6 +68,9 @@ def setup(q,s):
     if q in ("T25","T11"):
         import native_control
         return native_control.setup(q,s)
+    import packaging_labs,recovery
+    if q in recovery.IDS:return recovery.setup(q,s)
+    if q in packaging_labs.LABS:return packaging_labs.setup(q,s)
     namespaces=['shop']
     if q in SERVICES+POLICIES+['L5a']:namespaces+=['tools']
     if q=='L30a':namespaces+=['team-a','team-b']
@@ -200,6 +203,9 @@ def check(q,s):
     if q in ("T25","T11"):
         import native_control
         return native_control.check(q,s)
+    import packaging_labs,recovery
+    if q in recovery.IDS:return recovery.check(q,s)
+    if q in packaging_labs.LABS:return packaging_labs.check(q,s)
     if q in EXTRA:return extra_check(q,s)
     def obj(name):return get(name,'shop')
     def spec(name):return obj('deploy/'+name)['spec']['template']['spec']
@@ -249,8 +255,8 @@ def check(q,s):
     if q=='L14b':return rolled('web') and 'settings' in str(spec('web')['containers']) and k('-n','shop','exec','deploy/web','--','printenv','MODE')=='prod'
     if q=='L18a':return rolled('server',count=3) and json.loads(call('helm','get','values','cd','-n','shop','-o','json'))['server']['replicas']==3
     if q=='L18b':
-        result=k('create','--dry-run=client','--validate=false','-f',str(HOME/'render.yaml'),'-o','name')
-        return result=='deployment.apps/server'
+        docs=list(packaging_labs.objects((HOME/'render.yaml').read_text()))
+        return len(docs)==1 and docs[0]==json.loads(k('create','--dry-run=client','--validate=false','-f','-','-o','json',data=json.dumps(deploy('server',[container()]))))
     if q=='L19a':
         o=obj('pdb/web')
         return same(o,s) and o['spec']['minAvailable']==2 and o['status']['disruptionsAllowed']>=1 and rolled('spare') and rolled('primary',count=2)
@@ -263,7 +269,7 @@ def check(q,s):
         return same(pv,s) and pv['spec']['claimRef']['uid']==claim['metadata']['uid'] and claim['status']['phase']=='Bound'
     if q=='L23a':
         d=json.loads(k('create','--dry-run=client','-f','-','-o','json',data=k('kustomize',str(HOME/'west'))))
-        return d['metadata']['name']=='west-web' and d['metadata']['namespace']=='dev' and d['spec']['template']['spec']['containers'][0]['image']=='nginx:1.29' and 'nginx:1.27' in (HOME/'base/web.yaml').read_text()
+        return d['metadata']['name']=='west-web' and d['metadata']['namespace']=='dev' and d['spec']['template']['spec']['containers'][0]['image']=='nginx:1.29' and (HOME/'base/web.yaml').read_text()==json.dumps(deploy('web',[dict(name='web',image='nginx:1.27')])) and (HOME/'base/kustomization.yaml').read_text()=='resources:\n- web.yaml\n'
     return False
 
 EXTRA=('L1a','L12b','L17a','L15a','L31b','L22a','L6b','L32b','L17b')

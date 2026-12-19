@@ -1,6 +1,6 @@
 {
   "title": "J14 · Read the results of a policy test",
-  "description": "Decision exercise · J14",
+  "description": "Written checkpoint · J14",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

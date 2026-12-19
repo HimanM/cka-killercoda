@@ -1,8 +1,8 @@
 {
   "title": "T23 · Take a snapshot with explicit flags",
-  "description": "Kind exercise · T23",
+  "description": "Native two-node lab · T23",
   "backend": {
-    "imageid": "ubuntu-4GB"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

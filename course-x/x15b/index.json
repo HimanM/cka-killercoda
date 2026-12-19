@@ -1,6 +1,6 @@
 {
   "title": "X15b · Policy directions and port translation",
-  "description": "Decision exercise · X15b",
+  "description": "Written checkpoint · X15b",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

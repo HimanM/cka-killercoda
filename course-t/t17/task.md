@@ -1,62 +1,27 @@
 ## T17 · Fix the client before touching the API
 
-On a control-plane host, your assigned file lab.conf points to 127.0.0.1:18449 and fails. A trusted admin connection on this same host reaches 127.0.0.1:18443. Correct the stale endpoint only in lab.conf. Preserve its context, CA and user.
+Native two-node lab. Use ~/lab.conf and the actual trusted API endpoint from /etc/kubernetes/admin.conf. Change only the assigned server. The displayed paper ports are examples.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
-
-Which kubectl global flag isolates the repair to the assigned client file?
-
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/T17.answer`
+Use the machines and files in this session. Inspect the current state before making changes.
 
 Select **Check** after solving. For details run `verifyexam T17`. Read the prompt again with `cat ~/T17.txt`. Verify runtime behavior separately.
 
 <details><summary>Tip</summary>
 
-These are lab ports on one machine. The default secure API port is 6443. A remote client’s 127.0.0.1 points to itself. Never copy a control-plane loopback URL into a workstation configuration.
+Compare the API URLs before editing the client.
 
 </details>
 
 <details><summary>Solution and commands</summary>
 
-Save this line in `~/T17.answer`
-
-```plain
---kubeconfig
-```{{copy}}
-
-**01   Reproduce with explicit file selection**
-
 ```bash
-alias k=kubectl
-k --kubeconfig=lab.conf config current-context
-k --kubeconfig=lab.conf config view --minify
-k --kubeconfig=lab.conf --request-timeout=3s get --raw=/readyz
-k --kubeconfig=admin.conf get --raw=/readyz
+kubectl config view --minify
+kubectl --kubeconfig ~/lab.conf config view --minify
+kubectl --kubeconfig ~/lab.conf config set-cluster CLUSTER --server=TRUSTED_URL
+kubectl --kubeconfig ~/lab.conf get --raw=/readyz
 ```{{copy}}
 
-The failing request returned connection refused. The second returned ok. The working file is for comparison only. Read the value of contexts[].context.cluster in lab.conf. In this case the cluster entry is incident. A context name can differ from the cluster name.
-
-**02   Back up the affected file and change its server**
-
-```bash
-umask 077
-cp -n lab.conf lab.conf.before
-k --kubeconfig=lab.conf config set-cluster incident \
-  --server=https://127.0.0.1:18443
-k --kubeconfig=lab.conf config view --minify
-k --kubeconfig=lab.conf get --raw=/readyz
-k --kubeconfig=lab.conf auth whoami
-```{{copy}}
-
-Use a fresh backup path. The command merges the provided field into that cluster entry. Confirm that the context, CA location and user are unchanged. In the isolated exercise readiness returned ok and the client still authenticated as supervisor.
-
-**If the result changes to a certificate error**
-
-The listener now answers. Verify that its identity covers the chosen hostname or IP and that the existing CA is correct. An untrusted listener is a reason to recheck the endpoint.
-
-These are lab ports on one machine. The default secure API port is 6443. A remote client’s 127.0.0.1 points to itself. Never copy a control-plane loopback URL into a workstation configuration.
+Replace CLUSTER with the name in lab.conf and TRUSTED_URL with the working server URL. Keep the original CA and context.
 
 </details>
 

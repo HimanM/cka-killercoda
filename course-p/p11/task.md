@@ -2,35 +2,26 @@
 
 In the production overlay, set the nginx container memory limit to 256Mi. The base might gain a sidecar later. Compare a named strategic merge patch with a positional JSON patch that verifies the selected item.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
-
-Which merge key identifies the right container independently of its index? Give key and value
-
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/P11.answer`
+Use ~/cka-mock/05. Update overlays/prod only. Keep the CPU request, generated MODE, four replicas and image. Render to /tmp/final.yaml.
 
 Select **Check** after solving. For details run `verifyexam P11`. Read the prompt again with `cat ~/P11.txt`. Verify runtime behavior separately.
 
 <details><summary>Tip</summary>
 
-JSON patch add on an existing map key replaces its value. If limits already contains cpu, add the memory child directly. Avoid discarding the other limit.
+Merge resources under the existing nginx container.
 
 </details>
 
 <details><summary>Solution and commands</summary>
 
-Save this line in `~/P11.answer`
-
-```plain
-name nginx
+```bash
+cd ~/cka-mock/05
+vi overlays/prod/web-patch.yaml
+kubectl kustomize overlays/prod > /tmp/final.yaml
+kubectl apply --dry-run=server -f /tmp/final.yaml
 ```{{copy}}
 
-**Preferred answer for this Deployment**
-
-Extend the existing resources block in P5. Keep requests.cpu and add limits.memory as a sibling. Render and inspect every container. The merge uses name nginx, so a sidecar inserted above it does not alter the target.
-
-**resources fragment**
+Keep the environment import. The resources block under nginx should read
 
 ```yaml
 resources:
@@ -39,38 +30,6 @@ resources:
   limits:
     memory: 256Mi
 ```{{copy}}
-
-**Alternative when the task specifies JSON patch**
-
-Append this entry to the existing patches list after the P5 patch. In this example resources already exists and limits is absent. A test operation stops the patch if the selected position contains a different name.
-
-**patch list item**
-
-```yaml
-- target:
-    group: apps
-    version: v1
-    kind: Deployment
-    name: web
-  patch: |-
-    - op: test
-      path: /spec/template/spec/containers/0/name
-      value: nginx
-    - op: add
-      path: /spec/template/spec/containers/0/resources/limits
-      value:
-        memory: 256Mi
-```{{copy}}
-
-```bash
-kubectl kustomize overlays/prod > /tmp/final.yaml
-kubectl apply --dry-run=server -f /tmp/final.yaml
-kubectl diff -k overlays/prod
-```{{copy}}
-
-Exit code 1 from kubectl diff means there are differences. A value greater than 1 indicates an error. Check the diff for unintended changes before using apply -k.
-
-JSON patch add on an existing map key replaces its value. If limits already contains cpu, add the memory child directly. Avoid discarding the other limit.
 
 </details>
 

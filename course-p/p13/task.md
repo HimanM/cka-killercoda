@@ -15,6 +15,10 @@ Save the final block as agent/templates/deploy.yaml. From the parent directory, 
 <details><summary>Solution and commands</summary>
 
 ```bash
+cd ~/cka-mock/release
+```{{copy}}
+
+```bash
 mkdir -p agent/templates
 vi agent/Chart.yaml
 ```{{copy}}

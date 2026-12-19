@@ -1,6 +1,6 @@
 {
   "title": "A21 · Replace one missing component identity",
-  "description": "Decision exercise · A21",
+  "description": "Written checkpoint · A21",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

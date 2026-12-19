@@ -1,29 +1,28 @@
 ## L8b · Static files and a silent scheduler
 
-Repair 14   /   Three new Pods have empty nodeName fields. There are no scheduler events. Existing Pods still serve traffic.
+Native two-node lab. This lab stages a scheduling outage. Recover Pod waiting in cka-proof without recreating the workload. Inspect /root/cka-recovery.
 
-Recover scheduling from the displaced manifest in /root on exam-control-plane. Allow drill/waiting to schedule normally. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+Use the machines and files in this session. Inspect the current state before making changes.
 
 Select **Check** after solving. For details run `verifyexam L8b`. Read the prompt again with `cat ~/L8b.txt`. Verify runtime behavior separately.
 
 <details><summary>Tip</summary>
 
-Check for a running scheduler and a manifest in the watched path.
+Identify which controller last made progress.
 
 </details>
 
 <details><summary>Solution and commands</summary>
 
-Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.
-
-
-
 ```bash
-docker exec -it exam-control-plane bash
-mv /root/kube-scheduler.yaml /etc/kubernetes/manifests/
-exit
-kubectl -n drill get pods -o wide
+kubectl -n cka-proof get deploy,rs,pod -o wide
+crictl ps -a --name kube-scheduler
+ls /root/cka-recovery
+mv -n /root/cka-recovery/kube-scheduler.yaml /etc/kubernetes/manifests/
+kubectl -n cka-proof get deploy,rs,pod -o wide
 ```{{copy}}
+
+Wait for normal reconciliation. Check the existing workload and confirm the local process returned.
 
 </details>
 

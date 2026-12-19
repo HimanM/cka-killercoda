@@ -1,43 +1,26 @@
 ## X1a · A worker stops accepting Pods
 
-A   Worker w2 is Ready but shows SchedulingDisabled after completed maintenance. Verify the host can safely return to service and allow new Pods to schedule.
+Native two-node lab. Node01 is cordoned. Return node01 to service without deleting the waiting Pod in cka-proof.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
-
-Give the kubectl command that restores schedulability once maintenance is confirmed complete
-
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X1a.answer`
+Use the machines and files in this session. Inspect the current state before making changes.
 
 Select **Check** after solving. For details run `verifyexam X1a`. Read the prompt again with `cat ~/X1a.txt`. Verify runtime behavior separately.
 
 <details><summary>Tip</summary>
 
-Ready is a health condition. Unschedulable is a placement decision. A stale lease is evidence of missing heartbeats. Keep those observations separate.
+Inspect the Ready condition before uncordoning.
 
 </details>
 
 <details><summary>Solution and commands</summary>
 
-Save this line in `~/X1a.answer`
-
-```plain
-kubectl uncordon w2
-```{{copy}}
-
-**Answer A   Cordon state**
-
 ```bash
-alias k=kubectl
-k get node w2
-k describe node w2
-k get pods -A -o wide --field-selector spec.nodeName=w2
-k uncordon w2
-k get node w2 -o jsonpath='{.spec.unschedulable}{"\n"}'
+kubectl describe node node01
+kubectl uncordon node01
+kubectl -n cka-proof get pod waiting -o wide
 ```{{copy}}
 
-Check that maintenance is complete, Ready is true and the node has no unexpected pressure. An absent or false unschedulable field permits scheduling. An unrelated taint may still exclude some workloads.
+The scheduler must be able to place a new workload on the recovered node.
 
 </details>
 

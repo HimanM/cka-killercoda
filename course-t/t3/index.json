@@ -1,8 +1,8 @@
 {
   "title": "T3 · A static Pod never starts",
-  "description": "Kind exercise · T3",
+  "description": "Native two-node lab · T3",
   "backend": {
-    "imageid": "ubuntu-4GB"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

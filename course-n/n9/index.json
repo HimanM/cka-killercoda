@@ -1,6 +1,6 @@
 {
   "title": "N9 · Resolve cross-namespace references",
-  "description": "Decision exercise · N9",
+  "description": "Written checkpoint · N9",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

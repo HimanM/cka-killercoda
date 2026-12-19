@@ -1,6 +1,6 @@
 """Reversible static Pod exercises confined to fresh Killercoda kubeadm machines."""
 from pathlib import Path
-import hashlib, os, socket, subprocess
+import hashlib, os, socket, subprocess, shutil
 from workloads import require,until,create,resource
 from exam import HOME,call,k,get
 MAN=Path('/etc/kubernetes/manifests')
@@ -44,11 +44,20 @@ def setup(q,s):
     require(f.is_file() and not f.is_symlink() and '--data-dir=/var/lib/etcd' in f.read_text(),'Expected the stock local etcd manifest.')
     held=RESCUE/f.name
     s['manifest']=digest(f)
-    f.rename(held)
+    if q=='T11':
+        original=f.read_text()
+        require(original.count('--data-dir=/var/lib/etcd')==1,'Unexpected etcd arguments')
+        shutil.copy2(f,held)
+        stage=RESCUE/'staged'
+        shutil.copy2(f,stage)
+        stage.write_text(original.replace('--data-dir=/var/lib/etcd','--data-dir-typo=/var/lib/etcd'))
+        stage.replace(f)
+    else:
+        f.rename(held)
     try:
         until(failed_storage,'etcd stopped and API storage readiness failed',100)
     except BaseException:
-        if held.exists() and not f.exists():held.rename(f)
+        if held.exists():held.replace(f)
         raise
 def check(q,s):
     require(playground() and digest(CA)==s['ca'],'Return to the original training node')

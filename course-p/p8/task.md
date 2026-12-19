@@ -14,6 +14,10 @@ In the workerless test, Helm reported deployed and the Deployment had zero ready
 
 <details><summary>Solution and commands</summary>
 
+```bash
+cd ~/cka-mock/release
+```{{copy}}
+
 **Read the chart in three places**
 
 Chart.yaml holds the package version 0.1.0 and informational appVersion 1.27. values.yaml sets one replica and image nginx:1.27. The templates directory consumes those values. The supplied lab.yaml overrides the replica count to two.

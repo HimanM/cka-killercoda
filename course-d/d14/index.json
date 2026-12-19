@@ -1,6 +1,6 @@
 {
   "title": "D14 · The matching host is tainted",
-  "description": "Decision exercise · D14",
+  "description": "Written checkpoint · D14",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

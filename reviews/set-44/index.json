@@ -1,6 +1,6 @@
 {
   "title": "Set 44 · Review W8 to W20",
-  "description": "Decision exercise · W8, W11, W15, W16, W17, W20",
+  "description": "Written checkpoint · W8, W11, W15, W16, W17, W20",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

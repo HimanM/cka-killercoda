@@ -1,6 +1,6 @@
 {
   "title": "J30 · Why an existing Service returns NXDOMAIN",
-  "description": "Decision exercise · J30",
+  "description": "Written checkpoint · J30",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -1,6 +1,6 @@
 {
   "title": "G5 · Move TLS termination to the listener",
-  "description": "Decision exercise · G5",
+  "description": "Written checkpoint · G5",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

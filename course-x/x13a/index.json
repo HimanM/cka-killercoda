@@ -1,6 +1,6 @@
 {
   "title": "X13a · An API exists but nothing reconciles",
-  "description": "Decision exercise · X13a",
+  "description": "Written checkpoint · X13a",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

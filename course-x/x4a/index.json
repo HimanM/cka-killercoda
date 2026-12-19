@@ -1,6 +1,6 @@
 {
   "title": "X4a · Retrieve the right log stream",
-  "description": "Decision exercise · X4a",
+  "description": "Written checkpoint · X4a",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

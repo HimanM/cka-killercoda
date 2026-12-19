@@ -2,34 +2,29 @@
 
 Render chart argo/argo-cd version 10.20.12 for release fleet in ops. Save /tmp/fleet.yaml. No CRDs may appear. Leave the release list unchanged.
 
-Inspect /tmp/fleet.yaml. Helm chart access is needed. Helm must be available and have repository access. Record the starting release list for ops. An absent namespace is acceptable for a local template operation.
+Use the supplied ~/cka-mock/argo-cd-10.20.12.tgz in place of the repository reference. Check compares the complete resource inventory and the release list in ops. Do not install anything.
 
 Select **Check** after solving. For details run `verifyexam m4`. Read the prompt again with `cat ~/m4.txt`. Verify runtime behavior separately.
 
 <details><summary>Tip</summary>
 
-If you cannot identify the next check after a few minutes, flag the task. Record the specific command you want to run on return.
+The chart templates can still emit CRDs when --skip-crds is set.
 
 </details>
 
 <details><summary>Solution and commands</summary>
 
-**04   Produce a file only**
-
 ```bash
+cd ~/cka-mock
 helm list -n ops
-helm repo add argo https://argoproj.github.io/argo-helm
-helm repo update argo
-helm template fleet argo/argo-cd --version 10.20.12 \
-  -n ops --kube-version 1.37.0 --set crds.install=false \
-  > /tmp/fleet.yaml
-test -s /tmp/fleet.yaml
+helm show values argo-cd-10.20.12.tgz | grep -A5 '^crds:'
+helm template fleet argo-cd-10.20.12.tgz -n ops --kube-version 1.37.0 --set crds.install=false > /tmp/fleet.yaml
 grep -c '^kind:' /tmp/fleet.yaml
 grep -c '^kind: CustomResourceDefinition' /tmp/fleet.yaml
 helm list -n ops
 ```{{copy}}
 
-The second count should be zero. If the first is also zero, the render failed. An unchanged Helm release list is part of the answer.
+Expect 55 resources, zero CRDs and no release changes. The second grep returns status 1 with zero matches.
 
 </details>
 

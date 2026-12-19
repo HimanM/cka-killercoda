@@ -1,6 +1,6 @@
 {
   "title": "D8 · Taints, tolerations and dedicated nodes",
-  "description": "Decision exercise · D8",
+  "description": "Written checkpoint · D8",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

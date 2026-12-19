@@ -1,8 +1,8 @@
 {
   "title": "T1 · When kubectl stops working",
-  "description": "Kind exercise · T1",
+  "description": "Native two-node lab · T1",
   "backend": {
-    "imageid": "ubuntu-4GB"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

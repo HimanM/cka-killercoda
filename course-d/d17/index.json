@@ -1,6 +1,6 @@
 {
   "title": "D17 · The tainted zone still counts",
-  "description": "Decision exercise · D17",
+  "description": "Written checkpoint · D17",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

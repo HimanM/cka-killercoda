@@ -1,8 +1,8 @@
 {
   "title": "L8a · Static files and a silent scheduler",
-  "description": "Kind exercise · L8a",
+  "description": "Native two-node lab · L8a",
   "backend": {
-    "imageid": "ubuntu-4GB"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

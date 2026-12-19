@@ -1,6 +1,6 @@
 {
   "title": "D1 · Choose the right placement rule",
-  "description": "Decision exercise · D1",
+  "description": "Written checkpoint · D1",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

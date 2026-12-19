@@ -1,6 +1,6 @@
 {
   "title": "P7 · Identify the failing extension",
-  "description": "Decision exercise · P7",
+  "description": "Written checkpoint · P7",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

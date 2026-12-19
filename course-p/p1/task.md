@@ -14,6 +14,10 @@ Defaults are overridden by values files, with the last conflicting file winning.
 
 <details><summary>Solution and commands</summary>
 
+```bash
+cd ~/cka-mock/release
+```{{copy}}
+
 **Separate four things with similar names**
 
 Term · Example and meaning  

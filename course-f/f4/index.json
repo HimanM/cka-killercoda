@@ -1,6 +1,6 @@
 {
   "title": "F4 · Extract exact answers without a header",
-  "description": "Decision exercise · F4",
+  "description": "Written checkpoint · F4",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

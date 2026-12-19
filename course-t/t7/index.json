@@ -1,6 +1,6 @@
 {
   "title": "T7 · What a successful restore looks like",
-  "description": "Decision exercise · T7",
+  "description": "Native two-node lab · T7",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

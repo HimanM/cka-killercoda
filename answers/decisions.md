@@ -330,10 +330,6 @@ Service type for a DNS alias, clusterIP value for direct endpoint discovery, the
 Should the class be default? Give true or false followed by the Ingress spec field selecting a class
 `false ingressClassName`
 
-## P3 · Repair a failed Helm revision
-Give the shortest Helm rollback command with release, revision and namespace flag in that order
-`helm rollback scout 3 -n tools`
-
 ## P6 · Install an operator and prove it works
 Condition required for a CRD to finish registration, then the controller workload kind used by this lab
 `Established Deployment`
@@ -350,10 +346,6 @@ Give the cert-manager values override to enable CRD installation
 Two namespaced kinds to create in order, followed by the resulting credential kind
 `Issuer Certificate Secret`
 
-## P11 · Patch by name or by position
-Which merge key identifies the right container independently of its index? Give key and value
-`name nginx`
-
 ## P12 · Install a node component with Kustomize
 Which kubectl apply flag reads a Kustomization directory? Give its short form
 `-k`
@@ -361,26 +353,6 @@ Which kubectl apply flag reads a Kustomization directory? Give its short form
 ## P14 · Check Helm syntax in twenty seconds
 Give the short Helm flag for searching all namespaces and the command word used for revision records
 `-A history`
-
-## P19 · A harmless label breaks an upgrade
-Which field makes the existing Deployment reject a new selector? Give its path beginning with spec
-`spec.selector`
-
-## P20 · The failed release contains the right image
-Which Deployment field cannot be changed by the broken upgrade? Give its path beginning with spec
-`spec.selector`
-
-## P21 · Rollback creates another revision
-After revisions 1 and 2, which numbers are assigned to the successful rollback and subsequent successful upgrade?
-`3 4`
-
-## P22 · A patch succeeds without matching anything
-Name of the container to match, CPU request and final memory limit
-`nginx 200m 256Mi`
-
-## P23 · Generate a Secret and update the right Pod
-Kustomize generator key followed by the Pod key for referencing one generated Secret key
-`secretGenerator secretKeyRef`
 
 ## S1 · Choose a default StorageClass
 Binding mode, expansion boolean and reclaim policy for fast
@@ -409,70 +381,6 @@ The new UID matches both sides and both objects are Bound. Patch again? Give yes
 ## S9 · A free local volume on the wrong node
 The volume is on host two. Give its binding mode and eligible hostname
 `WaitForFirstConsumer two`
-
-## T7 · What a successful restore looks like
-Choose the stronger proof of restored state, endpoint health or a pre-snapshot marker. Reply health or marker
-`marker`
-
-## T9 · Separate scheduler and controller faults
-Component to inspect for absent ReplicaSets, then for unassigned Pods with no scheduler events
-`kube-controller-manager kube-scheduler`
-
-## T13 · Choose repair, replacement or restore
-Can the two live members still commit? Give yes/no and required quorum size
-`yes 2`
-
-## T14 · Understand a NOSPACE alarm
-etcd alarm name for quota exhaustion, then the maintenance operation that returns unused space to the filesystem
-`NOSPACE defrag`
-
-## T15 · A broken kubelet client rotation
-Current kubelet client symlink basename and the resource abbreviation for pending certificate requests
-`kubelet-client-current.pem csr`
-
-## T16 · When a Deployment has zero ready Pods
-First child kind below a Deployment, then event reason when it cannot create Pods
-`ReplicaSet FailedCreate`
-
-## T17 · Fix the client before touching the API
-Which kubectl global flag isolates the repair to the assigned client file?
-`--kubeconfig`
-
-## T18 · Read one failure at a time
-Give HTTP status numbers for missing authentication and denied authorization, in order
-`401 403`
-
-## T19 · Diagnose an unhealthy etcd TLS client
-Three etcdctl TLS flags for trusted CA, client certificate and private key
-`--cacert --cert --key`
-
-## T20 · When snapshot status hides damage
-Command and flag to verify a saved SHA-256 checklist
-`sha256sum -c`
-
-## T21 · A healthy member serves the wrong state
-Expected invoice batch, then directory flag in the etcd command to trace through the mount
-`may --data-dir`
-
-## T22 · Prove a full Kubernetes restore
-Name the object identity field to record before snapshot and after restore. Use dot notation
-`metadata.uid`
-
-## T24 · Sign off a recovery in dependency order
-Give the readiness endpoint and the DNS Service name to verify after recovery
-`/readyz kube-dns`
-
-## T26 · Two identical names, two different objects
-Immutable metadata field that distinguishes the two objects
-`metadata.uid`
-
-## T27 · Only the stopped member’s database survives
-Restore flag required for an authorized raw backend copy with no appended integrity hash
-`--skip-hash-check`
-
-## T28 · A Ready node has an old heartbeat
-Name the Lease spec field that must keep advancing after the restart
-`renewTime`
 
 ## U3 · Build a direct command from the task
 Flag for local output only, verb for changing an existing resource in an editor, verb for reading output
@@ -513,22 +421,6 @@ Peak CPU with observer first and then with setup first, including units
 ## W21 · Find the CPU added at admission
 The admitted Pod has overhead and the rejected one inherited a limit. Name the two configuration kinds in order
 `RuntimeClass LimitRange`
-
-## X1a · A worker stops accepting Pods
-Give the kubectl command that restores schedulability once maintenance is confirmed complete
-`kubectl uncordon w2`
-
-## X1b · A worker stops accepting Pods
-Give the systemctl command to enable kubelet persistently and start it now
-`systemctl enable --now kubelet`
-
-## X2a · API refusal or storage failure?
-Local runtime command to list all containers and the readiness path after repair
-`crictl ps -a /readyz`
-
-## X2b · API refusal or storage failure?
-Give the default etcd client and peer port numbers in order
-`2379 2380`
 
 ## X3a · Find the busiest workload accurately
 Two kubectl top flags for sorting by CPU and omitting headers

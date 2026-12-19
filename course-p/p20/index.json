@@ -1,6 +1,6 @@
 {
   "title": "P20 · The failed release contains the right image",
-  "description": "Decision exercise · P20",
+  "description": "Cluster exercise · P20",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

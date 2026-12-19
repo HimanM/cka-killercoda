@@ -1,6 +1,6 @@
 {
   "title": "G4 · Design matches before assigning weights",
-  "description": "Decision exercise · G4",
+  "description": "Written checkpoint · G4",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

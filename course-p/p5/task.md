@@ -14,6 +14,10 @@ Strategic merge uses a container’s name as the list key here. A misspelled nam
 
 <details><summary>Solution and commands</summary>
 
+```bash
+cd ~/cka-mock/05
+```{{copy}}
+
 **Add these keys to the overlay**
 
 **overlay additions**

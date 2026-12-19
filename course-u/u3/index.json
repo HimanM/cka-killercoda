@@ -1,6 +1,6 @@
 {
   "title": "U3 · Build a direct command from the task",
-  "description": "Decision exercise · U3",
+  "description": "Written checkpoint · U3",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

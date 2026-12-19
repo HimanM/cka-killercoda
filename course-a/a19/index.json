@@ -1,6 +1,6 @@
 {
   "title": "A19 · Reconstruct settings when the API is down",
-  "description": "Decision exercise · A19",
+  "description": "Written checkpoint · A19",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -1,6 +1,6 @@
 {
   "title": "F8 · Change one field and preserve the rest",
-  "description": "Decision exercise · F8",
+  "description": "Written checkpoint · F8",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

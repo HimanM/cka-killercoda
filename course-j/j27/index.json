@@ -1,6 +1,6 @@
 {
   "title": "J27 · Find the active Service implementation",
-  "description": "Decision exercise · J27",
+  "description": "Written checkpoint · J27",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

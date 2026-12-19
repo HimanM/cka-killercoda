@@ -1,6 +1,6 @@
 {
   "title": "N18 · Map the address before testing it",
-  "description": "Decision exercise · N18",
+  "description": "Written checkpoint · N18",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

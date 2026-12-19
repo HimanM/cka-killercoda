@@ -22,6 +22,10 @@ if __name__=='__main__':
             f.write_text(c['answers'][0])
             assert labs.check(q,{}),q
     practice.enrich(labs.BANK)
+    import recovery
+    assert set(practice.NATIVE)==set(recovery.IDS)|{'T11','T25'}
+    for q in set(practice.NATIVE)|{'T'+str(i) for i in range(1,29)}:
+        assert labs.BANK[q]['mode']=='cluster',q
     folders=list(walk(ROOT))
     assert len(folders)==len(set(folders))==448
     assert set(folders)=={i.parent for i in ROOT.rglob('index.json')}
@@ -31,6 +35,8 @@ if __name__=='__main__':
     singles=[];steps=0
     for p in folders:
         o=read(p/'index.json')
+        assert o['backend']['imageid'] in {'kubernetes-kubeadm-2nodes','ubuntu-4GB','kubernetes-kubeadm-1node-4GB'},p
+        if len(o['details']['steps'])>1:assert o['backend']['imageid']=='kubernetes-kubeadm-2nodes',p
         for f in o['details']['intro'].values():assert (p/f).exists()
         for item in o['details']['steps']:
             q=item['title'].split()[0];task=(p/item['text']).read_text()
@@ -38,7 +44,11 @@ if __name__=='__main__':
                 singles.append(q)
                 expected={'cluster':'kubernetes-kubeadm-2nodes','kind':'ubuntu-4GB','gateway':'kubernetes-kubeadm-1node-4GB','decision':'kubernetes-kubeadm-2nodes'}.get(labs.BANK[q]['mode'],'kubernetes-kubeadm-2nodes')
                 assert o['backend']['imageid']==expected,q
-            assert labs.BANK[q]['prompt'] in task,q
+                if q in practice.NATIVE:
+                    assert 'Native two-node lab.' in task and '.answer' not in task,q
+                assert labs.BANK[q]['prompt'] in task,q
+            else:
+                assert json.loads((ROOT/'questions.json').read_text())[q]['prompt'] in task,q
             assert task.count('</details>')==task.count('<details>')==2 and 'startexam help '+q in task,q
             assert (p/item['verify']).read_text().strip().endswith('verifyexam '+q)
             steps+=1

@@ -1,6 +1,6 @@
 {
   "title": "A18 · Recover a usable kubeadm configuration",
-  "description": "Decision exercise · A18",
+  "description": "Written checkpoint · A18",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -1,6 +1,6 @@
 {
   "title": "S5 · Build a local PV with node affinity",
-  "description": "Decision exercise · S5",
+  "description": "Written checkpoint · S5",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

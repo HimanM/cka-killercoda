@@ -1,6 +1,6 @@
 {
   "title": "A10 · Where kubeadm configuration comes from",
-  "description": "Decision exercise · A10",
+  "description": "Written checkpoint · A10",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

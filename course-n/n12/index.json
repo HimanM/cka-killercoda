@@ -1,6 +1,6 @@
 {
   "title": "N12 · Choose addresses and ports by caller",
-  "description": "Decision exercise · N12",
+  "description": "Written checkpoint · N12",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

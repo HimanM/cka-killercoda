@@ -1,6 +1,6 @@
 {
   "title": "A15 · Repair discovery after partial bootstrap",
-  "description": "Decision exercise · A15",
+  "description": "Written checkpoint · A15",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

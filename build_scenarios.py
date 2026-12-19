@@ -59,8 +59,8 @@ def generate(selection,qs,folder,title,group):
         write(d/verify,'#!/bin/bash\nexport PATH="$HOME/.local/bin:$PATH"\ntest -f "$HOME/.cka-start/ready" || exit 1\nexec verifyexam '+q)
         steps.append({'title':q+' · '+c['title'],'text':task,'verify':verify})
     backend='ubuntu-4GB' if mode=='kind' else 'kubernetes-kubeadm-1node-4GB' if mode=='gateway' else 'kubernetes-kubeadm-2nodes'
-    dump(d/'index.json',dict(title=title,description=mode.capitalize()+' exercise · '+', '.join(qs),backend=dict(imageid=backend),details=dict(intro=dict(text='intro.md',background='background.sh',foreground='foreground.sh'),steps=steps)))
-    warning=('**Disposable two-node cluster.** Setup pauses the local etcd static Pod on controlplane. The API outage is intentional. Stay in this terminal. Ready means the incident has been confirmed.\n\n' if selection in ['T25','T11'] else '**Written review on Kubernetes.** This step grades a short answer. It does not inject the incident.\n\n' if mode=='decision' else '')
+    dump(d/'index.json',dict(title=title,description=('Written checkpoint · ' if mode=='decision' else 'Native two-node lab · ' if selection in practice.NATIVE else mode.capitalize()+' exercise · ')+', '.join(qs),backend=dict(imageid=backend),details=dict(intro=dict(text='intro.md',background='background.sh',foreground='foreground.sh'),steps=steps)))
+    warning=('**Disposable two-node cluster.** Setup interrupts a control-plane dependency. The API outage is intentional. Stay in this terminal. Ready means the incident has been confirmed.\n\n' if selection in ['T25','T11'] else '**Native two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.\n\n' if selection in practice.NATIVE else '**Written review on Kubernetes.** This step grades a short answer. It does not inject the incident.\n\n' if mode=='decision' else '')
     write(d/'intro.md',warning+'## '+title+'\n\nSetup starts automatically. Wait for **Ready** in the terminal, then open the first step. Do not reinstall or rerun setup. '+('The lab creates a disposable kind cluster. Allow several minutes for image pulls. ' if mode=='kind' else '')+'If setup stops, inspect `~/.cka-start/setup.log`.')
     write(d/'background.sh','''#!/bin/bash
 set -eu
@@ -87,7 +87,7 @@ done
 touch "$HOME/.cka-start/ready"
 trap - EXIT
 ''')
-    write(d/'foreground.sh','''#!/bin/bash
+    foreground='''#!/bin/bash
 export PATH="$HOME/.local/bin:$PATH"
 echo 'Preparing this attempt...'
 for n in $(seq 1 600); do
@@ -96,14 +96,19 @@ for n in $(seq 1 600); do
 done
 if test -f "$HOME/.cka-start/ready"; then
     if test -f "$HOME/fault/env"; then
-        echo 'Use source ~/fault/env in every terminal. Check for kind-exam.'
+        source "$HOME/fault/env"
+        echo 'Use source ~/fault/env in any new terminal. Check for kind-exam.'
+        kubectl config current-context
     fi
     echo 'Ready. Open the first step to see the question and Check button.'
     cat "$HOME/'''+qs[0]+'''.txt"
 else
     tail -15 "$HOME/.cka-start/setup.log"
 fi
-''')
+'''
+    if mode!='kind':
+        foreground=foreground[:foreground.index('    if test -f "$HOME/fault/env"')]+foreground[foreground.index("    echo 'Ready."):]
+    write(d/'foreground.sh',foreground)
 for n in range(1,61):
     qs=['q'+str(j) for j in range(n*5-4,n*5+1)] if n<=4 else sets[str(n)]
     group='sets' if n<=4 or n>=53 else 'reviews'

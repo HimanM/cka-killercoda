@@ -1,6 +1,6 @@
 {
   "title": "X1b · A worker stops accepting Pods",
-  "description": "Decision exercise · X1b",
+  "description": "Native two-node lab · X1b",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

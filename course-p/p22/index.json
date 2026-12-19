@@ -1,6 +1,6 @@
 {
   "title": "P22 · A patch succeeds without matching anything",
-  "description": "Decision exercise · P22",
+  "description": "Cluster exercise · P22",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

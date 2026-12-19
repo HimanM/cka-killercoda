@@ -1,6 +1,6 @@
 {
   "title": "Set 49 · Review X14a to X19b",
-  "description": "Decision exercise · X14a, X14b, X15b, X17a, X17b, X19b",
+  "description": "Written checkpoint · X14a, X14b, X15b, X17a, X17b, X19b",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

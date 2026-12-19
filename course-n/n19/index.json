@@ -1,6 +1,6 @@
 {
   "title": "N19 · Read ports as paths between peers",
-  "description": "Decision exercise · N19",
+  "description": "Written checkpoint · N19",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

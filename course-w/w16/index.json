@@ -1,6 +1,6 @@
 {
   "title": "W16 · Calculate two different replica budgets",
-  "description": "Decision exercise · W16",
+  "description": "Written checkpoint · W16",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

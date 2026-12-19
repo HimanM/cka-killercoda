@@ -1,6 +1,6 @@
 {
   "title": "S1 · Choose a default StorageClass",
-  "description": "Decision exercise · S1",
+  "description": "Written checkpoint · S1",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

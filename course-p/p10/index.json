@@ -1,6 +1,6 @@
 {
   "title": "P10 · Prove an operator created a Secret",
-  "description": "Decision exercise · P10",
+  "description": "Written checkpoint · P10",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

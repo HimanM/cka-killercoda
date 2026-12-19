@@ -31,16 +31,16 @@ Use a fresh session for each ID. In written sets the original decision version i
 | [L5b](incidents/l5b/task.md) | kind | Restore DNS selection in kube-system. Keep the original Service and test resolution from drill/probe. |
 | [L6a](incidents/l6a/task.md) | cluster | Repair only policy in tools. Preserve isolation. Permit tools/probe (role=client) DNS on UDP/TCP 53 and HTTP to shop/api on TCP 8080. Deny direct HTTP to shop/private. Preserve the existing policies in shop. |
 | [L6b](incidents/l6b/task.md) | cluster | Adapted lab. Offline Calico configuration case. Inspect ~/events.txt then fix node selection in ~/calico-node.yaml so the DaemonSet covers the listed worker. Validate locally. Do not install Calico. |
-| [L7a](incidents/l7a/task.md) | kind | Recover the worker exam-worker without resetting it. Confirm its lease advances and drill/waiting starts there. |
-| [L7b](incidents/l7b/task.md) | kind | Restore kubelet connectivity to containerd on exam-worker. Preserve runtime state. Confirm a new Pod runs on the worker. |
-| [L8a](incidents/l8a/task.md) | kind | Restore the missing static Pod from /root/api.original inside exam-control-plane. Leave its data and keys intact. |
-| [L8b](incidents/l8b/task.md) | kind | Recover scheduling from the displaced manifest in /root on exam-control-plane. Allow drill/waiting to schedule normally. |
-| [L9a](incidents/l9a/task.md) | kind | Restore API access to local etcd using the existing PKI. Compare the failing component with /root/api.original inside the node. |
-| [L9b](incidents/l9b/task.md) | kind | Restore API readiness on exam-control-plane. Inspect the static Pod and etcd listener. Keep the same data and original cluster identity. A known-good copy is in /root/api.original on the node. |
+| [L7a](incidents/l7a/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [L7b](incidents/l7b/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [L8a](incidents/l8a/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [L8b](incidents/l8b/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [L9a](incidents/l9a/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [L9b](incidents/l9b/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
 | [L10a](incidents/l10a/task.md) | cluster | In shop replace the reports Pod using nodeSelector for the worker hostname. Keep PVC reports, its class and the mount at /reports. Use ~/reports.yaml as a starting point. |
 | [L10b](incidents/l10b/task.md) | cluster | Restore the missing config volume source in shop. Make the reports Pod read prod from /config/mode. Preserve the bound PVC and its mount. |
 | [L11a](incidents/l11a/task.md) | cluster | In shop repair the audit Role. Permit get on pods/log while retaining Pod read and denying Secret read. Keep the existing binding. |
-| [L11b](incidents/l11b/task.md) | kind | The worker has a bad kubelet client configuration. Restore the original kubelet.conf from /root on exam-worker. Keep the existing node identity and verify the worker lease. |
+| [L11b](incidents/l11b/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
 | [L12a](incidents/l12a/task.md) | cluster | Set a 50m CPU request on the proxy sidecar of shop/web. Preserve the app request and the CPU HPA. This exercise checks requests, even on a host without Metrics Server. |
 | [L12b](incidents/l12b/task.md) | cluster | Adapted lab. Correct ~/queue.yaml to pass server dry-run using an External metric called queue_depth. Use minimum 1 on hosts without HPAScaleToZero. No external adapter is installed. |
 | [L13a](incidents/l13a/task.md) | kind | Two nodes have pool=monitor. Make the agent DaemonSet cover both without changing either node. Retain its selector. |
@@ -111,20 +111,47 @@ Use a fresh session for each ID. In written sets the original decision version i
 | [L46b](gateway-labs/l46b/task.md) | gateway | Restore the original Envoy Gateway controller to one replica. Verify current-generation conditions and traffic on the new route. This lab reproduces a stalled controller by scaling it down. |
 | [L47a](gateway-labs/l47a/task.md) | gateway | Repair cka-gw/shop to reference web on its published port 80. Leave the existing Service intact. |
 | [L47b](gateway-labs/l47b/task.md) | gateway | Demonstrate proxy access with the correct Host header. Save the successful body from / to ~/response. The local proxy Service can remain Pending externally. |
-| [T1](course-t/t1/task.md) | kind | Restore API readiness on exam-control-plane. Inspect the static Pod and etcd listener. Keep the same data and original cluster identity. A known-good copy is in /root/api.original on the node. |
-| [T2](course-t/t2/task.md) | kind | Restore API readiness on exam-control-plane. Inspect the static Pod and etcd listener. Keep the same data and original cluster identity. A known-good copy is in /root/api.original on the node. |
-| [T3](course-t/t3/task.md) | kind | Restore the missing static Pod from /root/api.original inside exam-control-plane. Leave its data and keys intact. |
-| [T4](course-t/t4/task.md) | kind | Inside exam-control-plane, use the local etcd client and kubeadm PKI. Write the requested snapshot and a matching sha256sum file by appending .sha256 to its name. For T23 restore offline into /var/backups/cka/test. Do not restart the API. |
-| [T5](course-t/t5/task.md) | kind | The local member is exam-control-plane. Inspect the actual peer URL in its manifest. Restore /var/backups/cka/before.db inside that node to a NEW directory. Point the static Pod hostPath there. Retain /var/lib/etcd and recover shop/release color=blue. Use revision bump and mark-compacted for the Kubernetes watch cache. |
-| [T6](course-t/t6/task.md) | kind | The local member is exam-control-plane. Inspect the actual peer URL in its manifest. Restore /var/backups/cka/before.db inside that node to a NEW directory. Point the static Pod hostPath there. Retain /var/lib/etcd and recover shop/release color=blue. Use revision bump and mark-compacted for the Kubernetes watch cache. |
-| [T8](course-t/t8/task.md) | kind | Recover the worker exam-worker without resetting it. Confirm its lease advances and drill/waiting starts there. |
+| [P3](course-p/p3/task.md) | cluster | In tools, restore scout revision 3 via Helm rollback. Preserve both Deployment UIDs and the untouched dev release. Check grades Helm history and the live template. Inspect Pod readiness separately. |
+| [P11](course-p/p11/task.md) | cluster | Use ~/cka-mock/05. Update overlays/prod only. Keep the CPU request, generated MODE, four replicas and image. Render to /tmp/final.yaml. |
+| [P19](course-p/p19/task.md) | cluster | Use ~/cka-mock/05. The blue version is already installed. The west overlay now contains green and an invalid selector change. Repair the overlay and apply it. Keep the existing Deployment and original Service selector. |
+| [P20](course-p/p20/task.md) | cluster | The working release is already installed in flight. Use ~/cka-mock/release. Trigger the failed upgrade to 1.29 using bad. Keep the live Deployment on 1.28. Leave the failed revision for inspection. |
+| [P21](course-p/p21/task.md) | cluster | Start with the failed upgrade already recorded. Use ~/cka-mock/release. Roll back pilot to 1 in flight, upgrade with agent and retain the Deployment UID, selector and two replicas. |
+| [P22](course-p/p22/task.md) | cluster | Use ~/cka-mock/05. Repair overlays/miss. Preserve the existing ConfigMap reference, replicas and image. Save the corrected render in /tmp/after.yaml. |
+| [P23](course-p/p23/task.md) | cluster | Use ~/cka-mock/05. Build vault for dev. Generate login from password with dummy content lab-only and no newline. Prefix names with demo- and retain the hash. Check renders the overlay without applying it. |
+| [T1](course-t/t1/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T2](course-t/t2/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T3](course-t/t3/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T4](course-t/t4/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T5](course-t/t5/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T6](course-t/t6/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T7](course-t/t7/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T8](course-t/t8/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T9](course-t/t9/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
 | [T10](course-t/t10/task.md) | cluster | Inspect previous app logs for shop/checkout. Save those logs to ~/previous.log and fix the Deployment so both containers are Ready. Keep the app and sidecar names. Only the restart and log capture are graded. Use ~/previous.log for this variant. |
-| [T11](course-t/t11/task.md) | cluster | Native two-node Killercoda incident. Work as root on controlplane. Recover local etcd and full API readiness. Inspect /root/cka-recovery for displaced files. Preserve the original data, certificates and cka-proof/original. The API may stop answering even /version during a prolonged outage. |
-| [T12](course-t/t12/task.md) | kind | The local member is exam-control-plane. Inspect the actual peer URL in its manifest. Restore /var/backups/cka/before.db inside that node to a NEW directory. Point the static Pod hostPath there. Retain /var/lib/etcd and recover shop/release color=blue. Use revision bump and mark-compacted for the Kubernetes watch cache. |
-| [T23](course-t/t23/task.md) | kind | Inside exam-control-plane, use the local etcd client and kubeadm PKI. Write the requested snapshot and a matching sha256sum file by appending .sha256 to its name. For T23 restore offline into /var/backups/cka/test. Do not restart the API. |
-| [T25](course-t/t25/task.md) | cluster | Native two-node Killercoda incident. Work as root on controlplane. Recover local etcd and full API readiness. Inspect /root/cka-recovery for displaced files. Preserve the original data, certificates and cka-proof/original. The API may stop answering even /version during a prolonged outage. |
-| [m1](course-m/m1/task.md) | kind | Restore API readiness on exam-control-plane. Inspect the static Pod and etcd listener. Keep the same data and original cluster identity. A known-good copy is in /root/api.original on the node. |
-| [m2](course-m/m2/task.md) | kind | Inside exam-control-plane, use the local etcd client and kubeadm PKI. Write the requested snapshot and a matching sha256sum file by appending .sha256 to its name. For T23 restore offline into /var/backups/cka/test. Do not restart the API. |
+| [T11](course-t/t11/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T12](course-t/t12/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T13](course-t/t13/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T14](course-t/t14/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T15](course-t/t15/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T16](course-t/t16/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T17](course-t/t17/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T18](course-t/t18/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T19](course-t/t19/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T20](course-t/t20/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T21](course-t/t21/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T22](course-t/t22/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T23](course-t/t23/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T24](course-t/t24/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T25](course-t/t25/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T26](course-t/t26/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T27](course-t/t27/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [T28](course-t/t28/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [X1a](course-x/x1a/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [X1b](course-x/x1b/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [X2a](course-x/x2a/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [X2b](course-x/x2b/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [m1](course-m/m1/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
+| [m2](course-m/m2/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |
 | [m10](course-m/m10/task.md) | gateway | Use GatewayClass public. Create shop/edge and shop/store with listener http on 80, host store.lab and PathPrefix /api to api:80. |
 | [m11](course-m/m11/task.md) | gateway | Add a ReferenceGrant in the backend namespace. Authorize only the source namespace’s HTTPRoutes to access the single target Service. Keep route and parent unchanged. |
-| [m12](course-m/m12/task.md) | kind | Restore kubelet connectivity to containerd on exam-worker. Preserve runtime state. Confirm a new Pod runs on the worker. |
+| [m12](course-m/m12/task.md) | cluster | Use the machines and files in this session. Inspect the current state before making changes. |

@@ -1,6 +1,6 @@
 {
   "title": "Set 42 · Review T20 to T25",
-  "description": "Decision exercise · T20, T21, T22, T23, T24, T25",
+  "description": "Written checkpoint · T20, T21, T22, T23, T24, T25",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

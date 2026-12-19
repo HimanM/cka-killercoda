@@ -1,8 +1,8 @@
 {
   "title": "L11b · Access denied and kubelet identity",
-  "description": "Kind exercise · L11b",
+  "description": "Native two-node lab · L11b",
   "backend": {
-    "imageid": "ubuntu-4GB"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

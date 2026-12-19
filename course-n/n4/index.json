@@ -1,6 +1,6 @@
 {
   "title": "N4 · Diagnose CoreDNS by scope",
-  "description": "Decision exercise · N4",
+  "description": "Written checkpoint · N4",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

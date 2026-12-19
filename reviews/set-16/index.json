@@ -1,6 +1,6 @@
 {
   "title": "Set 16 · Review J28 to K13",
-  "description": "Decision exercise · J28, J29, J30, J31, K9, K13",
+  "description": "Written checkpoint · J28, J29, J30, J31, K9, K13",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

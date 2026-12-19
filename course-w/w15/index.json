@@ -1,6 +1,6 @@
 {
   "title": "W15 · Scale to zero from a queue metric",
-  "description": "Decision exercise · W15",
+  "description": "Written checkpoint · W15",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

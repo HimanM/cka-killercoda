@@ -1,6 +1,6 @@
 {
   "title": "F7 · Type less without hiding the command",
-  "description": "Decision exercise · F7",
+  "description": "Written checkpoint · F7",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -1,6 +1,6 @@
 {
   "title": "J8 · No kube-proxy DaemonSet",
-  "description": "Decision exercise · J8",
+  "description": "Written checkpoint · J8",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

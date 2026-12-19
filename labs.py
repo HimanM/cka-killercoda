@@ -97,6 +97,9 @@ def prepare(q,state):
     if sid in ('P4','P5','P17','P18'):
         for f in (HERE/'timed/05/base').glob('*.yaml'):save(ROOT/'05/base'/f.name,f.read_text())
         for f,s in c.get('files',{}).items():save(ROOT/'05'/f,s)
+    if sid=='P2':
+        from packaging_labs import argo_prepare
+        argo_prepare(state)
     if sid=='W2':save(HOME/'token','demo-key-only')
 
 def start(sel,yes):
@@ -278,21 +281,37 @@ def check(q,state):
         saved=(TMP/'previous.log').read_text().strip()
         return bool(saved) and saved==k('-n','shop','logs','checkout','-c','app','--previous')
     if sid=='P2':
-        raw=(TMP/'fleet.yaml').read_text()
-        return 'argo-cd-10.20.12' in raw and 'fleet' in raw and 'kind: Deployment' in raw and not re.search(r'(?m)^kind:\s*CustomResourceDefinition',raw)
+        from packaging_labs import argo_check
+        return argo_check(state)
     if sid in ('P4','P5','P17','P18'):
         root=ROOT/'05'
         if any((root/'base'/x.name).read_bytes()!=x.read_bytes() for x in (HERE/'timed/05/base').glob('*.yaml')):return False
         west=sid in ('P17','P18')
         raw=k('kustomize',str(root/('west' if west else 'overlays/prod')))
-        if sid!='P17' and (TMP/('blue.yaml' if west else 'prod.yaml')).read_text().strip()!=raw:return False
+        from packaging_labs import objects
+        if sid!='P17':
+            saved=(TMP/('blue.yaml' if west else 'prod.yaml')).read_text()
+            if list(objects(saved))!=list(objects(raw)):return False
         objs={ob['kind']:ob for ob in (e.document(s) for s in re.split(r'(?m)^---\s*$',raw) if s.strip())}
         d=objs['Deployment'];c=d['spec']['template']['spec']['containers'][0]
         if west:
             cm=objs['ConfigMap']
+            if not objs['Service']['spec']['selector']==d['spec']['selector']['matchLabels']=={'app':'web'}:return False
+            if any(ob['metadata'].get('namespace')!='dev' for ob in objs.values()):return False
             return d['metadata']['namespace']=='dev' and d['metadata']['name']==objs['Service']['metadata']['name']=='west-web' and d['spec']['template']['metadata']['labels']['team']=='orders' and ref(c,'HOST')['value']=='west-web' and cm['data']['COLOR']=='blue' and c['envFrom'][0]['configMapRef']['name']==cm['metadata']['name'] and 'replacements:' in (root/'west/kustomization.yaml').read_text()
         ok=d['metadata']['namespace']=='prod' and d['spec']['replicas']==4 and c['image']=='nginx:1.28'
-        return ok and (sid=='P4' or (c['resources']['requests']['cpu']=='200m' and ref(c,'MODE')['valueFrom']['configMapKeyRef']['name']==objs['ConfigMap']['metadata']['name'] and objs['ConfigMap']['data']['MODE']=='prod'))
+        if not ok or d['metadata']['name']!='web':return False
+        if sid=='P4':return True
+        cm=objs['ConfigMap']
+        name=cm['metadata']['name']
+        if cm['metadata']['namespace']!='prod' or cm['data']['MODE']!='prod' or c['resources']['requests']['cpu']!='200m':return False
+        if not re.fullmatch('runtime-[a-z0-9]{10}',name):return False
+        # An explicit entry overrides envFrom, even when it contains the wrong value.
+        for entry in c.get('env',[]):
+            if entry['name']=='MODE':
+                source=entry.get('valueFrom',{}).get('configMapKeyRef',{})
+                return source.get('key')=='MODE' and source.get('name')==name
+        return any(x.get('configMapRef',{}).get('name')==name and not x.get('prefix') for x in c.get('envFrom',[]))
     if sid=='X11a':
         d=manifest(TMP/'metrics.yaml')
         return d['metadata']['name']=='metrics' and d['metadata']['namespace']=='ops' and e.image_and_count(d,'1.29',3) and not get('deploy/metrics','ops',True)

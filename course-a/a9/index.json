@@ -1,6 +1,6 @@
 {
   "title": "A9 · Log in with the certificate you issued",
-  "description": "Decision exercise · A9",
+  "description": "Written checkpoint · A9",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

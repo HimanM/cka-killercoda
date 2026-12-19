@@ -1,6 +1,6 @@
 {
   "title": "Set 14 · Review J4 to J10",
-  "description": "Decision exercise · J4, J5, J7, J8, J9, J10",
+  "description": "Written checkpoint · J4, J5, J7, J8, J9, J10",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

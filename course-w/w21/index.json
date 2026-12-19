@@ -1,6 +1,6 @@
 {
   "title": "W21 · Find the CPU added at admission",
-  "description": "Decision exercise · W21",
+  "description": "Written checkpoint · W21",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

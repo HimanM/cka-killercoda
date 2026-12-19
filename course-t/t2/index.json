@@ -1,8 +1,8 @@
 {
   "title": "T2 · Repair a crashing API server",
-  "description": "Kind exercise · T2",
+  "description": "Native two-node lab · T2",
   "backend": {
-    "imageid": "ubuntu-4GB"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

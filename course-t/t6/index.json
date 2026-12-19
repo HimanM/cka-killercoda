@@ -1,8 +1,8 @@
 {
   "title": "T6 · Switch storage and prove recovery",
-  "description": "Kind exercise · T6",
+  "description": "Native two-node lab · T6",
   "backend": {
-    "imageid": "ubuntu-4GB"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

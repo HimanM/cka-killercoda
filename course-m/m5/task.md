@@ -14,6 +14,10 @@ If you cannot identify the next check after a few minutes, flag the task. Record
 
 <details><summary>Solution and commands</summary>
 
+```bash
+cd ~/cka-mock/05
+```{{copy}}
+
 **05   Render a four-replica overlay**
 
 From 05, record checksums for both base files. Save the following as overlays/prod/kustomization.yaml.

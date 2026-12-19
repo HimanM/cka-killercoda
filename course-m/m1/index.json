@@ -1,8 +1,8 @@
 {
   "title": "m1 · Timed case 01",
-  "description": "Kind exercise · m1",
+  "description": "Native two-node lab · m1",
   "backend": {
-    "imageid": "ubuntu-4GB"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

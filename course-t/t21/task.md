@@ -1,66 +1,44 @@
 ## T21 · A healthy member serves the wrong state
 
-A single-member restore was meant to recover the May invoice batch. All health checks pass. The API still reports June. You have the verified May snapshot and a separate saved manifest. Find the wrong disk without discarding either directory.
+Native two-node lab. The earlier state is already restored in /var/lib/etcd-may. Switch to it. Keep /var/lib/etcd. Recover the original checkout/invoice with batch=may.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
-
-Expected invoice batch, then directory flag in the etcd command to trace through the mount
-
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/T21.answer`
+Use the machines and files in this session. Inspect the current state before making changes.
 
 Select **Check** after solving. For details run `verifyexam T21`. Read the prompt again with `cat ~/T21.txt`. Verify runtime behavior separately.
 
 <details><summary>Tip</summary>
 
-If the API points to another store, the local volume edit cannot fix that connection. Check the actual endpoint, context and namespace before stopping any healthy process.
+Keep both originals. Change only the hostPath once the old processes have stopped.
 
 </details>
 
 <details><summary>Solution and commands</summary>
 
-Save this line in `~/T21.answer`
-
-```plain
-may --data-dir
-```{{copy}}
-
-**Check the actual Pod and its mount**
-
 ```bash
-sudo -i
-crictl ps --name etcd
 cd /etc/kubernetes/manifests
-grep -nE 'data-dir|mountPath|hostPath|path:|etcd-data' etcd.yaml
-grep -- --etcd-servers kube-apiserver.yaml
-ls -ld /var/lib/etcd /var/lib/etcd-restored
-ls -l /var/lib/etcd-restored/member/snap/db
+grep -E -- '--name=|--initial-advertise-peer-urls=' etcd.yaml
+mv kube-apiserver.yaml /root/cka-recovery/api.hold
+mv etcd.yaml /root/cka-recovery/etcd.hold
+crictl ps
 ```{{copy}}
 
-Trace --data-dir to a container mountPath. Match that mount’s name to volumes[].name and inspect the associated hostPath. Check the live container with crictl inspect using its ID. The manifest may have changed since startup.
-
-**Worked answer for this fault**
-
-Location · Before and after  
-
-Container data directory · /var/lib/etcd in both cases.  
-
-Volume mount · The etcd-data volume is mounted at /var/lib/etcd in both cases.  
-
-Host directory · The running Pod still uses /var/lib/etcd. The intended recovered member is in /var/lib/etcd-restored.  
-
-**Switch only after confirming the recovery plan**
-
-Protect any newer writes before an authorized cutover. Quiesce writers and stop the components in T5 order. Reuse the verified restored directory if it is still pristine and matches this member. Stage the hostPath correction outside the watched directory and follow T6.
+Wait for both old containers to stop.
 
 ```bash
-kubectl --kubeconfig=/etc/kubernetes/admin.conf get --raw=/readyz
-kubectl -n checkout get cm invoice -o jsonpath='{.data.batch}{"\n"}' \
-  --kubeconfig=/etc/kubernetes/admin.conf
+cd /root/cka-recovery
+sed 's@path: /var/lib/etcd$@path: /var/lib/etcd-may@' etcd.hold > etcd.new
+diff -u etcd.hold etcd.new
 ```{{copy}}
 
-If the API points to another store, the local volume edit cannot fix that connection. Check the actual endpoint, context and namespace before stopping any healthy process.
+Confirm that only the host path changed. Wait for etcd to run before copying api.hold.
+
+```bash
+cp etcd.new /etc/kubernetes/manifests/etcd.yaml
+crictl ps --name etcd
+cp api.hold /etc/kubernetes/manifests/kube-apiserver.yaml
+kubectl get --raw=/readyz
+kubectl -n checkout get cm invoice -o yaml
+```{{copy}}
 
 </details>
 

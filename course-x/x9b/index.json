@@ -1,6 +1,6 @@
 {
   "title": "X9b · Maintain a cluster without losing evidence",
-  "description": "Decision exercise · X9b",
+  "description": "Written checkpoint · X9b",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

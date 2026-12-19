@@ -1,6 +1,6 @@
 {
   "title": "A24 · Recovery when the original trust is lost",
-  "description": "Decision exercise · A24",
+  "description": "Written checkpoint · A24",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -1,6 +1,6 @@
 {
   "title": "G1 · Three backends you can tell apart",
-  "description": "Decision exercise · G1",
+  "description": "Written checkpoint · G1",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

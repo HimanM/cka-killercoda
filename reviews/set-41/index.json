@@ -1,6 +1,6 @@
 {
   "title": "Set 41 · Review T14 to T19",
-  "description": "Decision exercise · T14, T15, T16, T17, T18, T19",
+  "description": "Written checkpoint · T14, T15, T16, T17, T18, T19",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

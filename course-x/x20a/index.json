@@ -1,6 +1,6 @@
 {
   "title": "X20a · Stop a bad rollout and pause a good one",
-  "description": "Decision exercise · X20a",
+  "description": "Written checkpoint · X20a",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

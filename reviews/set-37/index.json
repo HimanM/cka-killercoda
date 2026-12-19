@@ -1,6 +1,6 @@
 {
   "title": "Set 37 · Review P20 to S2",
-  "description": "Decision exercise · P20, P21, P22, P23, S1, S2",
+  "description": "Written checkpoint · P20, P21, P22, P23, S1, S2",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

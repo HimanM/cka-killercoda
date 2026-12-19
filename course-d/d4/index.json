@@ -1,6 +1,6 @@
 {
   "title": "D4 · Preferred affinity and operators",
-  "description": "Decision exercise · D4",
+  "description": "Written checkpoint · D4",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

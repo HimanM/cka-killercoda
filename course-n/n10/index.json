@@ -1,6 +1,6 @@
 {
   "title": "N10 · Migrate HTTPS without losing the host",
-  "description": "Decision exercise · N10",
+  "description": "Written checkpoint · N10",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

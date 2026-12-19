@@ -1,6 +1,6 @@
 {
   "title": "N14 · Read EndpointSlices and proxy behavior",
-  "description": "Decision exercise · N14",
+  "description": "Written checkpoint · N14",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

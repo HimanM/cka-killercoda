@@ -1,69 +1,48 @@
 ## T26 · Two identical names, two different objects
 
-The restored checkout namespace contains invoice with batch=may. A replacement created after the snapshot also carried that value. Prove that the original object returned. This exercise uses a fresh disposable cluster with one local member.
+Native two-node lab. Restore /var/backups/cka/before.db into a new directory with revision bump and compaction. Use the real controlplane peer URL. Keep /var/lib/etcd. Recover the original checkout/invoice with batch=may. Compare /root/cka-recovery/invoice.uid.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
-
-Immutable metadata field that distinguishes the two objects
-
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/T26.answer`
+Use the machines and files in this session. Inspect the current state before making changes.
 
 Select **Check** after solving. For details run `verifyexam T26`. Read the prompt again with `cat ~/T26.txt`. Verify runtime behavior separately.
 
 <details><summary>Tip</summary>
 
-An empty diff with exit code 0 proves that the recorded UID returned. A UID survives ordinary edits. If the object was edited in place, use a changed field as in T22. Check fresh writes separately.
+Keep both originals. Change only the hostPath once the old processes have stopped.
 
 </details>
 
 <details><summary>Solution and commands</summary>
 
-Save this line in `~/T26.answer`
-
-```plain
-metadata.uid
+```bash
+cd /etc/kubernetes/manifests
+grep -E -- '--name=|--initial-advertise-peer-urls=' etcd.yaml
+mv kube-apiserver.yaml /root/cka-recovery/api.hold
+mv etcd.yaml /root/cka-recovery/etcd.hold
+crictl ps
 ```{{copy}}
 
-**01   Record a durable comparison outside the cluster**
-
-Use T4 to verify TLS and the snapshot directory. In this independent drill invoice is a throwaway ConfigMap. Work as root on the lab server with a valid administrator kubeconfig. Choose unused paths.
+Wait for both old containers to stop. Replace PEER_URL twice using the exact URL from grep.
 
 ```bash
-cd /var/backups/cka
-umask 077
-kubectl -n checkout create cm invoice --from-literal=batch=may
-kubectl -n checkout get cm invoice \
-  -o jsonpath='{.metadata.uid}{"\n"}' > original.uid
-etcdctl snapshot save identity.db
-sha256sum identity.db > identity.sha256
-etcdutl snapshot status identity.db -w table
+etcdutl snapshot restore /var/backups/cka/before.db --name=controlplane --initial-cluster=controlplane=PEER_URL --initial-advertise-peer-urls=PEER_URL --bump-revision=1000000000 --mark-compacted --data-dir=/var/lib/etcd-restored
+cd /root/cka-recovery
+sed 's@path: /var/lib/etcd$@path: /var/lib/etcd-restored@' etcd.hold > etcd.new
+diff -u etcd.hold etcd.new
 ```{{copy}}
 
-**02   Simulate a replacement only in this drill**
+Confirm that only the host path changed. Wait for etcd to run before copying api.hold.
 
 ```bash
-kubectl -n checkout delete cm invoice
-kubectl -n checkout create cm invoice --from-literal=batch=may
-kubectl -n checkout get cm invoice \
-  -o custom-columns=UID:.metadata.uid,BATCH:.data.batch
-cat original.uid
-```{{copy}}
-
-The first UID began c0831acf in our test. Its replacement began 7ab98c0e. Both said may. Compare the full values on your cluster. Verify the checksum, then perform T5 and T6 with identity.db, the original member details and a fresh destination.
-
-**03   After bringing back etcd and the API**
-
-```bash
-cd /var/backups/cka
+cp etcd.new /etc/kubernetes/manifests/etcd.yaml
+crictl ps --name etcd
+cp api.hold /etc/kubernetes/manifests/kube-apiserver.yaml
 kubectl get --raw=/readyz
-kubectl -n checkout get cm invoice \
-  -o jsonpath='{.metadata.uid}{"\n"}' > recovered.uid
-diff -u original.uid recovered.uid
+cat /root/cka-recovery/invoice.uid
+kubectl -n checkout get cm invoice -o yaml
 ```{{copy}}
 
-An empty diff with exit code 0 proves that the recorded UID returned. A UID survives ordinary edits. If the object was edited in place, use a changed field as in T22. Check fresh writes separately.
+Compare metadata.uid with the saved UID. The replacement had the same name and value.
 
 </details>
 

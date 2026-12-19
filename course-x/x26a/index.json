@@ -1,6 +1,6 @@
 {
   "title": "X26a · One node, one Pod and one retained disk",
-  "description": "Decision exercise · X26a",
+  "description": "Written checkpoint · X26a",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

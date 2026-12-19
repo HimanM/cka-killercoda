@@ -1,6 +1,6 @@
 {
   "title": "X8a · Replace a join token or a stale address",
-  "description": "Decision exercise · X8a",
+  "description": "Written checkpoint · X8a",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

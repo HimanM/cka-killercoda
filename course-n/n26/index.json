@@ -1,6 +1,6 @@
 {
   "title": "N26 · Install an Ingress controller deliberately",
-  "description": "Decision exercise · N26",
+  "description": "Written checkpoint · N26",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

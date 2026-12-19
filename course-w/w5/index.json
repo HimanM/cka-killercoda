@@ -1,6 +1,6 @@
 {
   "title": "W5 · Choose the right health probe",
-  "description": "Decision exercise · W5",
+  "description": "Written checkpoint · W5",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

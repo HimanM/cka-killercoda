@@ -1,6 +1,6 @@
 {
   "title": "A11 · Reconstruct a reviewed kubeadm file",
-  "description": "Decision exercise · A11",
+  "description": "Written checkpoint · A11",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

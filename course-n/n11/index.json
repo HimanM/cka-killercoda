@@ -1,6 +1,6 @@
 {
   "title": "N11 · Debug a Gateway from its status",
-  "description": "Decision exercise · N11",
+  "description": "Written checkpoint · N11",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -1,6 +1,6 @@
 {
   "title": "A26 · From CSR approval to a working client",
-  "description": "Decision exercise · A26",
+  "description": "Written checkpoint · A26",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

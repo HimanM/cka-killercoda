@@ -6,9 +6,6 @@ for n in $(seq 1 600); do
     sleep 2
 done
 if test -f "$HOME/.cka-start/ready"; then
-    if test -f "$HOME/fault/env"; then
-        echo 'Use source ~/fault/env in every terminal. Check for kind-exam.'
-    fi
     echo 'Ready. Open the first step to see the question and Check button.'
     cat "$HOME/P5.txt"
 else

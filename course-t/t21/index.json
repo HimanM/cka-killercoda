@@ -1,6 +1,6 @@
 {
   "title": "T21 · A healthy member serves the wrong state",
-  "description": "Decision exercise · T21",
+  "description": "Native two-node lab · T21",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -1,6 +1,6 @@
 {
   "title": "N15 · Send canary traffic by header and weight",
-  "description": "Decision exercise · N15",
+  "description": "Written checkpoint · N15",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

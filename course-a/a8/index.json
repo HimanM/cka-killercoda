@@ -1,6 +1,6 @@
 {
   "title": "A8 · Upgrade without skipping a minor",
-  "description": "Decision exercise · A8",
+  "description": "Written checkpoint · A8",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

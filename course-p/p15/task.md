@@ -14,6 +14,10 @@ The test release reached revision two with two desired replicas on both clients.
 
 <details><summary>Solution and commands</summary>
 
+```bash
+cd ~/cka-mock/release
+```{{copy}}
+
 **Establish a known release**
 
 ```bash

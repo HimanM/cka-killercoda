@@ -1,6 +1,6 @@
 {
   "title": "A20 · Resume bootstrap through the first API response",
-  "description": "Decision exercise · A20",
+  "description": "Written checkpoint · A20",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

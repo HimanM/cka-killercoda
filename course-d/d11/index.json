@@ -1,6 +1,6 @@
 {
   "title": "D11 · Debug a Pod that cannot fit",
-  "description": "Decision exercise · D11",
+  "description": "Written checkpoint · D11",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

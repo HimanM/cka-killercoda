@@ -1,4 +1,4 @@
-**Written review on Kubernetes.** This step grades a short answer. It does not inject the incident.
+**Native two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.
 
 ## T21 · A healthy member serves the wrong state
 

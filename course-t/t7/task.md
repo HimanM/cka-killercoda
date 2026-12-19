@@ -1,66 +1,47 @@
 ## T7 · What a successful restore looks like
 
-A recovered member answers health checks. How can you distinguish the original state, an empty member and the requested snapshot? Design a test with a known value before and after the backup.
+Native two-node lab. Restore /var/backups/cka/before.db into a new directory with revision bump and compaction. Use the real controlplane peer URL. Keep /var/lib/etcd. Recover the original shop/release with color=blue. Create post-check in shop with ok=yes after recovery.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
-
-Choose the stronger proof of restored state, endpoint health or a pre-snapshot marker. Reply health or marker
-
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/T7.answer`
+Use the machines and files in this session. Inspect the current state before making changes.
 
 Select **Check** after solving. For details run `verifyexam T7`. Read the prompt again with `cat ~/T7.txt`. Verify runtime behavior separately.
 
 <details><summary>Tip</summary>
 
-Use a known Kubernetes object for a real cluster check. A new logical cluster can have different member and cluster IDs. Matching old IDs is the wrong test for success.
+Keep both originals. Change only the hostPath once the old processes have stopped.
 
 </details>
 
 <details><summary>Solution and commands</summary>
 
-Save this line in `~/T7.answer`
-
-```plain
-marker
+```bash
+cd /etc/kubernetes/manifests
+grep -E -- '--name=|--initial-advertise-peer-urls=' etcd.yaml
+mv kube-apiserver.yaml /root/cka-recovery/api.hold
+mv etcd.yaml /root/cka-recovery/etcd.hold
+crictl ps
 ```{{copy}}
 
-**Observed in a disposable etcd 3.6.5 lab**
-
-The test used a standalone member on loopback with no Kubernetes data. These commands assume that isolated test member is already listening. Never write arbitrary keys into a Kubernetes backing store.
+Wait for both old containers to stop. Replace PEER_URL twice using the exact URL from grep.
 
 ```bash
-export ETCDCTL_ENDPOINTS=http://127.0.0.1:24790
-etcdctl put /lab/marker blue
-etcdctl snapshot save before.db
-etcdutl snapshot status before.db -w table
-etcdctl put /lab/marker green
-etcdctl get /lab/marker
+etcdutl snapshot restore /var/backups/cka/before.db --name=controlplane --initial-cluster=controlplane=PEER_URL --initial-advertise-peer-urls=PEER_URL --bump-revision=1000000000 --mark-compacted --data-dir=/var/lib/etcd-restored
+cd /root/cka-recovery
+sed 's@path: /var/lib/etcd$@path: /var/lib/etcd-restored@' etcd.hold > etcd.new
+diff -u etcd.hold etcd.new
 ```{{copy}}
 
-Stop the test process. Use an unused fresh directory and the original lab peer address. Restart the member with the restored directory and the same client and peer listeners.
+Confirm that only the host path changed. Wait for etcd to run before copying api.hold.
 
 ```bash
-etcdutl snapshot restore before.db --name cp1 --data-dir fresh \
-  --initial-cluster cp1=http://127.0.0.1:24791 \
-  --initial-advertise-peer-urls http://127.0.0.1:24791 \
-  --bump-revision 1000000000 --mark-compacted
-# After restart
-etcdctl endpoint health
-etcdctl get /lab/marker
-etcdctl endpoint status -w json
+cp etcd.new /etc/kubernetes/manifests/etcd.yaml
+crictl ps --name etcd
+cp api.hold /etc/kubernetes/manifests/kube-apiserver.yaml
+kubectl get --raw=/readyz
+kubectl -n shop get cm release -o yaml
+kubectl -n shop create cm post-check --from-literal=ok=yes
+kubectl -n shop get cm post-check -o yaml
 ```{{copy}}
-
-Observed result · Interpretation  
-
-green before stop · The live database had changed after the snapshot.  
-
-blue after restore · The older value came back. An empty store would have returned no key.  
-
-Revision 1000000002 · Snapshot revision 2 plus the requested bump gives this result.  
-
-Use a known Kubernetes object for a real cluster check. A new logical cluster can have different member and cluster IDs. Matching old IDs is the wrong test for success.
 
 </details>
 

@@ -1,6 +1,6 @@
 {
   "title": "J4 · IP allocation or a broken route?",
-  "description": "Decision exercise · J4",
+  "description": "Written checkpoint · J4",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

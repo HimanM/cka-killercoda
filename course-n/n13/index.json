@@ -1,6 +1,6 @@
 {
   "title": "N13 · Render a CNI before installing it",
-  "description": "Decision exercise · N13",
+  "description": "Written checkpoint · N13",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

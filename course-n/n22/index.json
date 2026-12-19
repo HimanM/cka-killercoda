@@ -1,6 +1,6 @@
 {
   "title": "N22 · Replace a CNI without guessing what survived",
-  "description": "Decision exercise · N22",
+  "description": "Written checkpoint · N22",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

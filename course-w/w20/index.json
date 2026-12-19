@@ -1,6 +1,6 @@
 {
   "title": "W20 · CPU peaks during initialization",
-  "description": "Decision exercise · W20",
+  "description": "Written checkpoint · W20",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

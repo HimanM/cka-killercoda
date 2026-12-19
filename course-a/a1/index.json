@@ -1,6 +1,6 @@
 {
   "title": "A1 · Read the certificate chain",
-  "description": "Decision exercise · A1",
+  "description": "Written checkpoint · A1",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -1,66 +1,36 @@
 ## T15 · A broken kubelet client rotation
 
-Worker w2 has a valid clock, reachable API and correct CA. Its kubelet client certificate has expired and the link to the current PEM is stale. Restore this existing identity using the trusted kubeadm control plane.
+Native two-node lab. Worker w2 is node01. Use ssh node01. Restore the original worker, a renewing lease and cka-proof/waiting. The broken rotation is modeled by a displaced client symlink in /root. Its target is still valid.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
-
-Current kubelet client symlink basename and the resource abbreviation for pending certificate requests
-
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/T15.answer`
+Use the machines and files in this session. Inspect the current state before making changes.
 
 Select **Check** after solving. For details run `verifyexam T15`. Read the prompt again with `cat ~/T15.txt`. Verify runtime behavior separately.
 
 <details><summary>Tip</summary>
 
-Restart kubelet again. Confirm Ready, a renewing lease and a new valid client subject. If the CA is externally managed, use the authorized signer. Copying an administrator kubeconfig to a worker grants excessive access.
+Check the lease and inspect both worker services before choosing one.
 
 </details>
 
 <details><summary>Solution and commands</summary>
 
-Save this line in `~/T15.answer`
-
-```plain
-kubelet-client-current.pem csr
-```{{copy}}
-
-**Preserve the original state**
-
-On w2, verify the actual node name. Stop the affected kubelet for this lab repair, protect a backup and move aside only the broken client credentials. Leave the serving certificate and other files alone.
-
 ```bash
-sudo -i
+kubectl get nodes
+kubectl -n kube-node-lease get lease node01 -o yaml
+ssh node01
+systemctl is-active kubelet containerd
+journalctl -u kubelet -n 12 --no-pager
+ls -l /root/cka-client-link
 cd /var/lib/kubelet/pki
-ls -l kubelet-client*
-openssl x509 -in kubelet-client-current.pem -noout -subject -dates
-systemctl stop kubelet
-mkdir -m 700 /root/w2-client
-mv /etc/kubernetes/kubelet.conf /root/w2-client/
-mv kubelet-client* /root/w2-client/
+mv -n /root/cka-client-link kubelet-client-current.pem
+systemctl restart kubelet
+exit
+kubectl wait node/node01 --for=condition=Ready --timeout=120s
+kubectl -n kube-node-lease get lease node01 -o yaml
+kubectl -n cka-proof get pod waiting -o wide
 ```{{copy}}
 
-**Create a replacement with the exact node name**
-
-On a healthy control plane with the original signing CA and configuration, run as root. The node name must match the existing Node object. Verify the resulting server URL and cluster CA before securely transferring this kubeconfig to w2.
-
-```bash
-umask 077
-kubeadm kubeconfig user --config /root/original.yaml \
-  --org system:nodes --client-name system:node:w2 > /root/w2.conf
-```{{copy}}
-
-Install the transferred file at /etc/kubernetes/kubelet.conf as root with mode 0600. Start kubelet. Inspect its journal, pending CSRs and the new link. After rotation creates a valid PEM, replace the two embedded client data fields in that user entry with these paths.
-
-**kubeconfig user fragment**
-
-```yaml
-client-certificate: /var/lib/kubelet/pki/kubelet-client-current.pem
-client-key: /var/lib/kubelet/pki/kubelet-client-current.pem
-```{{copy}}
-
-Restart kubelet again. Confirm Ready, a renewing lease and a new valid client subject. If the CA is externally managed, use the authorized signer. Copying an administrator kubeconfig to a worker grants excessive access.
+Compare renewTime before and after. A cached Ready condition alone is weak evidence. Allow the worker time to pull the test image.
 
 </details>
 

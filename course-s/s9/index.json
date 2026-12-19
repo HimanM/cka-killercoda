@@ -1,6 +1,6 @@
 {
   "title": "S9 · A free local volume on the wrong node",
-  "description": "Decision exercise · S9",
+  "description": "Written checkpoint · S9",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

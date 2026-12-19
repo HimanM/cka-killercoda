@@ -1,6 +1,6 @@
 {
   "title": "X27a · Mount a block device or recover a claim",
-  "description": "Decision exercise · X27a",
+  "description": "Written checkpoint · X27a",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

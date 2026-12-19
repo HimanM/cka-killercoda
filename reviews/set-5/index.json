@@ -1,6 +1,6 @@
 {
   "title": "Set 5 · Review A1 to A7",
-  "description": "Decision exercise · A1, A2, A3, A5, A6, A7",
+  "description": "Written checkpoint · A1, A2, A3, A5, A6, A7",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

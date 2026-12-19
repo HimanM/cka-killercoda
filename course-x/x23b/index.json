@@ -1,6 +1,6 @@
 {
   "title": "X23b · Startup failures and blocked maintenance",
-  "description": "Decision exercise · X23b",
+  "description": "Written checkpoint · X23b",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

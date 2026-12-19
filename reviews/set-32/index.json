@@ -1,6 +1,6 @@
 {
   "title": "Set 32 · Review L47a to N9",
-  "description": "Decision exercise · L47a, L47b, N1, N4, N8, N9",
+  "description": "Written checkpoint · L47a, L47b, N1, N4, N8, N9",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

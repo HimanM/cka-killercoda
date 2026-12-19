@@ -1,6 +1,6 @@
 {
   "title": "Set 10 · Review D9 to D16",
-  "description": "Decision exercise · D9, D11, D13, D14, D15, D16",
+  "description": "Written checkpoint · D9, D11, D13, D14, D15, D16",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

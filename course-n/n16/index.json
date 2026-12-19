@@ -1,6 +1,6 @@
 {
   "title": "N16 · Route one gRPC method",
-  "description": "Decision exercise · N16",
+  "description": "Written checkpoint · N16",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

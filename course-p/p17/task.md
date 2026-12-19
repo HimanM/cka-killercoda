@@ -2,17 +2,21 @@
 
 Use F2’s web Deployment and the base/kustomization.yaml from P4. Create west-web and a matching Service in dev. Add team=orders to the template, set HOST to the final Service name and read a generated ConfigMap. Keep base unchanged.
 
-Work from ~/cka-mock/05. Name the overlay west. Put COLOR=blue in generated flags and import it via envFrom.
+Work from ~/cka-mock/05. Build west with COLOR=blue, envFrom and a replacement from the Service name to HOST. Check the complete render. The full overlay is in the solution.
 
 Select **Check** after solving. For details run `verifyexam P17`. Read the prompt again with `cat ~/P17.txt`. Verify runtime behavior separately.
 
 <details><summary>Tip</summary>
 
-env.yaml is a patch. List it under patches, not resources. The existing container name determines which item is merged. HOST is an ordinary string. The next page shows how to replace it with the final Service name.
+Set HOST by replacement after prefixing. Keep the selector stable and use the generated ConfigMap name.
 
 </details>
 
 <details><summary>Solution and commands</summary>
+
+```bash
+cd ~/cka-mock/05
+```{{copy}}
 
 **01   Prepare a separate directory**
 
@@ -63,6 +67,59 @@ spec:
 ```{{copy}}
 
 env.yaml is a patch. List it under patches, not resources. The existing container name determines which item is merged. HOST is an ordinary string. The next page shows how to replace it with the final Service name.
+
+Complete the overlay with these settings.
+
+
+
+```bash
+cd ~/cka-mock/05
+```{{copy}}
+
+**west/kustomization.yaml**
+
+```yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: dev
+namePrefix: west-
+resources:
+  - ../base
+  - service.yaml
+patches:
+  - path: env.yaml
+configMapGenerator:
+  - name: flags
+    literals:
+      - COLOR=blue
+labels:
+  - pairs:
+      team: orders
+    includeTemplates: true
+    includeSelectors: false
+replacements:
+  - source:
+      kind: Service
+      name: web
+      fieldPath: metadata.name
+    targets:
+      - select:
+          kind: Deployment
+          name: web
+        fieldPaths:
+          - spec.template.spec.containers.[name=nginx].env.[name=HOST].value
+```{{copy}}
+
+```bash
+alias k=kubectl
+k kustomize west > /tmp/blue.yaml
+grep -E 'west-|team:|app:|COLOR|HOST|placeholder' /tmp/blue.yaml
+k apply --dry-run=server -k west
+```{{copy}}
+
+Expect HOST to contain west-web and the envFrom reference to match the generated name. The lab rendered west-flags-9cf89bh562. The name suffix depends on the input and tool version. The word placeholder should be gone.
+
+The prefix transformer handles recognized Kubernetes name references. A free-form string needs an explicit replacement. The named list selectors in fieldPaths keep this patch independent of container order.
 
 </details>
 

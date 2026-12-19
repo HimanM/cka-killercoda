@@ -1,6 +1,6 @@
 {
   "title": "A23 · Finish configuration, discovery and add-ons",
-  "description": "Decision exercise · A23",
+  "description": "Written checkpoint · A23",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

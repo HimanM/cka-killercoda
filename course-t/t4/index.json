@@ -1,8 +1,8 @@
 {
   "title": "T4 · Make a verifiable etcd backup",
-  "description": "Kind exercise · T4",
+  "description": "Native two-node lab · T4",
   "backend": {
-    "imageid": "ubuntu-4GB"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {
