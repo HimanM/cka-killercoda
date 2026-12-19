@@ -2,7 +2,7 @@
   "title": "A14 · Build a disposable CA and client",
   "description": "Decision exercise · A14",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

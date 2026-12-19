@@ -2,7 +2,7 @@
   "title": "G8 · Read a controller observation in context",
   "description": "Decision exercise · G8",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

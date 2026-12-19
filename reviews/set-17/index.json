@@ -2,7 +2,7 @@
   "title": "Set 17 · Review L1a to L3b",
   "description": "Decision exercise · L1a, L1b, L2a, L2b, L3a, L3b",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

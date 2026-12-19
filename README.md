@@ -13,6 +13,12 @@ In the [ID index](CATALOG.md) and [set index](SETS.md), **Open** goes directly t
 
 Both tests failed verification before repair and passed through Check after repair. B4 was rerun inside the same hosted session after fixing the startup DNS check. Other combinations have varying test coverage.
 
+## Native recovery labs
+
+[T25](https://killercoda.com/himan-cka/course/course-t/t25) and [T11](https://killercoda.com/himan-cka/course/course-t/t11) now run on the actual two-node kubeadm playground. Start fresh, wait for setup, then use crictl on controlplane even if kubectl cannot connect. Setup temporarily moves the local etcd static Pod manifest outside the watched directory. Grading requires the original data and a working API. Never run a host repair on a production system.
+
+All written reviews use a two-node Kubernetes shell. They remain explicitly labeled written checks and do not inject the described failures.
+
 ## Practice from the left panel
 
 1. Pick a folder and an ID. The home screen contains groups only. The three incident folders cover L1–L23, L24–L33 and L34–L47. For a combined session use **Live mock sets** or **Written review sets**.
@@ -54,10 +60,10 @@ Use `startexam list` to find IDs and `startexam sets` for set numbers. The earli
 | --- | --- |
 | 20 original mock tasks | `q1` through `q20`. Sets 1 through 4 cover placement, repairs, traffic and release management. Each has five separately graded steps. `startexam all` starts the original 20 together. Allow 110 minutes plus review. |
 | 76 other practical tasks | Use the stock Kubernetes playground. Sets 53–60 combine four exercises. Set 57 requires Cilium. |
-| 40 Kubernetes and file labs | These include Service selection, policy, crash, storage, Helm and scheduling work. Some grade local files or a controller-independent object. See the environment matrix. |
+| 42 Kubernetes and file labs | These include Service selection, policy, crash, storage, Helm and scheduling work. Some grade local files or a controller-independent object. See the environment matrix. |
 | 47 isolated kind labs | Use an Ubuntu 4GB Docker session. A new one- or two-node cluster is created for each attempt. Node changes are confined to these containers. |
 | 35 Gateway labs | Use the one-node 4GB Kubernetes environment. Setup installs checksum-checked Envoy Gateway v1.10.1 and prepares the required objects. The controller, routes, certificates and proxy traffic are checked as appropriate. |
-| 170 written standalone questions | Check a short decision or value. Sets 5–52 retain the original 286 written checkpoints, including the paper versions of some new standalone labs. Launch an individual ID outside a review set for the practical version. |
+| 168 written standalone questions | Check a short decision or value. Sets 5–52 retain the original 286 written checkpoints, including the paper versions of some new standalone labs. Launch an individual ID outside a review set for the practical version. |
 
 **All 92 L-series IDs now have standalone exercises.** The original written scenarios remain the reference. Some conditions are modeled with a quota, editable configuration or local traffic when the external provider is unavailable. Each lab describes which result is graded. The matrix distinguishes these cases.
 

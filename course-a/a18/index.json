@@ -2,7 +2,7 @@
   "title": "A18 · Recover a usable kubeadm configuration",
   "description": "Decision exercise · A18",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

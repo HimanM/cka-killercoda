@@ -2,7 +2,7 @@
   "title": "T27 · Only the stopped member’s database survives",
   "description": "Decision exercise · T27",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

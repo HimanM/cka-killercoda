@@ -2,7 +2,7 @@
   "title": "W5 · Choose the right health probe",
   "description": "Decision exercise · W5",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

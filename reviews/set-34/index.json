@@ -2,7 +2,7 @@
   "title": "Set 34 · Review N16 to N21",
   "description": "Decision exercise · N16, N17, N18, N19, N20, N21",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

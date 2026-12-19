@@ -2,7 +2,7 @@
   "title": "N16 · Route one gRPC method",
   "description": "Decision exercise · N16",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

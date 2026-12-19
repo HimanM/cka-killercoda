@@ -2,7 +2,7 @@
   "title": "J4 · IP allocation or a broken route?",
   "description": "Decision exercise · J4",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

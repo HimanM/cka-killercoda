@@ -2,7 +2,7 @@
   "title": "N11 · Debug a Gateway from its status",
   "description": "Decision exercise · N11",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

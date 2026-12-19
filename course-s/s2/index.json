@@ -2,7 +2,7 @@
   "title": "S2 · Bind an existing volume and mount it",
   "description": "Decision exercise · S2",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

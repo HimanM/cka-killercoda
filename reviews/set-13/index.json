@@ -2,7 +2,7 @@
   "title": "Set 13 · Review G6 to J3",
   "description": "Decision exercise · G6, G7, G8, J1, J2, J3",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

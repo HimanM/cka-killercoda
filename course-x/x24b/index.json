@@ -2,7 +2,7 @@
   "title": "X24b · Place replicas without violating admission",
   "description": "Decision exercise · X24b",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

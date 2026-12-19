@@ -2,7 +2,7 @@
   "title": "A12 · Choose the narrowest kubeadm phase",
   "description": "Decision exercise · A12",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

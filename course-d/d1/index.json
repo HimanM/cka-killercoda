@@ -2,7 +2,7 @@
   "title": "D1 · Choose the right placement rule",
   "description": "Decision exercise · D1",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

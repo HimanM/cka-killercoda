@@ -2,7 +2,7 @@
   "title": "A7 · Add a highly available control plane",
   "description": "Decision exercise · A7",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

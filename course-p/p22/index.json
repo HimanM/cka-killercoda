@@ -2,7 +2,7 @@
   "title": "P22 · A patch succeeds without matching anything",
   "description": "Decision exercise · P22",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,7 +2,7 @@
   "title": "G6 · Redirects and rewrites in working YAML",
   "description": "Decision exercise · G6",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

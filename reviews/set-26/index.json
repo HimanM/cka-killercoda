@@ -2,7 +2,7 @@
   "title": "Set 26 · Review L29a to L31b",
   "description": "Decision exercise · L29a, L29b, L30a, L30b, L31a, L31b",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,7 +2,7 @@
   "title": "X25a · Delayed provisioning and an empty class",
   "description": "Decision exercise · X25a",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

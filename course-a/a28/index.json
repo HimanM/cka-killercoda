@@ -2,7 +2,7 @@
   "title": "A28 · A worker failed halfway through joining",
   "description": "Decision exercise · A28",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

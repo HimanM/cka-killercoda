@@ -2,7 +2,7 @@
   "title": "X14b · Localhost or the Pod network?",
   "description": "Decision exercise · X14b",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

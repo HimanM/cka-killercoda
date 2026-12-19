@@ -2,7 +2,7 @@
   "title": "N17 · Install a Gateway controller in a lab",
   "description": "Decision exercise · N17",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

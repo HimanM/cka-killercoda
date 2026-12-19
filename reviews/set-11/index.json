@@ -2,7 +2,7 @@
   "title": "Set 11 · Review D17 to F9",
   "description": "Decision exercise · D17, F4, F6, F7, F8, F9",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

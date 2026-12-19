@@ -2,7 +2,7 @@
   "title": "A9 · Log in with the certificate you issued",
   "description": "Decision exercise · A9",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

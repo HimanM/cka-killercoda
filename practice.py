@@ -78,6 +78,7 @@ edge('L46a','Write only the Envoy Service name associated with cka-gw/edge to ~/
 edge('L16b','Repair the hostname of shop/orders so it matches listener secure on edge/edge. Confirm HTTPS using the supplied certificate.')
 edge('L15b','Repair the certificate reference on the second HTTPS listener secure for store.lab. Use the supplied shop-tls Secret and preserve app.example.com.')
 edge('m10','Use GatewayClass public. Create shop/edge and shop/store with listener http on 80, host store.lab and PathPrefix /api to api:80.')
+local('T25 T11','Native two-node Killercoda incident. Work as root on controlplane. Recover local etcd and full API readiness. Inspect /root/cka-recovery for displaced files. Preserve the original data, certificates and cka-proof/original. The API may stop answering even /version during a prolonged outage.')
 def enrich(bank):
     for q,(mode,task) in CASES.items():
         item=bank[q]

@@ -2,7 +2,7 @@
   "title": "S4 · Expand a claim and diagnose Pending",
   "description": "Decision exercise · S4",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

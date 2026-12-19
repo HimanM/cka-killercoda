@@ -2,7 +2,7 @@
   "title": "N13 · Render a CNI before installing it",
   "description": "Decision exercise · N13",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,7 +2,7 @@
   "title": "W21 · Find the CPU added at admission",
   "description": "Decision exercise · W21",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

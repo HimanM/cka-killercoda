@@ -2,7 +2,7 @@
   "title": "N26 · Install an Ingress controller deliberately",
   "description": "Decision exercise · N26",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

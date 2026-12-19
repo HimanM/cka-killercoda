@@ -2,7 +2,7 @@
   "title": "Set 52 · Review m10 to m14",
   "description": "Decision exercise · m10, m11, m12, m14",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,7 +2,7 @@
   "title": "T7 · What a successful restore looks like",
   "description": "Decision exercise · T7",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

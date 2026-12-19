@@ -2,7 +2,7 @@
   "title": "A16 · Resume init from a known checkpoint",
   "description": "Decision exercise · A16",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

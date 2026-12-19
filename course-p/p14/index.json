@@ -2,7 +2,7 @@
   "title": "P14 · Check Helm syntax in twenty seconds",
   "description": "Decision exercise · P14",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

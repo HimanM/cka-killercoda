@@ -2,7 +2,7 @@
   "title": "T19 · Diagnose an unhealthy etcd TLS client",
   "description": "Decision exercise · T19",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

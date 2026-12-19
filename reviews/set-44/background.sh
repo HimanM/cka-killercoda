@@ -15,6 +15,10 @@ done
 git clone --depth 1 --branch main https://github.com/HimanM/cka-killercoda.git "$HOME/cka-killercoda"
 cd "$HOME/cka-killercoda"
 python3 exam.py install
+for n in $(seq 1 60); do
+    if kubectl --request-timeout=3s get --raw=/readyz 2>/dev/null | grep -qx ok; then break; fi
+    sleep 2
+done
 startexam 44 --yes
 touch "$HOME/.cka-start/ready"
 trap - EXIT

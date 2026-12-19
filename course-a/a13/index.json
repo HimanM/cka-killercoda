@@ -2,7 +2,7 @@
   "title": "A13 · Back up the host and its trust chain",
   "description": "Decision exercise · A13",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

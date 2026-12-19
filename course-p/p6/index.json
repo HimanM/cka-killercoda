@@ -2,7 +2,7 @@
   "title": "P6 · Install an operator and prove it works",
   "description": "Decision exercise · P6",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

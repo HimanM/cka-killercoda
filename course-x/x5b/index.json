@@ -2,7 +2,7 @@
   "title": "X5b · The request works on only one path",
   "description": "Decision exercise · X5b",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

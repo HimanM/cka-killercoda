@@ -2,7 +2,7 @@
   "title": "Set 15 · Review J11 to J27",
   "description": "Decision exercise · J11, J12, J14, J15, J26, J27",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

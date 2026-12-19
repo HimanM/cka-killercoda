@@ -2,7 +2,7 @@
   "title": "Set 19 · Review L7a to L9b",
   "description": "Decision exercise · L7a, L7b, L8a, L8b, L9a, L9b",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

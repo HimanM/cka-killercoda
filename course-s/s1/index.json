@@ -2,7 +2,7 @@
   "title": "S1 · Choose a default StorageClass",
   "description": "Decision exercise · S1",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

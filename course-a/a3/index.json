@@ -2,7 +2,7 @@
   "title": "A3 · Request a user certificate",
   "description": "Decision exercise · A3",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,7 +2,7 @@
   "title": "Set 9 · Review A26 to D8",
   "description": "Decision exercise · A26, A27, A28, D1, D4, D8",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

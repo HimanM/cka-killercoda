@@ -2,7 +2,7 @@
   "title": "T16 · When a Deployment has zero ready Pods",
   "description": "Decision exercise · T16",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

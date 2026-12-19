@@ -2,7 +2,7 @@
   "title": "A6 · Bootstrap and join with kubeadm",
   "description": "Decision exercise · A6",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

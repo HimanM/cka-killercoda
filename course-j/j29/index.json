@@ -2,7 +2,7 @@
   "title": "J29 · DNS works on one node only",
   "description": "Decision exercise · J29",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

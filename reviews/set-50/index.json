@@ -2,7 +2,7 @@
   "title": "Set 50 · Review X20a to X25b",
   "description": "Decision exercise · X20a, X21b, X23b, X24b, X25a, X25b",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

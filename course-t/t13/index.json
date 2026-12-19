@@ -2,7 +2,7 @@
   "title": "T13 · Choose repair, replacement or restore",
   "description": "Decision exercise · T13",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

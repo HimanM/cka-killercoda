@@ -2,7 +2,7 @@
   "title": "T15 · A broken kubelet client rotation",
   "description": "Decision exercise · T15",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

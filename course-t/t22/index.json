@@ -2,7 +2,7 @@
   "title": "T22 · Prove a full Kubernetes restore",
   "description": "Decision exercise · T22",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,7 +2,7 @@
   "title": "Set 23 · Review L19a to L21b",
   "description": "Decision exercise · L19a, L19b, L20a, L20b, L21a, L21b",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,7 +2,7 @@
   "title": "D4 · Preferred affinity and operators",
   "description": "Decision exercise · D4",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

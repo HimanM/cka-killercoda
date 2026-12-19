@@ -2,7 +2,7 @@
   "title": "J27 · Find the active Service implementation",
   "description": "Decision exercise · J27",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

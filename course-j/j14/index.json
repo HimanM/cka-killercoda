@@ -2,7 +2,7 @@
   "title": "J14 · Read the results of a policy test",
   "description": "Decision exercise · J14",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

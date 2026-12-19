@@ -2,7 +2,7 @@
   "title": "N15 · Send canary traffic by header and weight",
   "description": "Decision exercise · N15",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

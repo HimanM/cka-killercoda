@@ -2,7 +2,7 @@
   "title": "N10 · Migrate HTTPS without losing the host",
   "description": "Decision exercise · N10",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

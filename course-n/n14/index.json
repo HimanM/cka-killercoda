@@ -2,7 +2,7 @@
   "title": "N14 · Read EndpointSlices and proxy behavior",
   "description": "Decision exercise · N14",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

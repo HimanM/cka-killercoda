@@ -1,8 +1,8 @@
 {
   "title": "T25 · The API replies while storage is down",
-  "description": "Decision exercise · T25",
+  "description": "Cluster exercise · T25",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,7 +2,7 @@
   "title": "X3b · Find the busiest workload accurately",
   "description": "Decision exercise · X3b",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

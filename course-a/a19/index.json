@@ -2,7 +2,7 @@
   "title": "A19 · Reconstruct settings when the API is down",
   "description": "Decision exercise · A19",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

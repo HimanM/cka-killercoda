@@ -2,7 +2,7 @@
   "title": "Set 38 · Review S4 to T1",
   "description": "Decision exercise · S4, S5, S7, S8, S9, T1",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

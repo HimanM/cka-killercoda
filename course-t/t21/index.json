@@ -2,7 +2,7 @@
   "title": "T21 · A healthy member serves the wrong state",
   "description": "Decision exercise · T21",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

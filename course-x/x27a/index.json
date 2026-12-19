@@ -2,7 +2,7 @@
   "title": "X27a · Mount a block device or recover a claim",
   "description": "Decision exercise · X27a",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

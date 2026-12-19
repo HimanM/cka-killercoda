@@ -2,7 +2,7 @@
   "title": "P10 · Prove an operator created a Secret",
   "description": "Decision exercise · P10",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

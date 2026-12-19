@@ -262,7 +262,7 @@ Choose **Open** for the native lab with automatic setup. To read the question he
 | [T8](course-t/t8/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t8) | Isolate a NotReady worker | kind | `startexam T8` | `verifyexam T8` |
 | [T9](course-t/t9/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t9) | Separate scheduler and controller faults | decision | `startexam T9` | `verifyexam T9` |
 | [T10](course-t/t10/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t10) | Read the last failure and measure load | cluster | `startexam T10` | `verifyexam T10` |
-| [T11](course-t/t11/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t11) | An API that answers but cannot serve | decision | `startexam T11` | `verifyexam T11` |
+| [T11](course-t/t11/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t11) | An API that answers but cannot serve | cluster | `startexam T11` | `verifyexam T11` |
 | [T12](course-t/t12/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t12) | Prove a Kubernetes object came back | kind | `startexam T12` | `verifyexam T12` |
 | [T13](course-t/t13/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t13) | Choose repair, replacement or restore | decision | `startexam T13` | `verifyexam T13` |
 | [T14](course-t/t14/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t14) | Understand a NOSPACE alarm | decision | `startexam T14` | `verifyexam T14` |
@@ -276,7 +276,7 @@ Choose **Open** for the native lab with automatic setup. To read the question he
 | [T22](course-t/t22/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t22) | Prove a full Kubernetes restore | decision | `startexam T22` | `verifyexam T22` |
 | [T23](course-t/t23/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t23) | Take a snapshot with explicit flags | kind | `startexam T23` | `verifyexam T23` |
 | [T24](course-t/t24/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t24) | Sign off a recovery in dependency order | decision | `startexam T24` | `verifyexam T24` |
-| [T25](course-t/t25/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t25) | The API replies while storage is down | decision | `startexam T25` | `verifyexam T25` |
+| [T25](course-t/t25/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t25) | The API replies while storage is down | cluster | `startexam T25` | `verifyexam T25` |
 | [T26](course-t/t26/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t26) | Two identical names, two different objects | decision | `startexam T26` | `verifyexam T26` |
 | [T27](course-t/t27/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t27) | Only the stopped member’s database survives | decision | `startexam T27` | `verifyexam T27` |
 | [T28](course-t/t28/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t28) | A Ready node has an old heartbeat | decision | `startexam T28` | `verifyexam T28` |

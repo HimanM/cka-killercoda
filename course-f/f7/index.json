@@ -2,7 +2,7 @@
   "title": "F7 · Type less without hiding the command",
   "description": "Decision exercise · F7",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

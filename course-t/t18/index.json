@@ -2,7 +2,7 @@
   "title": "T18 · Read one failure at a time",
   "description": "Decision exercise · T18",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

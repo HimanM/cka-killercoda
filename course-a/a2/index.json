@@ -2,7 +2,7 @@
   "title": "A2 · Renew or recover a missing leaf",
   "description": "Decision exercise · A2",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

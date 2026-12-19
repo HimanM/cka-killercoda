@@ -2,7 +2,7 @@
   "title": "F4 · Extract exact answers without a header",
   "description": "Decision exercise · F4",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

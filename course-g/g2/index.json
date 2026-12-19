@@ -2,7 +2,7 @@
   "title": "G2 · A complete HTTP routing baseline",
   "description": "Decision exercise · G2",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

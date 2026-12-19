@@ -2,7 +2,7 @@
   "title": "X26a · One node, one Pod and one retained disk",
   "description": "Decision exercise · X26a",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

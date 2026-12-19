@@ -2,7 +2,7 @@
   "title": "G5 · Move TLS termination to the listener",
   "description": "Decision exercise · G5",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

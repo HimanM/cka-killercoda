@@ -2,7 +2,7 @@
   "title": "D11 · Debug a Pod that cannot fit",
   "description": "Decision exercise · D11",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

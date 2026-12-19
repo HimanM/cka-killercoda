@@ -2,7 +2,7 @@
   "title": "A21 · Replace one missing component identity",
   "description": "Decision exercise · A21",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

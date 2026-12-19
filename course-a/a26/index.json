@@ -2,7 +2,7 @@
   "title": "A26 · From CSR approval to a working client",
   "description": "Decision exercise · A26",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

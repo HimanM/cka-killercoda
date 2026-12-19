@@ -2,7 +2,7 @@
   "title": "J12 · SERVFAIL, NXDOMAIN or an empty answer?",
   "description": "Decision exercise · J12",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

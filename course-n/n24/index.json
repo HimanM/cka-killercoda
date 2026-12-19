@@ -2,7 +2,7 @@
   "title": "N24 · Select the right exposure mechanism",
   "description": "Decision exercise · N24",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

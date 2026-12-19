@@ -2,7 +2,7 @@
   "title": "S5 · Build a local PV with node affinity",
   "description": "Decision exercise · S5",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

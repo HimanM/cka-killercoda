@@ -2,7 +2,7 @@
   "title": "W8 · Set priority without forcing preemption",
   "description": "Decision exercise · W8",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,67 +2,47 @@
 
 A version request succeeds on cp1. Another administrator reports a failing API health check. Decide whether to edit the client configuration, restart the API server or investigate its storage connection. You have administrator access.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
-
-Which dependency should be investigated if /version works but readyz reports etcd failed?
-
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/T25.answer`
+Native two-node Killercoda incident. Work as root on controlplane. Recover local etcd and full API readiness. Inspect /root/cka-recovery for displaced files. Preserve the original data, certificates and cka-proof/original. The API may stop answering even /version during a prolonged outage.
 
 Select **Check** after solving. For details run `verifyexam T25`. Read the prompt again with `cat ~/T25.txt`. Verify runtime behavior separately.
 
 <details><summary>Tip</summary>
 
-A failed etcd check describes what the API experienced. Network loss, bad client credentials and a stopped store can produce similar symptoms. Keep the database intact while you identify the cause.
+Compare the static manifest directory with the running containers on controlplane. A failed API can hide its own mirror Pods.
 
 </details>
 
 <details><summary>Solution and commands</summary>
 
-Save this line in `~/T25.answer`
-
-```plain
-etcd
-```{{copy}}
-
-**01   Keep the context and endpoint fixed**
+On controlplane, inspect the local processes and the API dependency.
 
 ```bash
-alias k=kubectl
-k config current-context
-k config view --minify -o jsonpath='{.clusters[0].cluster.server}{"\n"}'
-k --request-timeout=9s get --raw=/version
-k --request-timeout=9s get --raw=/livez
-k --request-timeout=9s get --raw='/readyz?verbose'
-k --request-timeout=9s get --raw=/readyz/etcd
+kubectl --request-timeout=5s get --raw=/version
+kubectl --request-timeout=9s get --raw='/readyz?verbose'
+crictl ps -a --name etcd
+crictl ps -a --name kube-apiserver
+ls /etc/kubernetes/manifests
+ls /root/cka-recovery
+grep -- --data-dir /root/cka-recovery/etcd.yaml
 ```{{copy}}
 
-A load balancer can send separate requests to different servers. In an HA cluster, confirm the affected member using its approved endpoint and a trusted certificate for that address.
-
-**02   Compare the evidence from an isolated v1.37.0 API**
-
-Request · Observed during a single-member storage outage  
-
-/version · HTTP 200. The API process could answer a version query.  
-
-/livez · The response listed a failed etcd check. The API process was still listening.  
-
-/readyz?verbose · Both etcd and etcd-readiness failed. Other startup checks still reported success.  
-
-/readyz/etcd · HTTP 500. The storage read exceeded its deadline.  
-
-**03   Follow the failed dependency**
+The kubelet stopped watching the displaced manifest. The existing database is intact. Restore the file only if the destination is missing.
 
 ```bash
-sudo crictl ps -a --name etcd
-sudo crictl ps -a --name kube-apiserver
-sudo grep -- '--etcd-' /etc/kubernetes/manifests/kube-apiserver.yaml
+mv -n /root/cka-recovery/etcd.yaml /etc/kubernetes/manifests/
+crictl ps --name etcd
 ```{{copy}}
 
-Check the configured endpoint from the control plane with T4 and compare TLS settings in T19. Read logs for connection refusal, expiry or disk errors. Recover the failed service using the intact store when possible. Repeat full readiness and the original operation.
+Wait for the kubelet to recreate etcd. Give the API time to reconnect, then run these checks again if needed.
 
-A failed etcd check describes what the API experienced. Network loss, bad client credentials and a stopped store can produce similar symptoms. Keep the database intact while you identify the cause.
+```bash
+kubectl get --raw=/readyz/etcd
+kubectl get --raw=/readyz
+kubectl -n cka-proof get cm original -o yaml
+kubectl get nodes
+```{{copy}}
+
+Both readiness probes must return ok. The original ConfigMap must still hold state=before. Do not run kubeadm reset or recreate the database.
 
 </details>
 

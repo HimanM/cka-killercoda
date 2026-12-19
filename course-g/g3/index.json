@@ -2,7 +2,7 @@
   "title": "G3 · Test the proxy without a public IP",
   "description": "Decision exercise · G3",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

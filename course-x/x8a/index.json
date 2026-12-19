@@ -2,7 +2,7 @@
   "title": "X8a · Replace a join token or a stale address",
   "description": "Decision exercise · X8a",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,7 +2,7 @@
   "title": "D8 · Taints, tolerations and dedicated nodes",
   "description": "Decision exercise · D8",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,7 +2,7 @@
   "title": "A24 · Recovery when the original trust is lost",
   "description": "Decision exercise · A24",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

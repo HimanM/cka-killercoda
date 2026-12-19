@@ -2,7 +2,7 @@
   "title": "D15 · The other Pod can block placement",
   "description": "Decision exercise · D15",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

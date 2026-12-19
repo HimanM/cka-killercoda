@@ -2,7 +2,7 @@
   "title": "X12b · CNI, CRI or CSI on the same node?",
   "description": "Decision exercise · X12b",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

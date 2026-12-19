@@ -2,7 +2,7 @@
   "title": "T24 · Sign off a recovery in dependency order",
   "description": "Decision exercise · T24",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

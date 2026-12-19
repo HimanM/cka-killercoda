@@ -2,7 +2,7 @@
   "title": "X13b · An API exists but nothing reconciles",
   "description": "Decision exercise · X13b",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

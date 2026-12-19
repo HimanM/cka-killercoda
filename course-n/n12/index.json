@@ -2,7 +2,7 @@
   "title": "N12 · Choose addresses and ports by caller",
   "description": "Decision exercise · N12",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

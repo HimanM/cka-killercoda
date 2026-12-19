@@ -418,10 +418,6 @@ Choose the stronger proof of restored state, endpoint health or a pre-snapshot m
 Component to inspect for absent ReplicaSets, then for unassigned Pods with no scheduler events
 `kube-controller-manager kube-scheduler`
 
-## T11 · An API that answers but cannot serve
-Full verbose API readiness path including query string
-`/readyz?verbose`
-
 ## T13 · Choose repair, replacement or restore
 Can the two live members still commit? Give yes/no and required quorum size
 `yes 2`
@@ -465,10 +461,6 @@ Name the object identity field to record before snapshot and after restore. Use 
 ## T24 · Sign off a recovery in dependency order
 Give the readiness endpoint and the DNS Service name to verify after recovery
 `/readyz kube-dns`
-
-## T25 · The API replies while storage is down
-Which dependency should be investigated if /version works but readyz reports etcd failed?
-`etcd`
 
 ## T26 · Two identical names, two different objects
 Immutable metadata field that distinguishes the two objects

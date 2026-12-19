@@ -2,7 +2,7 @@
   "title": "D16 · Two nodes can still mean one domain",
   "description": "Decision exercise · D16",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

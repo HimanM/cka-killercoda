@@ -2,7 +2,7 @@
   "title": "P9 · Install cert-manager from a pinned chart",
   "description": "Decision exercise · P9",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,7 +2,7 @@
   "title": "N9 · Resolve cross-namespace references",
   "description": "Decision exercise · N9",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,7 +2,7 @@
   "title": "W15 · Scale to zero from a queue metric",
   "description": "Decision exercise · W15",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

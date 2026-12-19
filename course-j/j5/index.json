@@ -2,7 +2,7 @@
   "title": "J5 · Flannel and NetworkPolicy enforcement",
   "description": "Decision exercise · J5",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

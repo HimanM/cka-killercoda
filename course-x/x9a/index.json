@@ -2,7 +2,7 @@
   "title": "X9a · Maintain a cluster without losing evidence",
   "description": "Decision exercise · X9a",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,7 +2,7 @@
   "title": "N4 · Diagnose CoreDNS by scope",
   "description": "Decision exercise · N4",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

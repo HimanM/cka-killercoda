@@ -2,7 +2,7 @@
   "title": "X7a · Prepare the right runtime socket",
   "description": "Decision exercise · X7a",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

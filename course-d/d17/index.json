@@ -2,7 +2,7 @@
   "title": "D17 · The tainted zone still counts",
   "description": "Decision exercise · D17",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

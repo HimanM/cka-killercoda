@@ -2,7 +2,7 @@
   "title": "X2b · API refusal or storage failure?",
   "description": "Decision exercise · X2b",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

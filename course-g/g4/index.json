@@ -2,7 +2,7 @@
   "title": "G4 · Design matches before assigning weights",
   "description": "Decision exercise · G4",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

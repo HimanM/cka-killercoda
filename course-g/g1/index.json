@@ -2,7 +2,7 @@
   "title": "G1 · Three backends you can tell apart",
   "description": "Decision exercise · G1",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

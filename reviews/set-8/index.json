@@ -2,7 +2,7 @@
   "title": "Set 8 · Review A20 to A25",
   "description": "Decision exercise · A20, A21, A22, A23, A24, A25",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

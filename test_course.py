@@ -36,7 +36,7 @@ if __name__=='__main__':
             q=item['title'].split()[0];task=(p/item['text']).read_text()
             if len(o['details']['steps'])==1:
                 singles.append(q)
-                expected={'cluster':'kubernetes-kubeadm-2nodes','kind':'ubuntu-4GB','gateway':'kubernetes-kubeadm-1node-4GB','decision':'ubuntu'}.get(labs.BANK[q]['mode'],'kubernetes-kubeadm-2nodes')
+                expected={'cluster':'kubernetes-kubeadm-2nodes','kind':'ubuntu-4GB','gateway':'kubernetes-kubeadm-1node-4GB','decision':'kubernetes-kubeadm-2nodes'}.get(labs.BANK[q]['mode'],'kubernetes-kubeadm-2nodes')
                 assert o['backend']['imageid']==expected,q
             assert labs.BANK[q]['prompt'] in task,q
             assert task.count('</details>')==task.count('<details>')==2 and 'startexam help '+q in task,q

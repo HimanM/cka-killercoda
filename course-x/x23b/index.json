@@ -2,7 +2,7 @@
   "title": "X23b · Startup failures and blocked maintenance",
   "description": "Decision exercise · X23b",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

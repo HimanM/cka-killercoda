@@ -2,7 +2,7 @@
   "title": "N21 · Cilium before the first Service works",
   "description": "Decision exercise · N21",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,7 +2,7 @@
   "title": "A1 · Read the certificate chain",
   "description": "Decision exercise · A1",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,7 +2,7 @@
   "title": "F8 · Change one field and preserve the rest",
   "description": "Decision exercise · F8",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

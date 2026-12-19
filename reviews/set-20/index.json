@@ -2,7 +2,7 @@
   "title": "Set 20 · Review L10a to L12b",
   "description": "Decision exercise · L10a, L10b, L11a, L11b, L12a, L12b",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

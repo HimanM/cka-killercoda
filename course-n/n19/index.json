@@ -2,7 +2,7 @@
   "title": "N19 · Read ports as paths between peers",
   "description": "Decision exercise · N19",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

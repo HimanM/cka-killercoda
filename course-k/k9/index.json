@@ -2,7 +2,7 @@
   "title": "K9 · Reset the right lab and retry",
   "description": "Decision exercise · K9",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

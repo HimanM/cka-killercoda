@@ -2,7 +2,7 @@
   "title": "X21b · Update a key without exposing a Secret",
   "description": "Decision exercise · X21b",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

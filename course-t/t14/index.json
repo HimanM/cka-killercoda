@@ -2,7 +2,7 @@
   "title": "T14 · Understand a NOSPACE alarm",
   "description": "Decision exercise · T14",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

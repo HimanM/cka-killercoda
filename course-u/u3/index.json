@@ -2,7 +2,7 @@
   "title": "U3 · Build a direct command from the task",
   "description": "Decision exercise · U3",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

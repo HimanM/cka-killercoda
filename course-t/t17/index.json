@@ -2,7 +2,7 @@
   "title": "T17 · Fix the client before touching the API",
   "description": "Decision exercise · T17",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

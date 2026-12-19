@@ -2,7 +2,7 @@
   "title": "X15b · Policy directions and port translation",
   "description": "Decision exercise · X15b",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,7 +2,7 @@
   "title": "D14 · The matching host is tainted",
   "description": "Decision exercise · D14",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

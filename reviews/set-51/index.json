@@ -2,7 +2,7 @@
   "title": "Set 51 · Review X26a to m2",
   "description": "Decision exercise · X26a, X26b, X27a, X27b, m1, m2",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,7 +2,7 @@
   "title": "X2a · API refusal or storage failure?",
   "description": "Decision exercise · X2a",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,7 +2,7 @@
   "title": "W16 · Calculate two different replica budgets",
   "description": "Decision exercise · W16",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

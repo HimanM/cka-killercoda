@@ -2,7 +2,7 @@
   "title": "P20 · The failed release contains the right image",
   "description": "Decision exercise · P20",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

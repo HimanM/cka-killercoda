@@ -2,7 +2,7 @@
   "title": "A15 · Repair discovery after partial bootstrap",
   "description": "Decision exercise · A15",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,7 +2,7 @@
   "title": "X10a · High availability under partial failure",
   "description": "Decision exercise · X10a",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

@@ -2,7 +2,7 @@
   "title": "T28 · A Ready node has an old heartbeat",
   "description": "Decision exercise · T28",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

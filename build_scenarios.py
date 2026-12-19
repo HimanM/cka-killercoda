@@ -58,9 +58,10 @@ def generate(selection,qs,folder,title,group):
         write(d/task,intro)
         write(d/verify,'#!/bin/bash\nexport PATH="$HOME/.local/bin:$PATH"\ntest -f "$HOME/.cka-start/ready" || exit 1\nexec verifyexam '+q)
         steps.append({'title':q+' · '+c['title'],'text':task,'verify':verify})
-    backend='ubuntu-4GB' if mode=='kind' else 'ubuntu' if mode=='decision' else 'kubernetes-kubeadm-1node-4GB' if mode=='gateway' else 'kubernetes-kubeadm-2nodes'
+    backend='ubuntu-4GB' if mode=='kind' else 'kubernetes-kubeadm-1node-4GB' if mode=='gateway' else 'kubernetes-kubeadm-2nodes'
     dump(d/'index.json',dict(title=title,description=mode.capitalize()+' exercise · '+', '.join(qs),backend=dict(imageid=backend),details=dict(intro=dict(text='intro.md',background='background.sh',foreground='foreground.sh'),steps=steps)))
-    write(d/'intro.md','## '+title+'\n\nSetup starts automatically. Wait for **Ready** in the terminal, then open the first step. Do not reinstall or rerun setup. '+('The lab creates a disposable kind cluster. Allow several minutes for image pulls. ' if mode=='kind' else '')+'If setup stops, inspect `~/.cka-start/setup.log`.')
+    warning=('**Disposable two-node cluster.** Setup pauses the local etcd static Pod on controlplane. The API outage is intentional. Stay in this terminal. Ready means the incident has been confirmed.\n\n' if selection in ['T25','T11'] else '**Written review on Kubernetes.** This step grades a short answer. It does not inject the incident.\n\n' if mode=='decision' else '')
+    write(d/'intro.md',warning+'## '+title+'\n\nSetup starts automatically. Wait for **Ready** in the terminal, then open the first step. Do not reinstall or rerun setup. '+('The lab creates a disposable kind cluster. Allow several minutes for image pulls. ' if mode=='kind' else '')+'If setup stops, inspect `~/.cka-start/setup.log`.')
     write(d/'background.sh','''#!/bin/bash
 set -eu
 umask 077
@@ -82,7 +83,7 @@ python3 exam.py install
     if kubectl --request-timeout=3s get --raw=/readyz 2>/dev/null | grep -qx ok; then break; fi
     sleep 2
 done
-''' if mode in ['mock','practical','cluster','gateway'] else '')+'startexam '+selection+''' --yes
+''' if mode in ['mock','practical','cluster','gateway','decision'] else '')+'startexam '+selection+''' --yes
 touch "$HOME/.cka-start/ready"
 trap - EXIT
 ''')

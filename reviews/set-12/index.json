@@ -2,7 +2,7 @@
   "title": "Set 12 · Review F10 to G5",
   "description": "Decision exercise · F10, G1, G2, G3, G4, G5",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

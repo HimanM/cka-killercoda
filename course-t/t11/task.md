@@ -2,65 +2,47 @@
 
 A client reaches port 6443. kubectl returns InternalError for /readyz. The first two lines say ping and log are OK. Is this an authorization failure, a dead endpoint or an unhealthy dependency?
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
-
-Full verbose API readiness path including query string
-
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/T11.answer`
+Native two-node Killercoda incident. Work as root on controlplane. Recover local etcd and full API readiness. Inspect /root/cka-recovery for displaced files. Preserve the original data, certificates and cka-proof/original. The API may stop answering even /version during a prolonged outage.
 
 Select **Check** after solving. For details run `verifyexam T11`. Read the prompt again with `cat ~/T11.txt`. Verify runtime behavior separately.
 
 <details><summary>Tip</summary>
 
-An HTTP 500 can include “reason withheld.” Consult the API container log and authenticated etcd health check. Excluding a failed check from a diagnostic URL never repairs the dependency.
+Compare the static manifest directory with the running containers on controlplane. A failed API can hide its own mirror Pods.
 
 </details>
 
 <details><summary>Solution and commands</summary>
 
-Save this line in `~/T11.answer`
-
-```plain
-/readyz?verbose
-```{{copy}}
-
-**Reproduce the observation**
+On controlplane, inspect the local processes and the API dependency.
 
 ```bash
-kubectl --request-timeout=10s get --raw='/readyz?verbose'
-kubectl --request-timeout=10s get --raw='/livez?verbose'
+kubectl --request-timeout=5s get --raw=/version
+kubectl --request-timeout=9s get --raw='/readyz?verbose'
+crictl ps -a --name etcd
+crictl ps -a --name kube-apiserver
+ls /etc/kubernetes/manifests
+ls /root/cka-recovery
+grep -- --data-dir /root/cka-recovery/etcd.yaml
 ```{{copy}}
 
-In a disposable v1.37.0 API server, stopping its single etcd member produced the following abbreviated readiness output. This is a response excerpt.
-
-**response excerpt**
-
-```plain
-[+]ping ok
-[+]log ok
-[-]etcd failed: reason withheld
-[-]etcd-readiness failed: reason withheld
-[+]informer-sync ok
-```{{copy}}
-
-**Work backward from the failed check**
-
-The HTTPS exchange succeeded. The API process was able to return an error. The livez response also reported a failed etcd check in this experiment. Treat the detailed checks as evidence. A TCP listener by itself cannot establish API health.
+The kubelet stopped watching the displaced manifest. The existing database is intact. Restore the file only if the destination is missing.
 
 ```bash
-sudo crictl ps -a --name kube-apiserver
-sudo crictl ps -a --name etcd
-sudo ss -lntp | grep -E ':(6443|2379|2380)\b'
-sudo grep -E -- '--etcd-' /etc/kubernetes/manifests/kube-apiserver.yaml
+mv -n /root/cka-recovery/etcd.yaml /etc/kubernetes/manifests/
+crictl ps --name etcd
 ```{{copy}}
 
-**Worked decision**
+Wait for the kubelet to recreate etcd. Give the API time to reconnect, then run these checks again if needed.
 
-The API log recorded failed connections to the configured loopback etcd address. If the member simply stopped, recover its original process and data first. For a wrong URL or a bad certificate, fix the client configuration. Use a snapshot only if the state itself needs recovery.
+```bash
+kubectl get --raw=/readyz/etcd
+kubectl get --raw=/readyz
+kubectl -n cka-proof get cm original -o yaml
+kubectl get nodes
+```{{copy}}
 
-An HTTP 500 can include “reason withheld.” Consult the API container log and authenticated etcd health check. Excluding a failed check from a diagnostic URL never repairs the dependency.
+Both readiness probes must return ok. The original ConfigMap must still hold state=before. Do not run kubeadm reset or recreate the database.
 
 </details>
 

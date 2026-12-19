@@ -2,7 +2,7 @@
   "title": "P23 · Generate a Secret and update the right Pod",
   "description": "Decision exercise · P23",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

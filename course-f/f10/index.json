@@ -2,7 +2,7 @@
   "title": "F10 · Draft five resources under time pressure",
   "description": "Decision exercise · F10",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

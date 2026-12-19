@@ -2,7 +2,7 @@
   "title": "Set 33 · Review N10 to N15",
   "description": "Decision exercise · N10, N11, N12, N13, N14, N15",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

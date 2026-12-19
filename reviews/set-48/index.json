@@ -2,7 +2,7 @@
   "title": "Set 48 · Review X10b to X13b",
   "description": "Decision exercise · X10b, X11b, X12a, X12b, X13a, X13b",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

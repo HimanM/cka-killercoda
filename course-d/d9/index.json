@@ -2,7 +2,7 @@
   "title": "D9 · Topology spread and skew arithmetic",
   "description": "Decision exercise · D9",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

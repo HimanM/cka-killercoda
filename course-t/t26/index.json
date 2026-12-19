@@ -2,7 +2,7 @@
   "title": "T26 · Two identical names, two different objects",
   "description": "Decision exercise · T26",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

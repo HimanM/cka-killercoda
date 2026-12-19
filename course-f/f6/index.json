@@ -2,7 +2,7 @@
   "title": "F6 · Six shortcuts worth rehearsing",
   "description": "Decision exercise · F6",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

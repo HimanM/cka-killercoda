@@ -2,7 +2,7 @@
   "title": "A20 · Resume bootstrap through the first API response",
   "description": "Decision exercise · A20",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

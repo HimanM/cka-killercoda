@@ -2,7 +2,7 @@
   "title": "S9 · A free local volume on the wrong node",
   "description": "Decision exercise · S9",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

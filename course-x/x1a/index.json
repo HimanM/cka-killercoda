@@ -2,7 +2,7 @@
   "title": "X1a · A worker stops accepting Pods",
   "description": "Decision exercise · X1a",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

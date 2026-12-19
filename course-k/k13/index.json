@@ -2,7 +2,7 @@
   "title": "K13 · Publish the automatic scenarios",
   "description": "Decision exercise · K13",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

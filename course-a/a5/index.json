@@ -2,7 +2,7 @@
   "title": "A5 · Prepare Linux and the runtime",
   "description": "Decision exercise · A5",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

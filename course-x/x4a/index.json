@@ -2,7 +2,7 @@
   "title": "X4a · Retrieve the right log stream",
   "description": "Decision exercise · X4a",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

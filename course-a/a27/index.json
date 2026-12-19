@@ -2,7 +2,7 @@
   "title": "A27 · A join reaches an obsolete API endpoint",
   "description": "Decision exercise · A27",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

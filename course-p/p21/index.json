@@ -2,7 +2,7 @@
   "title": "P21 · Rollback creates another revision",
   "description": "Decision exercise · P21",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

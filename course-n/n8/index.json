@@ -2,7 +2,7 @@
   "title": "N8 · Build a Gateway and attach a route",
   "description": "Decision exercise · N8",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

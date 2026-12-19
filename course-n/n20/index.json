@@ -2,7 +2,7 @@
   "title": "N20 · Choose one CNI installation path",
   "description": "Decision exercise · N20",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

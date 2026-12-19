@@ -2,7 +2,7 @@
   "title": "N1 · Trace a request across nodes",
   "description": "Decision exercise · N1",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

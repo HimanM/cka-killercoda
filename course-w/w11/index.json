@@ -2,7 +2,7 @@
   "title": "W11 · Deployment, DaemonSet or StatefulSet",
   "description": "Decision exercise · W11",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

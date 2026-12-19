@@ -2,7 +2,7 @@
   "title": "X19b · A resolver works only for some clients",
   "description": "Decision exercise · X19b",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

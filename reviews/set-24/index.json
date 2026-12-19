@@ -2,7 +2,7 @@
   "title": "Set 24 · Review L22a to L25b",
   "description": "Decision exercise · L22a, L23a, L24a, L24b, L25a, L25b",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

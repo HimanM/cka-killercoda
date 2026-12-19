@@ -2,7 +2,7 @@
   "title": "P7 · Identify the failing extension",
   "description": "Decision exercise · P7",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

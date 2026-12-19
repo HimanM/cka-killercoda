@@ -2,7 +2,7 @@
   "title": "J30 · Why an existing Service returns NXDOMAIN",
   "description": "Decision exercise · J30",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

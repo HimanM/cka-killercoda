@@ -2,7 +2,7 @@
   "title": "W20 · CPU peaks during initialization",
   "description": "Decision exercise · W20",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

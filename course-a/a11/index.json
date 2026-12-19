@@ -2,7 +2,7 @@
   "title": "A11 · Reconstruct a reviewed kubeadm file",
   "description": "Decision exercise · A11",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

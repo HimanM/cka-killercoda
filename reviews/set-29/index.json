@@ -2,7 +2,7 @@
   "title": "Set 29 · Review L38a to L40b",
   "description": "Decision exercise · L38a, L38b, L39a, L39b, L40a, L40b",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

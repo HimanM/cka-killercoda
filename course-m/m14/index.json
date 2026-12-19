@@ -2,7 +2,7 @@
   "title": "m14 · Timed case 14",
   "description": "Decision exercise · m14",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

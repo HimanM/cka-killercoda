@@ -2,7 +2,7 @@
   "title": "N22 · Replace a CNI without guessing what survived",
   "description": "Decision exercise · N22",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

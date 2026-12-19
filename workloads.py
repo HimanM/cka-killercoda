@@ -65,6 +65,9 @@ def current(n):
 SERVICES='L4a L4b L27a L27b J1'.split()
 POLICIES='L6a L29a L29b J10 J15'.split()
 def setup(q,s):
+    if q in ("T25","T11"):
+        import native_control
+        return native_control.setup(q,s)
     namespaces=['shop']
     if q in SERVICES+POLICIES+['L5a']:namespaces+=['tools']
     if q=='L30a':namespaces+=['team-a','team-b']
@@ -194,6 +197,9 @@ def setup(q,s):
     else:raise RuntimeError('No workload recipe '+q)
 
 def check(q,s):
+    if q in ("T25","T11"):
+        import native_control
+        return native_control.check(q,s)
     if q in EXTRA:return extra_check(q,s)
     def obj(name):return get(name,'shop')
     def spec(name):return obj('deploy/'+name)['spec']['template']['spec']

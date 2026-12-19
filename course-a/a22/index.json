@@ -2,7 +2,7 @@
   "title": "A22 · The API works but the node is missing",
   "description": "Decision exercise · A22",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

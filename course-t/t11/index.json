@@ -1,8 +1,8 @@
 {
   "title": "T11 · An API that answers but cannot serve",
-  "description": "Decision exercise · T11",
+  "description": "Cluster exercise · T11",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {

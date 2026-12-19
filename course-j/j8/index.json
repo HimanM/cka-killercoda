@@ -2,7 +2,7 @@
   "title": "J8 · No kube-proxy DaemonSet",
   "description": "Decision exercise · J8",
   "backend": {
-    "imageid": "ubuntu"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {
