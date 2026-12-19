@@ -26,6 +26,9 @@ if __name__=='__main__':
     assert set(practice.NATIVE)==set(recovery.IDS)|{'T11','T25'}
     for q in set(practice.NATIVE)|{'T'+str(i) for i in range(1,29)}:
         assert labs.BANK[q]['mode']=='cluster',q
+    matrix=(ROOT/'ENVIRONMENTS.md').read_text()
+    for q,task in practice.NATIVE.items():
+        assert any(f'[{q}](' in row and task in row for row in matrix.splitlines()),q
     folders=list(walk(ROOT))
     assert len(folders)==len(set(folders))==448
     assert set(folders)=={i.parent for i in ROOT.rglob('index.json')}

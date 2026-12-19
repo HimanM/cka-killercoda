@@ -127,7 +127,10 @@ for q in sorted(bank,key=order):
         group='incidents' if number<=23 else 'network-labs' if number<=33 else 'gateway-labs'
     path=('course-'+group.lower() if len(group)==1 else group)+'/'+slug(q)
     generate(q,[q],path,q+' · '+c['title'],group)
-    if q in practice.CASES:matrix.append(f"| [{q}]({path}/task.md) | {c['mode']} | {c['note'].split(' Use only kind-exam.')[0].split(' Envoy Gateway is installed.')[0]} |")
+    if q in practice.CASES:
+        scope=practice.NATIVE.get(q) or c['note'].split(' Use only kind-exam.')[0].split(' Envoy Gateway is installed.')[0]
+        image={'cluster':'Two-node kubeadm','kind':'Isolated kind','gateway':'Envoy Gateway'}[c['mode']]
+        matrix.append(f"| [{q}]({path}/task.md) | {image} | {scope} |")
     table.append(f'| [{q}]({path}/task.md) | [Open]({launch(path)}) | '+c['title']+' | '+c['mode']+' | `startexam '+q+'` | `verifyexam '+q+'` |')
     if c['mode']=='decision':keys.extend(['## '+q+' · '+c['title'],c['challenge'],'`'+c['answers'][0]+'`',''])
 write(r/'ENVIRONMENTS.md','\n'.join(matrix))
