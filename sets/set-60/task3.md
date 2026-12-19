@@ -18,10 +18,6 @@ Run k apply -f only-good.yaml. Wait for propagation, then repeat both wget comma
 
 ```bash
 alias k=kubectl
-k create ns policytrial
-k -n policytrial run server --image=nginx:1.27 --labels=app=server
-k -n policytrial run good --labels=role=good --image=busybox:1.36 -- sleep 1800
-k -n policytrial run bad --labels=role=bad --image=busybox:1.36 -- sleep 1800
 k -n policytrial wait pod --all --for=condition=Ready --timeout=120s
 k -n policytrial get pod -o wide
 ```{{copy}}

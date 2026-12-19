@@ -21,6 +21,15 @@ if __name__=='__main__':
             assert not labs.check(q,{}),q
             f.write_text(c['answers'][0])
             assert labs.check(q,{}),q
+    answers=read(ROOT/'answers/help.json')
+    for q in ('N5','N28','J13'):
+        clients={(o['metadata']['namespace'],o['metadata']['name']):o['spec']['containers'][0]['image'] for o in labs.BANK[q]['setup'] if o['kind']=='Pod'}
+        commands=re.findall(r'-n (\S+) exec (\S+) -- (\S+)',answers[q]['solution'])
+        assert commands,q
+        for ns,name,tool in commands:
+            assert (ns,name) in clients,(q,ns,name)
+            if clients[ns,name].startswith('busybox:'):assert tool in ('wget','nslookup'),q
+        if q=='N5':assert {(ns,name) for ns,name,tool in commands}=={('tools','good'),('tools','wrong'),('shop','local')}
     practice.enrich(labs.BANK)
     import recovery
     assert set(practice.NATIVE)==set(recovery.IDS)|{'T11','T25'}

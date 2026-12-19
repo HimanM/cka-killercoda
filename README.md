@@ -159,3 +159,9 @@ Run `python3 test_course.py` for offline checks. It walks the published tree, va
 
 The scenario format follows [Killercoda creator documentation](https://killercoda.com/creators) and its [multi-step example](https://github.com/killercoda/scenario-examples/tree/main/kubernetes-2node-multi-step-verification). The hosted CKA inventory was checked directly. The offline checks do not prove all hosted behaviors. The full Docker and Gateway sequences require separate runtime validation. The local rootless Docker host lacked the cgroup delegation required by kind.
 
+
+## Edition 13 sampling
+
+[Exam-checks.csv](Exam-checks.csv) records one randomly chosen step from every numbered set and one timed case. Reproduce the choices with Python random.Random(20261219), calling choice on each ordered step list from set 1 to set 60, then on the numbers 1 through 16. Each selected verifier rejected the initial state and accepted the solution. All 286 written answers were also submitted to their set graders. The local Kubernetes tests used real 1.37 API servers without worker nodes. In set 57 only the Cilium policy schema was installed. The local tests for sets 4 and 56 redirected scratch files into temporary directories.
+
+In set 60 use the supplied BusyBox clients. Test tools/good, tools/wrong and shop/local before and after applying the ingress policy. Only the first should retain access. For J13 read the current server Pod IP. For N28 the supplied probe runs in catalog. Test DNS and HTTP independently.

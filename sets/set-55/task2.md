@@ -14,16 +14,9 @@ Wait for Running before exec. Expect UID 10001. Check every container.
 
 <details><summary>Solution and commands</summary>
 
-**01   Fresh lab setup only**
+The restricted7 namespace is already labeled. Preserve its policy.
 
-```bash
-alias k=kubectl
-k create ns restricted7
-k label ns restricted7 pod-security.kubernetes.io/enforce=restricted \
-  pod-security.kubernetes.io/enforce-version=v1.37
-```{{copy}}
-
-**02   Diagnose the assigned namespace**
+**Diagnose the assigned namespace**
 
 ```bash
 alias k=kubectl
@@ -72,6 +65,7 @@ spec:
 alias k=kubectl
 k apply --dry-run=server -f report.yaml
 k apply -f report.yaml
+k -n restricted7 wait pod/report --for=condition=Ready --timeout=90s
 k -n restricted7 exec report -- id
 ```{{copy}}
 

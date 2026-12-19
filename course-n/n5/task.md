@@ -45,18 +45,23 @@ spec:
 
 The destination selector operates in shop. The two source selectors share one list item, so both must match. A second dash before podSelector would create an alternative peer and widen access.
 
-**Test a positive and two negatives**
+**Compare before and after**
+
+Before applying the policy, all three BusyBox clients must return ok. Run the same requests again after applying it. Only tools/good should succeed. The other two should time out. Allow time for policy propagation.
+
+```bash
+kubectl -n tools get pod --show-labels
+kubectl -n shop get pod --show-labels
+kubectl -n tools exec good -- wget -T 3 -O- http://api.shop/health
+kubectl -n tools exec wrong -- wget -T 3 -O- http://api.shop/health
+kubectl -n shop exec local -- wget -T 3 -O- http://api.shop/health
+```{{copy}}
 
 ```bash
 kubectl apply -f allow-client.yaml
-kubectl -n tools get pod --show-labels
-kubectl -n tools exec good -- curl -fsS --max-time 3 http://api.shop/health
-kubectl -n tools exec bad -- curl -fsS --max-time 3 http://api.shop/health
 ```{{copy}}
 
-The labelled good Pod should succeed. The unlabelled bad Pod and an identically labelled Pod in another namespace should fail on fresh connections. Confirm both negative clients could connect before isolation.
-
-Policies add their allows together. A second permissive policy can defeat the restriction. If everything succeeds, check both the full policy set and whether the network plugin enforces policies.
+Repeat the three wget commands. A successful request from tools/wrong points to a missing Pod restriction. Success from shop/local points to a missing namespace restriction. If everyone succeeds, inspect other policies and the network plugin.
 
 </details>
 

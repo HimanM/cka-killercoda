@@ -2,7 +2,7 @@
 
 Continue N27. A client needs shelf.peers.catalog.svc.cluster.local to resolve to a Pod IP. The application should also be available via books.catalog. Keep the same backend and leave both Services unchanged.
 
-Create Pod shelf with named port web on 80. The two Services exist.
+Create Pod shelf with named port web on 80. Both Services and a BusyBox probe in catalog are supplied.
 
 Select **Check** after solving. For details run `verifyexam N28`. Read the prompt again with `cat ~/N28.txt`. Verify runtime behavior separately.
 
@@ -51,11 +51,11 @@ The Pod label joins both Services. Its hostname and subdomain supply an individu
 
 ```bash
 alias k=kubectl
-k -n tools exec probe -- nslookup books.catalog
-k -n tools exec probe -- nslookup peers.catalog
-k -n tools exec probe -- nslookup shelf.peers.catalog.svc.cluster.local.
-k -n tools exec probe -- wget -T 3 -O- http://books.catalog/
-k -n tools exec probe -- wget -T 3 -O- http://peers.catalog/
+k -n catalog exec probe -- nslookup books.catalog.svc.cluster.local.
+k -n catalog exec probe -- nslookup peers.catalog.svc.cluster.local.
+k -n catalog exec probe -- nslookup shelf.peers.catalog.svc.cluster.local.
+k -n catalog exec probe -- wget -T 3 -O- http://books.catalog/
+k -n catalog exec probe -- wget -T 3 -O- http://peers.catalog/
 ```{{copy}}
 
 One Ready backend means peers and shelf.peers return the same Pod address. The books name should return its Service IP. If both names resolve but only the direct request works, check J7. A DNS answer alone proves no HTTP exchange.

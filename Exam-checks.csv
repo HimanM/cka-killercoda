@@ -1,0 +1,62 @@
+Set,Sample ID,Position,Steps,Environment,Initial check,After solution,Additional verification,Open in Killercoda
+1,q5,5,5,Local Kubernetes 1.37 API,0/1,1/1,Kubernetes objects or files only. No worker or traffic verification in local test.,https://killercoda.com/himan-cka/course/sets/set-1
+2,q8,3,5,Local Kubernetes 1.37 API,0/1,1/1,Kubernetes objects or files only. No worker or traffic verification in local test.,https://killercoda.com/himan-cka/course/sets/set-2
+3,q15,5,5,Local Kubernetes 1.37 API,0/1,1/1,Kubernetes objects or files only. No worker or traffic verification in local test.,https://killercoda.com/himan-cka/course/sets/set-3
+4,q20,5,5,Local Kubernetes 1.37 API,0/1,1/1,Kubernetes objects or files only. No worker or traffic verification in local test. Scratch output redirected to a dedicated directory.,https://killercoda.com/himan-cka/course/sets/set-4
+5,A6,5,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-5
+6,A10,3,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-6
+7,A18,5,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-7
+8,A21,2,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-8
+9,D8,6,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-9
+10,D15,5,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-10
+11,F4,2,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-11
+12,G1,2,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-12
+13,G8,3,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-13
+14,J8,4,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-14
+15,J12,2,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-15
+16,J31,4,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-16
+17,L2b,4,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-17
+18,L6a,5,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-18
+19,L9a,5,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-19
+20,L10a,1,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-20
+21,L14a,3,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-21
+22,L18a,5,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-22
+23,L19b,2,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-23
+24,L24b,4,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-24
+25,L27a,3,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-25
+26,L29b,2,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-26
+27,L33b,4,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-27
+28,L37b,6,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-28
+29,L39a,3,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-29
+30,L42a,3,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-30
+31,L46a,5,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-31
+32,L47a,1,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-32
+33,N11,2,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-33
+34,N19,4,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-34
+35,N24,2,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-35
+36,P19,6,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-36
+37,P23,4,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-37
+38,S4,1,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-38
+39,T7,6,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-39
+40,T8,1,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-40
+41,T14,1,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-41
+42,T23,4,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-42
+43,W4,5,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-43
+44,W20,6,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-44
+45,W21,1,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-45
+46,X4a,2,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-46
+47,X9a,4,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-47
+48,X12b,4,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-48
+49,X15b,3,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-49
+50,X25a,5,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-50
+51,X26a,1,6,Local written review,0/1,1/1,6/6 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-51
+52,m14,4,4,Local written review,0/1,1/1,4/4 published answers accepted as a set,https://killercoda.com/himan-cka/course/reviews/set-52
+53,D6,1,4,Local Kubernetes 1.37 API,0/1,1/1,Kubernetes objects or files only. No worker or traffic verification in local test.,https://killercoda.com/himan-cka/course/sets/set-53
+54,J6,3,4,Local Kubernetes 1.37 API,0/1,1/1,Kubernetes objects or files only. No worker or traffic verification in local test.,https://killercoda.com/himan-cka/course/sets/set-54
+55,S6,3,4,Local Kubernetes 1.37 API,0/1,1/1,Kubernetes objects or files only. No worker or traffic verification in local test.,https://killercoda.com/himan-cka/course/sets/set-55
+56,X11a,3,4,Local Kubernetes 1.37 API,0/1,1/1,Kubernetes objects or files only. No worker or traffic verification in local test. Scratch output redirected to a dedicated directory.,https://killercoda.com/himan-cka/course/sets/set-56
+57,D12,4,4,Local Kubernetes 1.37 API,0/1,1/1,Kubernetes objects or files only. No worker or traffic verification in local test. Imported CiliumNetworkPolicy CRD only.,https://killercoda.com/himan-cka/course/sets/set-57
+58,D10,1,4,Local Kubernetes 1.37 API,0/1,1/1,Kubernetes objects or files only. No worker or traffic verification in local test.,https://killercoda.com/himan-cka/course/sets/set-58
+59,X19a,2,4,Local Kubernetes 1.37 API,0/1,1/1,Kubernetes objects or files only. No worker or traffic verification in local test.,https://killercoda.com/himan-cka/course/sets/set-59
+60,N5,1,4,Local Kubernetes 1.37 API,0/1,1/1,All four YAML solutions also graded together. Consult K28 in the guide for hosted testing.,https://killercoda.com/himan-cka/course/sets/set-60
+Timed paper,m3,3,16,Local Kubernetes 1.37 API,0/1,1/1,"Role, RoleBinding and impersonated access checks",https://killercoda.com/himan-cka/course/course-m/m3
