@@ -1,10 +1,21 @@
-# CKA practice on Killercoda · Edition 13
+# CKA practice on Killercoda · Edition 14
 
-[Find any PDF ID](CATALOG.md) · [Browse 60 sets](SETS.md) · [Open the CKA playground](https://killercoda.com/playgrounds/scenario/cka) · [Creator setup](https://killercoda.com/creators/get-started)
+**[Read the CKA Field Guide (PDF)](docs/CKA-Field-Guide-v14.pdf)** · **[Download the PDF](https://raw.githubusercontent.com/HimanM/cka-killercoda/main/docs/CKA-Field-Guide-v14.pdf)** · [Open the course](https://killercoda.com/himan-cka/)
 
-[Open the synced course](https://killercoda.com/himan-cka/) · [Incident environments](ENVIRONMENTS.md)
+The 500-page guide pairs Kubernetes v1.37 practice questions with worked answers, commands, YAML and troubleshooting tips. Download it for clickable chapter bookmarks and lab links.
 
-In the [ID index](CATALOG.md) and [set index](SETS.md), **Open** goes directly to Killercoda. Opening a scenario can start its timer. Pick one at a time. The PDF links use the same paths.
+| Start here | Pages | What to do |
+| --- | --- | --- |
+| API and etcd recovery | 40–41, 75–76 | Diagnose the failed storage check in T25 or restore a snapshot in T5. Use a fresh two-node session for each. |
+| Helm and Kustomize | 140–180 | Compare a failed release with the live Deployment, render charts and check overlay targets. |
+| Network troubleshooting | 274–341 | Trace a request through DNS, Service routing, CNI and network policy. |
+| Pod placement | 392–414 | Work through node selectors, affinity, anti-affinity and topology spread. |
+| Killercoda labs | 433–442 | Start on page 434 for the left panel. Page 437 lists live sets. Pages 438–440 list written sets. |
+| Timed exam | 475–493 | Prepare the lab, start the paper on page 477 and check solutions from page 485. |
+
+Choose **OPEN** beside a question ID in the PDF. Wait for **Ready**, start the task and select **Check** when finished. Expand **Tip** for a clue or **Solution and commands** for the worked answer. When a lesson has a **LAB** page, use its names, paths and starting state for the hosted exercise. Use the printed `startexam` command only for a manual playground session.
+
+[Find any of the 388 IDs](CATALOG.md) · [Browse all 60 sets](SETS.md) · [Check the lab environment](ENVIRONMENTS.md) · [Open a generic playground](https://killercoda.com/playgrounds/scenario/cka) · [Creator setup](https://killercoda.com/creators/get-started)
 
 ## Two hosted examples
 
@@ -17,7 +28,7 @@ Both tests failed verification before repair and passed through Check after repa
 
 [T25](https://killercoda.com/himan-cka/course/course-t/t25) and [T11](https://killercoda.com/himan-cka/course/course-t/t11) now run on the actual two-node kubeadm playground. Start fresh, wait for setup, then use crictl on controlplane even if kubectl cannot connect. T25 temporarily moves the etcd manifest outside the watched directory. T11 stages an invalid startup flag and saves the original manifest. Grading requires the original data and a working API. Never run a host repair on a production system.
 
-I verified T25 on the published course. Before repair, the API served a version response but failed its etcd readiness probe. Check rejected the attempt. After restoring the manifest, both nodes reported Ready, both readiness probes returned ok and Check completed the scenario. An old ubuntu session keeps its original image. End it and open a fresh session.
+In the hosted T25 test, the API initially served a version response but failed its etcd readiness probe. Check rejected the attempt. After restoring the manifest, both nodes reported Ready, both readiness probes returned ok and Check completed the scenario. An old Ubuntu session keeps its original image. End it and open a fresh session.
 
 All 28 standalone T exercises use **kubernetes-kubeadm-2nodes**. T1–T3 interrupt API service. T8 and T28 stop the worker kubelet. T15 models a lost client link. T4 and T23 start with a functioning cluster so you can take a live snapshot. T5 and T26 start with a snapshot and changed data. T13 and T14 use separate loopback etcd members for quorum and quota practice. T17 and T19 stage client problems. Some tasks require evidence from a healthy service. Check the [matrix](ENVIRONMENTS.md) before starting.
 
@@ -157,10 +168,10 @@ The installer creates three commands in /usr/local/bin for root or ~/.local/bin 
 
 Run `python3 test_course.py` for offline checks. It walks the published tree, validates launch images, step links, tip and solution blocks, checks shell syntax and tests written grading. Standalone overrides live in practice.py, workload preparation and grading in workloads.py, recovery.py, native_control.py, secondary.py and packaging_labs.py, nested node labs in nodes.py and Gateway labs in gateway.py. The committed answers/help.json supplies the same text to the generator and the CLI. After editing the registry or answers run `python3 build_scenarios.py` then repeat the tests. Use a new throwaway environment for runtime testing.
 
-The scenario format follows [Killercoda creator documentation](https://killercoda.com/creators) and its [multi-step example](https://github.com/killercoda/scenario-examples/tree/main/kubernetes-2node-multi-step-verification). The hosted CKA inventory was checked directly. The offline checks do not prove all hosted behaviors. The full Docker and Gateway sequences require separate runtime validation. The local rootless Docker host lacked the cgroup delegation required by kind.
+The scenario format follows [Killercoda creator documentation](https://killercoda.com/creators). The hosted CKA inventory was checked directly. The offline checks do not prove all hosted behaviors. The full Docker and Gateway sequences require separate runtime validation. The local rootless Docker host lacked the cgroup delegation required by kind.
 
 
-## Edition 13 sampling
+## Sampled exam checks
 
 [Exam-checks.csv](Exam-checks.csv) records one randomly chosen step from every numbered set and one timed case. Reproduce the choices with Python random.Random(20261219), calling choice on each ordered step list from set 1 to set 60, then on the numbers 1 through 16. Each selected verifier rejected the initial state and accepted the solution. All 286 written answers were also submitted to their set graders. The local Kubernetes tests used real 1.37 API servers without worker nodes. In set 57 only the Cilium policy schema was installed. The local tests for sets 4 and 56 redirected scratch files into temporary directories.
 
