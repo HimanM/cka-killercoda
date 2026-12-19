@@ -21,6 +21,8 @@ I verified T25 on the published course. Before repair, the API served a version 
 
 All 28 standalone T exercises use **kubernetes-kubeadm-2nodes**. T1–T3 interrupt API service. T8 and T28 stop the worker kubelet. T15 models a lost client link. T4 and T23 start with a functioning cluster so you can take a live snapshot. T5 and T26 start with a snapshot and changed data. T13 and T14 use separate loopback etcd members for quorum and quota practice. T17 and T19 stage client problems. Some tasks require evidence from a healthy service. Check the [matrix](ENVIRONMENTS.md) before starting.
 
+After a restore, the API can show a stale mirror Pod from the snapshot. Check the real mount on controlplane. Run `crictl ps --name etcd`, then `crictl inspect CONTAINER_ID | grep -A 2 containerPath`. The container still uses /var/lib/etcd. Its hostPath should reference the new directory. Grading uses the running container, original object identity and a compacted old revision.
+
 Host changes are for a disposable Killercoda session only. Setup checks the runtime, the two Ready nodes and the local kubeadm identity. Work on controlplane unless the question specifies ssh node01. Keep original files in /root/cka-recovery outside the watched manifest directory. Wait for Ready in the terminal even if kubectl fails. An early setup error is recorded in ~/.cka-start/setup.log. Reopen a fresh scenario for the next attempt.
 
 All written reviews use a two-node Kubernetes shell. They remain explicitly labeled written checks and do not inject the described failures.

@@ -40,6 +40,12 @@ kubectl get --raw=/readyz
 kubectl -n checkout get cm invoice -o yaml
 ```{{copy}}
 
+The mirror Pod can show stale snapshot data. Use crictl ps --name etcd and inspect the current ID. The container path stays /var/lib/etcd. Its hostPath should be the restored directory.
+
+```bash
+crictl inspect CONTAINER_ID | grep -A 2 containerPath
+```{{copy}}
+
 </details>
 
 Terminal help: `startexam help T21`

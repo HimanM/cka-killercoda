@@ -130,6 +130,16 @@ def dbinit(q,s):
         peer=next(l.split('--initial-advertise-peer-urls=')[1].strip() for l in (MAN/'etcd.yaml').read_text().splitlines() if '--initial-advertise-peer-urls=' in l)
         require(peer.startswith('https://') and peer.endswith(':2380'),'Unknown peer URL')
         call('etcdutl','snapshot','restore',str(snap),'--name=controlplane','--initial-cluster=controlplane='+peer,'--initial-advertise-peer-urls='+peer,'--bump-revision=1000000000','--mark-compacted','--data-dir=/var/lib/etcd-may')
+def restored_mount(s):
+    # A restored snapshot can reintroduce a stale etcd mirror Pod into the API.
+    # Inspect the running container on the original host, never the mirror.
+    ids=containers('etcd').split()
+    if len(ids)!=1 or ids[0]==s['member']:return False
+    status=json.loads(call('crictl','inspect',ids[0]))['status']
+    paths=[m.get('hostPath') for m in status['mounts'] if m.get('containerPath')=='/var/lib/etcd']
+    if len(paths)!=1 or not paths[0] or not Path(paths[0]).is_absolute():return False
+    return status['state']=='CONTAINER_RUNNING' and Path(paths[0]).resolve()!=Path('/var/lib/etcd').resolve()
+
 def database(q,s):
     ns,name,key,before,after=records(q)
     if q in SNAPS:
@@ -152,8 +162,7 @@ def database(q,s):
         return (BACK/'trial/member/wal').is_dir() and s['uid'].encode() in trial.read_bytes() and s['member']==containers('etcd')
     cm=get('cm/'+name,ns)
     if cm['metadata']['uid']!=s['uid'] or cm['data'][key]!=before or not DB.is_file():return False
-    vols=get('pod/etcd-controlplane','kube-system')['spec']['volumes']
-    if not any(v['name']=='etcd-data' and v.get('hostPath',{}).get('path') not in (None,'/var/lib/etcd') for v in vols):return False
+    if not restored_mount(s):return False
     msg=subprocess.run(CLIENT+['get','/registry/configmaps/'+ns+'/'+name,'--keys-only','--rev='+str(s['later'])],capture_output=True,text=True,timeout=12)
     if 'has been compacted' not in msg.stderr+msg.stdout:return False
     if q in ('T7','T12','T22'):

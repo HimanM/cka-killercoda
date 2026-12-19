@@ -27,6 +27,23 @@ class TestRecovery(TestCase):
         self.flags='- --etcd-servers=https://127.0.0.1:2379\n- --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt\n'
         self.api.write_text(self.flags)
 
+    def test_host_mount_evidence(self):
+        import json
+        state={'member':'old'}
+        mount={'containerPath':'/var/lib/etcd','hostPath':'/var/lib/etcd-restored'}
+        obj={'status':{'mounts':[mount],'state':'CONTAINER_RUNNING'}}
+        with patch.object(recovery,'containers',return_value='new') as ids,patch.object(recovery,'call',side_effect=lambda *a:json.dumps(obj)):
+            self.assertTrue(recovery.restored_mount(state))
+            ids.return_value='old'
+            self.assertFalse(recovery.restored_mount(state))
+            ids.return_value='new'
+            for path in ['/var/lib/etcd','/var/lib/etcd/','',None]:
+                mount['hostPath']=path
+                self.assertFalse(recovery.restored_mount(state))
+            mount['hostPath']='/var/lib/etcd-restored'
+            obj['status']['state']='CONTAINER_EXITED'
+            self.assertFalse(recovery.restored_mount(state))
+
     def test_outside_playground(self):
         with patch.object(native,'playground',return_value=False):
             with self.assertRaises(RuntimeError):
