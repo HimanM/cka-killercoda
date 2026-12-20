@@ -1,0 +1,21 @@
+{
+  "title": "X24a · Place replicas without violating admission",
+  "description": "Practical exercise · X24a",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X24a · Place replicas without violating admission",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

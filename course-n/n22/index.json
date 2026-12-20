@@ -1,0 +1,21 @@
+{
+  "title": "N22 · Replace a CNI without guessing what survived",
+  "description": "Written checkpoint · N22",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N22 · Replace a CNI without guessing what survived",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

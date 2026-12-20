@@ -1,0 +1,21 @@
+{
+  "title": "A6 · Bootstrap and join with kubeadm",
+  "description": "Written checkpoint · A6",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A6 · Bootstrap and join with kubeadm",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

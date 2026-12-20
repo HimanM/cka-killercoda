@@ -1,0 +1,46 @@
+{
+  "title": "Set 15 · Review J11 to J27",
+  "description": "Written checkpoint · J11, J12, J14, J15, J26, J27",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J11 · Applications cannot resolve names",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "J12 · SERVFAIL, NXDOMAIN or an empty answer?",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "J14 · Read the results of a policy test",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "J15 · Run the incident from start to finish",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "J26 · Read a Corefile without replacing it",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "J27 · Find the active Service implementation",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

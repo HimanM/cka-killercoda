@@ -1,0 +1,46 @@
+{
+  "title": "Set 32 · Review L47a to N9",
+  "description": "Written checkpoint · L47a, L47b, N1, N4, N8, N9",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L47a · Distinguish two port failures",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "L47b · Distinguish two port failures",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "N1 · Trace a request across nodes",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "N4 · Diagnose CoreDNS by scope",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "N8 · Build a Gateway and attach a route",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "N9 · Resolve cross-namespace references",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "D4 · Preferred affinity and operators",
+  "description": "Written checkpoint · D4",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "D4 · Preferred affinity and operators",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

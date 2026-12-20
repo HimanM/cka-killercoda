@@ -1,0 +1,46 @@
+{
+  "title": "Set 39 · Review T2 to T7",
+  "description": "Written checkpoint · T2, T3, T4, T5, T6, T7",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T2 · Repair a crashing API server",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "T3 · A static Pod never starts",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "T4 · Make a verifiable etcd backup",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "T5 · Restore into a fresh directory",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "T6 · Switch storage and prove recovery",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "T7 · What a successful restore looks like",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

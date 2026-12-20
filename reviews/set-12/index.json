@@ -1,0 +1,46 @@
+{
+  "title": "Set 12 · Review F10 to G5",
+  "description": "Written checkpoint · F10, G1, G2, G3, G4, G5",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "F10 · Draft five resources under time pressure",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "G1 · Three backends you can tell apart",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "G2 · A complete HTTP routing baseline",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "G3 · Test the proxy without a public IP",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "G4 · Design matches before assigning weights",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "G5 · Move TLS termination to the listener",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

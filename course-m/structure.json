@@ -1,0 +1,54 @@
+{
+  "title": "Timed paper",
+  "description": "16 scenarios",
+  "items": [
+    {
+      "path": "m1"
+    },
+    {
+      "path": "m2"
+    },
+    {
+      "path": "m3"
+    },
+    {
+      "path": "m4"
+    },
+    {
+      "path": "m5"
+    },
+    {
+      "path": "m6"
+    },
+    {
+      "path": "m7"
+    },
+    {
+      "path": "m8"
+    },
+    {
+      "path": "m9"
+    },
+    {
+      "path": "m10"
+    },
+    {
+      "path": "m11"
+    },
+    {
+      "path": "m12"
+    },
+    {
+      "path": "m13"
+    },
+    {
+      "path": "m14"
+    },
+    {
+      "path": "m15"
+    },
+    {
+      "path": "m16"
+    }
+  ]
+}

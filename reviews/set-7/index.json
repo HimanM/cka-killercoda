@@ -1,0 +1,46 @@
+{
+  "title": "Set 7 · Review A14 to A19",
+  "description": "Written checkpoint · A14, A15, A16, A17, A18, A19",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A14 · Build a disposable CA and client",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "A15 · Repair discovery after partial bootstrap",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "A16 · Resume init from a known checkpoint",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "A17 · Find the file a component actually reads",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "A18 · Recover a usable kubeadm configuration",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "A19 · Reconstruct settings when the API is down",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

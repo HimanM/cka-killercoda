@@ -1,0 +1,21 @@
+{
+  "title": "G7 · Authorize a shared Gateway narrowly",
+  "description": "Written checkpoint · G7",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "G7 · Authorize a shared Gateway narrowly",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

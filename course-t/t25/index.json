@@ -1,0 +1,21 @@
+{
+  "title": "T25 · The API replies while storage is down",
+  "description": "Native two-node lab · T25",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T25 · The API replies while storage is down",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

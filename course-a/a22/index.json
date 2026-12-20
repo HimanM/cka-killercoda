@@ -1,0 +1,21 @@
+{
+  "title": "A22 · The API works but the node is missing",
+  "description": "Written checkpoint · A22",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A22 · The API works but the node is missing",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

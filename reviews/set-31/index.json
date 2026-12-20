@@ -1,0 +1,46 @@
+{
+  "title": "Set 31 · Review L44a to L46b",
+  "description": "Written checkpoint · L44a, L44b, L45a, L45b, L46a, L46b",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L44a · Find the controller outside kube-system",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "L44b · Find the controller outside kube-system",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "L45a · Wrong identity and stale observations",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "L45b · Wrong identity and stale observations",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "L46a · Find the proxy that serves this Gateway",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "L46b · Find the proxy that serves this Gateway",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

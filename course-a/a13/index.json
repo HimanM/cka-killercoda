@@ -1,0 +1,21 @@
+{
+  "title": "A13 · Back up the host and its trust chain",
+  "description": "Written checkpoint · A13",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A13 · Back up the host and its trust chain",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

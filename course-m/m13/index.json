@@ -1,0 +1,21 @@
+{
+  "title": "m13 · Timed case 13",
+  "description": "Practical exercise · m13",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "m13 · Timed case 13",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

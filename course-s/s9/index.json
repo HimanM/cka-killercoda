@@ -1,0 +1,21 @@
+{
+  "title": "S9 · A free local volume on the wrong node",
+  "description": "Written checkpoint · S9",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "S9 · A free local volume on the wrong node",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

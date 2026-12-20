@@ -1,0 +1,21 @@
+{
+  "title": "D3 · Required node affinity and OR logic",
+  "description": "Practical exercise · D3",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "D3 · Required node affinity and OR logic",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "m10 · Timed case 10",
+  "description": "Gateway exercise · m10",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "m10 · Timed case 10",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

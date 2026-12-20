@@ -1,0 +1,21 @@
+{
+  "title": "J30 · Why an existing Service returns NXDOMAIN",
+  "description": "Written checkpoint · J30",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J30 · Why an existing Service returns NXDOMAIN",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

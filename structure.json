@@ -1,0 +1,67 @@
+{
+  "items": [
+    {
+      "path": "sets"
+    },
+    {
+      "path": "course-q"
+    },
+    {
+      "path": "course-m"
+    },
+    {
+      "path": "course-b"
+    },
+    {
+      "path": "incidents"
+    },
+    {
+      "path": "network-labs"
+    },
+    {
+      "path": "gateway-labs"
+    },
+    {
+      "path": "course-t"
+    },
+    {
+      "path": "course-j"
+    },
+    {
+      "path": "course-n"
+    },
+    {
+      "path": "course-g"
+    },
+    {
+      "path": "course-a"
+    },
+    {
+      "path": "course-d"
+    },
+    {
+      "path": "course-w"
+    },
+    {
+      "path": "course-s"
+    },
+    {
+      "path": "course-p"
+    },
+    {
+      "path": "course-x"
+    },
+    {
+      "path": "course-f"
+    },
+    {
+      "path": "course-u"
+    },
+    {
+      "path": "course-k"
+    },
+    {
+      "path": "reviews"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "T10 · Read the last failure and measure load",
+  "description": "Cluster exercise · T10",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T10 · Read the last failure and measure load",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

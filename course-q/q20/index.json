@@ -1,0 +1,21 @@
+{
+  "title": "q20 · Release handoff",
+  "description": "Mock exercise · q20",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "q20 · Release handoff",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

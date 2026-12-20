@@ -1,0 +1,21 @@
+{
+  "title": "F5 · Generate the first draft in seconds",
+  "description": "Practical exercise · F5",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "F5 · Generate the first draft in seconds",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

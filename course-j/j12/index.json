@@ -1,0 +1,21 @@
+{
+  "title": "J12 · SERVFAIL, NXDOMAIN or an empty answer?",
+  "description": "Written checkpoint · J12",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J12 · SERVFAIL, NXDOMAIN or an empty answer?",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

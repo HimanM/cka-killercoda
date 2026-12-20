@@ -1,0 +1,21 @@
+{
+  "title": "X2b · API refusal or storage failure?",
+  "description": "Native two-node lab · X2b",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X2b · API refusal or storage failure?",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

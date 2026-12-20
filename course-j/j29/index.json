@@ -1,0 +1,21 @@
+{
+  "title": "J29 · DNS works on one node only",
+  "description": "Written checkpoint · J29",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J29 · DNS works on one node only",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

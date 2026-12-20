@@ -1,0 +1,21 @@
+{
+  "title": "L47a · Distinguish two port failures",
+  "description": "Gateway exercise · L47a",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L47a · Distinguish two port failures",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

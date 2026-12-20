@@ -1,0 +1,41 @@
+{
+  "title": "Set 4 · Release handoff",
+  "description": "Mock exercise · q16, q17, q18, q19, q20",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "q16 · Release handoff",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "q17 · Release handoff",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "q18 · Release handoff",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "q19 · Release handoff",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "q20 · Release handoff",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      }
+    ]
+  }
+}

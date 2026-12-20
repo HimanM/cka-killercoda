@@ -1,0 +1,21 @@
+{
+  "title": "J27 · Find the active Service implementation",
+  "description": "Written checkpoint · J27",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J27 · Find the active Service implementation",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

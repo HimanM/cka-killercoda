@@ -1,0 +1,21 @@
+{
+  "title": "A18 · Recover a usable kubeadm configuration",
+  "description": "Written checkpoint · A18",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A18 · Recover a usable kubeadm configuration",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

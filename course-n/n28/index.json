@@ -1,0 +1,21 @@
+{
+  "title": "N28 · Give the endpoint an individual name",
+  "description": "Practical exercise · N28",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N28 · Give the endpoint an individual name",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "D14 · The matching host is tainted",
+  "description": "Written checkpoint · D14",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "D14 · The matching host is tainted",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

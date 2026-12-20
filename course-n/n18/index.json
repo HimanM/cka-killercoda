@@ -1,0 +1,21 @@
+{
+  "title": "N18 · Map the address before testing it",
+  "description": "Written checkpoint · N18",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N18 · Map the address before testing it",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

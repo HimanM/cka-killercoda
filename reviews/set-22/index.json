@@ -1,0 +1,46 @@
+{
+  "title": "Set 22 · Review L16a to L18b",
+  "description": "Written checkpoint · L16a, L16b, L17a, L17b, L18a, L18b",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L16a · Two independent attachment checks",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "L16b · Two independent attachment checks",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "L17a · Discovery and reconciliation fail differently",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "L17b · Discovery and reconciliation fail differently",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "L18a · Argo CD packaging decisions",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "L18b · Argo CD packaging decisions",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

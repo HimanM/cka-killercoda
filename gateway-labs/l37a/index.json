@@ -1,0 +1,21 @@
+{
+  "title": "L37a · Canary weights and the Service port",
+  "description": "Gateway exercise · L37a",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L37a · Canary weights and the Service port",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

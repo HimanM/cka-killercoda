@@ -1,0 +1,21 @@
+{
+  "title": "J32 · Prove a policy with three clients",
+  "description": "Practical exercise · J32",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J32 · Prove a policy with three clients",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "B7 · Find the extra Cilium deny rule",
+  "description": "Practical exercise · B7",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "B7 · Find the extra Cilium deny rule",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

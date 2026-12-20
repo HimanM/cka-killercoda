@@ -1,0 +1,21 @@
+{
+  "title": "L21a · Keep the correct disk and class",
+  "description": "Cluster exercise · L21a",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L21a · Keep the correct disk and class",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

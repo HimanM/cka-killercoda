@@ -1,0 +1,21 @@
+{
+  "title": "D17 · The tainted zone still counts",
+  "description": "Written checkpoint · D17",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "D17 · The tainted zone still counts",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

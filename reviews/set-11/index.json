@@ -1,0 +1,46 @@
+{
+  "title": "Set 11 · Review D17 to F9",
+  "description": "Written checkpoint · D17, F4, F6, F7, F8, F9",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "D17 · The tainted zone still counts",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "F4 · Extract exact answers without a header",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "F6 · Six shortcuts worth rehearsing",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "F7 · Type less without hiding the command",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "F8 · Change one field and preserve the rest",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "F9 · A second two-hour rehearsal",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

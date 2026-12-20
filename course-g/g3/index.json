@@ -1,0 +1,21 @@
+{
+  "title": "G3 · Test the proxy without a public IP",
+  "description": "Written checkpoint · G3",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "G3 · Test the proxy without a public IP",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

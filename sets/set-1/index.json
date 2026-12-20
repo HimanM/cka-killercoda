@@ -1,0 +1,41 @@
+{
+  "title": "Set 1 · Placement",
+  "description": "Mock exercise · q1, q2, q3, q4, q5",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "q1 · Placement",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "q2 · Placement",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "q3 · Placement",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "q4 · Placement",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "q5 · Placement",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      }
+    ]
+  }
+}

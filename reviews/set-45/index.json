@@ -1,0 +1,46 @@
+{
+  "title": "Set 45 · Review W21 to X3a",
+  "description": "Written checkpoint · W21, X1a, X1b, X2a, X2b, X3a",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W21 · Find the CPU added at admission",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "X1a · A worker stops accepting Pods",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "X1b · A worker stops accepting Pods",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "X2a · API refusal or storage failure?",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "X2b · API refusal or storage failure?",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "X3a · Find the busiest workload accurately",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

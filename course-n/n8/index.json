@@ -1,0 +1,21 @@
+{
+  "title": "N8 · Build a Gateway and attach a route",
+  "description": "Written checkpoint · N8",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N8 · Build a Gateway and attach a route",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Set 36 · Review P9 to P19",
+  "description": "Written checkpoint · P9, P10, P11, P12, P14, P19",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "P9 · Install cert-manager from a pinned chart",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "P10 · Prove an operator created a Secret",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "P11 · Patch by name or by position",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "P12 · Install a node component with Kustomize",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "P14 · Check Helm syntax in twenty seconds",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "P19 · A harmless label breaks an upgrade",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

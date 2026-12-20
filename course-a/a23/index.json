@@ -1,0 +1,21 @@
+{
+  "title": "A23 · Finish configuration, discovery and add-ons",
+  "description": "Written checkpoint · A23",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A23 · Finish configuration, discovery and add-ons",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

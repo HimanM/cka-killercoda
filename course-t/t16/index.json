@@ -1,0 +1,21 @@
+{
+  "title": "T16 · When a Deployment has zero ready Pods",
+  "description": "Native two-node lab · T16",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T16 · When a Deployment has zero ready Pods",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

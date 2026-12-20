@@ -1,0 +1,46 @@
+{
+  "title": "Set 10 · Review D9 to D16",
+  "description": "Written checkpoint · D9, D11, D13, D14, D15, D16",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "D9 · Topology spread and skew arithmetic",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "D11 · Debug a Pod that cannot fit",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "D13 · Why replica three stays Pending",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "D14 · The matching host is tainted",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "D15 · The other Pod can block placement",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "D16 · Two nodes can still mean one domain",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

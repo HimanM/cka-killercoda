@@ -1,0 +1,21 @@
+{
+  "title": "J11 · Applications cannot resolve names",
+  "description": "Kind exercise · J11",
+  "backend": {
+    "imageid": "ubuntu-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J11 · Applications cannot resolve names",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "L13a · Missing agents and stalled initialization",
+  "description": "Kind exercise · L13a",
+  "backend": {
+    "imageid": "ubuntu-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L13a · Missing agents and stalled initialization",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

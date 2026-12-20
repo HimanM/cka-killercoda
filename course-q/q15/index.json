@@ -1,0 +1,21 @@
+{
+  "title": "q15 · Service traffic",
+  "description": "Mock exercise · q15",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "q15 · Service traffic",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

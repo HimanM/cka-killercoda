@@ -1,0 +1,46 @@
+{
+  "title": "Set 8 · Review A20 to A25",
+  "description": "Written checkpoint · A20, A21, A22, A23, A24, A25",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A20 · Resume bootstrap through the first API response",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "A21 · Replace one missing component identity",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "A22 · The API works but the node is missing",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "A23 · Finish configuration, discovery and add-ons",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "A24 · Recovery when the original trust is lost",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "A25 · Choose the command for a missing phase",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

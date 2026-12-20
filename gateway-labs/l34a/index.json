@@ -1,0 +1,21 @@
+{
+  "title": "L34a · Find the implementation and register its class",
+  "description": "Gateway exercise · L34a",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L34a · Find the implementation and register its class",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

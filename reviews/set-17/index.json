@@ -1,0 +1,46 @@
+{
+  "title": "Set 17 · Review L1a to L3b",
+  "description": "Written checkpoint · L1a, L1b, L2a, L2b, L3a, L3b",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L1a · Why the new replicas cannot fit",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "L1b · Why the new replicas cannot fit",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "L2a · Scheduling filters and deliberate holds",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "L2b · Scheduling filters and deliberate holds",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "L3a · A failed start and a failed pull",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "L3b · A failed start and a failed pull",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

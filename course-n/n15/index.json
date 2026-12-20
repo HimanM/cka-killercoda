@@ -1,0 +1,21 @@
+{
+  "title": "N15 · Send canary traffic by header and weight",
+  "description": "Written checkpoint · N15",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N15 · Send canary traffic by header and weight",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "N16 · Route one gRPC method",
+  "description": "Written checkpoint · N16",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N16 · Route one gRPC method",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

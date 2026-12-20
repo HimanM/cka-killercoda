@@ -1,0 +1,46 @@
+{
+  "title": "Set 18 · Review L4a to L6b",
+  "description": "Written checkpoint · L4a, L4b, L5a, L5b, L6a, L6b",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L4a · First fix selection, then the socket",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "L4b · First fix selection, then the socket",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "L5a · Namespace failure or DNS outage",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "L5b · An outage across namespaces",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "L6a · Two ways to lose policy connectivity",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "L6b · Two ways to lose policy connectivity",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Set 25 · Review L26a to L28b",
+  "description": "Written checkpoint · L26a, L26b, L27a, L27b, L28a, L28b",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L26a · A broken tunnel or an overlapping subnet",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "L26b · A broken tunnel or an overlapping subnet",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "L27a · Which Service field changed?",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "L27b · Which Service field changed?",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "L28a · ClusterIP and NodePort fail separately",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "L28b · ClusterIP and NodePort fail separately",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

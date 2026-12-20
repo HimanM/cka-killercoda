@@ -1,0 +1,21 @@
+{
+  "title": "N3 · Expose an app on a fixed NodePort",
+  "description": "Practical exercise · N3",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N3 · Expose an app on a fixed NodePort",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

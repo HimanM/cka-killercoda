@@ -1,0 +1,46 @@
+{
+  "title": "Set 44 · Review W8 to W20",
+  "description": "Written checkpoint · W8, W11, W15, W16, W17, W20",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W8 · Set priority without forcing preemption",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "W11 · Deployment, DaemonSet or StatefulSet",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "W15 · Scale to zero from a queue metric",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "W16 · Calculate two different replica budgets",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "W17 · Admission, QoS and a missing replica",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "W20 · CPU peaks during initialization",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

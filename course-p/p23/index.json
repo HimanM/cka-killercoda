@@ -1,0 +1,21 @@
+{
+  "title": "P23 · Generate a Secret and update the right Pod",
+  "description": "Cluster exercise · P23",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "P23 · Generate a Secret and update the right Pod",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

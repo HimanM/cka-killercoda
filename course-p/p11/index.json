@@ -1,0 +1,21 @@
+{
+  "title": "P11 · Patch by name or by position",
+  "description": "Cluster exercise · P11",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "P11 · Patch by name or by position",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

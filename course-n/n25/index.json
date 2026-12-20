@@ -1,0 +1,21 @@
+{
+  "title": "N25 · Isolate by default and allow one CIDR",
+  "description": "Practical exercise · N25",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N25 · Isolate by default and allow one CIDR",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

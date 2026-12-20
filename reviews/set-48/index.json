@@ -1,0 +1,46 @@
+{
+  "title": "Set 48 · Review X10b to X13b",
+  "description": "Written checkpoint · X10b, X11b, X12a, X12b, X13a, X13b",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X10b · High availability under partial failure",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "X11b · Render Helm and Kustomize under time pressure",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "X12a · CNI, CRI or CSI on the same node?",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "X12b · CNI, CRI or CSI on the same node?",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "X13a · An API exists but nothing reconciles",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "X13b · An API exists but nothing reconciles",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

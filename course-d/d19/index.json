@@ -1,0 +1,21 @@
+{
+  "title": "D19 · Balance four replicas across two hosts",
+  "description": "Cluster exercise · D19",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "D19 · Balance four replicas across two hosts",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

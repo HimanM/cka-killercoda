@@ -1,0 +1,46 @@
+{
+  "title": "Set 47 · Review X7b to X10a",
+  "description": "Written checkpoint · X7b, X8a, X8b, X9a, X9b, X10a",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X7b · Prepare the right runtime socket",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "X8a · Replace a join token or a stale address",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "X8b · Replace a join token or a stale address",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "X9a · Maintain a cluster without losing evidence",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "X9b · Maintain a cluster without losing evidence",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "X10a · High availability under partial failure",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

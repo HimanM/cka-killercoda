@@ -1,0 +1,46 @@
+{
+  "title": "Set 43 · Review T26 to W5",
+  "description": "Written checkpoint · T26, T27, T28, U3, W4, W5",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T26 · Two identical names, two different objects",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "T27 · Only the stopped member’s database survives",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "T28 · A Ready node has an old heartbeat",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "U3 · Build a direct command from the task",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "W4 · Size three replicas on one node",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "W5 · Choose the right health probe",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

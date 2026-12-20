@@ -1,0 +1,21 @@
+{
+  "title": "A26 · From CSR approval to a working client",
+  "description": "Written checkpoint · A26",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A26 · From CSR approval to a working client",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

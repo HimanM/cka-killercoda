@@ -1,0 +1,21 @@
+{
+  "title": "P15 · Keep the replica count during an upgrade",
+  "description": "Practical exercise · P15",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "P15 · Keep the replica count during an upgrade",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

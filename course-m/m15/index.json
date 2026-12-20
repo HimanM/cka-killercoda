@@ -1,0 +1,21 @@
+{
+  "title": "m15 · Timed case 15",
+  "description": "Practical exercise · m15",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "m15 · Timed case 15",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "m2 · Timed case 02",
+  "description": "Native two-node lab · m2",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "m2 · Timed case 02",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

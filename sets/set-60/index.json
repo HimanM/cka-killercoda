@@ -1,0 +1,36 @@
+{
+  "title": "Set 60 · Live N5, W19, J13, N28",
+  "description": "Practical exercise · N5, W19, J13, N28",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N5 · Write a narrow ingress policy",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "W19 · Repair admission without lowering policy",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "J13 · Prove whether policy is enforced",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "N28 · Give the endpoint an individual name",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      }
+    ]
+  }
+}

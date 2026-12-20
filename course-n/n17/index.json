@@ -1,0 +1,21 @@
+{
+  "title": "N17 · Install a Gateway controller in a lab",
+  "description": "Written checkpoint · N17",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N17 · Install a Gateway controller in a lab",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

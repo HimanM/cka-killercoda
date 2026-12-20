@@ -1,0 +1,21 @@
+{
+  "title": "X3a · Find the busiest workload accurately",
+  "description": "Written checkpoint · X3a",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X3a · Find the busiest workload accurately",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

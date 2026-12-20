@@ -1,0 +1,21 @@
+{
+  "title": "J33 · The inventory client reports an outage",
+  "description": "Cluster exercise · J33",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J33 · The inventory client reports an outage",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

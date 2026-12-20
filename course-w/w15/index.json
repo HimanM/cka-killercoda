@@ -1,0 +1,21 @@
+{
+  "title": "W15 · Scale to zero from a queue metric",
+  "description": "Written checkpoint · W15",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W15 · Scale to zero from a queue metric",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "L35b · Create the listener and attach the route",
+  "description": "Gateway exercise · L35b",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L35b · Create the listener and attach the route",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

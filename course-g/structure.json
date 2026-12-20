@@ -1,0 +1,30 @@
+{
+  "title": "Gateway API",
+  "description": "8 scenarios",
+  "items": [
+    {
+      "path": "g1"
+    },
+    {
+      "path": "g2"
+    },
+    {
+      "path": "g3"
+    },
+    {
+      "path": "g4"
+    },
+    {
+      "path": "g5"
+    },
+    {
+      "path": "g6"
+    },
+    {
+      "path": "g7"
+    },
+    {
+      "path": "g8"
+    }
+  ]
+}

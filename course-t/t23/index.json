@@ -1,0 +1,21 @@
+{
+  "title": "T23 · Take a snapshot with explicit flags",
+  "description": "Native two-node lab · T23",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T23 · Take a snapshot with explicit flags",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

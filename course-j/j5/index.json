@@ -1,0 +1,21 @@
+{
+  "title": "J5 · Flannel and NetworkPolicy enforcement",
+  "description": "Written checkpoint · J5",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J5 · Flannel and NetworkPolicy enforcement",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Set 30 · Review L41a to L43b",
+  "description": "Written checkpoint · L41a, L41b, L42a, L42b, L43a, L43b",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L41a · Two different namespace permissions",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "L41b · Two different namespace permissions",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "L42a · Missing references and empty backends",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "L42b · Missing references and empty backends",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "L43a · Pending address or absent controller",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "L43b · Pending address or absent controller",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

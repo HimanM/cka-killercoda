@@ -1,0 +1,21 @@
+{
+  "title": "U3 · Build a direct command from the task",
+  "description": "Written checkpoint · U3",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "U3 · Build a direct command from the task",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

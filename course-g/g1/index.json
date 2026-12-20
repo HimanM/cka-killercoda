@@ -1,0 +1,21 @@
+{
+  "title": "G1 · Three backends you can tell apart",
+  "description": "Written checkpoint · G1",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "G1 · Three backends you can tell apart",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

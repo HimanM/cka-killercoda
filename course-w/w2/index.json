@@ -1,0 +1,21 @@
+{
+  "title": "W2 · Deliver configuration without leaks",
+  "description": "Practical exercise · W2",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W2 · Deliver configuration without leaks",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

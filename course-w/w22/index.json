@@ -1,0 +1,21 @@
+{
+  "title": "W22 · Ledger peer discovery",
+  "description": "Cluster exercise · W22",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W22 · Ledger peer discovery",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

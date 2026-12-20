@@ -1,0 +1,21 @@
+{
+  "title": "L39a · Repair the parent and terminate TLS",
+  "description": "Gateway exercise · L39a",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L39a · Repair the parent and terminate TLS",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "X6b · Grant access without widening scope",
+  "description": "Practical exercise · X6b",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X6b · Grant access without widening scope",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

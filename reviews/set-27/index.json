@@ -1,0 +1,46 @@
+{
+  "title": "Set 27 · Review L32a to L34b",
+  "description": "Written checkpoint · L32a, L32b, L33a, L33b, L34a, L34b",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L32a · Internal names stop resolving",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "L32b · Name resolution and proxy bootstrap",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "L33a · The listener and its backend disagree",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "L33b · The listener and its backend disagree",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "L34a · Find the implementation and register its class",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "L34b · Find the implementation and register its class",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

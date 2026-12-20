@@ -1,0 +1,21 @@
+{
+  "title": "q9 · Application repair",
+  "description": "Mock exercise · q9",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "q9 · Application repair",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

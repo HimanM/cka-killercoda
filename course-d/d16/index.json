@@ -1,0 +1,21 @@
+{
+  "title": "D16 · Two nodes can still mean one domain",
+  "description": "Written checkpoint · D16",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "D16 · Two nodes can still mean one domain",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

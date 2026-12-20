@@ -1,0 +1,21 @@
+{
+  "title": "A1 · Read the certificate chain",
+  "description": "Written checkpoint · A1",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A1 · Read the certificate chain",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

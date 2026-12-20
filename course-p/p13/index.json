@@ -1,0 +1,21 @@
+{
+  "title": "P13 · Recreate the complete practice chart",
+  "description": "Practical exercise · P13",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "P13 · Recreate the complete practice chart",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "F6 · Six shortcuts worth rehearsing",
+  "description": "Written checkpoint · F6",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "F6 · Six shortcuts worth rehearsing",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

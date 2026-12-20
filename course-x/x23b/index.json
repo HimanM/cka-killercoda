@@ -1,0 +1,21 @@
+{
+  "title": "X23b · Startup failures and blocked maintenance",
+  "description": "Written checkpoint · X23b",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X23b · Startup failures and blocked maintenance",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

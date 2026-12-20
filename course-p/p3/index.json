@@ -1,0 +1,21 @@
+{
+  "title": "P3 · Repair a failed Helm revision",
+  "description": "Cluster exercise · P3",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "P3 · Repair a failed Helm revision",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

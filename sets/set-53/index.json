@@ -1,0 +1,36 @@
+{
+  "title": "Set 53 · Live D6, X16b, D12, N28",
+  "description": "Practical exercise · D6, X16b, D12, N28",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "D6 · Hard Pod anti-affinity",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "X16b · Expose a backend or alias another name",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "D12 · LimitRange, quota and failed admission",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "N28 · Give the endpoint an individual name",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "B8 · Replace a broken Helm release",
+  "description": "Practical exercise · B8",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "B8 · Replace a broken Helm release",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Set 33 · Review N10 to N15",
+  "description": "Written checkpoint · N10, N11, N12, N13, N14, N15",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N10 · Migrate HTTPS without losing the host",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "N11 · Debug a Gateway from its status",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "N12 · Choose addresses and ports by caller",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "N13 · Render a CNI before installing it",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "N14 · Read EndpointSlices and proxy behavior",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "N15 · Send canary traffic by header and weight",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

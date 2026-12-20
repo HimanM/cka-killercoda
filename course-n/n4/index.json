@@ -1,0 +1,21 @@
+{
+  "title": "N4 · Diagnose CoreDNS by scope",
+  "description": "Written checkpoint · N4",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N4 · Diagnose CoreDNS by scope",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

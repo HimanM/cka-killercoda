@@ -1,0 +1,21 @@
+{
+  "title": "J31 · Read the port and target in an SRV record",
+  "description": "Written checkpoint · J31",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J31 · Read the port and target in an SRV record",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

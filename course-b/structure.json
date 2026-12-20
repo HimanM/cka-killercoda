@@ -1,0 +1,30 @@
+{
+  "title": "Break and repair",
+  "description": "8 scenarios",
+  "items": [
+    {
+      "path": "b1"
+    },
+    {
+      "path": "b2"
+    },
+    {
+      "path": "b3"
+    },
+    {
+      "path": "b4"
+    },
+    {
+      "path": "b5"
+    },
+    {
+      "path": "b6"
+    },
+    {
+      "path": "b7"
+    },
+    {
+      "path": "b8"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "A14 · Build a disposable CA and client",
+  "description": "Written checkpoint · A14",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A14 · Build a disposable CA and client",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

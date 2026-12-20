@@ -1,0 +1,21 @@
+{
+  "title": "N2 · Fix a Service with no traffic",
+  "description": "Practical exercise · N2",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N2 · Fix a Service with no traffic",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

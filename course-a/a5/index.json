@@ -1,0 +1,21 @@
+{
+  "title": "A5 · Prepare Linux and the runtime",
+  "description": "Written checkpoint · A5",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A5 · Prepare Linux and the runtime",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

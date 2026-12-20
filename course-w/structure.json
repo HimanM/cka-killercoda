@@ -1,0 +1,84 @@
+{
+  "title": "Workloads",
+  "description": "26 scenarios",
+  "items": [
+    {
+      "path": "w1"
+    },
+    {
+      "path": "w2"
+    },
+    {
+      "path": "w3"
+    },
+    {
+      "path": "w4"
+    },
+    {
+      "path": "w5"
+    },
+    {
+      "path": "w6"
+    },
+    {
+      "path": "w7"
+    },
+    {
+      "path": "w8"
+    },
+    {
+      "path": "w9"
+    },
+    {
+      "path": "w10"
+    },
+    {
+      "path": "w11"
+    },
+    {
+      "path": "w12"
+    },
+    {
+      "path": "w13"
+    },
+    {
+      "path": "w14"
+    },
+    {
+      "path": "w15"
+    },
+    {
+      "path": "w16"
+    },
+    {
+      "path": "w17"
+    },
+    {
+      "path": "w18"
+    },
+    {
+      "path": "w19"
+    },
+    {
+      "path": "w20"
+    },
+    {
+      "path": "w21"
+    },
+    {
+      "path": "w22"
+    },
+    {
+      "path": "w23"
+    },
+    {
+      "path": "w24"
+    },
+    {
+      "path": "w25"
+    },
+    {
+      "path": "w26"
+    }
+  ]
+}

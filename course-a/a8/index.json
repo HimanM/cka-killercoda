@@ -1,0 +1,21 @@
+{
+  "title": "A8 · Upgrade without skipping a minor",
+  "description": "Written checkpoint · A8",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A8 · Upgrade without skipping a minor",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

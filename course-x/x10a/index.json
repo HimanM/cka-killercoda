@@ -1,0 +1,21 @@
+{
+  "title": "X10a · High availability under partial failure",
+  "description": "Written checkpoint · X10a",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "X10a · High availability under partial failure",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

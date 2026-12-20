@@ -1,0 +1,21 @@
+{
+  "title": "W26 · Give a slow application time to start",
+  "description": "Cluster exercise · W26",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W26 · Give a slow application time to start",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

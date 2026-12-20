@@ -1,0 +1,21 @@
+{
+  "title": "q8 · Application repair",
+  "description": "Mock exercise · q8",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "q8 · Application repair",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

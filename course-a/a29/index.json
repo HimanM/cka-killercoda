@@ -1,0 +1,21 @@
+{
+  "title": "A29 · Grant access from a different namespace",
+  "description": "Practical exercise · A29",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A29 · Grant access from a different namespace",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "L31a · No outside address and an HTTP error",
+  "description": "Kind exercise · L31a",
+  "backend": {
+    "imageid": "ubuntu-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L31a · No outside address and an HTTP error",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

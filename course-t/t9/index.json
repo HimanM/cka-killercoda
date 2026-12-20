@@ -1,0 +1,21 @@
+{
+  "title": "T9 · Separate scheduler and controller faults",
+  "description": "Native two-node lab · T9",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T9 · Separate scheduler and controller faults",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

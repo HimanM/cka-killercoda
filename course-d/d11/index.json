@@ -1,0 +1,21 @@
+{
+  "title": "D11 · Debug a Pod that cannot fit",
+  "description": "Written checkpoint · D11",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "D11 · Debug a Pod that cannot fit",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

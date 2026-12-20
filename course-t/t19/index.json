@@ -1,0 +1,21 @@
+{
+  "title": "T19 · Diagnose an unhealthy etcd TLS client",
+  "description": "Native two-node lab · T19",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T19 · Diagnose an unhealthy etcd TLS client",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

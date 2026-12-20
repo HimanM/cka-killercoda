@@ -1,0 +1,21 @@
+{
+  "title": "D8 · Taints, tolerations and dedicated nodes",
+  "description": "Written checkpoint · D8",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "D8 · Taints, tolerations and dedicated nodes",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

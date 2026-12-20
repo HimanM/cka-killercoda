@@ -1,0 +1,21 @@
+{
+  "title": "L11b · Access denied and kubelet identity",
+  "description": "Native two-node lab · L11b",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L11b · Access denied and kubelet identity",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

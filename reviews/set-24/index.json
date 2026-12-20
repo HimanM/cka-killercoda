@@ -1,0 +1,46 @@
+{
+  "title": "Set 24 · Review L22a to L25b",
+  "description": "Written checkpoint · L22a, L23a, L24a, L24b, L25a, L25b",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L22a · A certificate for the former address",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "L23a · The base image survives an overlay",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "L24a · No network after bootstrap",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "L24b · No network after bootstrap",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "L25a · IP pools and remote Pod paths",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "L25b · IP pools and remote Pod paths",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

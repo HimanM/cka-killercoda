@@ -1,0 +1,21 @@
+{
+  "title": "B3 · Clients lose access by name",
+  "description": "Kind exercise · B3",
+  "backend": {
+    "imageid": "ubuntu-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "B3 · Clients lose access by name",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

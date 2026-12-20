@@ -1,0 +1,36 @@
+{
+  "title": "Set 54 · Live W3, X15a, J6, J13",
+  "description": "Practical exercise · W3, X15a, J6, J13",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W3 · Generate, edit and check an HPA",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "X15a · Policy directions and port translation",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "J6 · Three different failures in one Service",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "J13 · Prove whether policy is enforced",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      }
+    ]
+  }
+}

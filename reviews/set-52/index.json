@@ -1,0 +1,36 @@
+{
+  "title": "Set 52 · Review m10 to m14",
+  "description": "Written checkpoint · m10, m11, m12, m14",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "m10 · Timed case 10",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "m11 · Timed case 11",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "m12 · Timed case 12",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "m14 · Timed case 14",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "T15 · A broken kubelet client rotation",
+  "description": "Native two-node lab · T15",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T15 · A broken kubelet client rotation",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

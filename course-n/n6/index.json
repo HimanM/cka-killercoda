@@ -1,0 +1,21 @@
+{
+  "title": "N6 · Allow DNS and one egress path",
+  "description": "Practical exercise · N6",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N6 · Allow DNS and one egress path",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

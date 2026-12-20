@@ -1,0 +1,21 @@
+{
+  "title": "S1 · Choose a default StorageClass",
+  "description": "Written checkpoint · S1",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "S1 · Choose a default StorageClass",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

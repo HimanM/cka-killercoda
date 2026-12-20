@@ -1,0 +1,21 @@
+{
+  "title": "T28 · A Ready node has an old heartbeat",
+  "description": "Native two-node lab · T28",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T28 · A Ready node has an old heartbeat",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

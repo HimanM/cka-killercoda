@@ -1,0 +1,21 @@
+{
+  "title": "P7 · Identify the failing extension",
+  "description": "Written checkpoint · P7",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "P7 · Identify the failing extension",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

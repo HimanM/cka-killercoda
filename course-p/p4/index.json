@@ -1,0 +1,21 @@
+{
+  "title": "P4 · Build a Kustomize overlay",
+  "description": "Practical exercise · P4",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "P4 · Build a Kustomize overlay",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

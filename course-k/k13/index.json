@@ -1,0 +1,21 @@
+{
+  "title": "K13 · Publish the automatic scenarios",
+  "description": "Written checkpoint · K13",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "K13 · Publish the automatic scenarios",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

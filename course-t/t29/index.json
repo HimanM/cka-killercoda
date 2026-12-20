@@ -1,0 +1,21 @@
+{
+  "title": "T29 · Transfer leadership without losing quorum",
+  "description": "Cluster exercise · T29",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T29 · Transfer leadership without losing quorum",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

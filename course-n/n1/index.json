@@ -1,0 +1,21 @@
+{
+  "title": "N1 · Trace a request across nodes",
+  "description": "Written checkpoint · N1",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N1 · Trace a request across nodes",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

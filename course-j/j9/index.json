@@ -1,0 +1,21 @@
+{
+  "title": "J9 · NodePort works on one address only",
+  "description": "Kind exercise · J9",
+  "backend": {
+    "imageid": "ubuntu-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "J9 · NodePort works on one address only",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "A31 · Install a restricted default kubeconfig",
+  "description": "Cluster exercise · A31",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A31 · Install a restricted default kubeconfig",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

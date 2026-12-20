@@ -1,0 +1,36 @@
+{
+  "title": "Set 55 · Live N2, W19, S6, P16",
+  "description": "Practical exercise · N2, W19, S6, P16",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N2 · Fix a Service with no traffic",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "W19 · Repair admission without lowering policy",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "S6 · One claim for each stable replica",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "P16 · When chart metadata looks stale",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      }
+    ]
+  }
+}

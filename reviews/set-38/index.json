@@ -1,0 +1,46 @@
+{
+  "title": "Set 38 · Review S4 to T1",
+  "description": "Written checkpoint · S4, S5, S7, S8, S9, T1",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "S4 · Expand a claim and diagnose Pending",
+        "text": "task.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "S5 · Build a local PV with node affinity",
+        "text": "task2.md",
+        "verify": "verify2.sh"
+      },
+      {
+        "title": "S7 · Access modes, reclaim policy and data",
+        "text": "task3.md",
+        "verify": "verify3.sh"
+      },
+      {
+        "title": "S8 · A Bound claim still shows FailedBinding",
+        "text": "task4.md",
+        "verify": "verify4.sh"
+      },
+      {
+        "title": "S9 · A free local volume on the wrong node",
+        "text": "task5.md",
+        "verify": "verify5.sh"
+      },
+      {
+        "title": "T1 · When kubectl stops working",
+        "text": "task6.md",
+        "verify": "verify6.sh"
+      }
+    ]
+  }
+}

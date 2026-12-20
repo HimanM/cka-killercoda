@@ -1,0 +1,21 @@
+{
+  "title": "L8a · Static files and a silent scheduler",
+  "description": "Native two-node lab · L8a",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "L8a · Static files and a silent scheduler",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "q1 · Placement",
+  "description": "Mock exercise · q1",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "q1 · Placement",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}
