@@ -14,6 +14,16 @@ No CNI replacement is required. This fault is confined to the new namespace. In 
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Prove both clients can reach the same live Pod IP before isolation. Repeat both tests afterward. Flannel by itself supplies connectivity without policy enforcement. Check for a policy engine and provider-specific denies.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **network policies**. Choose [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/), then use Ctrl+F for `Prerequisites`.
+
+**Worked solution**
+
 **01   Inspect both policy APIs**
 
 ```bash

@@ -20,6 +20,16 @@ Use the evidence in the question. Enter only the values in the requested order.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Check initContainerStatuses and logs for the first unmet prerequisite. Verify the dependency’s Service port from the client namespace. The main process cannot start until initialization succeeds.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **debug pods**. Choose [Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/), then use Ctrl+F for `init`.
+
+**Worked solution**
+
 Save this line in `~/L13b.answer`
 
 ```plain

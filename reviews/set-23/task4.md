@@ -20,6 +20,16 @@ Use the evidence in the question. Enter only the values in the requested order.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the rejection field by field. Check the container user, escalation, dropped capabilities and seccomp together. Keep the namespace policy and prove the running UID after admission.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **pod security standards**. Choose [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/), then use Ctrl+F for `runAsNonRoot`.
+
+**Worked solution**
+
 Save this line in `~/L20b.answer`
 
 ```plain

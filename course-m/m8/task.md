@@ -14,6 +14,16 @@ If you cannot identify the next check after a few minutes, flag the task. Record
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the reclaim policy and claimRef UID before any change. A Released volume can still refer to the old claim. Preserve the underlying disk and verify the new binding points to the original volume.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **persistent volumes**. Choose [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), then use Ctrl+F for `Retain`.
+
+**Worked solution**
+
 **08   Rebind the retained asset**
 
 Verify Released, Retain, old UID, backup, backend and no attachments or competing claims. Create the replacement before removing the stale reservation.

@@ -20,6 +20,16 @@ Use the evidence in the question. Enter only the values in the requested order.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the default-class annotations on every class and preserve existing names. Multiple defaults can select the newest class for a new claim. Verify exactly one default after the change.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **storage classes**. Choose [Storage Classes](https://kubernetes.io/docs/concepts/storage/storage-classes/), then use Ctrl+F for `default`.
+
+**Worked solution**
+
 Save this line in `~/L21b.answer`
 
 ```plain

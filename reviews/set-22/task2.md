@@ -20,6 +20,16 @@ Use the evidence in the question. Enter only the values in the requested order.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **gateway API**. Choose [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/), then use Ctrl+F for `HTTPRoute`. For exact route fields, use the Gateway API reference and kubectl explain on the installed version.
+
+**Worked solution**
+
 Save this line in `~/L16b.answer`
 
 ```plain

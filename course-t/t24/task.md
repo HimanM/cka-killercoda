@@ -14,6 +14,16 @@ Test the original client path after checking both nodes.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Validate dependencies from storage through API readiness, controller activity and a fresh Pod. Each layer can appear healthy while the next one is still unable to serve requests.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **cluster troubleshooting**. Choose [Troubleshooting Clusters](https://kubernetes.io/docs/tasks/debug/debug-cluster/), then use Ctrl+F for `cluster failure modes`.
+
+**Worked solution**
+
 ```bash
 kubectl get nodes
 kubectl get --raw=/readyz

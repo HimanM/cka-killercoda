@@ -14,6 +14,16 @@ A paused rollout must be resumed before undo. If the task starts with a delibera
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare current capacity with maximum surge and allowed unavailability. A quota can block an extra Pod. Confirm the rollout reaches the updated count while respecting the minimum available replicas.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **deployments**. Choose [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), then use Ctrl+F for `maxSurge`.
+
+**Worked solution**
+
 **Answer B   Group two template edits**
 
 ```bash

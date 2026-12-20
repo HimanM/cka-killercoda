@@ -20,6 +20,16 @@ Load-balancer backend count and etcd voter count can differ. Check the actual to
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Check the stable control-plane endpoint and the current voting members. Join one control plane at a time and confirm API readiness and member health before moving to the next.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **kubeadm high availability**. Choose [Creating Highly Available Clusters with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/), then use Ctrl+F for `control plane`.
+
+**Worked solution**
+
 Save this line in `~/X10a.answer`
 
 ```plain

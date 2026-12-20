@@ -14,6 +14,16 @@ Inspect both taints and placement requirements.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare key, value and effect with the taint on an otherwise eligible node. A toleration removes one exclusion but does not select the host or supply resources. Check the next scheduling event.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **taints tolerations**. Choose [Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/), then use Ctrl+F for `NoSchedule`.
+
+**Worked solution**
+
 Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.
 
 

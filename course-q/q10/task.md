@@ -14,6 +14,16 @@ Run each command separately. For the full set, grade with verifyexam cka-mock 2.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the previous termination reason and the configured limit. CPU requests influence placement, while a memory limit can cause termination. Check the replacement container under the same command and workload.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **resource management containers**. Choose [Resource Management for Pods and Containers](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/), then use Ctrl+F for `memory`.
+
+**Worked solution**
+
 Answer B5   Preserve the earlier environment
 
 ```bash

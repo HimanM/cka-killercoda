@@ -14,6 +14,16 @@ Keep DNS and app destinations in distinct rules so that each has its own ports. 
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Follow the request in both directions of policy evaluation. The client must be allowed to send and the server to receive. Test the numeric application address separately from its DNS name.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **network policies**. Choose [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/), then use Ctrl+F for `egress`.
+
+**Worked solution**
+
 **client-egress.yaml**
 
 ```yaml

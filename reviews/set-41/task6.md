@@ -20,6 +20,16 @@ In the TLS lab the first two cases both ended with an unhealthy result. Supplyin
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Separate client trust from peer trust. Verify the CA and client certificate against the client listener, then run endpoint health. A handshake failure occurs before the key read.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `cert`. Confirm version-specific flags with etcdctl or etcdutl help on the lab host.
+
+**Worked solution**
+
 Save this line in `~/T19.answer`
 
 ```plain

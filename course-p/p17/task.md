@@ -14,6 +14,16 @@ Set HOST by replacement after prefixing. Keep the selector stable and use the ge
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Render from the overlay directory and inspect final namespace, names and image. A valid base can still be referenced from the wrong relative path. Compare the base afterward to ensure it remains reusable.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **kustomization**. Choose [Declarative Management of Kubernetes Objects Using Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/), then use Ctrl+F for `Bases and Overlays`.
+
+**Worked solution**
+
 ```bash
 cd ~/cka-mock/05
 ```{{copy}}

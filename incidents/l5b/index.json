@@ -1,5 +1,5 @@
 {
-  "title": "L5b · Namespace failure or DNS outage",
+  "title": "L5b · An outage across namespaces",
   "description": "Kind exercise · L5b",
   "backend": {
     "imageid": "ubuntu-4GB"
@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L5b · Namespace failure or DNS outage",
+        "title": "L5b · An outage across namespaces",
         "text": "task.md",
         "verify": "verify.sh"
       }

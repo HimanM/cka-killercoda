@@ -14,6 +14,16 @@ Inspect current generations and parent conditions. Use cat ~/gateway.txt for exa
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **gateway API**. Choose [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/), then use Ctrl+F for `HTTPRoute`. For exact route fields, use the Gateway API reference and kubectl explain on the installed version.
+
+**Worked solution**
+
 ```bash
 vi grant.yaml
 kubectl apply -f grant.yaml

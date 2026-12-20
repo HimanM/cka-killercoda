@@ -14,6 +14,16 @@ Keep numeric-looking label values quoted. A selector such as generation with val
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the node label value directly. The hostname label may differ from the node object name. With a selector the scheduler still checks resources and taints. Confirm the replacement Pod’s NODE column.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **assigning pods to nodes**. Choose [Assigning Pods to Nodes](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/), then use Ctrl+F for `nodeSelector`.
+
+**Worked solution**
+
 **Inspect and label**
 
 ```bash

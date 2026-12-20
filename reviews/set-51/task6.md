@@ -23,6 +23,16 @@ Use the evidence in the question. Enter only the values in the requested order.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Verify that the chosen endpoint can serve a read before saving. Snapshot status reports revision and key count. Record a separate checksum so a later transfer can be checked without touching production data.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `snapshot save`.
+
+**Worked solution**
+
 Save this line in `~/m2.answer`
 
 ```plain

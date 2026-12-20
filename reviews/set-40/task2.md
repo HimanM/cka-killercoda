@@ -20,6 +20,16 @@ A Pending Pod with no scheduler events across many unrelated namespaces deserves
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare desired replicas with actual Pods. No new Pods suggests a controller problem. Existing unbound Pods point toward scheduling. Verify a fresh scheduling decision after restoring the responsible component.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **cluster troubleshooting**. Choose [Troubleshooting Clusters](https://kubernetes.io/docs/tasks/debug/debug-cluster/), then use Ctrl+F for `Control Plane nodes`.
+
+**Worked solution**
+
 Save this line in `~/T9.answer`
 
 ```plain

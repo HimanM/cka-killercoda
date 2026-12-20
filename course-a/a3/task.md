@@ -20,6 +20,16 @@ The request object name is arbitrary. The common name supplies the username and 
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the CSR subject and usage before approving it. CN sets the username and organizations become groups. Match the signed leaf to the original public key, then check expiry and trust independently of RBAC.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **certificate signing requests**. Choose [Issue a Certificate for a Kubernetes API Client Using a CertificateSigningRequest](https://kubernetes.io/docs/tasks/tls/certificate-issue-client-csr/), then use Ctrl+F for `Create private key`.
+
+**Worked solution**
+
 Save this line in `~/A3.answer`
 
 ```plain

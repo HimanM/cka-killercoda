@@ -20,6 +20,16 @@ Adding replicas to a Deployment cannot guarantee exactly one Pod on each node. C
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Start from the identity that must survive replacement. Stable ordinals need a governing Service and per-replica disk identity requires a claim template. Verify distinct claim names before assuming replicas have independent data.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **StatefulSets**. Choose [StatefulSets](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/), then use Ctrl+F for `volumeClaimTemplates`.
+
+**Worked solution**
+
 Save this line in `~/W11.answer`
 
 ```plain

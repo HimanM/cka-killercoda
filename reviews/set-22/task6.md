@@ -20,6 +20,16 @@ Use the evidence in the question. Enter only the values in the requested order.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Inspect how the chart emits its custom definitions. Helm treats the crds directory differently from ordinary templates. Count kinds in a nonempty render. Read helm template --help for flags and check the release list afterward.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **custom resource definitions**. Choose [Extend the Kubernetes API with CustomResourceDefinitions](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/), then use Ctrl+F for `CustomResourceDefinition`. The Kubernetes page covers the objects. Use helm help and the chart values for Helm syntax.
+
+**Worked solution**
+
 Save this line in `~/L18b.answer`
 
 ```plain

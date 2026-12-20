@@ -20,6 +20,16 @@ Check the installed client instead of memorizing a version assumption. A flag ca
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **deployments**. Choose [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), then use Ctrl+F for `replicas`. The Kubernetes page covers the objects. Use helm help and the chart values for Helm syntax.
+
+**Worked solution**
+
 Save this line in `~/P14.answer`
 
 ```plain

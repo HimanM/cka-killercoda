@@ -14,6 +14,16 @@ Inspect the latest stopped container and compare the known-good manifest.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+When the API is unavailable, inspect local containers including exited attempts. Read the newest failed API log and compare the named endpoint or file with the static manifest. A missing container points earlier to kubelet or the manifest directory.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **crictl**. Choose [Debugging Kubernetes nodes with crictl](https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/), then use Ctrl+F for `crictl logs`.
+
+**Worked solution**
+
 Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.
 
 

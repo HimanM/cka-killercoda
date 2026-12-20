@@ -14,6 +14,16 @@ Never clear claimRef on a volume still in use. A Bound volume calls for investig
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the reclaim policy and claimRef UID before any change. A Released volume can still refer to the old claim. Preserve the underlying disk and verify the new binding points to the original volume.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **persistent volumes**. Choose [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), then use Ctrl+F for `Retain`.
+
+**Worked solution**
+
 **Confirm ownership before making it available**
 
 ```bash

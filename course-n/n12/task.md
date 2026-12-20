@@ -20,6 +20,16 @@ These are defaults for diagnosis. Read the actual flags and Service ports. A tro
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Start from where the caller runs. A pending external address can reflect absent load-balancer infrastructure while the Service already has endpoints. Test the supported path and report which address was actually reached.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **virtual IPs service proxies**. Choose [Service](https://kubernetes.io/docs/concepts/services-networking/service/), then use Ctrl+F for `LoadBalancer`.
+
+**Worked solution**
+
 Save this line in `~/N12.answer`
 
 ```plain

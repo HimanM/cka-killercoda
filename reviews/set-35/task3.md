@@ -20,6 +20,16 @@ Exact is case-sensitive. Prefix matches path elements. ImplementationSpecific de
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Find the controller responsible for the class. An Ingress object alone does not start a proxy. Confirm one controller owns the requested class and test traffic with the specified host.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **ingress**. Choose [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/), then use Ctrl+F for `IngressClass`.
+
+**Worked solution**
+
 Save this line in `~/N26.answer`
 
 ```plain

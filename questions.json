@@ -5721,9 +5721,9 @@
     "mode": "fault"
   },
   "B3": {
-    "title": "DNS fails while the servers are healthy",
+    "title": "Clients lose access by name",
     "lesson": "B3",
-    "prompt": "The isolated cluster passed its first DNS test. The probe now times out resolving kubernetes.default. Preserve the existing DNS Service address and both DNS transports. Restore discovery without replacing CoreDNS.",
+    "prompt": "From drill/probe, restore access by name to kubernetes.default.svc.cluster.local. Keep the original client and Service. Investigate the failure before editing. Work only on the dedicated kind cluster.",
     "mode": "fault"
   },
   "B4": {
@@ -6141,11 +6141,11 @@
     ]
   },
   "J11": {
-    "title": "CoreDNS is stuck in a forwarding loop",
+    "title": "Applications cannot resolve names",
     "lesson": "J11",
-    "prompt": "After changing the resolver on w2, its CoreDNS instance enters CrashLoopBackOff. Previous logs contain plugin/loop. Other workloads still show the kube-dns Service as their nameserver.",
+    "prompt": "Clients cannot resolve kubernetes.default.svc.cluster.local. A direct connection to the API address succeeds. Use the observations below to plan your investigation.",
     "mode": "decision",
-    "challenge": "CoreDNS plugin detecting recursive forwarding and stanza that selects the upstream",
+    "challenge": "The server sends an unanswered request back to itself. Name the plugin that detects this and the stanza controlling upstream destinations.",
     "answers": [
       "loop forward"
     ]
@@ -6394,11 +6394,11 @@
     ]
   },
   "L5b": {
-    "title": "Namespace failure or DNS outage",
+    "title": "An outage across namespaces",
     "lesson": "L5",
-    "prompt": "Repair 09   /   Every namespace times out. kube-dns exists, yet its EndpointSlices have no ready servers.",
+    "prompt": "Clients cannot resolve kubernetes.default.svc.cluster.local. A direct connection to the API address succeeds. Use the observations below to plan your investigation.",
     "mode": "decision",
-    "challenge": "Which Deployment and namespace normally supply those ready DNS endpoints?",
+    "challenge": "The configured nameserver has no usable backends. Which Deployment and namespace normally supply these endpoints on kubeadm?",
     "answers": [
       "coredns kube-system"
     ]
@@ -6907,11 +6907,11 @@
     ]
   },
   "L32a": {
-    "title": "Name resolution and proxy bootstrap",
+    "title": "Internal names stop resolving",
     "lesson": "L32",
-    "prompt": "Network 14   /   CoreDNS restarts and its previous log reports a loop. Workloads fail internal and external lookups.",
+    "prompt": "Clients cannot resolve kubernetes.default.svc.cluster.local. A direct connection to the API address succeeds. Use the observations below to plan your investigation.",
     "mode": "decision",
-    "challenge": "Give the previous-log flag and plugin detecting recursion",
+    "challenge": "The last process exited after receiving its own forwarded query repeatedly. Give the logs flag for that instance and the plugin that diagnoses this condition.",
     "answers": [
       "--previous loop"
     ]
@@ -8225,5 +8225,110 @@
         }
       }
     ]
+  },
+  "W22": {
+    "title": "Ledger peer discovery",
+    "lesson": "W22",
+    "prompt": "Both ledger replicas in studio must be reachable from client by their individual addresses under peers.studio.svc.cluster.local. Restore both lookups without replacing the StatefulSet, Service or ledger-0.",
+    "mode": "cluster",
+    "spaces": []
+  },
+  "W23": {
+    "title": "One replica still serves the old release",
+    "lesson": "W23",
+    "prompt": "In studio, complete the staged ledger rollout. Both existing ordinals must run TRACK=blue. Keep two replicas, the original StatefulSet and automatic rolling updates for all ordinals. Do not directly delete the Pods.",
+    "mode": "cluster",
+    "spaces": []
+  },
+  "W24": {
+    "title": "A running process gets no requests",
+    "lesson": "W24",
+    "prompt": "Restore traffic to studio/edge. The app serves HTTP /health on port 8080. Check eligibility for traffic every 7 seconds with a 2 second timeout and 3 consecutive failures. Keep the image, command and Service.",
+    "mode": "cluster",
+    "spaces": []
+  },
+  "W25": {
+    "title": "A healthy server keeps restarting",
+    "lesson": "W25",
+    "prompt": "Stabilize Deployment edge in studio. Use TCP 8080 to detect a dead process every 9 seconds with timeout 2 and failure threshold 4. Keep its original traffic check, image and command.",
+    "mode": "cluster",
+    "spaces": []
+  },
+  "W26": {
+    "title": "Give a slow application time to start",
+    "lesson": "W26",
+    "prompt": "The studio/edge process needs 12 seconds to initialize. Allow roughly 40 seconds for startup using /health on port 8080, a 4 second interval and 1 second timeout. Preserve the fast steady-state checks and the container command.",
+    "mode": "cluster",
+    "spaces": []
+  },
+  "A30": {
+    "title": "Issue a Kubernetes client certificate",
+    "lesson": "A30",
+    "prompt": "Issue a client credential for iris with no groups. Use a new RSA key ~/iris.key and a certificates.k8s.io/v1 request named iris. Request one hour and only client auth. Save the signed PEM as ~/iris.crt. Do not grant any roles.",
+    "mode": "cluster",
+    "spaces": []
+  },
+  "A31": {
+    "title": "Install a restricted default kubeconfig",
+    "lesson": "A31",
+    "prompt": "Use the signed reporter credential and endpoint under /root/access. Give the Linux user learner a self-contained default kubeconfig. Use context reports and namespace reports. Verify Pod list works and Secret list is denied. Leave root’s access intact.",
+    "mode": "cluster",
+    "spaces": []
+  },
+  "A32": {
+    "title": "Regenerate and install admin access",
+    "lesson": "A32",
+    "prompt": "In this disposable lab only, generate a fresh admin.conf in /root/issued using ~/cluster.yaml. Install it as learner’s default kubectl configuration. Keep the system admin.conf and the existing CA intact. Prove administrative access from learner’s login shell.",
+    "mode": "cluster",
+    "spaces": []
+  },
+  "D18": {
+    "title": "Co-locate the reader and its cache",
+    "lesson": "D18",
+    "prompt": "Deployment reader in placement cannot start. Require placement on the same host as a Pod labeled role=cache in this namespace. Use matchLabels. Keep its replica count and the original cache. Do not hard-code a host or change any node.",
+    "mode": "cluster",
+    "spaces": []
+  },
+  "D19": {
+    "title": "Balance four replicas across two hosts",
+    "lesson": "D19",
+    "prompt": "In placement, activate four replicas of reader. Use a hard hostname spread with maximum skew 1 and matchLabels app=reader. Preserve the prepared toleration and both node taints. Verify a 2 plus 2 distribution.",
+    "mode": "cluster",
+    "spaces": []
+  },
+  "D20": {
+    "title": "Deploy an additional scheduler",
+    "lesson": "D20",
+    "prompt": "In placement, install a second scheduler from ~/deployment.yaml and ~/scheduler.yaml. Use profile audit-scheduler, ConfigMap audit-scheduler with key config.yaml and Lease audit-lock in placement. Bind the original invoice Pod through that scheduler. Do not change the default scheduler. ServiceAccount and RBAC are prepared.",
+    "mode": "cluster",
+    "spaces": []
+  },
+  "D21": {
+    "title": "Observe a scheduler failover",
+    "lesson": "D21",
+    "prompt": "In placement, record the complete current holder of audit-lock in ~/first-holder. Demonstrate a controlled handoff by replacing only the active audit-scheduler Pod. Restore two available replicas. Keep the original invoice Pod, Lease and default scheduler intact.",
+    "mode": "cluster",
+    "spaces": []
+  },
+  "J33": {
+    "title": "The inventory client reports an outage",
+    "lesson": "J33",
+    "prompt": "Orders stopped working by name from client in lookup. Restore orders.lookup.svc.cluster.local and kubernetes.default.svc.cluster.local, then prove the orders HTTP response is ok. Keep the client and Services. Work only in lookup. Leave kube-system alone.",
+    "mode": "cluster",
+    "spaces": []
+  },
+  "J34": {
+    "title": "Requests time out after maintenance",
+    "lesson": "J34",
+    "prompt": "An application in lookup has lost access to orders by name. Recover both orders.lookup.svc.cluster.local and kubernetes.default.svc.cluster.local from client. Verify HTTP returns ok. Keep both Services and the original client. Work only in lookup.",
+    "mode": "cluster",
+    "spaces": []
+  },
+  "T29": {
+    "title": "Transfer leadership without losing quorum",
+    "lesson": "T29",
+    "prompt": "A separate three-voter store runs on 127.0.0.1 at ports 16379, 16389 and 16399. Transfer leadership to a different healthy voter. Preserve all members and marker=before. Commit handoff=done after the transfer. Never use the kubeadm store on 2379.",
+    "mode": "cluster",
+    "spaces": []
   }
 }

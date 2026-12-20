@@ -20,6 +20,16 @@ A zone label describes physical topology. Preserve that fact. Without authorizat
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+List domains after applying affinity and taint inclusion policies. When eligible domains fall below minDomains the global minimum becomes zero. Recalculate before relaxing a hard limit.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **pod topology spread constraints**. Choose [Pod Topology Spread Constraints](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/), then use Ctrl+F for `minDomains`.
+
+**Worked solution**
+
 Save this line in `~/D16.answer`
 
 ```plain

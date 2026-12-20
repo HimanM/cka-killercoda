@@ -14,6 +14,16 @@ The shell truncates the output file before the command runs. Redirect into a new
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Generate a minimal object locally and check the namespace, API version and nesting. A server dry run adds schema and admission checks. Inspect the result before removing the dry-run flag.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **kubectl quick reference**. Choose [kubectl Quick Reference](https://kubernetes.io/docs/reference/kubectl/quick-reference/), then use Ctrl+F for `dry-run`.
+
+**Worked solution**
+
 **Build a template without a round trip for each edit**
 
 ```bash

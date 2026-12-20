@@ -14,6 +14,16 @@ Inspect the alarm and current revision. Free data before disarming.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read alarms and database size. Deleting keys creates revisions and may leave allocated space unchanged. Compact old history and reclaim space before disarming the alarm and proving a small write.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `etcdctl`. Confirm version-specific flags with etcdctl or etcdutl help on the lab host.
+
+**Worked solution**
+
 ```bash
 etcdctl --endpoints=127.0.0.1:16379 alarm list
 etcdctl --endpoints=127.0.0.1:16379 del scratch

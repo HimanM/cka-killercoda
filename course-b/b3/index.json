@@ -1,5 +1,5 @@
 {
-  "title": "B3 · DNS fails while the servers are healthy",
+  "title": "B3 · Clients lose access by name",
   "description": "Kind exercise · B3",
   "backend": {
     "imageid": "ubuntu-4GB"
@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "B3 · DNS fails while the servers are healthy",
+        "title": "B3 · Clients lose access by name",
         "text": "task.md",
         "verify": "verify.sh"
       }

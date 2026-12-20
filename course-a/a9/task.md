@@ -20,6 +20,16 @@ The embedded kubeconfig now contains private key material. Protect it like mira.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Follow the active context to its cluster and user. Embedded credentials remove dependencies on paths under another home directory. Test whoami and one permitted and denied operation as the destination user.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **configure access multiple clusters**. Choose [Configure Access to Multiple Clusters](https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/), then use Ctrl+F for `set-credentials`.
+
+**Worked solution**
+
 Save this line in `~/A9.answer`
 
 ```plain

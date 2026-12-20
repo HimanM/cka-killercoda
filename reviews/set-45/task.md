@@ -20,6 +20,16 @@ A client dry run cannot show admission defaults. If the object exists, read its 
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare the stored Pod resources with the controller template. A LimitRange can inject defaults before quota checks. Compute effective requests from the admitted Pod rather than the file alone.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **limit ranges**. Choose [Limit Ranges](https://kubernetes.io/docs/concepts/policy/limit-range/), then use Ctrl+F for `default`.
+
+**Worked solution**
+
 Save this line in `~/W21.answer`
 
 ```plain

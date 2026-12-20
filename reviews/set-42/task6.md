@@ -20,6 +20,16 @@ A failed etcd check describes what the API experienced. Network loss, bad client
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare a version reply with verbose readiness. The former proves a listener answered. A storage failure on readyz directs the investigation to local etcd, its manifest and the original data path.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **cluster troubleshooting**. Choose [Troubleshooting Clusters](https://kubernetes.io/docs/tasks/debug/debug-cluster/), then use Ctrl+F for `control plane nodes`.
+
+**Worked solution**
+
 Save this line in `~/T25.answer`
 
 ```plain

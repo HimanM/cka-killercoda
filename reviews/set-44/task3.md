@@ -20,6 +20,16 @@ Do not simulate idleness with a manual scale to zero. That can pause autoscaling
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Distinguish the metric source from the scaler. An external queue needs an adapter. A zero minimum also requires support for scale-to-zero. Validate admission and check metric availability separately.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **horizontal pod autoscaling**. Choose [Horizontal Pod Autoscaling](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/), then use Ctrl+F for `external`.
+
+**Worked solution**
+
 Save this line in `~/W15.answer`
 
 ```plain

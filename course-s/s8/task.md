@@ -20,6 +20,16 @@ The included PV has a fictional CSI driver. It demonstrates the real binding con
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the current phase and binding UID before treating an old event as current. Then inspect the consumer’s mount events. A Bound claim cannot supply a separate missing ConfigMap or Secret.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **persistent volumes**. Choose [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), then use Ctrl+F for `Bound`.
+
+**Worked solution**
+
 Save this line in `~/S8.answer`
 
 ```plain

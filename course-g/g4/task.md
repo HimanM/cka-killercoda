@@ -20,6 +20,16 @@ Use k -n cka-gw edit httproute web-route. Keep exactly one rules key. Inspect Ac
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare specific matches with the fallback rule. Test both a matching request and a near miss. For weighting, repeat requests and compare the trend since one response cannot prove a distribution.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **gateway API**. Choose [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/), then use Ctrl+F for `HTTPRoute`. For exact route fields, use the Gateway API reference and kubectl explain on the installed version.
+
+**Worked solution**
+
 Save this line in `~/G4.answer`
 
 ```plain

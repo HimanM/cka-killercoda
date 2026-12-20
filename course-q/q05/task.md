@@ -14,6 +14,16 @@ Run each command separately. For the full set, grade with verifyexam cka-mock 1.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Count matching Pods by topology value, including eligible empty domains. Compare the candidate count with the global minimum. A hard rule rejects excess skew while ScheduleAnyway only changes ranking.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **pod topology spread constraints**. Choose [Pod Topology Spread Constraints](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/), then use Ctrl+F for `maxSkew`.
+
+**Worked solution**
+
 Answer A3   Define the preference
 
 Save the following as front-rules.yaml. The two fields align under the Pod spec. To practice separately, apply only the affinity portion first. Then add topologySpreadConstraints and reapply the patch.

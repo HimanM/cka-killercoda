@@ -14,6 +14,16 @@ Discover the served version before editing.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare group, served version and kind with API discovery. A missing mapping is earlier than reconciliation. Wait for the definition to be Established before retrying the custom object.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **custom resource definitions**. Choose [Extend the Kubernetes API with CustomResourceDefinitions](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/), then use Ctrl+F for `served`.
+
+**Worked solution**
+
 ```bash
 kubectl api-resources --api-group=training.example
 vi ~/widget.yaml

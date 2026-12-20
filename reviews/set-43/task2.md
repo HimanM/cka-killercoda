@@ -20,6 +20,16 @@ The isolated member started at revision 1000000214 and contained the expected ma
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Distinguish a live snapshot from a copied backend. Inspect status first, then test recovery into a new directory. Only a successful restore and expected data prove the backup is usable.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `etcdutl`. Confirm version-specific flags with etcdctl or etcdutl help on the lab host.
+
+**Worked solution**
+
 Save this line in `~/T27.answer`
 
 ```plain

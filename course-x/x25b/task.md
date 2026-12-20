@@ -20,6 +20,16 @@ WaitForFirstConsumer is a timing rule. The empty class is a provisioning choice.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Match requested capacity, mode, class and access before binding. An omitted class can acquire the default. Use an explicit empty class when required and verify both sides of the binding.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **persistent volumes**. Choose [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), then use Ctrl+F for `volumeName`.
+
+**Worked solution**
+
 Save this line in `~/X25b.answer`
 
 ```plain

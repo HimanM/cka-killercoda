@@ -20,6 +20,16 @@ Use CiliumNode allocations for this IPAM mode. If kube-proxy is deliberately abs
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the cluster address plan and proxy ownership before rendering values. A successful chart render does not prove the kernel, privileges or address pools are compatible. Compare actual per-node allocations after installation.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **network plugins**. Choose [Network Plugins](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/), then use Ctrl+F for `CNI`.
+
+**Worked solution**
+
 Save this line in `~/N13.answer`
 
 ```plain

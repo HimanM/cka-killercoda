@@ -14,6 +14,16 @@ Use an unprefixed reference. Kustomize rewrites it to the generated Secret name.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Trace the generated name and the consuming reference together. The hash changes when the input bytes change. Inspect the Pod template to prove it refers to this output.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **managing secrets kustomize**. Choose [Managing Secrets using Kustomize](https://kubernetes.io/docs/tasks/configmap-secret/managing-secret-using-kustomize/), then use Ctrl+F for `secretGenerator`.
+
+**Worked solution**
+
 ```bash
 cd ~/cka-mock/05
 mkdir vault

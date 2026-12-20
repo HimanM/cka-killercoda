@@ -14,6 +14,16 @@ The eviction budget applies to voluntary disruption. It cannot prevent an involu
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Multiply the period by the failure threshold and compare that window with the slowest boot. A startup gate postpones liveness until initialization succeeds while preserving fast failure detection later.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **Configure probes**. Choose [Configure Liveness, Readiness and Startup Probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/), then use Ctrl+F for `startupProbe`.
+
+**Worked solution**
+
 **Answer A   Protect initialization**
 
 ```bash

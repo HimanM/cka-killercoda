@@ -1,0 +1,21 @@
+{
+  "title": "W25 · A healthy server keeps restarting",
+  "description": "Cluster exercise · W25",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W25 · A healthy server keeps restarting",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

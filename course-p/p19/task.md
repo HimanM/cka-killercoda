@@ -14,6 +14,16 @@ Read the selector in the live object and compare it with the invalid dry run.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Inspect the resource identity and the patch target. A successful build can match zero objects. Compare the rendered container, selector and replicas, then check immutable fields before applying.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **kustomization**. Choose [Declarative Management of Kubernetes Objects Using Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/), then use Ctrl+F for `patches`.
+
+**Worked solution**
+
 ```bash
 cd ~/cka-mock/05
 kubectl -n dev get deploy west-web -o yaml

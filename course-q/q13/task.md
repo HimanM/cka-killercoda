@@ -14,6 +14,16 @@ Run each command separately. For the full set, grade with verifyexam cka-mock 3.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+First identify the destination Pods selected by the policy. Read the allowed source labels and the destination port independently. Test a matching and a nonmatching client so a server outage cannot masquerade as isolation.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **network policies**. Choose [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/), then use Ctrl+F for `ingress`.
+
+**Worked solution**
+
 03   Limit the backend
 
 **echo-in.yaml**

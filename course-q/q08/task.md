@@ -14,6 +14,16 @@ Run each command separately. For the full set, grade with verifyexam cka-mock 2.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Start with the caller and the target namespace. The binding belongs where access is needed even if its subject lives elsewhere. Test one requested action and one broader action as that exact identity.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **RBAC authorization**. Choose [Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/), then use Ctrl+F for `RoleBinding`.
+
+**Worked solution**
+
 Answer B3   Bind the existing ServiceAccount
 
 ```bash

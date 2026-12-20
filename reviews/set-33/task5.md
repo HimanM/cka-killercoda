@@ -20,6 +20,16 @@ Retest from the original external client. A successful in-cluster curl or port-f
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Trace Service port to targetPort and then to the actual socket. A named target must match the container port name. Check the resolved port in the EndpointSlice before retrying from a client.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **virtual IPs service proxies**. Choose [Service](https://kubernetes.io/docs/concepts/services-networking/service/), then use Ctrl+F for `targetPort`.
+
+**Worked solution**
+
 Save this line in `~/N14.answer`
 
 ```plain

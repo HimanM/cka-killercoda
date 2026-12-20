@@ -33,9 +33,12 @@ Choose **Open** for the native lab with automatic setup. To read the question he
 | [A27](course-a/a27/task.md) | [Open](https://killercoda.com/himan-cka/course/course-a/a27) | A join reaches an obsolete API endpoint | decision | `startexam A27` | `verifyexam A27` |
 | [A28](course-a/a28/task.md) | [Open](https://killercoda.com/himan-cka/course/course-a/a28) | A worker failed halfway through joining | decision | `startexam A28` | `verifyexam A28` |
 | [A29](course-a/a29/task.md) | [Open](https://killercoda.com/himan-cka/course/course-a/a29) | Grant access from a different namespace | practical | `startexam A29` | `verifyexam A29` |
+| [A30](course-a/a30/task.md) | [Open](https://killercoda.com/himan-cka/course/course-a/a30) | Issue a Kubernetes client certificate | cluster | `startexam A30` | `verifyexam A30` |
+| [A31](course-a/a31/task.md) | [Open](https://killercoda.com/himan-cka/course/course-a/a31) | Install a restricted default kubeconfig | cluster | `startexam A31` | `verifyexam A31` |
+| [A32](course-a/a32/task.md) | [Open](https://killercoda.com/himan-cka/course/course-a/a32) | Regenerate and install admin access | cluster | `startexam A32` | `verifyexam A32` |
 | [B1](course-b/b1/task.md) | [Open](https://killercoda.com/himan-cka/course/course-b/b1) | Install the first Pod network | kind | `startexam B1` | `verifyexam B1` |
 | [B2](course-b/b2/task.md) | [Open](https://killercoda.com/himan-cka/course/course-b/b2) | Recover a removed Flannel agent | kind | `startexam B2` | `verifyexam B2` |
-| [B3](course-b/b3/task.md) | [Open](https://killercoda.com/himan-cka/course/course-b/b3) | DNS fails while the servers are healthy | kind | `startexam B3` | `verifyexam B3` |
+| [B3](course-b/b3/task.md) | [Open](https://killercoda.com/himan-cka/course/course-b/b3) | Clients lose access by name | kind | `startexam B3` | `verifyexam B3` |
 | [B4](course-b/b4/task.md) | [Open](https://killercoda.com/himan-cka/course/course-b/b4) | Repair the API with kubectl offline | kind | `startexam B4` | `verifyexam B4` |
 | [B5](course-b/b5/task.md) | [Open](https://killercoda.com/himan-cka/course/course-b/b5) | Restore forwarding for a new Service | kind | `startexam B5` | `verifyexam B5` |
 | [B6](course-b/b6/task.md) | [Open](https://killercoda.com/himan-cka/course/course-b/b6) | Recover an absent scheduler | kind | `startexam B6` | `verifyexam B6` |
@@ -58,6 +61,10 @@ Choose **Open** for the native lab with automatic setup. To read the question he
 | [D15](course-d/d15/task.md) | [Open](https://killercoda.com/himan-cka/course/course-d/d15) | The other Pod can block placement | decision | `startexam D15` | `verifyexam D15` |
 | [D16](course-d/d16/task.md) | [Open](https://killercoda.com/himan-cka/course/course-d/d16) | Two nodes can still mean one domain | decision | `startexam D16` | `verifyexam D16` |
 | [D17](course-d/d17/task.md) | [Open](https://killercoda.com/himan-cka/course/course-d/d17) | The tainted zone still counts | decision | `startexam D17` | `verifyexam D17` |
+| [D18](course-d/d18/task.md) | [Open](https://killercoda.com/himan-cka/course/course-d/d18) | Co-locate the reader and its cache | cluster | `startexam D18` | `verifyexam D18` |
+| [D19](course-d/d19/task.md) | [Open](https://killercoda.com/himan-cka/course/course-d/d19) | Balance four replicas across two hosts | cluster | `startexam D19` | `verifyexam D19` |
+| [D20](course-d/d20/task.md) | [Open](https://killercoda.com/himan-cka/course/course-d/d20) | Deploy an additional scheduler | cluster | `startexam D20` | `verifyexam D20` |
+| [D21](course-d/d21/task.md) | [Open](https://killercoda.com/himan-cka/course/course-d/d21) | Observe a scheduler failover | cluster | `startexam D21` | `verifyexam D21` |
 | [F1](course-f/f1/task.md) | [Open](https://killercoda.com/himan-cka/course/course-f/f1) | The first minute on a host | practical | `startexam F1` | `verifyexam F1` |
 | [F2](course-f/f2/task.md) | [Open](https://killercoda.com/himan-cka/course/course-f/f2) | Build and inspect YAML | practical | `startexam F2` | `verifyexam F2` |
 | [F3](course-f/f3/task.md) | [Open](https://killercoda.com/himan-cka/course/course-f/f3) | A practice lab you can rebuild | practical | `startexam F3` | `verifyexam F3` |
@@ -86,7 +93,7 @@ Choose **Open** for the native lab with automatic setup. To read the question he
 | [J8](course-j/j8/task.md) | [Open](https://killercoda.com/himan-cka/course/course-j/j8) | No kube-proxy DaemonSet | decision | `startexam J8` | `verifyexam J8` |
 | [J9](course-j/j9/task.md) | [Open](https://killercoda.com/himan-cka/course/course-j/j9) | NodePort works on one address only | kind | `startexam J9` | `verifyexam J9` |
 | [J10](course-j/j10/task.md) | [Open](https://killercoda.com/himan-cka/course/course-j/j10) | A DNS timeout after isolation | cluster | `startexam J10` | `verifyexam J10` |
-| [J11](course-j/j11/task.md) | [Open](https://killercoda.com/himan-cka/course/course-j/j11) | CoreDNS is stuck in a forwarding loop | kind | `startexam J11` | `verifyexam J11` |
+| [J11](course-j/j11/task.md) | [Open](https://killercoda.com/himan-cka/course/course-j/j11) | Applications cannot resolve names | kind | `startexam J11` | `verifyexam J11` |
 | [J12](course-j/j12/task.md) | [Open](https://killercoda.com/himan-cka/course/course-j/j12) | SERVFAIL, NXDOMAIN or an empty answer? | decision | `startexam J12` | `verifyexam J12` |
 | [J13](course-j/j13/task.md) | [Open](https://killercoda.com/himan-cka/course/course-j/j13) | Prove whether policy is enforced | practical | `startexam J13` | `verifyexam J13` |
 | [J14](course-j/j14/task.md) | [Open](https://killercoda.com/himan-cka/course/course-j/j14) | Read the results of a policy test | decision | `startexam J14` | `verifyexam J14` |
@@ -98,6 +105,8 @@ Choose **Open** for the native lab with automatic setup. To read the question he
 | [J30](course-j/j30/task.md) | [Open](https://killercoda.com/himan-cka/course/course-j/j30) | Why an existing Service returns NXDOMAIN | decision | `startexam J30` | `verifyexam J30` |
 | [J31](course-j/j31/task.md) | [Open](https://killercoda.com/himan-cka/course/course-j/j31) | Read the port and target in an SRV record | decision | `startexam J31` | `verifyexam J31` |
 | [J32](course-j/j32/task.md) | [Open](https://killercoda.com/himan-cka/course/course-j/j32) | Prove a policy with three clients | practical | `startexam J32` | `verifyexam J32` |
+| [J33](course-j/j33/task.md) | [Open](https://killercoda.com/himan-cka/course/course-j/j33) | The inventory client reports an outage | cluster | `startexam J33` | `verifyexam J33` |
+| [J34](course-j/j34/task.md) | [Open](https://killercoda.com/himan-cka/course/course-j/j34) | Requests time out after maintenance | cluster | `startexam J34` | `verifyexam J34` |
 | [K9](course-k/k9/task.md) | [Open](https://killercoda.com/himan-cka/course/course-k/k9) | Reset the right lab and retry | decision | `startexam K9` | `verifyexam K9` |
 | [K13](course-k/k13/task.md) | [Open](https://killercoda.com/himan-cka/course/course-k/k13) | Publish the automatic scenarios | decision | `startexam K13` | `verifyexam K13` |
 | [L1a](incidents/l1a/task.md) | [Open](https://killercoda.com/himan-cka/course/incidents/l1a) | Why the new replicas cannot fit | cluster | `startexam L1a` | `verifyexam L1a` |
@@ -109,7 +118,7 @@ Choose **Open** for the native lab with automatic setup. To read the question he
 | [L4a](incidents/l4a/task.md) | [Open](https://killercoda.com/himan-cka/course/incidents/l4a) | First fix selection, then the socket | cluster | `startexam L4a` | `verifyexam L4a` |
 | [L4b](incidents/l4b/task.md) | [Open](https://killercoda.com/himan-cka/course/incidents/l4b) | First fix selection, then the socket | cluster | `startexam L4b` | `verifyexam L4b` |
 | [L5a](incidents/l5a/task.md) | [Open](https://killercoda.com/himan-cka/course/incidents/l5a) | Namespace failure or DNS outage | cluster | `startexam L5a` | `verifyexam L5a` |
-| [L5b](incidents/l5b/task.md) | [Open](https://killercoda.com/himan-cka/course/incidents/l5b) | Namespace failure or DNS outage | kind | `startexam L5b` | `verifyexam L5b` |
+| [L5b](incidents/l5b/task.md) | [Open](https://killercoda.com/himan-cka/course/incidents/l5b) | An outage across namespaces | kind | `startexam L5b` | `verifyexam L5b` |
 | [L6a](incidents/l6a/task.md) | [Open](https://killercoda.com/himan-cka/course/incidents/l6a) | Two ways to lose policy connectivity | cluster | `startexam L6a` | `verifyexam L6a` |
 | [L6b](incidents/l6b/task.md) | [Open](https://killercoda.com/himan-cka/course/incidents/l6b) | Two ways to lose policy connectivity | cluster | `startexam L6b` | `verifyexam L6b` |
 | [L7a](incidents/l7a/task.md) | [Open](https://killercoda.com/himan-cka/course/incidents/l7a) | Read the host before changing the node | cluster | `startexam L7a` | `verifyexam L7a` |
@@ -160,7 +169,7 @@ Choose **Open** for the native lab with automatic setup. To read the question he
 | [L30b](network-labs/l30b/task.md) | [Open](https://killercoda.com/himan-cka/course/network-labs/l30b) | Policy scope and leftover Flannel state | kind | `startexam L30b` | `verifyexam L30b` |
 | [L31a](network-labs/l31a/task.md) | [Open](https://killercoda.com/himan-cka/course/network-labs/l31a) | No outside address and an HTTP error | kind | `startexam L31a` | `verifyexam L31a` |
 | [L31b](network-labs/l31b/task.md) | [Open](https://killercoda.com/himan-cka/course/network-labs/l31b) | No outside address and an HTTP error | cluster | `startexam L31b` | `verifyexam L31b` |
-| [L32a](network-labs/l32a/task.md) | [Open](https://killercoda.com/himan-cka/course/network-labs/l32a) | Name resolution and proxy bootstrap | kind | `startexam L32a` | `verifyexam L32a` |
+| [L32a](network-labs/l32a/task.md) | [Open](https://killercoda.com/himan-cka/course/network-labs/l32a) | Internal names stop resolving | kind | `startexam L32a` | `verifyexam L32a` |
 | [L32b](network-labs/l32b/task.md) | [Open](https://killercoda.com/himan-cka/course/network-labs/l32b) | Name resolution and proxy bootstrap | cluster | `startexam L32b` | `verifyexam L32b` |
 | [L33a](network-labs/l33a/task.md) | [Open](https://killercoda.com/himan-cka/course/network-labs/l33a) | The listener and its backend disagree | gateway | `startexam L33a` | `verifyexam L33a` |
 | [L33b](network-labs/l33b/task.md) | [Open](https://killercoda.com/himan-cka/course/network-labs/l33b) | The listener and its backend disagree | gateway | `startexam L33b` | `verifyexam L33b` |
@@ -280,6 +289,7 @@ Choose **Open** for the native lab with automatic setup. To read the question he
 | [T26](course-t/t26/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t26) | Two identical names, two different objects | cluster | `startexam T26` | `verifyexam T26` |
 | [T27](course-t/t27/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t27) | Only the stopped member’s database survives | cluster | `startexam T27` | `verifyexam T27` |
 | [T28](course-t/t28/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t28) | A Ready node has an old heartbeat | cluster | `startexam T28` | `verifyexam T28` |
+| [T29](course-t/t29/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t29) | Transfer leadership without losing quorum | cluster | `startexam T29` | `verifyexam T29` |
 | [U3](course-u/u3/task.md) | [Open](https://killercoda.com/himan-cka/course/course-u/u3) | Build a direct command from the task | decision | `startexam U3` | `verifyexam U3` |
 | [W1](course-w/w1/task.md) | [Open](https://killercoda.com/himan-cka/course/course-w/w1) | Roll forward and roll back | practical | `startexam W1` | `verifyexam W1` |
 | [W2](course-w/w2/task.md) | [Open](https://killercoda.com/himan-cka/course/course-w/w2) | Deliver configuration without leaks | practical | `startexam W2` | `verifyexam W2` |
@@ -302,6 +312,11 @@ Choose **Open** for the native lab with automatic setup. To read the question he
 | [W19](course-w/w19/task.md) | [Open](https://killercoda.com/himan-cka/course/course-w/w19) | Repair admission without lowering policy | practical | `startexam W19` | `verifyexam W19` |
 | [W20](course-w/w20/task.md) | [Open](https://killercoda.com/himan-cka/course/course-w/w20) | CPU peaks during initialization | decision | `startexam W20` | `verifyexam W20` |
 | [W21](course-w/w21/task.md) | [Open](https://killercoda.com/himan-cka/course/course-w/w21) | Find the CPU added at admission | decision | `startexam W21` | `verifyexam W21` |
+| [W22](course-w/w22/task.md) | [Open](https://killercoda.com/himan-cka/course/course-w/w22) | Ledger peer discovery | cluster | `startexam W22` | `verifyexam W22` |
+| [W23](course-w/w23/task.md) | [Open](https://killercoda.com/himan-cka/course/course-w/w23) | One replica still serves the old release | cluster | `startexam W23` | `verifyexam W23` |
+| [W24](course-w/w24/task.md) | [Open](https://killercoda.com/himan-cka/course/course-w/w24) | A running process gets no requests | cluster | `startexam W24` | `verifyexam W24` |
+| [W25](course-w/w25/task.md) | [Open](https://killercoda.com/himan-cka/course/course-w/w25) | A healthy server keeps restarting | cluster | `startexam W25` | `verifyexam W25` |
+| [W26](course-w/w26/task.md) | [Open](https://killercoda.com/himan-cka/course/course-w/w26) | Give a slow application time to start | cluster | `startexam W26` | `verifyexam W26` |
 | [X1a](course-x/x1a/task.md) | [Open](https://killercoda.com/himan-cka/course/course-x/x1a) | A worker stops accepting Pods | cluster | `startexam X1a` | `verifyexam X1a` |
 | [X1b](course-x/x1b/task.md) | [Open](https://killercoda.com/himan-cka/course/course-x/x1b) | A worker stops accepting Pods | cluster | `startexam X1b` | `verifyexam X1b` |
 | [X2a](course-x/x2a/task.md) | [Open](https://killercoda.com/himan-cka/course/course-x/x2a) | API refusal or storage failure? | cluster | `startexam X2a` | `verifyexam X2a` |

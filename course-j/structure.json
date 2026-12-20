@@ -1,6 +1,6 @@
 {
   "title": "Network troubleshooting",
-  "description": "22 scenarios",
+  "description": "24 scenarios",
   "items": [
     {
       "path": "j1"
@@ -67,6 +67,12 @@
     },
     {
       "path": "j32"
+    },
+    {
+      "path": "j33"
+    },
+    {
+      "path": "j34"
     }
   ]
 }

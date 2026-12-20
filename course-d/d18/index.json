@@ -1,0 +1,21 @@
+{
+  "title": "D18 · Co-locate the reader and its cache",
+  "description": "Cluster exercise · D18",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "D18 · Co-locate the reader and its cache",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

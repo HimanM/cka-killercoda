@@ -20,6 +20,16 @@ CRI manages containers, CNI sets up Pod networking and CSI connects storage. Rea
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+A successful sandbox narrows the fault away from network initialization. Compare the CSI driver registration on both nodes with the PV driver name before repairing the storage agent.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **persistent volumes**. Choose [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), then use Ctrl+F for `CSI`.
+
+**Worked solution**
+
 Save this line in `~/X12b.answer`
 
 ```plain

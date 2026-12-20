@@ -20,6 +20,16 @@ Retain preserves a storage asset after release. It cannot protect against applic
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Determine whether the access restriction applies to one node or one Pod. Two Pods on the same node can share a ReadWriteOnce volume when the driver permits it. Check the requested exclusivity.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **persistent volumes**. Choose [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), then use Ctrl+F for `ReadWriteOnce`.
+
+**Worked solution**
+
 Save this line in `~/X26a.answer`
 
 ```plain

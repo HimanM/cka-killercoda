@@ -1,10 +1,10 @@
-## L5b · Namespace failure or DNS outage
+## L5b · An outage across namespaces
 
-Repair 09   /   Every namespace times out. kube-dns exists, yet its EndpointSlices have no ready servers.
+Clients cannot resolve kubernetes.default.svc.cluster.local. A direct connection to the API address succeeds. Use the observations below to plan your investigation.
 
 **Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
 
-Which Deployment and namespace normally supply those ready DNS endpoints?
+The configured nameserver has no usable backends. Which Deployment and namespace normally supply these endpoints on kubeadm?
 
 Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
 
@@ -19,6 +19,16 @@ Use the evidence in the question. Enter only the values in the requested order.
 </details>
 
 <details><summary>Solution and commands</summary>
+
+**How to read the evidence**
+
+Read the client’s nameserver and locate that exact Service. A Ready resolver with no selected addresses cannot receive normal queries. Compare an explicit resolver Pod query with the default path after repair.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **debugging DNS resolution**. Choose [Debugging DNS Resolution](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/), then use Ctrl+F for `EndpointSlices`.
+
+**Worked solution**
 
 Save this line in `~/L5b.answer`
 

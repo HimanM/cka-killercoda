@@ -14,6 +14,16 @@ An ordinary nslookup demonstrates one successful query. It cannot prove that TCP
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Inspect hostNetwork and dnsPolicy together. Host networking can inherit the node resolver. Verify the effective resolv.conf inside the Pod and repeat a cluster-domain query.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **DNS services pods**. Choose [DNS for Services and Pods](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/), then use Ctrl+F for `ClusterFirstWithHostNet`.
+
+**Worked solution**
+
 **Answer A   Use the host-network DNS policy**
 
 ```bash

@@ -14,6 +14,16 @@ A Deployment owns ReplicaSets, which own Pods. Change the Deployment template. D
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare current capacity with maximum surge and allowed unavailability. A quota can block an extra Pod. Confirm the rollout reaches the updated count while respecting the minimum available replicas.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **deployments**. Choose [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), then use Ctrl+F for `maxSurge`.
+
+**Worked solution**
+
 **Choose a rollout budget**
 
 maxUnavailable limits how many desired replicas may be unavailable. maxSurge permits temporary extra Pods. With two replicas and a requirement to keep both available, set zero unavailable and one surge. This cannot protect against independent node failures.

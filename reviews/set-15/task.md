@@ -1,10 +1,10 @@
-## J11 · CoreDNS is stuck in a forwarding loop
+## J11 · Applications cannot resolve names
 
-After changing the resolver on w2, its CoreDNS instance enters CrashLoopBackOff. Previous logs contain plugin/loop. Other workloads still show the kube-dns Service as their nameserver.
+Clients cannot resolve kubernetes.default.svc.cluster.local. A direct connection to the API address succeeds. Use the observations below to plan your investigation.
 
 **Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
 
-CoreDNS plugin detecting recursive forwarding and stanza that selects the upstream
+The server sends an unanswered request back to itself. Name the plugin that detects this and the stanza controlling upstream destinations.
 
 Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
 
@@ -19,6 +19,16 @@ Use the evidence in the question. Enter only the values in the requested order.
 </details>
 
 <details><summary>Solution and commands</summary>
+
+**How to read the evidence**
+
+Read the previous container log before restarting. Trace the upstream resolver back to its destination. If forwarded queries return to the same listener, correct the upstream path and confirm stable restarts and fresh lookups.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **customizing DNS service**. Choose [Customizing DNS Service](https://kubernetes.io/docs/tasks/administer-cluster/dns-custom-nameservers/), then use Ctrl+F for `forward`.
+
+**Worked solution**
 
 Save this line in `~/J11.answer`
 

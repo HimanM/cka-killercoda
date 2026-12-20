@@ -20,6 +20,16 @@ With early publication enabled in the lab, the endpoint’s A and SRV records re
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare a named Service port with the endpoint port. SRV includes a port and target whereas an address record supplies only an IP. A headless Service can publish individual backend names.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **DNS services pods**. Choose [DNS for Services and Pods](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/), then use Ctrl+F for `SRV`.
+
+**Worked solution**
+
 Save this line in `~/J31.answer`
 
 ```plain

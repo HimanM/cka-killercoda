@@ -14,6 +14,16 @@ A PDB limits voluntary disruptions through eviction. It does not prevent a node 
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare the PDB selector with currently Ready replicas. A zero disruptionsAllowed value means a voluntary eviction would violate the current budget. Restore capacity and recheck before draining.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **pod disruption budget**. Choose [Specifying a Disruption Budget for your Application](https://kubernetes.io/docs/tasks/run-application/configure-pdb/), then use Ctrl+F for `minAvailable`.
+
+**Worked solution**
+
 **budget.yaml**
 
 ```yaml

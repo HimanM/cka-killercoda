@@ -20,6 +20,16 @@ Read the event literally. A reference to existing Pods sends you to residents of
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Count distinct eligible hostname values and inspect rules on already scheduled Pods. Required anti-affinity can reject an incoming Pod on behalf of a resident. Use FailedScheduling events to confirm that constraint.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **assigning pods to nodes**. Choose [Assigning Pods to Nodes](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/), then use Ctrl+F for `anti-affinity`.
+
+**Worked solution**
+
 Save this line in `~/D15.answer`
 
 ```plain

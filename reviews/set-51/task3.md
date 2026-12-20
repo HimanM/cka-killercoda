@@ -20,6 +20,16 @@ A Bound claim proves the control plane paired two objects. Verify the device or 
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read volumeMode before editing the Pod. A raw block device needs a device path under volumeDevices. A filesystem mountPath describes a different interface.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **persistent volumes**. Choose [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), then use Ctrl+F for `volumeDevices`.
+
+**Worked solution**
+
 Save this line in `~/X27a.answer`
 
 ```plain

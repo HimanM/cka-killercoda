@@ -20,6 +20,16 @@ A cluster of two voters needs both. Adding an unstarted voter at the wrong time 
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Count voting members and exclude learners. A majority of the configured voters must agree to commit. Prove a write and retain a backup before considering a membership change.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `member`. Confirm version-specific flags with etcdctl or etcdutl help on the lab host.
+
+**Worked solution**
+
 Save this line in `~/T13.answer`
 
 ```plain

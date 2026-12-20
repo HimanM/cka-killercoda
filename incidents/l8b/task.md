@@ -14,6 +14,16 @@ Identify which controller last made progress.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare desired replicas with actual Pods. No new Pods suggests a controller problem. Existing unbound Pods point toward scheduling. Verify a fresh scheduling decision after restoring the responsible component.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **cluster troubleshooting**. Choose [Troubleshooting Clusters](https://kubernetes.io/docs/tasks/debug/debug-cluster/), then use Ctrl+F for `Control Plane nodes`.
+
+**Worked solution**
+
 ```bash
 kubectl -n cka-proof get deploy,rs,pod -o wide
 crictl ps -a --name kube-scheduler

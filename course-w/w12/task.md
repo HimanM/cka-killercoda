@@ -14,6 +14,16 @@ If the application needs the sidecar to be ready before starting, configure a st
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Identify restartable init containers by their container-level restart policy. They overlap later phases. Count overlapping requests when finding the peak and verify that the main Job can still complete.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **sidecar containers**. Choose [Sidecar Containers](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/), then use Ctrl+F for `restartPolicy`.
+
+**Worked solution**
+
 **native.yaml**
 
 ```yaml

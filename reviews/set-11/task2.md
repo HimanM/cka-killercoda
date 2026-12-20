@@ -20,6 +20,16 @@ Read whether the task asks for metadata.name, kind, resource type or a whole man
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read one object as YAML to choose the exact field, then iterate over items. Inspect the saved file for unwanted headers, quotes, empty fields and missing line breaks.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **jsonpath**. Choose [JSONPath Support](https://kubernetes.io/docs/reference/kubectl/jsonpath/), then use Ctrl+F for `range`.
+
+**Worked solution**
+
 Save this line in `~/F4.answer`
 
 ```plain

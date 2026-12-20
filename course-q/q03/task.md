@@ -14,6 +14,16 @@ Run each command separately. For the full set, grade with verifyexam cka-mock 1.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Check whether sharing a host is permitted when capacity is scarce. A preferred rule changes the score without eliminating the last candidate. Verify the weight on the template even if the final distribution looks uneven.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **assigning pods to nodes**. Choose [Assigning Pods to Nodes](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/), then use Ctrl+F for `preferredDuringSchedulingIgnoredDuringExecution`.
+
+**Worked solution**
+
 Answer A3   Define the preference
 
 Save the following as front-rules.yaml. The two fields align under the Pod spec. To practice separately, apply only the affinity portion first. Then add topologySpreadConstraints and reapply the patch.

@@ -20,6 +20,16 @@ A timeout means no timely answer. NXDOMAIN is an answer. Compare the exact queri
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Distinguish a timeout from a negative answer. Inspect the Service type, ready endpoints and publishNotReadyAddresses. A headless Service can lack an address answer while its API object exists.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **DNS services pods**. Choose [DNS for Services and Pods](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/), then use Ctrl+F for `headless`.
+
+**Worked solution**
+
 Save this line in `~/J30.answer`
 
 ```plain

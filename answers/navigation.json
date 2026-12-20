@@ -1,0 +1,2823 @@
+{
+  "W24": {
+    "query": "Configure probes",
+    "title": "Configure Liveness, Readiness and Startup Probes",
+    "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/",
+    "find": "periodSeconds",
+    "why": "Read the probe result in Events before changing a timer. A 404 proves a server answered on that port. Readiness controls endpoint eligibility, so success means both Ready and a published backend."
+  },
+  "W5": {
+    "query": "Configure probes",
+    "title": "Configure Liveness, Readiness and Startup Probes",
+    "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/",
+    "find": "periodSeconds",
+    "why": "Read the probe result in Events before changing a timer. A 404 proves a server answered on that port. Readiness controls endpoint eligibility, so success means both Ready and a published backend."
+  },
+  "W25": {
+    "query": "Configure probes",
+    "title": "Configure Liveness, Readiness and Startup Probes",
+    "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/",
+    "find": "tcpSocket",
+    "why": "Compare the port in the refusal with the actual listener. Look for Killing after repeated failures. A passing TCP check means a connection opened, so keep a separate HTTP readiness check for application behavior."
+  },
+  "W26": {
+    "query": "Configure probes",
+    "title": "Configure Liveness, Readiness and Startup Probes",
+    "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/",
+    "find": "startupProbe",
+    "why": "Multiply the period by the failure threshold and compare that window with the slowest boot. A startup gate postpones liveness until initialization succeeds while preserving fast failure detection later."
+  },
+  "X23a": {
+    "query": "Configure probes",
+    "title": "Configure Liveness, Readiness and Startup Probes",
+    "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/",
+    "find": "startupProbe",
+    "why": "Multiply the period by the failure threshold and compare that window with the slowest boot. A startup gate postpones liveness until initialization succeeds while preserving fast failure detection later."
+  },
+  "W22": {
+    "query": "StatefulSets",
+    "title": "StatefulSets",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+    "find": "stable network",
+    "why": "Match serviceName or subdomain to a headless Service, then follow its selector to Ready Pod IPs. Resolve the individual hostname and compare its answer with the Pod address, since a Service-wide lookup can hide a missing record."
+  },
+  "N28": {
+    "query": "StatefulSets",
+    "title": "StatefulSets",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+    "find": "stable network",
+    "why": "Match serviceName or subdomain to a headless Service, then follow its selector to Ready Pod IPs. Resolve the individual hostname and compare its answer with the Pod address, since a Service-wide lookup can hide a missing record."
+  },
+  "W23": {
+    "query": "StatefulSets",
+    "title": "StatefulSets",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+    "find": "partition",
+    "why": "Compare the revision label of each ordinal with updateRevision. A partition protects lower ordinals even when the template changed. Confirm every intended ordinal received the new value."
+  },
+  "S6": {
+    "query": "StatefulSets",
+    "title": "StatefulSets",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+    "find": "volumeClaimTemplates",
+    "why": "Start from the identity that must survive replacement. Stable ordinals need a governing Service and per-replica disk identity requires a claim template. Verify distinct claim names before assuming replicas have independent data."
+  },
+  "W11": {
+    "query": "StatefulSets",
+    "title": "StatefulSets",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+    "find": "volumeClaimTemplates",
+    "why": "Start from the identity that must survive replacement. Stable ordinals need a governing Service and per-replica disk identity requires a claim template. Verify distinct claim names before assuming replicas have independent data."
+  },
+  "A3": {
+    "query": "certificate signing requests",
+    "title": "Issue a Certificate for a Kubernetes API Client Using a CertificateSigningRequest",
+    "url": "https://kubernetes.io/docs/tasks/tls/certificate-issue-client-csr/",
+    "find": "Create private key",
+    "why": "Read the CSR subject and usage before approving it. CN sets the username and organizations become groups. Match the signed leaf to the original public key, then check expiry and trust independently of RBAC."
+  },
+  "A14": {
+    "query": "certificate signing requests",
+    "title": "Issue a Certificate for a Kubernetes API Client Using a CertificateSigningRequest",
+    "url": "https://kubernetes.io/docs/tasks/tls/certificate-issue-client-csr/",
+    "find": "Create private key",
+    "why": "Read the CSR subject and usage before approving it. CN sets the username and organizations become groups. Match the signed leaf to the original public key, then check expiry and trust independently of RBAC."
+  },
+  "A30": {
+    "query": "certificate signing requests",
+    "title": "Issue a Certificate for a Kubernetes API Client Using a CertificateSigningRequest",
+    "url": "https://kubernetes.io/docs/tasks/tls/certificate-issue-client-csr/",
+    "find": "Create private key",
+    "why": "Read the CSR subject and usage before approving it. CN sets the username and organizations become groups. Match the signed leaf to the original public key, then check expiry and trust independently of RBAC."
+  },
+  "A26": {
+    "query": "certificate signing requests",
+    "title": "Issue a Certificate for a Kubernetes API Client Using a CertificateSigningRequest",
+    "url": "https://kubernetes.io/docs/tasks/tls/certificate-issue-client-csr/",
+    "find": "Get the certificate",
+    "why": "Approved is an authorization decision. Issued means a signer has populated status.certificate. Wait for both before decoding the result and check whoami with the new identity."
+  },
+  "A9": {
+    "query": "configure access multiple clusters",
+    "title": "Configure Access to Multiple Clusters",
+    "url": "https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/",
+    "find": "set-credentials",
+    "why": "Follow the active context to its cluster and user. Embedded credentials remove dependencies on paths under another home directory. Test whoami and one permitted and denied operation as the destination user."
+  },
+  "A31": {
+    "query": "configure access multiple clusters",
+    "title": "Configure Access to Multiple Clusters",
+    "url": "https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/",
+    "find": "set-credentials",
+    "why": "Follow the active context to its cluster and user. Embedded credentials remove dependencies on paths under another home directory. Test whoami and one permitted and denied operation as the destination user."
+  },
+  "A32": {
+    "query": "kubeadm init phase kubeconfig",
+    "title": "kubeadm init phase",
+    "url": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init-phase/",
+    "find": "kubeconfig admin",
+    "why": "Read the endpoint from the existing cluster configuration and use an empty output directory. A preexisting admin.conf can be reused without generating a new key. Test the staged file before changing a default."
+  },
+  "A1": {
+    "query": "kubeadm certificates",
+    "title": "Certificate Management with kubeadm",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/",
+    "find": "renew",
+    "why": "Read the issuer, validity dates and subject alternative names against the endpoint the client actually uses. Renewal preserves existing identity attributes. A missing leaf or changed address requires the matching signing workflow."
+  },
+  "A2": {
+    "query": "kubeadm certificates",
+    "title": "Certificate Management with kubeadm",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/",
+    "find": "renew",
+    "why": "Read the issuer, validity dates and subject alternative names against the endpoint the client actually uses. Renewal preserves existing identity attributes. A missing leaf or changed address requires the matching signing workflow."
+  },
+  "A21": {
+    "query": "kubeadm certificates",
+    "title": "Certificate Management with kubeadm",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/",
+    "find": "renew",
+    "why": "Read the issuer, validity dates and subject alternative names against the endpoint the client actually uses. Renewal preserves existing identity attributes. A missing leaf or changed address requires the matching signing workflow."
+  },
+  "L22a": {
+    "query": "kubeadm certificates",
+    "title": "Certificate Management with kubeadm",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/",
+    "find": "renew",
+    "why": "Read the issuer, validity dates and subject alternative names against the endpoint the client actually uses. Renewal preserves existing identity attributes. A missing leaf or changed address requires the matching signing workflow."
+  },
+  "A4": {
+    "query": "RBAC authorization",
+    "title": "Using RBAC Authorization",
+    "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+    "find": "RoleBinding",
+    "why": "Start with the caller and the target namespace. The binding belongs where access is needed even if its subject lives elsewhere. Test one requested action and one broader action as that exact identity."
+  },
+  "A29": {
+    "query": "RBAC authorization",
+    "title": "Using RBAC Authorization",
+    "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+    "find": "RoleBinding",
+    "why": "Start with the caller and the target namespace. The binding belongs where access is needed even if its subject lives elsewhere. Test one requested action and one broader action as that exact identity."
+  },
+  "X6a": {
+    "query": "RBAC authorization",
+    "title": "Using RBAC Authorization",
+    "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+    "find": "RoleBinding",
+    "why": "Start with the caller and the target namespace. The binding belongs where access is needed even if its subject lives elsewhere. Test one requested action and one broader action as that exact identity."
+  },
+  "m3": {
+    "query": "RBAC authorization",
+    "title": "Using RBAC Authorization",
+    "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+    "find": "RoleBinding",
+    "why": "Start with the caller and the target namespace. The binding belongs where access is needed even if its subject lives elsewhere. Test one requested action and one broader action as that exact identity."
+  },
+  "q8": {
+    "query": "RBAC authorization",
+    "title": "Using RBAC Authorization",
+    "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+    "find": "RoleBinding",
+    "why": "Start with the caller and the target namespace. The binding belongs where access is needed even if its subject lives elsewhere. Test one requested action and one broader action as that exact identity."
+  },
+  "X6b": {
+    "query": "RBAC authorization",
+    "title": "Using RBAC Authorization",
+    "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+    "find": "resourceNames",
+    "why": "Check the API group and verb first. Restrict a named read with resourceNames. Test a different object as the same user because a broad grant in another binding can still allow it."
+  },
+  "L11a": {
+    "query": "RBAC authorization",
+    "title": "Using RBAC Authorization",
+    "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+    "find": "pods/log",
+    "why": "A Pod read and its log stream are distinct authorization checks. Test get on the logs subresource as the bound account, then confirm the same account cannot read Secrets."
+  },
+  "A5": {
+    "query": "container runtimes systemd",
+    "title": "Container Runtimes",
+    "url": "https://kubernetes.io/docs/setup/production-environment/container-runtimes/",
+    "find": "cgroup",
+    "why": "Check which CRI socket responds before editing kubelet settings. A running engine alone is insufficient. Match the runtime and kubelet cgroup drivers and confirm a sandbox can start."
+  },
+  "X7a": {
+    "query": "container runtimes systemd",
+    "title": "Container Runtimes",
+    "url": "https://kubernetes.io/docs/setup/production-environment/container-runtimes/",
+    "find": "cgroup",
+    "why": "Check which CRI socket responds before editing kubelet settings. A running engine alone is insufficient. Match the runtime and kubelet cgroup drivers and confirm a sandbox can start."
+  },
+  "X7b": {
+    "query": "container runtimes systemd",
+    "title": "Container Runtimes",
+    "url": "https://kubernetes.io/docs/setup/production-environment/container-runtimes/",
+    "find": "cgroup",
+    "why": "Check which CRI socket responds before editing kubelet settings. A running engine alone is insufficient. Match the runtime and kubelet cgroup drivers and confirm a sandbox can start."
+  },
+  "A6": {
+    "query": "kubeadm join",
+    "title": "kubeadm join",
+    "url": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/",
+    "find": "discovery",
+    "why": "Compare the advertised endpoint, bootstrap token lifetime and CA pin. An obsolete URL fails before authentication. Confirm discovery and kubelet registration separately before attempting another join."
+  },
+  "A15": {
+    "query": "kubeadm join",
+    "title": "kubeadm join",
+    "url": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/",
+    "find": "discovery",
+    "why": "Compare the advertised endpoint, bootstrap token lifetime and CA pin. An obsolete URL fails before authentication. Confirm discovery and kubelet registration separately before attempting another join."
+  },
+  "A22": {
+    "query": "kubeadm join",
+    "title": "kubeadm join",
+    "url": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/",
+    "find": "discovery",
+    "why": "Compare the advertised endpoint, bootstrap token lifetime and CA pin. An obsolete URL fails before authentication. Confirm discovery and kubelet registration separately before attempting another join."
+  },
+  "A27": {
+    "query": "kubeadm join",
+    "title": "kubeadm join",
+    "url": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/",
+    "find": "discovery",
+    "why": "Compare the advertised endpoint, bootstrap token lifetime and CA pin. An obsolete URL fails before authentication. Confirm discovery and kubelet registration separately before attempting another join."
+  },
+  "A28": {
+    "query": "kubeadm join",
+    "title": "kubeadm join",
+    "url": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/",
+    "find": "discovery",
+    "why": "Compare the advertised endpoint, bootstrap token lifetime and CA pin. An obsolete URL fails before authentication. Confirm discovery and kubelet registration separately before attempting another join."
+  },
+  "X8a": {
+    "query": "kubeadm join",
+    "title": "kubeadm join",
+    "url": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/",
+    "find": "discovery",
+    "why": "Compare the advertised endpoint, bootstrap token lifetime and CA pin. An obsolete URL fails before authentication. Confirm discovery and kubelet registration separately before attempting another join."
+  },
+  "X8b": {
+    "query": "kubeadm join",
+    "title": "kubeadm join",
+    "url": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/",
+    "find": "discovery",
+    "why": "Compare the advertised endpoint, bootstrap token lifetime and CA pin. An obsolete URL fails before authentication. Confirm discovery and kubelet registration separately before attempting another join."
+  },
+  "A7": {
+    "query": "kubeadm high availability",
+    "title": "Creating Highly Available Clusters with kubeadm",
+    "url": "https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/",
+    "find": "control plane",
+    "why": "Check the stable control-plane endpoint and the current voting members. Join one control plane at a time and confirm API readiness and member health before moving to the next."
+  },
+  "X10a": {
+    "query": "kubeadm high availability",
+    "title": "Creating Highly Available Clusters with kubeadm",
+    "url": "https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/",
+    "find": "control plane",
+    "why": "Check the stable control-plane endpoint and the current voting members. Join one control plane at a time and confirm API readiness and member health before moving to the next."
+  },
+  "A8": {
+    "query": "upgrading kubeadm clusters",
+    "title": "Upgrading kubeadm clusters",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/",
+    "find": "upgrade plan",
+    "why": "Read the installed versions and the offered upgrade path first. Complete the control plane before the workers, respecting minor version ordering. Verify Ready and schedulability after each maintenance window."
+  },
+  "X9a": {
+    "query": "upgrading kubeadm clusters",
+    "title": "Upgrading kubeadm clusters",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/",
+    "find": "upgrade plan",
+    "why": "Read the installed versions and the offered upgrade path first. Complete the control plane before the workers, respecting minor version ordering. Verify Ready and schedulability after each maintenance window."
+  },
+  "A10": {
+    "query": "kubeadm config",
+    "title": "kubeadm Configuration (v1beta4)",
+    "url": "https://kubernetes.io/docs/reference/config-api/kubeadm-config.v1beta4/",
+    "find": "ClusterConfiguration",
+    "why": "Compare the recorded kubeadm settings with the live manifests. Preserve service CIDR, endpoint, certificates and version. A generated default is only a starting point when original settings are missing."
+  },
+  "A11": {
+    "query": "kubeadm config",
+    "title": "kubeadm Configuration (v1beta4)",
+    "url": "https://kubernetes.io/docs/reference/config-api/kubeadm-config.v1beta4/",
+    "find": "ClusterConfiguration",
+    "why": "Compare the recorded kubeadm settings with the live manifests. Preserve service CIDR, endpoint, certificates and version. A generated default is only a starting point when original settings are missing."
+  },
+  "A18": {
+    "query": "kubeadm config",
+    "title": "kubeadm Configuration (v1beta4)",
+    "url": "https://kubernetes.io/docs/reference/config-api/kubeadm-config.v1beta4/",
+    "find": "ClusterConfiguration",
+    "why": "Compare the recorded kubeadm settings with the live manifests. Preserve service CIDR, endpoint, certificates and version. A generated default is only a starting point when original settings are missing."
+  },
+  "A19": {
+    "query": "kubeadm config",
+    "title": "kubeadm Configuration (v1beta4)",
+    "url": "https://kubernetes.io/docs/reference/config-api/kubeadm-config.v1beta4/",
+    "find": "ClusterConfiguration",
+    "why": "Compare the recorded kubeadm settings with the live manifests. Preserve service CIDR, endpoint, certificates and version. A generated default is only a starting point when original settings are missing."
+  },
+  "A12": {
+    "query": "kubeadm init phase",
+    "title": "kubeadm init phase",
+    "url": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init-phase/",
+    "find": "phase",
+    "why": "Identify the last intact output, such as a client file, static manifest or published configuration. Run only the phase that owns the missing artifact. Verify it before continuing to later phases."
+  },
+  "A16": {
+    "query": "kubeadm init phase",
+    "title": "kubeadm init phase",
+    "url": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init-phase/",
+    "find": "phase",
+    "why": "Identify the last intact output, such as a client file, static manifest or published configuration. Run only the phase that owns the missing artifact. Verify it before continuing to later phases."
+  },
+  "A20": {
+    "query": "kubeadm init phase",
+    "title": "kubeadm init phase",
+    "url": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init-phase/",
+    "find": "phase",
+    "why": "Identify the last intact output, such as a client file, static manifest or published configuration. Run only the phase that owns the missing artifact. Verify it before continuing to later phases."
+  },
+  "A23": {
+    "query": "kubeadm init phase",
+    "title": "kubeadm init phase",
+    "url": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init-phase/",
+    "find": "phase",
+    "why": "Identify the last intact output, such as a client file, static manifest or published configuration. Run only the phase that owns the missing artifact. Verify it before continuing to later phases."
+  },
+  "A25": {
+    "query": "kubeadm init phase",
+    "title": "kubeadm init phase",
+    "url": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init-phase/",
+    "find": "phase",
+    "why": "Identify the last intact output, such as a client file, static manifest or published configuration. Run only the phase that owns the missing artifact. Verify it before continuing to later phases."
+  },
+  "A13": {
+    "query": "cluster troubleshooting",
+    "title": "Troubleshooting Clusters",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/",
+    "find": "control plane nodes",
+    "why": "Inventory manifests, service flags, CA files and the datastore separately. A snapshot recovers API objects but cannot recreate host-only signing keys. Confirm which trust material survives before rebuilding."
+  },
+  "A17": {
+    "query": "cluster troubleshooting",
+    "title": "Troubleshooting Clusters",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/",
+    "find": "control plane nodes",
+    "why": "Inventory manifests, service flags, CA files and the datastore separately. A snapshot recovers API objects but cannot recreate host-only signing keys. Confirm which trust material survives before rebuilding."
+  },
+  "A24": {
+    "query": "cluster troubleshooting",
+    "title": "Troubleshooting Clusters",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/",
+    "find": "control plane nodes",
+    "why": "Inventory manifests, service flags, CA files and the datastore separately. A snapshot recovers API objects but cannot recreate host-only signing keys. Confirm which trust material survives before rebuilding."
+  },
+  "X9b": {
+    "query": "cluster troubleshooting",
+    "title": "Troubleshooting Clusters",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/",
+    "find": "control plane nodes",
+    "why": "Inventory manifests, service flags, CA files and the datastore separately. A snapshot recovers API objects but cannot recreate host-only signing keys. Confirm which trust material survives before rebuilding."
+  },
+  "T1": {
+    "query": "crictl",
+    "title": "Debugging Kubernetes nodes with crictl",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/",
+    "find": "crictl logs",
+    "why": "When the API is unavailable, inspect local containers including exited attempts. Read the newest failed API log and compare the named endpoint or file with the static manifest. A missing container points earlier to kubelet or the manifest directory."
+  },
+  "T2": {
+    "query": "crictl",
+    "title": "Debugging Kubernetes nodes with crictl",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/",
+    "find": "crictl logs",
+    "why": "When the API is unavailable, inspect local containers including exited attempts. Read the newest failed API log and compare the named endpoint or file with the static manifest. A missing container points earlier to kubelet or the manifest directory."
+  },
+  "T3": {
+    "query": "crictl",
+    "title": "Debugging Kubernetes nodes with crictl",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/",
+    "find": "crictl logs",
+    "why": "When the API is unavailable, inspect local containers including exited attempts. Read the newest failed API log and compare the named endpoint or file with the static manifest. A missing container points earlier to kubelet or the manifest directory."
+  },
+  "B4": {
+    "query": "crictl",
+    "title": "Debugging Kubernetes nodes with crictl",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/",
+    "find": "crictl logs",
+    "why": "When the API is unavailable, inspect local containers including exited attempts. Read the newest failed API log and compare the named endpoint or file with the static manifest. A missing container points earlier to kubelet or the manifest directory."
+  },
+  "L8a": {
+    "query": "crictl",
+    "title": "Debugging Kubernetes nodes with crictl",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/",
+    "find": "crictl logs",
+    "why": "When the API is unavailable, inspect local containers including exited attempts. Read the newest failed API log and compare the named endpoint or file with the static manifest. A missing container points earlier to kubelet or the manifest directory."
+  },
+  "L9a": {
+    "query": "crictl",
+    "title": "Debugging Kubernetes nodes with crictl",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/",
+    "find": "crictl logs",
+    "why": "When the API is unavailable, inspect local containers including exited attempts. Read the newest failed API log and compare the named endpoint or file with the static manifest. A missing container points earlier to kubelet or the manifest directory."
+  },
+  "L9b": {
+    "query": "crictl",
+    "title": "Debugging Kubernetes nodes with crictl",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/",
+    "find": "crictl logs",
+    "why": "When the API is unavailable, inspect local containers including exited attempts. Read the newest failed API log and compare the named endpoint or file with the static manifest. A missing container points earlier to kubelet or the manifest directory."
+  },
+  "m1": {
+    "query": "crictl",
+    "title": "Debugging Kubernetes nodes with crictl",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/",
+    "find": "crictl logs",
+    "why": "When the API is unavailable, inspect local containers including exited attempts. Read the newest failed API log and compare the named endpoint or file with the static manifest. A missing container points earlier to kubelet or the manifest directory."
+  },
+  "X2a": {
+    "query": "crictl",
+    "title": "Debugging Kubernetes nodes with crictl",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/",
+    "find": "crictl logs",
+    "why": "When the API is unavailable, inspect local containers including exited attempts. Read the newest failed API log and compare the named endpoint or file with the static manifest. A missing container points earlier to kubelet or the manifest directory."
+  },
+  "X2b": {
+    "query": "crictl",
+    "title": "Debugging Kubernetes nodes with crictl",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/",
+    "find": "crictl logs",
+    "why": "When the API is unavailable, inspect local containers including exited attempts. Read the newest failed API log and compare the named endpoint or file with the static manifest. A missing container points earlier to kubelet or the manifest directory."
+  },
+  "T9": {
+    "query": "cluster troubleshooting",
+    "title": "Troubleshooting Clusters",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/",
+    "find": "Control Plane nodes",
+    "why": "Compare desired replicas with actual Pods. No new Pods suggests a controller problem. Existing unbound Pods point toward scheduling. Verify a fresh scheduling decision after restoring the responsible component."
+  },
+  "L8b": {
+    "query": "cluster troubleshooting",
+    "title": "Troubleshooting Clusters",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/",
+    "find": "Control Plane nodes",
+    "why": "Compare desired replicas with actual Pods. No new Pods suggests a controller problem. Existing unbound Pods point toward scheduling. Verify a fresh scheduling decision after restoring the responsible component."
+  },
+  "B6": {
+    "query": "cluster troubleshooting",
+    "title": "Troubleshooting Clusters",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/",
+    "find": "Control Plane nodes",
+    "why": "Compare desired replicas with actual Pods. No new Pods suggests a controller problem. Existing unbound Pods point toward scheduling. Verify a fresh scheduling decision after restoring the responsible component."
+  },
+  "T8": {
+    "query": "leases",
+    "title": "Leases",
+    "url": "https://kubernetes.io/docs/concepts/architecture/leases/",
+    "find": "Node heartbeats",
+    "why": "Compare two Lease renewal times and the node conditions. A stale heartbeat and a SchedulingDisabled flag have different causes. After repair verify fresh renewal and whether a new Pod can be assigned."
+  },
+  "T28": {
+    "query": "leases",
+    "title": "Leases",
+    "url": "https://kubernetes.io/docs/concepts/architecture/leases/",
+    "find": "Node heartbeats",
+    "why": "Compare two Lease renewal times and the node conditions. A stale heartbeat and a SchedulingDisabled flag have different causes. After repair verify fresh renewal and whether a new Pod can be assigned."
+  },
+  "L7a": {
+    "query": "leases",
+    "title": "Leases",
+    "url": "https://kubernetes.io/docs/concepts/architecture/leases/",
+    "find": "Node heartbeats",
+    "why": "Compare two Lease renewal times and the node conditions. A stale heartbeat and a SchedulingDisabled flag have different causes. After repair verify fresh renewal and whether a new Pod can be assigned."
+  },
+  "X1b": {
+    "query": "leases",
+    "title": "Leases",
+    "url": "https://kubernetes.io/docs/concepts/architecture/leases/",
+    "find": "Node heartbeats",
+    "why": "Compare two Lease renewal times and the node conditions. A stale heartbeat and a SchedulingDisabled flag have different causes. After repair verify fresh renewal and whether a new Pod can be assigned."
+  },
+  "X1a": {
+    "query": "leases",
+    "title": "Leases",
+    "url": "https://kubernetes.io/docs/concepts/architecture/leases/",
+    "find": "Node heartbeats",
+    "why": "Compare two Lease renewal times and the node conditions. A stale heartbeat and a SchedulingDisabled flag have different causes. After repair verify fresh renewal and whether a new Pod can be assigned."
+  },
+  "L7b": {
+    "query": "container runtimes systemd",
+    "title": "Container Runtimes",
+    "url": "https://kubernetes.io/docs/setup/production-environment/container-runtimes/",
+    "find": "containerd",
+    "why": "Read the kubelet journal for the socket it actually dials. Test the runtime at that path. A healthy daemon on another socket cannot start this kubelet’s Pods."
+  },
+  "m12": {
+    "query": "container runtimes systemd",
+    "title": "Container Runtimes",
+    "url": "https://kubernetes.io/docs/setup/production-environment/container-runtimes/",
+    "find": "containerd",
+    "why": "Read the kubelet journal for the socket it actually dials. Test the runtime at that path. A healthy daemon on another socket cannot start this kubelet’s Pods."
+  },
+  "T15": {
+    "query": "kubelet certificate rotation",
+    "title": "Configure Certificate Rotation for the Kubelet",
+    "url": "https://kubernetes.io/docs/tasks/tls/certificate-rotation/",
+    "find": "rotation",
+    "why": "Read the kubelet client certificate dates and identity before examining pending requests. Approve only a verified node identity and confirm a new heartbeat after the kubelet reconnects."
+  },
+  "L11b": {
+    "query": "kubelet certificate rotation",
+    "title": "Configure Certificate Rotation for the Kubelet",
+    "url": "https://kubernetes.io/docs/tasks/tls/certificate-rotation/",
+    "find": "rotation",
+    "why": "Read the kubelet client certificate dates and identity before examining pending requests. Approve only a verified node identity and confirm a new heartbeat after the kubelet reconnects."
+  },
+  "T4": {
+    "query": "operating etcd clusters",
+    "title": "Operating etcd clusters for Kubernetes",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+    "find": "snapshot save",
+    "why": "Verify that the chosen endpoint can serve a read before saving. Snapshot status reports revision and key count. Record a separate checksum so a later transfer can be checked without touching production data."
+  },
+  "T23": {
+    "query": "operating etcd clusters",
+    "title": "Operating etcd clusters for Kubernetes",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+    "find": "snapshot save",
+    "why": "Verify that the chosen endpoint can serve a read before saving. Snapshot status reports revision and key count. Record a separate checksum so a later transfer can be checked without touching production data."
+  },
+  "m2": {
+    "query": "operating etcd clusters",
+    "title": "Operating etcd clusters for Kubernetes",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+    "find": "snapshot save",
+    "why": "Verify that the chosen endpoint can serve a read before saving. Snapshot status reports revision and key count. Record a separate checksum so a later transfer can be checked without touching production data."
+  },
+  "T5": {
+    "query": "operating etcd clusters",
+    "title": "Operating etcd clusters for Kubernetes",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+    "find": "restoring",
+    "why": "Record an original object UID and expected value. Restore to a fresh host directory and inspect the running mount after restart. A healthy API backed by the wrong database can still return objects with familiar names."
+  },
+  "T6": {
+    "query": "operating etcd clusters",
+    "title": "Operating etcd clusters for Kubernetes",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+    "find": "restoring",
+    "why": "Record an original object UID and expected value. Restore to a fresh host directory and inspect the running mount after restart. A healthy API backed by the wrong database can still return objects with familiar names."
+  },
+  "T7": {
+    "query": "operating etcd clusters",
+    "title": "Operating etcd clusters for Kubernetes",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+    "find": "restoring",
+    "why": "Record an original object UID and expected value. Restore to a fresh host directory and inspect the running mount after restart. A healthy API backed by the wrong database can still return objects with familiar names."
+  },
+  "T12": {
+    "query": "operating etcd clusters",
+    "title": "Operating etcd clusters for Kubernetes",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+    "find": "restoring",
+    "why": "Record an original object UID and expected value. Restore to a fresh host directory and inspect the running mount after restart. A healthy API backed by the wrong database can still return objects with familiar names."
+  },
+  "T21": {
+    "query": "operating etcd clusters",
+    "title": "Operating etcd clusters for Kubernetes",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+    "find": "restoring",
+    "why": "Record an original object UID and expected value. Restore to a fresh host directory and inspect the running mount after restart. A healthy API backed by the wrong database can still return objects with familiar names."
+  },
+  "T22": {
+    "query": "operating etcd clusters",
+    "title": "Operating etcd clusters for Kubernetes",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+    "find": "restoring",
+    "why": "Record an original object UID and expected value. Restore to a fresh host directory and inspect the running mount after restart. A healthy API backed by the wrong database can still return objects with familiar names."
+  },
+  "T26": {
+    "query": "operating etcd clusters",
+    "title": "Operating etcd clusters for Kubernetes",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+    "find": "restoring",
+    "why": "Record an original object UID and expected value. Restore to a fresh host directory and inspect the running mount after restart. A healthy API backed by the wrong database can still return objects with familiar names."
+  },
+  "T20": {
+    "query": "operating etcd clusters",
+    "title": "Operating etcd clusters for Kubernetes",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+    "find": "etcdutl",
+    "why": "Distinguish a live snapshot from a copied backend. Inspect status first, then test recovery into a new directory. Only a successful restore and expected data prove the backup is usable."
+  },
+  "T27": {
+    "query": "operating etcd clusters",
+    "title": "Operating etcd clusters for Kubernetes",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+    "find": "etcdutl",
+    "why": "Distinguish a live snapshot from a copied backend. Inspect status first, then test recovery into a new directory. Only a successful restore and expected data prove the backup is usable."
+  },
+  "T13": {
+    "query": "operating etcd clusters",
+    "title": "Operating etcd clusters for Kubernetes",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+    "find": "member",
+    "why": "Count voting members and exclude learners. A majority of the configured voters must agree to commit. Prove a write and retain a backup before considering a membership change."
+  },
+  "X10b": {
+    "query": "operating etcd clusters",
+    "title": "Operating etcd clusters for Kubernetes",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+    "find": "member",
+    "why": "Count voting members and exclude learners. A majority of the configured voters must agree to commit. Prove a write and retain a backup before considering a membership change."
+  },
+  "T29": {
+    "query": "operating etcd clusters",
+    "title": "Operating etcd clusters for Kubernetes",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+    "find": "member",
+    "why": "Compare member IDs, health and applied indexes. Transfer to a healthy follower using its hexadecimal ID. Confirm the new leader, unchanged voters and a new committed value from a second endpoint."
+  },
+  "T14": {
+    "query": "operating etcd clusters",
+    "title": "Operating etcd clusters for Kubernetes",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+    "find": "etcdctl",
+    "why": "Read alarms and database size. Deleting keys creates revisions and may leave allocated space unchanged. Compact old history and reclaim space before disarming the alarm and proving a small write."
+  },
+  "T19": {
+    "query": "operating etcd clusters",
+    "title": "Operating etcd clusters for Kubernetes",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+    "find": "cert",
+    "why": "Separate client trust from peer trust. Verify the CA and client certificate against the client listener, then run endpoint health. A handshake failure occurs before the key read."
+  },
+  "T11": {
+    "query": "cluster troubleshooting",
+    "title": "Troubleshooting Clusters",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/",
+    "find": "control plane nodes",
+    "why": "Compare a version reply with verbose readiness. The former proves a listener answered. A storage failure on readyz directs the investigation to local etcd, its manifest and the original data path."
+  },
+  "T25": {
+    "query": "cluster troubleshooting",
+    "title": "Troubleshooting Clusters",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/",
+    "find": "control plane nodes",
+    "why": "Compare a version reply with verbose readiness. The former proves a listener answered. A storage failure on readyz directs the investigation to local etcd, its manifest and the original data path."
+  },
+  "T17": {
+    "query": "configure access multiple clusters",
+    "title": "Configure Access to Multiple Clusters",
+    "url": "https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/",
+    "find": "current-context",
+    "why": "Read the current context and server before editing. Compare the same operation using a known-good client. If only one client fails, repair its local selection or identity and repeat the request as that user."
+  },
+  "T18": {
+    "query": "configure access multiple clusters",
+    "title": "Configure Access to Multiple Clusters",
+    "url": "https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/",
+    "find": "current-context",
+    "why": "Read the current context and server before editing. Compare the same operation using a known-good client. If only one client fails, repair its local selection or identity and repeat the request as that user."
+  },
+  "F1": {
+    "query": "configure access multiple clusters",
+    "title": "Configure Access to Multiple Clusters",
+    "url": "https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/",
+    "find": "current-context",
+    "why": "Read the current context and server before editing. Compare the same operation using a known-good client. If only one client fails, repair its local selection or identity and repeat the request as that user."
+  },
+  "T24": {
+    "query": "cluster troubleshooting",
+    "title": "Troubleshooting Clusters",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/",
+    "find": "cluster failure modes",
+    "why": "Validate dependencies from storage through API readiness, controller activity and a fresh Pod. Each layer can appear healthy while the next one is still unable to serve requests."
+  },
+  "D1": {
+    "query": "assigning pods to nodes",
+    "title": "Assigning Pods to Nodes",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+    "find": "nodeSelector",
+    "why": "Read the node label value directly. The hostname label may differ from the node object name. With a selector the scheduler still checks resources and taints. Confirm the replacement Pod’s NODE column."
+  },
+  "D2": {
+    "query": "assigning pods to nodes",
+    "title": "Assigning Pods to Nodes",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+    "find": "nodeSelector",
+    "why": "Read the node label value directly. The hostname label may differ from the node object name. With a selector the scheduler still checks resources and taints. Confirm the replacement Pod’s NODE column."
+  },
+  "q1": {
+    "query": "assigning pods to nodes",
+    "title": "Assigning Pods to Nodes",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+    "find": "nodeSelector",
+    "why": "Read the node label value directly. The hostname label may differ from the node object name. With a selector the scheduler still checks resources and taints. Confirm the replacement Pod’s NODE column."
+  },
+  "D3": {
+    "query": "assigning pods to nodes",
+    "title": "Assigning Pods to Nodes",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+    "find": "node affinity",
+    "why": "Evaluate each selector term separately. Terms are alternatives, expressions within one term are cumulative. Required rules filter candidates while preferred weights rank the survivors."
+  },
+  "D4": {
+    "query": "assigning pods to nodes",
+    "title": "Assigning Pods to Nodes",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+    "find": "node affinity",
+    "why": "Evaluate each selector term separately. Terms are alternatives, expressions within one term are cumulative. Required rules filter candidates while preferred weights rank the survivors."
+  },
+  "W6": {
+    "query": "assigning pods to nodes",
+    "title": "Assigning Pods to Nodes",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+    "find": "node affinity",
+    "why": "Evaluate each selector term separately. Terms are alternatives, expressions within one term are cumulative. Required rules filter candidates while preferred weights rank the survivors."
+  },
+  "X24a": {
+    "query": "assigning pods to nodes",
+    "title": "Assigning Pods to Nodes",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+    "find": "node affinity",
+    "why": "Evaluate each selector term separately. Terms are alternatives, expressions within one term are cumulative. Required rules filter candidates while preferred weights rank the survivors."
+  },
+  "D5": {
+    "query": "assigning pods to nodes",
+    "title": "Assigning Pods to Nodes",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+    "find": "podAffinity",
+    "why": "Find the resident dependency and its labels before writing the rule. The selector matches a Pod. topologyKey then maps its assigned node into a domain. Compare both Pod placements after rollout."
+  },
+  "D18": {
+    "query": "assigning pods to nodes",
+    "title": "Assigning Pods to Nodes",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+    "find": "podAffinity",
+    "why": "Find the resident dependency and its labels before writing the rule. The selector matches a Pod. topologyKey then maps its assigned node into a domain. Compare both Pod placements after rollout."
+  },
+  "q2": {
+    "query": "assigning pods to nodes",
+    "title": "Assigning Pods to Nodes",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+    "find": "podAffinity",
+    "why": "Find the resident dependency and its labels before writing the rule. The selector matches a Pod. topologyKey then maps its assigned node into a domain. Compare both Pod placements after rollout."
+  },
+  "D6": {
+    "query": "assigning pods to nodes",
+    "title": "Assigning Pods to Nodes",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+    "find": "anti-affinity",
+    "why": "Count distinct eligible hostname values and inspect rules on already scheduled Pods. Required anti-affinity can reject an incoming Pod on behalf of a resident. Use FailedScheduling events to confirm that constraint."
+  },
+  "D13": {
+    "query": "assigning pods to nodes",
+    "title": "Assigning Pods to Nodes",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+    "find": "anti-affinity",
+    "why": "Count distinct eligible hostname values and inspect rules on already scheduled Pods. Required anti-affinity can reject an incoming Pod on behalf of a resident. Use FailedScheduling events to confirm that constraint."
+  },
+  "D15": {
+    "query": "assigning pods to nodes",
+    "title": "Assigning Pods to Nodes",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+    "find": "anti-affinity",
+    "why": "Count distinct eligible hostname values and inspect rules on already scheduled Pods. Required anti-affinity can reject an incoming Pod on behalf of a resident. Use FailedScheduling events to confirm that constraint."
+  },
+  "D7": {
+    "query": "assigning pods to nodes",
+    "title": "Assigning Pods to Nodes",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+    "find": "preferredDuringSchedulingIgnoredDuringExecution",
+    "why": "Check whether sharing a host is permitted when capacity is scarce. A preferred rule changes the score without eliminating the last candidate. Verify the weight on the template even if the final distribution looks uneven."
+  },
+  "q3": {
+    "query": "assigning pods to nodes",
+    "title": "Assigning Pods to Nodes",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+    "find": "preferredDuringSchedulingIgnoredDuringExecution",
+    "why": "Check whether sharing a host is permitted when capacity is scarce. A preferred rule changes the score without eliminating the last candidate. Verify the weight on the template even if the final distribution looks uneven."
+  },
+  "D8": {
+    "query": "taints tolerations",
+    "title": "Taints and Tolerations",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/",
+    "find": "NoSchedule",
+    "why": "Compare key, value and effect with the taint on an otherwise eligible node. A toleration removes one exclusion but does not select the host or supply resources. Check the next scheduling event."
+  },
+  "D14": {
+    "query": "taints tolerations",
+    "title": "Taints and Tolerations",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/",
+    "find": "NoSchedule",
+    "why": "Compare key, value and effect with the taint on an otherwise eligible node. A toleration removes one exclusion but does not select the host or supply resources. Check the next scheduling event."
+  },
+  "q4": {
+    "query": "taints tolerations",
+    "title": "Taints and Tolerations",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/",
+    "find": "NoSchedule",
+    "why": "Compare key, value and effect with the taint on an otherwise eligible node. A toleration removes one exclusion but does not select the host or supply resources. Check the next scheduling event."
+  },
+  "L2a": {
+    "query": "taints tolerations",
+    "title": "Taints and Tolerations",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/",
+    "find": "NoSchedule",
+    "why": "Compare key, value and effect with the taint on an otherwise eligible node. A toleration removes one exclusion but does not select the host or supply resources. Check the next scheduling event."
+  },
+  "L19b": {
+    "query": "taints tolerations",
+    "title": "Taints and Tolerations",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/",
+    "find": "NoSchedule",
+    "why": "Compare key, value and effect with the taint on an otherwise eligible node. A toleration removes one exclusion but does not select the host or supply resources. Check the next scheduling event."
+  },
+  "D9": {
+    "query": "pod topology spread constraints",
+    "title": "Pod Topology Spread Constraints",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/",
+    "find": "maxSkew",
+    "why": "Count matching Pods by topology value, including eligible empty domains. Compare the candidate count with the global minimum. A hard rule rejects excess skew while ScheduleAnyway only changes ranking."
+  },
+  "D19": {
+    "query": "pod topology spread constraints",
+    "title": "Pod Topology Spread Constraints",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/",
+    "find": "maxSkew",
+    "why": "Count matching Pods by topology value, including eligible empty domains. Compare the candidate count with the global minimum. A hard rule rejects excess skew while ScheduleAnyway only changes ranking."
+  },
+  "q5": {
+    "query": "pod topology spread constraints",
+    "title": "Pod Topology Spread Constraints",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/",
+    "find": "maxSkew",
+    "why": "Count matching Pods by topology value, including eligible empty domains. Compare the candidate count with the global minimum. A hard rule rejects excess skew while ScheduleAnyway only changes ranking."
+  },
+  "D16": {
+    "query": "pod topology spread constraints",
+    "title": "Pod Topology Spread Constraints",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/",
+    "find": "minDomains",
+    "why": "List domains after applying affinity and taint inclusion policies. When eligible domains fall below minDomains the global minimum becomes zero. Recalculate before relaxing a hard limit."
+  },
+  "D17": {
+    "query": "pod topology spread constraints",
+    "title": "Pod Topology Spread Constraints",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/",
+    "find": "minDomains",
+    "why": "List domains after applying affinity and taint inclusion policies. When eligible domains fall below minDomains the global minimum becomes zero. Recalculate before relaxing a hard limit."
+  },
+  "D10": {
+    "query": "scheduling gates",
+    "title": "Pod Scheduling Readiness",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/",
+    "find": "schedulingGates",
+    "why": "Inspect all gate names and identify the one the task authorizes you to release. Preserve the other controller’s gate and the Pod UID. A remaining gate can correctly keep the Pod unbound."
+  },
+  "L2b": {
+    "query": "scheduling gates",
+    "title": "Pod Scheduling Readiness",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/",
+    "find": "schedulingGates",
+    "why": "Inspect all gate names and identify the one the task authorizes you to release. Preserve the other controller’s gate and the Pod UID. A remaining gate can correctly keep the Pod unbound."
+  },
+  "D20": {
+    "query": "multiple schedulers",
+    "title": "Configure Multiple Schedulers",
+    "url": "https://kubernetes.io/docs/tasks/extend-kubernetes/configure-multiple-schedulers/",
+    "find": "schedulerName",
+    "why": "Trace the Pod’s schedulerName to a profile and compare the ConfigMap key with the mounted filename. Check the scheduler’s Lease and the Pod assignment separately. A running process alone proves neither."
+  },
+  "D21": {
+    "query": "multiple schedulers",
+    "title": "Configure Multiple Schedulers",
+    "url": "https://kubernetes.io/docs/tasks/extend-kubernetes/configure-multiple-schedulers/",
+    "find": "leader election",
+    "why": "Read the complete Lease holder and renewal time twice. Only the holder makes decisions. After failover, expect another identity, continued renewal and no relocation of previously bound Pods."
+  },
+  "F3": {
+    "query": "kubectl quick reference",
+    "title": "kubectl Quick Reference",
+    "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/",
+    "find": "context",
+    "why": "Verify the context and starting objects before counting an attempt. Reusing an old session can leave successful objects behind or trigger AlreadyExists. Course controls are explained in K20. The kubectl reference covers the terminal checks."
+  },
+  "K9": {
+    "query": "kubectl quick reference",
+    "title": "kubectl Quick Reference",
+    "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/",
+    "find": "context",
+    "why": "Verify the context and starting objects before counting an attempt. Reusing an old session can leave successful objects behind or trigger AlreadyExists. Course controls are explained in K20. The kubectl reference covers the terminal checks."
+  },
+  "K13": {
+    "query": "kubectl quick reference",
+    "title": "kubectl Quick Reference",
+    "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/",
+    "find": "context",
+    "why": "Verify the context and starting objects before counting an attempt. Reusing an old session can leave successful objects behind or trigger AlreadyExists. Course controls are explained in K20. The kubectl reference covers the terminal checks."
+  },
+  "F9": {
+    "query": "kubectl quick reference",
+    "title": "kubectl Quick Reference",
+    "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/",
+    "find": "context",
+    "why": "Verify the context and starting objects before counting an attempt. Reusing an old session can leave successful objects behind or trigger AlreadyExists. Course controls are explained in K20. The kubectl reference covers the terminal checks."
+  },
+  "F2": {
+    "query": "kubectl quick reference",
+    "title": "kubectl Quick Reference",
+    "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/",
+    "find": "dry-run",
+    "why": "Generate a minimal object locally and check the namespace, API version and nesting. A server dry run adds schema and admission checks. Inspect the result before removing the dry-run flag."
+  },
+  "F5": {
+    "query": "kubectl quick reference",
+    "title": "kubectl Quick Reference",
+    "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/",
+    "find": "dry-run",
+    "why": "Generate a minimal object locally and check the namespace, API version and nesting. A server dry run adds schema and admission checks. Inspect the result before removing the dry-run flag."
+  },
+  "F10": {
+    "query": "kubectl quick reference",
+    "title": "kubectl Quick Reference",
+    "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/",
+    "find": "dry-run",
+    "why": "Generate a minimal object locally and check the namespace, API version and nesting. A server dry run adds schema and admission checks. Inspect the result before removing the dry-run flag."
+  },
+  "U3": {
+    "query": "kubectl quick reference",
+    "title": "kubectl Quick Reference",
+    "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/",
+    "find": "dry-run",
+    "why": "Generate a minimal object locally and check the namespace, API version and nesting. A server dry run adds schema and admission checks. Inspect the result before removing the dry-run flag."
+  },
+  "F6": {
+    "query": "kubectl quick reference",
+    "title": "kubectl Quick Reference",
+    "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/",
+    "find": "autocomplete",
+    "why": "Use command completion to check the resource and flags available in this client. Inspect the generated object for default names or selectors before saving time with an imperative change."
+  },
+  "F7": {
+    "query": "kubectl quick reference",
+    "title": "kubectl Quick Reference",
+    "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/",
+    "find": "autocomplete",
+    "why": "Use command completion to check the resource and flags available in this client. Inspect the generated object for default names or selectors before saving time with an imperative change."
+  },
+  "F4": {
+    "query": "jsonpath",
+    "title": "JSONPath Support",
+    "url": "https://kubernetes.io/docs/reference/kubectl/jsonpath/",
+    "find": "range",
+    "why": "Read one object as YAML to choose the exact field, then iterate over items. Inspect the saved file for unwanted headers, quotes, empty fields and missing line breaks."
+  },
+  "F8": {
+    "query": "kubectl patch",
+    "title": "Update API Objects in Place Using kubectl patch",
+    "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/update-api-object-kubectl-patch/",
+    "find": "strategic",
+    "why": "Inspect the live collection and its merge key first. Strategic merge can address a named container. A merge patch replaces arrays, so compare the before and after list to protect siblings."
+  },
+  "D11": {
+    "query": "resource management containers",
+    "title": "Resource Management for Pods and Containers",
+    "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+    "find": "requests",
+    "why": "Compare total requests with allocatable capacity after reservations and existing workloads. The scheduler uses requested resources even when current usage is low. Multiply the per-replica figure before deciding the workload fits."
+  },
+  "W4": {
+    "query": "resource management containers",
+    "title": "Resource Management for Pods and Containers",
+    "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+    "find": "requests",
+    "why": "Compare total requests with allocatable capacity after reservations and existing workloads. The scheduler uses requested resources even when current usage is low. Multiply the per-replica figure before deciding the workload fits."
+  },
+  "W16": {
+    "query": "resource management containers",
+    "title": "Resource Management for Pods and Containers",
+    "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+    "find": "requests",
+    "why": "Compare total requests with allocatable capacity after reservations and existing workloads. The scheduler uses requested resources even when current usage is low. Multiply the per-replica figure before deciding the workload fits."
+  },
+  "L1a": {
+    "query": "resource management containers",
+    "title": "Resource Management for Pods and Containers",
+    "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+    "find": "requests",
+    "why": "Compare total requests with allocatable capacity after reservations and existing workloads. The scheduler uses requested resources even when current usage is low. Multiply the per-replica figure before deciding the workload fits."
+  },
+  "X3b": {
+    "query": "resource management containers",
+    "title": "Resource Management for Pods and Containers",
+    "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+    "find": "requests",
+    "why": "Compare total requests with allocatable capacity after reservations and existing workloads. The scheduler uses requested resources even when current usage is low. Multiply the per-replica figure before deciding the workload fits."
+  },
+  "D12": {
+    "query": "resource quotas",
+    "title": "Resource Quotas",
+    "url": "https://kubernetes.io/docs/concepts/policy/resource-quotas/",
+    "find": "quota",
+    "why": "Trace Deployment to ReplicaSet events. FailedCreate indicates admission stopped creation before scheduling. Compare required fields and namespace usage with quota hard limits before changing node capacity."
+  },
+  "W17": {
+    "query": "resource quotas",
+    "title": "Resource Quotas",
+    "url": "https://kubernetes.io/docs/concepts/policy/resource-quotas/",
+    "find": "quota",
+    "why": "Trace Deployment to ReplicaSet events. FailedCreate indicates admission stopped creation before scheduling. Compare required fields and namespace usage with quota hard limits before changing node capacity."
+  },
+  "X24b": {
+    "query": "resource quotas",
+    "title": "Resource Quotas",
+    "url": "https://kubernetes.io/docs/concepts/policy/resource-quotas/",
+    "find": "quota",
+    "why": "Trace Deployment to ReplicaSet events. FailedCreate indicates admission stopped creation before scheduling. Compare required fields and namespace usage with quota hard limits before changing node capacity."
+  },
+  "W21": {
+    "query": "limit ranges",
+    "title": "Limit Ranges",
+    "url": "https://kubernetes.io/docs/concepts/policy/limit-range/",
+    "find": "default",
+    "why": "Compare the stored Pod resources with the controller template. A LimitRange can inject defaults before quota checks. Compute effective requests from the admitted Pod rather than the file alone."
+  },
+  "X3a": {
+    "query": "kubectl top",
+    "title": "kubectl top pod",
+    "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_top/kubectl_top_pod/",
+    "find": "containers",
+    "why": "Inspect per-container usage and make sure the requested scope and sort key match the question. A recent metrics sample describes consumption. It cannot substitute for requested CPU in a scheduling calculation."
+  },
+  "L3a": {
+    "query": "kubectl logs",
+    "title": "kubectl logs",
+    "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/",
+    "find": "previous",
+    "why": "Identify the restarting container from its status. Read the previous instance quickly, then compare its last termination reason and exit code. Capture only the requested stream in the answer file."
+  },
+  "T10": {
+    "query": "kubectl logs",
+    "title": "kubectl logs",
+    "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/",
+    "find": "previous",
+    "why": "Identify the restarting container from its status. Read the previous instance quickly, then compare its last termination reason and exit code. Capture only the requested stream in the answer file."
+  },
+  "X4a": {
+    "query": "kubectl logs",
+    "title": "kubectl logs",
+    "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/",
+    "find": "previous",
+    "why": "Identify the restarting container from its status. Read the previous instance quickly, then compare its last termination reason and exit code. Capture only the requested stream in the answer file."
+  },
+  "X4b": {
+    "query": "kubectl logs",
+    "title": "kubectl logs",
+    "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/",
+    "find": "previous",
+    "why": "Identify the restarting container from its status. Read the previous instance quickly, then compare its last termination reason and exit code. Capture only the requested stream in the answer file."
+  },
+  "m16": {
+    "query": "kubectl logs",
+    "title": "kubectl logs",
+    "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/",
+    "find": "previous",
+    "why": "Identify the restarting container from its status. Read the previous instance quickly, then compare its last termination reason and exit code. Capture only the requested stream in the answer file."
+  },
+  "T16": {
+    "query": "debug pods",
+    "title": "Debug Pods",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/",
+    "find": "Pending",
+    "why": "Use Events to distinguish image pull, scheduling, volume setup and probe failures. Each prevents readiness at a different stage. Check the next replacement Pod instead of relying on an old warning."
+  },
+  "L3b": {
+    "query": "debug pods",
+    "title": "Debug Pods",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/",
+    "find": "Pending",
+    "why": "Use Events to distinguish image pull, scheduling, volume setup and probe failures. Each prevents readiness at a different stage. Check the next replacement Pod instead of relying on an old warning."
+  },
+  "W1": {
+    "query": "deployments",
+    "title": "Deployments",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "find": "maxSurge",
+    "why": "Compare current capacity with maximum surge and allowed unavailability. A quota can block an extra Pod. Confirm the rollout reaches the updated count while respecting the minimum available replicas."
+  },
+  "L1b": {
+    "query": "deployments",
+    "title": "Deployments",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "find": "maxSurge",
+    "why": "Compare current capacity with maximum surge and allowed unavailability. A quota can block an extra Pod. Confirm the rollout reaches the updated count while respecting the minimum available replicas."
+  },
+  "X20b": {
+    "query": "deployments",
+    "title": "Deployments",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "find": "maxSurge",
+    "why": "Compare current capacity with maximum surge and allowed unavailability. A quota can block an extra Pod. Confirm the rollout reaches the updated count while respecting the minimum available replicas."
+  },
+  "X20a": {
+    "query": "deployments",
+    "title": "Deployments",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "find": "rollout history",
+    "why": "Read history before undoing a change. Pick the revision containing the working template and confirm the new ReplicaSet reaches Ready. Undo creates a new revision and does not repair external configuration."
+  },
+  "W2": {
+    "query": "configmaps",
+    "title": "Configure a Pod to Use a ConfigMap",
+    "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/",
+    "find": "configMapKeyRef",
+    "why": "Trace the exact key into the container’s environment or mounted path. Existing process environments do not refresh after a ConfigMap edit. Check the value in the replacement container."
+  },
+  "W18": {
+    "query": "configmaps",
+    "title": "Configure a Pod to Use a ConfigMap",
+    "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/",
+    "find": "configMapKeyRef",
+    "why": "Trace the exact key into the container’s environment or mounted path. Existing process environments do not refresh after a ConfigMap edit. Check the value in the replacement container."
+  },
+  "X21a": {
+    "query": "configmaps",
+    "title": "Configure a Pod to Use a ConfigMap",
+    "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/",
+    "find": "configMapKeyRef",
+    "why": "Trace the exact key into the container’s environment or mounted path. Existing process environments do not refresh after a ConfigMap edit. Check the value in the replacement container."
+  },
+  "L14b": {
+    "query": "configmaps",
+    "title": "Configure a Pod to Use a ConfigMap",
+    "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/",
+    "find": "configMapKeyRef",
+    "why": "Trace the exact key into the container’s environment or mounted path. Existing process environments do not refresh after a ConfigMap edit. Check the value in the replacement container."
+  },
+  "q7": {
+    "query": "configmaps",
+    "title": "Configure a Pod to Use a ConfigMap",
+    "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/",
+    "find": "configMapKeyRef",
+    "why": "Trace the exact key into the container’s environment or mounted path. Existing process environments do not refresh after a ConfigMap edit. Check the value in the replacement container."
+  },
+  "X21b": {
+    "query": "secrets",
+    "title": "Distribute Credentials Securely Using Secrets",
+    "url": "https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/",
+    "find": "secretKeyRef",
+    "why": "Check the target key and Secret type without exposing data. A trailing newline changes the bytes. Reference the selected key and verify presence in the intended container."
+  },
+  "W3": {
+    "query": "horizontal pod autoscaling",
+    "title": "Horizontal Pod Autoscaling",
+    "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+    "find": "utilization",
+    "why": "Compare the scale target and resource requests with the metric. CPU utilization requires a request denominator. A valid HPA manifest can still show unknown metrics when requests or the metrics service are absent."
+  },
+  "W13": {
+    "query": "horizontal pod autoscaling",
+    "title": "Horizontal Pod Autoscaling",
+    "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+    "find": "utilization",
+    "why": "Compare the scale target and resource requests with the metric. CPU utilization requires a request denominator. A valid HPA manifest can still show unknown metrics when requests or the metrics service are absent."
+  },
+  "X22a": {
+    "query": "horizontal pod autoscaling",
+    "title": "Horizontal Pod Autoscaling",
+    "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+    "find": "utilization",
+    "why": "Compare the scale target and resource requests with the metric. CPU utilization requires a request denominator. A valid HPA manifest can still show unknown metrics when requests or the metrics service are absent."
+  },
+  "L12a": {
+    "query": "horizontal pod autoscaling",
+    "title": "Horizontal Pod Autoscaling",
+    "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+    "find": "utilization",
+    "why": "Compare the scale target and resource requests with the metric. CPU utilization requires a request denominator. A valid HPA manifest can still show unknown metrics when requests or the metrics service are absent."
+  },
+  "q20": {
+    "query": "horizontal pod autoscaling",
+    "title": "Horizontal Pod Autoscaling",
+    "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+    "find": "utilization",
+    "why": "Compare the scale target and resource requests with the metric. CPU utilization requires a request denominator. A valid HPA manifest can still show unknown metrics when requests or the metrics service are absent."
+  },
+  "W14": {
+    "query": "horizontal pod autoscaling",
+    "title": "Horizontal Pod Autoscaling",
+    "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+    "find": "behavior",
+    "why": "Read the existing metrics array before changing scale behavior. Keep every metric and change the requested window only. Validate the autoscaling/v2 render and inspect its target."
+  },
+  "X22b": {
+    "query": "horizontal pod autoscaling",
+    "title": "Horizontal Pod Autoscaling",
+    "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+    "find": "behavior",
+    "why": "Read the existing metrics array before changing scale behavior. Keep every metric and change the requested window only. Validate the autoscaling/v2 render and inspect its target."
+  },
+  "W15": {
+    "query": "horizontal pod autoscaling",
+    "title": "Horizontal Pod Autoscaling",
+    "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+    "find": "external",
+    "why": "Distinguish the metric source from the scaler. An external queue needs an adapter. A zero minimum also requires support for scale-to-zero. Validate admission and check metric availability separately."
+  },
+  "L12b": {
+    "query": "horizontal pod autoscaling",
+    "title": "Horizontal Pod Autoscaling",
+    "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+    "find": "external",
+    "why": "Distinguish the metric source from the scaler. An external queue needs an adapter. A zero minimum also requires support for scale-to-zero. Validate admission and check metric availability separately."
+  },
+  "W12": {
+    "query": "sidecar containers",
+    "title": "Sidecar Containers",
+    "url": "https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/",
+    "find": "restartPolicy",
+    "why": "Identify restartable init containers by their container-level restart policy. They overlap later phases. Count overlapping requests when finding the peak and verify that the main Job can still complete."
+  },
+  "W20": {
+    "query": "sidecar containers",
+    "title": "Sidecar Containers",
+    "url": "https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/",
+    "find": "restartPolicy",
+    "why": "Identify restartable init containers by their container-level restart policy. They overlap later phases. Count overlapping requests when finding the peak and verify that the main Job can still complete."
+  },
+  "W7": {
+    "query": "sidecar containers",
+    "title": "Sidecar Containers",
+    "url": "https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/",
+    "find": "volumeMounts",
+    "why": "Compare both mount names, directories and the filename the reader follows. Containers share a network namespace but have separate root filesystems. Matching volume mounts connect the writer and reader."
+  },
+  "L20a": {
+    "query": "sidecar containers",
+    "title": "Sidecar Containers",
+    "url": "https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/",
+    "find": "volumeMounts",
+    "why": "Compare both mount names, directories and the filename the reader follows. Containers share a network namespace but have separate root filesystems. Matching volume mounts connect the writer and reader."
+  },
+  "m13": {
+    "query": "sidecar containers",
+    "title": "Sidecar Containers",
+    "url": "https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/",
+    "find": "volumeMounts",
+    "why": "Compare both mount names, directories and the filename the reader follows. Containers share a network namespace but have separate root filesystems. Matching volume mounts connect the writer and reader."
+  },
+  "W8": {
+    "query": "priority preemption",
+    "title": "Pod Priority and Preemption",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/",
+    "find": "preemptionPolicy",
+    "why": "Check the numeric priority and preemption policy independently. A high-priority Pod can move ahead in the queue without permission to evict a lower-priority Pod."
+  },
+  "W9": {
+    "query": "pod disruption budget",
+    "title": "Specifying a Disruption Budget for your Application",
+    "url": "https://kubernetes.io/docs/tasks/run-application/configure-pdb/",
+    "find": "minAvailable",
+    "why": "Compare the PDB selector with currently Ready replicas. A zero disruptionsAllowed value means a voluntary eviction would violate the current budget. Restore capacity and recheck before draining."
+  },
+  "L19a": {
+    "query": "pod disruption budget",
+    "title": "Specifying a Disruption Budget for your Application",
+    "url": "https://kubernetes.io/docs/tasks/run-application/configure-pdb/",
+    "find": "minAvailable",
+    "why": "Compare the PDB selector with currently Ready replicas. A zero disruptionsAllowed value means a voluntary eviction would violate the current budget. Restore capacity and recheck before draining."
+  },
+  "X23b": {
+    "query": "pod disruption budget",
+    "title": "Specifying a Disruption Budget for your Application",
+    "url": "https://kubernetes.io/docs/tasks/run-application/configure-pdb/",
+    "find": "minAvailable",
+    "why": "Compare the PDB selector with currently Ready replicas. A zero disruptionsAllowed value means a voluntary eviction would violate the current budget. Restore capacity and recheck before draining."
+  },
+  "W10": {
+    "query": "cronjob",
+    "title": "CronJob",
+    "url": "https://kubernetes.io/docs/reference/kubernetes-api/batch/cron-job-v1/",
+    "find": "schedule",
+    "why": "Read the schedule and jobTemplate separately. A one-off Job should use the template without changing the recurring schedule. Check its owner, completion and logs."
+  },
+  "L13a": {
+    "query": "daemonset",
+    "title": "DaemonSet",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/",
+    "find": "taints",
+    "why": "Compare eligible nodes with desiredNumberScheduled. A missing toleration can exclude a node before a Pod exists. Fix the template and compare desired, current and ready counts."
+  },
+  "L13b": {
+    "query": "debug pods",
+    "title": "Debug Running Pods",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
+    "find": "init",
+    "why": "Check initContainerStatuses and logs for the first unmet prerequisite. Verify the dependency’s Service port from the client namespace. The main process cannot start until initialization succeeds."
+  },
+  "L14a": {
+    "query": "resource management containers",
+    "title": "Resource Management for Pods and Containers",
+    "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+    "find": "memory",
+    "why": "Read the previous termination reason and the configured limit. CPU requests influence placement, while a memory limit can cause termination. Check the replacement container under the same command and workload."
+  },
+  "q10": {
+    "query": "resource management containers",
+    "title": "Resource Management for Pods and Containers",
+    "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+    "find": "memory",
+    "why": "Read the previous termination reason and the configured limit. CPU requests influence placement, while a memory limit can cause termination. Check the replacement container under the same command and workload."
+  },
+  "W19": {
+    "query": "pod security standards",
+    "title": "Pod Security Standards",
+    "url": "https://kubernetes.io/docs/concepts/security/pod-security-standards/",
+    "find": "runAsNonRoot",
+    "why": "Read the rejection field by field. Check the container user, escalation, dropped capabilities and seccomp together. Keep the namespace policy and prove the running UID after admission."
+  },
+  "L20b": {
+    "query": "pod security standards",
+    "title": "Pod Security Standards",
+    "url": "https://kubernetes.io/docs/concepts/security/pod-security-standards/",
+    "find": "runAsNonRoot",
+    "why": "Read the rejection field by field. Check the container user, escalation, dropped capabilities and seccomp together. Keep the namespace policy and prove the running UID after admission."
+  },
+  "S1": {
+    "query": "storage classes",
+    "title": "Storage Classes",
+    "url": "https://kubernetes.io/docs/concepts/storage/storage-classes/",
+    "find": "default",
+    "why": "Read the default-class annotations on every class and preserve existing names. Multiple defaults can select the newest class for a new claim. Verify exactly one default after the change."
+  },
+  "L21b": {
+    "query": "storage classes",
+    "title": "Storage Classes",
+    "url": "https://kubernetes.io/docs/concepts/storage/storage-classes/",
+    "find": "default",
+    "why": "Read the default-class annotations on every class and preserve existing names. Multiple defaults can select the newest class for a new claim. Verify exactly one default after the change."
+  },
+  "m14": {
+    "query": "storage classes",
+    "title": "Storage Classes",
+    "url": "https://kubernetes.io/docs/concepts/storage/storage-classes/",
+    "find": "default",
+    "why": "Read the default-class annotations on every class and preserve existing names. Multiple defaults can select the newest class for a new claim. Verify exactly one default after the change."
+  },
+  "S2": {
+    "query": "persistent volumes",
+    "title": "Persistent Volumes",
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "find": "volumeName",
+    "why": "Match requested capacity, mode, class and access before binding. An omitted class can acquire the default. Use an explicit empty class when required and verify both sides of the binding."
+  },
+  "X25b": {
+    "query": "persistent volumes",
+    "title": "Persistent Volumes",
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "find": "volumeName",
+    "why": "Match requested capacity, mode, class and access before binding. An omitted class can acquire the default. Use an explicit empty class when required and verify both sides of the binding."
+  },
+  "S3": {
+    "query": "persistent volumes",
+    "title": "Persistent Volumes",
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "find": "Retain",
+    "why": "Read the reclaim policy and claimRef UID before any change. A Released volume can still refer to the old claim. Preserve the underlying disk and verify the new binding points to the original volume."
+  },
+  "S7": {
+    "query": "persistent volumes",
+    "title": "Persistent Volumes",
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "find": "Retain",
+    "why": "Read the reclaim policy and claimRef UID before any change. A Released volume can still refer to the old claim. Preserve the underlying disk and verify the new binding points to the original volume."
+  },
+  "L21a": {
+    "query": "persistent volumes",
+    "title": "Persistent Volumes",
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "find": "Retain",
+    "why": "Read the reclaim policy and claimRef UID before any change. A Released volume can still refer to the old claim. Preserve the underlying disk and verify the new binding points to the original volume."
+  },
+  "X26b": {
+    "query": "persistent volumes",
+    "title": "Persistent Volumes",
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "find": "Retain",
+    "why": "Read the reclaim policy and claimRef UID before any change. A Released volume can still refer to the old claim. Preserve the underlying disk and verify the new binding points to the original volume."
+  },
+  "X27b": {
+    "query": "persistent volumes",
+    "title": "Persistent Volumes",
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "find": "Retain",
+    "why": "Read the reclaim policy and claimRef UID before any change. A Released volume can still refer to the old claim. Preserve the underlying disk and verify the new binding points to the original volume."
+  },
+  "m8": {
+    "query": "persistent volumes",
+    "title": "Persistent Volumes",
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "find": "Retain",
+    "why": "Read the reclaim policy and claimRef UID before any change. A Released volume can still refer to the old claim. Preserve the underlying disk and verify the new binding points to the original volume."
+  },
+  "S4": {
+    "query": "persistent volumes",
+    "title": "Persistent Volumes",
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "find": "expanding",
+    "why": "Read the StorageClass expansion setting and PVC conditions. Increase the claim request and inspect the controller or filesystem resize status. Editing the PV capacity directly can bypass provisioning."
+  },
+  "S5": {
+    "query": "storage classes",
+    "title": "Storage Classes",
+    "url": "https://kubernetes.io/docs/concepts/storage/storage-classes/",
+    "find": "WaitForFirstConsumer",
+    "why": "Compare the volume’s node affinity with the consumer’s placement constraints. Delayed binding needs a schedulable consumer. A forced nodeName bypasses the scheduler that selects the volume."
+  },
+  "S9": {
+    "query": "storage classes",
+    "title": "Storage Classes",
+    "url": "https://kubernetes.io/docs/concepts/storage/storage-classes/",
+    "find": "WaitForFirstConsumer",
+    "why": "Compare the volume’s node affinity with the consumer’s placement constraints. Delayed binding needs a schedulable consumer. A forced nodeName bypasses the scheduler that selects the volume."
+  },
+  "L10a": {
+    "query": "storage classes",
+    "title": "Storage Classes",
+    "url": "https://kubernetes.io/docs/concepts/storage/storage-classes/",
+    "find": "WaitForFirstConsumer",
+    "why": "Compare the volume’s node affinity with the consumer’s placement constraints. Delayed binding needs a schedulable consumer. A forced nodeName bypasses the scheduler that selects the volume."
+  },
+  "X25a": {
+    "query": "storage classes",
+    "title": "Storage Classes",
+    "url": "https://kubernetes.io/docs/concepts/storage/storage-classes/",
+    "find": "WaitForFirstConsumer",
+    "why": "Compare the volume’s node affinity with the consumer’s placement constraints. Delayed binding needs a schedulable consumer. A forced nodeName bypasses the scheduler that selects the volume."
+  },
+  "S8": {
+    "query": "persistent volumes",
+    "title": "Persistent Volumes",
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "find": "Bound",
+    "why": "Read the current phase and binding UID before treating an old event as current. Then inspect the consumer’s mount events. A Bound claim cannot supply a separate missing ConfigMap or Secret."
+  },
+  "L10b": {
+    "query": "persistent volumes",
+    "title": "Persistent Volumes",
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "find": "Bound",
+    "why": "Read the current phase and binding UID before treating an old event as current. Then inspect the consumer’s mount events. A Bound claim cannot supply a separate missing ConfigMap or Secret."
+  },
+  "X26a": {
+    "query": "persistent volumes",
+    "title": "Persistent Volumes",
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "find": "ReadWriteOnce",
+    "why": "Determine whether the access restriction applies to one node or one Pod. Two Pods on the same node can share a ReadWriteOnce volume when the driver permits it. Check the requested exclusivity."
+  },
+  "X27a": {
+    "query": "persistent volumes",
+    "title": "Persistent Volumes",
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "find": "volumeDevices",
+    "why": "Read volumeMode before editing the Pod. A raw block device needs a device path under volumeDevices. A filesystem mountPath describes a different interface."
+  },
+  "X12b": {
+    "query": "persistent volumes",
+    "title": "Persistent Volumes",
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "find": "CSI",
+    "why": "A successful sandbox narrows the fault away from network initialization. Compare the CSI driver registration on both nodes with the PV driver name before repairing the storage agent."
+  },
+  "P4": {
+    "query": "kustomization",
+    "title": "Declarative Management of Kubernetes Objects Using Kustomize",
+    "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+    "find": "Bases and Overlays",
+    "why": "Render from the overlay directory and inspect final namespace, names and image. A valid base can still be referenced from the wrong relative path. Compare the base afterward to ensure it remains reusable."
+  },
+  "P12": {
+    "query": "kustomization",
+    "title": "Declarative Management of Kubernetes Objects Using Kustomize",
+    "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+    "find": "Bases and Overlays",
+    "why": "Render from the overlay directory and inspect final namespace, names and image. A valid base can still be referenced from the wrong relative path. Compare the base afterward to ensure it remains reusable."
+  },
+  "P17": {
+    "query": "kustomization",
+    "title": "Declarative Management of Kubernetes Objects Using Kustomize",
+    "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+    "find": "Bases and Overlays",
+    "why": "Render from the overlay directory and inspect final namespace, names and image. A valid base can still be referenced from the wrong relative path. Compare the base afterward to ensure it remains reusable."
+  },
+  "L23a": {
+    "query": "kustomization",
+    "title": "Declarative Management of Kubernetes Objects Using Kustomize",
+    "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+    "find": "Bases and Overlays",
+    "why": "Render from the overlay directory and inspect final namespace, names and image. A valid base can still be referenced from the wrong relative path. Compare the base afterward to ensure it remains reusable."
+  },
+  "m5": {
+    "query": "kustomization",
+    "title": "Declarative Management of Kubernetes Objects Using Kustomize",
+    "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+    "find": "Bases and Overlays",
+    "why": "Render from the overlay directory and inspect final namespace, names and image. A valid base can still be referenced from the wrong relative path. Compare the base afterward to ensure it remains reusable."
+  },
+  "q19": {
+    "query": "kustomization",
+    "title": "Declarative Management of Kubernetes Objects Using Kustomize",
+    "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+    "find": "Bases and Overlays",
+    "why": "Render from the overlay directory and inspect final namespace, names and image. A valid base can still be referenced from the wrong relative path. Compare the base afterward to ensure it remains reusable."
+  },
+  "P5": {
+    "query": "kustomization",
+    "title": "Declarative Management of Kubernetes Objects Using Kustomize",
+    "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+    "find": "patches",
+    "why": "Inspect the resource identity and the patch target. A successful build can match zero objects. Compare the rendered container, selector and replicas, then check immutable fields before applying."
+  },
+  "P11": {
+    "query": "kustomization",
+    "title": "Declarative Management of Kubernetes Objects Using Kustomize",
+    "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+    "find": "patches",
+    "why": "Inspect the resource identity and the patch target. A successful build can match zero objects. Compare the rendered container, selector and replicas, then check immutable fields before applying."
+  },
+  "P19": {
+    "query": "kustomization",
+    "title": "Declarative Management of Kubernetes Objects Using Kustomize",
+    "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+    "find": "patches",
+    "why": "Inspect the resource identity and the patch target. A successful build can match zero objects. Compare the rendered container, selector and replicas, then check immutable fields before applying."
+  },
+  "P22": {
+    "query": "kustomization",
+    "title": "Declarative Management of Kubernetes Objects Using Kustomize",
+    "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+    "find": "patches",
+    "why": "Inspect the resource identity and the patch target. A successful build can match zero objects. Compare the rendered container, selector and replicas, then check immutable fields before applying."
+  },
+  "X11b": {
+    "query": "kustomization",
+    "title": "Declarative Management of Kubernetes Objects Using Kustomize",
+    "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+    "find": "patches",
+    "why": "Inspect the resource identity and the patch target. A successful build can match zero objects. Compare the rendered container, selector and replicas, then check immutable fields before applying."
+  },
+  "P18": {
+    "query": "kustomization",
+    "title": "Declarative Management of Kubernetes Objects Using Kustomize",
+    "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+    "find": "replacements",
+    "why": "Read the final prefixed name of the source and the exact target field. A replacement should carry the generated value through the build. Check the rendered reference instead of assuming a literal survived."
+  },
+  "P23": {
+    "query": "managing secrets kustomize",
+    "title": "Managing Secrets using Kustomize",
+    "url": "https://kubernetes.io/docs/tasks/configmap-secret/managing-secret-using-kustomize/",
+    "find": "secretGenerator",
+    "why": "Trace the generated name and the consuming reference together. The hash changes when the input bytes change. Inspect the Pod template to prove it refers to this output."
+  },
+  "q18": {
+    "query": "kustomization",
+    "title": "Declarative Management of Kubernetes Objects Using Kustomize",
+    "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+    "find": "resources",
+    "why": "Capture the requested release revision before layering changes. Keep the exported resource unchanged in the base and compare the render before adding an overlay."
+  },
+  "P1": {
+    "query": "deployments",
+    "title": "Deployments",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "find": "replicas",
+    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags."
+  },
+  "P8": {
+    "query": "deployments",
+    "title": "Deployments",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "find": "replicas",
+    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags."
+  },
+  "P13": {
+    "query": "deployments",
+    "title": "Deployments",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "find": "replicas",
+    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags."
+  },
+  "P14": {
+    "query": "deployments",
+    "title": "Deployments",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "find": "replicas",
+    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags."
+  },
+  "P15": {
+    "query": "deployments",
+    "title": "Deployments",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "find": "replicas",
+    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags."
+  },
+  "P16": {
+    "query": "deployments",
+    "title": "Deployments",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "find": "replicas",
+    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags."
+  },
+  "X11a": {
+    "query": "deployments",
+    "title": "Deployments",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "find": "replicas",
+    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags."
+  },
+  "q16": {
+    "query": "deployments",
+    "title": "Deployments",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "find": "replicas",
+    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags."
+  },
+  "q17": {
+    "query": "deployments",
+    "title": "Deployments",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "find": "replicas",
+    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags."
+  },
+  "P3": {
+    "query": "deployments",
+    "title": "Deployments",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "find": "revision",
+    "why": "Compare Helm history, the manifest of the attempted revision and the live Deployment. A rejected update can appear in history while the previous workload keeps running. Verify the intended release status and live image separately."
+  },
+  "P20": {
+    "query": "deployments",
+    "title": "Deployments",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "find": "revision",
+    "why": "Compare Helm history, the manifest of the attempted revision and the live Deployment. A rejected update can appear in history while the previous workload keeps running. Verify the intended release status and live image separately."
+  },
+  "P21": {
+    "query": "deployments",
+    "title": "Deployments",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "find": "revision",
+    "why": "Compare Helm history, the manifest of the attempted revision and the live Deployment. A rejected update can appear in history while the previous workload keeps running. Verify the intended release status and live image separately."
+  },
+  "B8": {
+    "query": "deployments",
+    "title": "Deployments",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "find": "revision",
+    "why": "Compare Helm history, the manifest of the attempted revision and the live Deployment. A rejected update can appear in history while the previous workload keeps running. Verify the intended release status and live image separately."
+  },
+  "L18a": {
+    "query": "deployments",
+    "title": "Deployments",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "find": "revision",
+    "why": "Compare Helm history, the manifest of the attempted revision and the live Deployment. A rejected update can appear in history while the previous workload keeps running. Verify the intended release status and live image separately."
+  },
+  "P2": {
+    "query": "custom resource definitions",
+    "title": "Extend the Kubernetes API with CustomResourceDefinitions",
+    "url": "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/",
+    "find": "CustomResourceDefinition",
+    "why": "Inspect how the chart emits its custom definitions. Helm treats the crds directory differently from ordinary templates. Count kinds in a nonempty render. Read helm template --help for flags and check the release list afterward."
+  },
+  "P9": {
+    "query": "custom resource definitions",
+    "title": "Extend the Kubernetes API with CustomResourceDefinitions",
+    "url": "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/",
+    "find": "CustomResourceDefinition",
+    "why": "Inspect how the chart emits its custom definitions. Helm treats the crds directory differently from ordinary templates. Count kinds in a nonempty render. Read helm template --help for flags and check the release list afterward."
+  },
+  "L18b": {
+    "query": "custom resource definitions",
+    "title": "Extend the Kubernetes API with CustomResourceDefinitions",
+    "url": "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/",
+    "find": "CustomResourceDefinition",
+    "why": "Inspect how the chart emits its custom definitions. Helm treats the crds directory differently from ordinary templates. Count kinds in a nonempty render. Read helm template --help for flags and check the release list afterward."
+  },
+  "m4": {
+    "query": "custom resource definitions",
+    "title": "Extend the Kubernetes API with CustomResourceDefinitions",
+    "url": "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/",
+    "find": "CustomResourceDefinition",
+    "why": "Inspect how the chart emits its custom definitions. Helm treats the crds directory differently from ordinary templates. Count kinds in a nonempty render. Read helm template --help for flags and check the release list afterward."
+  },
+  "P6": {
+    "query": "operator pattern",
+    "title": "Operator pattern",
+    "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/operator/",
+    "find": "controller",
+    "why": "Separate registration from reconciliation. A stored resource still needs a healthy controller. Read its conditions, then inspect the referenced issuer or generated object before changing the specification."
+  },
+  "P10": {
+    "query": "operator pattern",
+    "title": "Operator pattern",
+    "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/operator/",
+    "find": "controller",
+    "why": "Separate registration from reconciliation. A stored resource still needs a healthy controller. Read its conditions, then inspect the referenced issuer or generated object before changing the specification."
+  },
+  "L17b": {
+    "query": "operator pattern",
+    "title": "Operator pattern",
+    "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/operator/",
+    "find": "controller",
+    "why": "Separate registration from reconciliation. A stored resource still needs a healthy controller. Read its conditions, then inspect the referenced issuer or generated object before changing the specification."
+  },
+  "X13b": {
+    "query": "operator pattern",
+    "title": "Operator pattern",
+    "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/operator/",
+    "find": "controller",
+    "why": "Separate registration from reconciliation. A stored resource still needs a healthy controller. Read its conditions, then inspect the referenced issuer or generated object before changing the specification."
+  },
+  "P7": {
+    "query": "custom resource definitions",
+    "title": "Extend the Kubernetes API with CustomResourceDefinitions",
+    "url": "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/",
+    "find": "served",
+    "why": "Compare group, served version and kind with API discovery. A missing mapping is earlier than reconciliation. Wait for the definition to be Established before retrying the custom object."
+  },
+  "L17a": {
+    "query": "custom resource definitions",
+    "title": "Extend the Kubernetes API with CustomResourceDefinitions",
+    "url": "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/",
+    "find": "served",
+    "why": "Compare group, served version and kind with API discovery. A missing mapping is earlier than reconciliation. Wait for the definition to be Established before retrying the custom object."
+  },
+  "X13a": {
+    "query": "custom resource definitions",
+    "title": "Extend the Kubernetes API with CustomResourceDefinitions",
+    "url": "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/",
+    "find": "served",
+    "why": "Compare group, served version and kind with API discovery. A missing mapping is earlier than reconciliation. Wait for the definition to be Established before retrying the custom object."
+  },
+  "m6": {
+    "query": "horizontal pod autoscaling",
+    "title": "Horizontal Pod Autoscaling",
+    "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+    "find": "utilization",
+    "why": "Add a CPU request to each measured container before setting the percentage target. Check the live requests and scale-down behavior. Missing metrics may reflect a missing adapter rather than an incorrect HPA."
+  },
+  "N2": {
+    "query": "debug services",
+    "title": "Debug Services",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "find": "EndpointSlices",
+    "why": "Compare the selector with live Pod labels and inspect endpoint addresses. An empty slice explains an unreachable Service even when its ClusterIP exists. Preserve the Service IP and check the selected port after endpoints appear."
+  },
+  "J1": {
+    "query": "debug services",
+    "title": "Debug Services",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "find": "EndpointSlices",
+    "why": "Compare the selector with live Pod labels and inspect endpoint addresses. An empty slice explains an unreachable Service even when its ClusterIP exists. Preserve the Service IP and check the selected port after endpoints appear."
+  },
+  "J6": {
+    "query": "debug services",
+    "title": "Debug Services",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "find": "EndpointSlices",
+    "why": "Compare the selector with live Pod labels and inspect endpoint addresses. An empty slice explains an unreachable Service even when its ClusterIP exists. Preserve the Service IP and check the selected port after endpoints appear."
+  },
+  "L4a": {
+    "query": "debug services",
+    "title": "Debug Services",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "find": "EndpointSlices",
+    "why": "Compare the selector with live Pod labels and inspect endpoint addresses. An empty slice explains an unreachable Service even when its ClusterIP exists. Preserve the Service IP and check the selected port after endpoints appear."
+  },
+  "L27a": {
+    "query": "debug services",
+    "title": "Debug Services",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "find": "EndpointSlices",
+    "why": "Compare the selector with live Pod labels and inspect endpoint addresses. An empty slice explains an unreachable Service even when its ClusterIP exists. Preserve the Service IP and check the selected port after endpoints appear."
+  },
+  "q6": {
+    "query": "debug services",
+    "title": "Debug Services",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "find": "EndpointSlices",
+    "why": "Compare the selector with live Pod labels and inspect endpoint addresses. An empty slice explains an unreachable Service even when its ClusterIP exists. Preserve the Service IP and check the selected port after endpoints appear."
+  },
+  "q11": {
+    "query": "debug services",
+    "title": "Debug Services",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "find": "EndpointSlices",
+    "why": "Compare the selector with live Pod labels and inspect endpoint addresses. An empty slice explains an unreachable Service even when its ClusterIP exists. Preserve the Service IP and check the selected port after endpoints appear."
+  },
+  "m9": {
+    "query": "debug services",
+    "title": "Debug Services",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "find": "EndpointSlices",
+    "why": "Compare the selector with live Pod labels and inspect endpoint addresses. An empty slice explains an unreachable Service even when its ClusterIP exists. Preserve the Service IP and check the selected port after endpoints appear."
+  },
+  "N14": {
+    "query": "virtual IPs service proxies",
+    "title": "Service",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "find": "targetPort",
+    "why": "Trace Service port to targetPort and then to the actual socket. A named target must match the container port name. Check the resolved port in the EndpointSlice before retrying from a client."
+  },
+  "L4b": {
+    "query": "virtual IPs service proxies",
+    "title": "Service",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "find": "targetPort",
+    "why": "Trace Service port to targetPort and then to the actual socket. A named target must match the container port name. Check the resolved port in the EndpointSlice before retrying from a client."
+  },
+  "L27b": {
+    "query": "virtual IPs service proxies",
+    "title": "Service",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "find": "targetPort",
+    "why": "Trace Service port to targetPort and then to the actual socket. A named target must match the container port name. Check the resolved port in the EndpointSlice before retrying from a client."
+  },
+  "q12": {
+    "query": "virtual IPs service proxies",
+    "title": "Service",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "find": "targetPort",
+    "why": "Trace Service port to targetPort and then to the actual socket. A named target must match the container port name. Check the resolved port in the EndpointSlice before retrying from a client."
+  },
+  "X15b": {
+    "query": "virtual IPs service proxies",
+    "title": "Service",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "find": "targetPort",
+    "why": "Trace Service port to targetPort and then to the actual socket. A named target must match the container port name. Check the resolved port in the EndpointSlice before retrying from a client."
+  },
+  "B5": {
+    "query": "debug services",
+    "title": "Debug Services",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "find": "kube-proxy",
+    "why": "From the same client compare a Pod IP with the Service IP. If only the virtual address fails, check the node’s proxy or replacement agent. Port forwarding bypasses that normal data path."
+  },
+  "J7": {
+    "query": "debug services",
+    "title": "Debug Services",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "find": "kube-proxy",
+    "why": "From the same client compare a Pod IP with the Service IP. If only the virtual address fails, check the node’s proxy or replacement agent. Port forwarding bypasses that normal data path."
+  },
+  "J27": {
+    "query": "debug services",
+    "title": "Debug Services",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "find": "kube-proxy",
+    "why": "From the same client compare a Pod IP with the Service IP. If only the virtual address fails, check the node’s proxy or replacement agent. Port forwarding bypasses that normal data path."
+  },
+  "L28a": {
+    "query": "debug services",
+    "title": "Debug Services",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "find": "kube-proxy",
+    "why": "From the same client compare a Pod IP with the Service IP. If only the virtual address fails, check the node’s proxy or replacement agent. Port forwarding bypasses that normal data path."
+  },
+  "X5b": {
+    "query": "debug services",
+    "title": "Debug Services",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "find": "kube-proxy",
+    "why": "From the same client compare a Pod IP with the Service IP. If only the virtual address fails, check the node’s proxy or replacement agent. Port forwarding bypasses that normal data path."
+  },
+  "J9": {
+    "query": "virtual IPs service proxies",
+    "title": "Virtual IPs and Service Proxies",
+    "url": "https://kubernetes.io/docs/reference/networking/virtual-ips/",
+    "find": "Traffic policies",
+    "why": "Compare the local endpoints on each addressed node with externalTrafficPolicy. Local can drop requests on a node without a backend. Verify the intended source-address behavior before changing policy."
+  },
+  "L28b": {
+    "query": "virtual IPs service proxies",
+    "title": "Virtual IPs and Service Proxies",
+    "url": "https://kubernetes.io/docs/reference/networking/virtual-ips/",
+    "find": "Traffic policies",
+    "why": "Compare the local endpoints on each addressed node with externalTrafficPolicy. Local can drop requests on a node without a backend. Verify the intended source-address behavior before changing policy."
+  },
+  "N3": {
+    "query": "virtual IPs service proxies",
+    "title": "Virtual IPs and Service Proxies",
+    "url": "https://kubernetes.io/docs/reference/networking/virtual-ips/",
+    "find": "Traffic policies",
+    "why": "Compare the local endpoints on each addressed node with externalTrafficPolicy. Local can drop requests on a node without a backend. Verify the intended source-address behavior before changing policy."
+  },
+  "J8": {
+    "query": "virtual IPs service proxies",
+    "title": "Virtual IPs and Service Proxies",
+    "url": "https://kubernetes.io/docs/reference/networking/virtual-ips/",
+    "find": "Proxy modes",
+    "why": "Identify the component implementing virtual IPs. A replacement agent can be healthy without kube-proxy, but it needs a direct API endpoint during bootstrap. Check its effective mode and a real Service request."
+  },
+  "N21": {
+    "query": "virtual IPs service proxies",
+    "title": "Virtual IPs and Service Proxies",
+    "url": "https://kubernetes.io/docs/reference/networking/virtual-ips/",
+    "find": "Proxy modes",
+    "why": "Identify the component implementing virtual IPs. A replacement agent can be healthy without kube-proxy, but it needs a direct API endpoint during bootstrap. Check its effective mode and a real Service request."
+  },
+  "L32b": {
+    "query": "virtual IPs service proxies",
+    "title": "Virtual IPs and Service Proxies",
+    "url": "https://kubernetes.io/docs/reference/networking/virtual-ips/",
+    "find": "Proxy modes",
+    "why": "Identify the component implementing virtual IPs. A replacement agent can be healthy without kube-proxy, but it needs a direct API endpoint during bootstrap. Check its effective mode and a real Service request."
+  },
+  "N12": {
+    "query": "virtual IPs service proxies",
+    "title": "Service",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "find": "LoadBalancer",
+    "why": "Start from where the caller runs. A pending external address can reflect absent load-balancer infrastructure while the Service already has endpoints. Test the supported path and report which address was actually reached."
+  },
+  "N24": {
+    "query": "virtual IPs service proxies",
+    "title": "Service",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "find": "LoadBalancer",
+    "why": "Start from where the caller runs. A pending external address can reflect absent load-balancer infrastructure while the Service already has endpoints. Test the supported path and report which address was actually reached."
+  },
+  "X16a": {
+    "query": "virtual IPs service proxies",
+    "title": "Service",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "find": "LoadBalancer",
+    "why": "Start from where the caller runs. A pending external address can reflect absent load-balancer infrastructure while the Service already has endpoints. Test the supported path and report which address was actually reached."
+  },
+  "L31a": {
+    "query": "virtual IPs service proxies",
+    "title": "Service",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "find": "LoadBalancer",
+    "why": "Start from where the caller runs. A pending external address can reflect absent load-balancer infrastructure while the Service already has endpoints. Test the supported path and report which address was actually reached."
+  },
+  "X16b": {
+    "query": "virtual IPs service proxies",
+    "title": "Service",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "find": "ExternalName",
+    "why": "Decide whether the consumer needs a DNS alias or a virtual IP backed by explicit endpoints. Inspect the returned record type. An alias does not proxy traffic or rewrite an HTTP Host header."
+  },
+  "N23": {
+    "query": "virtual IPs service proxies",
+    "title": "Service",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "find": "ExternalName",
+    "why": "Decide whether the consumer needs a DNS alias or a virtual IP backed by explicit endpoints. Inspect the returned record type. An alias does not proxy traffic or rewrite an HTTP Host header."
+  },
+  "N1": {
+    "query": "debug services",
+    "title": "Debug Services",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "find": "Pods working",
+    "why": "Compare loopback, Pod IP and Service access in order. Containers in one Pod share a network namespace. A loopback-only listener can answer locally while peers fail, and a second process cannot own the same socket."
+  },
+  "N18": {
+    "query": "debug services",
+    "title": "Debug Services",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "find": "Pods working",
+    "why": "Compare loopback, Pod IP and Service access in order. Containers in one Pod share a network namespace. A loopback-only listener can answer locally while peers fail, and a second process cannot own the same socket."
+  },
+  "N19": {
+    "query": "debug services",
+    "title": "Debug Services",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "find": "Pods working",
+    "why": "Compare loopback, Pod IP and Service access in order. Containers in one Pod share a network namespace. A loopback-only listener can answer locally while peers fail, and a second process cannot own the same socket."
+  },
+  "X14a": {
+    "query": "debug services",
+    "title": "Debug Services",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "find": "Pods working",
+    "why": "Compare loopback, Pod IP and Service access in order. Containers in one Pod share a network namespace. A loopback-only listener can answer locally while peers fail, and a second process cannot own the same socket."
+  },
+  "X14b": {
+    "query": "debug services",
+    "title": "Debug Services",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "find": "Pods working",
+    "why": "Compare loopback, Pod IP and Service access in order. Containers in one Pod share a network namespace. A loopback-only listener can answer locally while peers fail, and a second process cannot own the same socket."
+  },
+  "X5a": {
+    "query": "debug services",
+    "title": "Debug Services",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "find": "Pods working",
+    "why": "Compare loopback, Pod IP and Service access in order. Containers in one Pod share a network namespace. A loopback-only listener can answer locally while peers fail, and a second process cannot own the same socket."
+  },
+  "B1": {
+    "query": "network plugins",
+    "title": "Network Plugins",
+    "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/",
+    "find": "CNI",
+    "why": "Check the selected CNI configuration, node agent and plugin binaries before making a change. Existing sandboxes may survive an agent outage. A new Pod obtaining an address and resolving a name is stronger evidence."
+  },
+  "B2": {
+    "query": "network plugins",
+    "title": "Network Plugins",
+    "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/",
+    "find": "CNI",
+    "why": "Check the selected CNI configuration, node agent and plugin binaries before making a change. Existing sandboxes may survive an agent outage. A new Pod obtaining an address and resolving a name is stronger evidence."
+  },
+  "N20": {
+    "query": "network plugins",
+    "title": "Network Plugins",
+    "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/",
+    "find": "CNI",
+    "why": "Check the selected CNI configuration, node agent and plugin binaries before making a change. Existing sandboxes may survive an agent outage. A new Pod obtaining an address and resolving a name is stronger evidence."
+  },
+  "N22": {
+    "query": "network plugins",
+    "title": "Network Plugins",
+    "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/",
+    "find": "CNI",
+    "why": "Check the selected CNI configuration, node agent and plugin binaries before making a change. Existing sandboxes may survive an agent outage. A new Pod obtaining an address and resolving a name is stronger evidence."
+  },
+  "L24a": {
+    "query": "network plugins",
+    "title": "Network Plugins",
+    "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/",
+    "find": "CNI",
+    "why": "Check the selected CNI configuration, node agent and plugin binaries before making a change. Existing sandboxes may survive an agent outage. A new Pod obtaining an address and resolving a name is stronger evidence."
+  },
+  "L30b": {
+    "query": "network plugins",
+    "title": "Network Plugins",
+    "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/",
+    "find": "CNI",
+    "why": "Check the selected CNI configuration, node agent and plugin binaries before making a change. Existing sandboxes may survive an agent outage. A new Pod obtaining an address and resolving a name is stronger evidence."
+  },
+  "J2": {
+    "query": "network plugins",
+    "title": "Network Plugins",
+    "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/",
+    "find": "CNI",
+    "why": "Read FailedCreatePodSandBox for the exact plugin and operation. Compare the affected node’s configuration and allocation range with a working node. Preserve live allocations and test a fresh sandbox after repair."
+  },
+  "J4": {
+    "query": "network plugins",
+    "title": "Network Plugins",
+    "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/",
+    "find": "CNI",
+    "why": "Read FailedCreatePodSandBox for the exact plugin and operation. Compare the affected node’s configuration and allocation range with a working node. Preserve live allocations and test a fresh sandbox after repair."
+  },
+  "L24b": {
+    "query": "network plugins",
+    "title": "Network Plugins",
+    "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/",
+    "find": "CNI",
+    "why": "Read FailedCreatePodSandBox for the exact plugin and operation. Compare the affected node’s configuration and allocation range with a working node. Preserve live allocations and test a fresh sandbox after repair."
+  },
+  "L25a": {
+    "query": "network plugins",
+    "title": "Network Plugins",
+    "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/",
+    "find": "CNI",
+    "why": "Read FailedCreatePodSandBox for the exact plugin and operation. Compare the affected node’s configuration and allocation range with a working node. Preserve live allocations and test a fresh sandbox after repair."
+  },
+  "L6b": {
+    "query": "network plugins",
+    "title": "Network Plugins",
+    "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/",
+    "find": "CNI",
+    "why": "Read FailedCreatePodSandBox for the exact plugin and operation. Compare the affected node’s configuration and allocation range with a working node. Preserve live allocations and test a fresh sandbox after repair."
+  },
+  "X12a": {
+    "query": "network plugins",
+    "title": "Network Plugins",
+    "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/",
+    "find": "CNI",
+    "why": "Read FailedCreatePodSandBox for the exact plugin and operation. Compare the affected node’s configuration and allocation range with a working node. Preserve live allocations and test a fresh sandbox after repair."
+  },
+  "N13": {
+    "query": "network plugins",
+    "title": "Network Plugins",
+    "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/",
+    "find": "CNI",
+    "why": "Read the cluster address plan and proxy ownership before rendering values. A successful chart render does not prove the kernel, privileges or address pools are compatible. Compare actual per-node allocations after installation."
+  },
+  "J3": {
+    "query": "services networking",
+    "title": "Services, Load Balancing, and Networking",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/",
+    "find": "Pod network",
+    "why": "Compare local and remote direct Pod traffic. A cross-node-only failure warrants checking the route to the remote Pod CIDR and its next hop. A more specific route can override the expected tunnel."
+  },
+  "L25b": {
+    "query": "services networking",
+    "title": "Services, Load Balancing, and Networking",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/",
+    "find": "Pod network",
+    "why": "Compare local and remote direct Pod traffic. A cross-node-only failure warrants checking the route to the remote Pod CIDR and its next hop. A more specific route can override the expected tunnel."
+  },
+  "L26b": {
+    "query": "services networking",
+    "title": "Services, Load Balancing, and Networking",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/",
+    "find": "Pod network",
+    "why": "Compare local and remote direct Pod traffic. A cross-node-only failure warrants checking the route to the remote Pod CIDR and its next hop. A more specific route can override the expected tunnel."
+  },
+  "J28": {
+    "query": "services networking",
+    "title": "Services, Load Balancing, and Networking",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/",
+    "find": "Pod network",
+    "why": "Keep source and destination fixed and vary payload size. Small replies with failing large transfers suggest a path MTU problem. Account for encapsulation overhead and repeat the larger transfer after repair."
+  },
+  "L26a": {
+    "query": "services networking",
+    "title": "Services, Load Balancing, and Networking",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/",
+    "find": "Pod network",
+    "why": "Keep source and destination fixed and vary payload size. Small replies with failing large transfers suggest a path MTU problem. Account for encapsulation overhead and repeat the larger transfer after repair."
+  },
+  "N4": {
+    "query": "debugging DNS resolution",
+    "title": "Debugging DNS Resolution",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/",
+    "find": "resolv.conf",
+    "why": "Read the client search suffix and resolver address. Compare the short name with a fully qualified name from the same Pod, then repeat from another node. A scope-specific failure narrows the component to investigate."
+  },
+  "J29": {
+    "query": "debugging DNS resolution",
+    "title": "Debugging DNS Resolution",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/",
+    "find": "resolv.conf",
+    "why": "Read the client search suffix and resolver address. Compare the short name with a fully qualified name from the same Pod, then repeat from another node. A scope-specific failure narrows the component to investigate."
+  },
+  "L5a": {
+    "query": "debugging DNS resolution",
+    "title": "Debugging DNS Resolution",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/",
+    "find": "resolv.conf",
+    "why": "Read the client search suffix and resolver address. Compare the short name with a fully qualified name from the same Pod, then repeat from another node. A scope-specific failure narrows the component to investigate."
+  },
+  "m15": {
+    "query": "debugging DNS resolution",
+    "title": "Debugging DNS Resolution",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/",
+    "find": "resolv.conf",
+    "why": "Read the client search suffix and resolver address. Compare the short name with a fully qualified name from the same Pod, then repeat from another node. A scope-specific failure narrows the component to investigate."
+  },
+  "J34": {
+    "query": "debugging DNS resolution",
+    "title": "Debugging DNS Resolution",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/",
+    "find": "EndpointSlices",
+    "why": "Read the client’s nameserver and locate that exact Service. A Ready resolver with no selected addresses cannot receive normal queries. Compare an explicit resolver Pod query with the default path after repair."
+  },
+  "B3": {
+    "query": "debugging DNS resolution",
+    "title": "Debugging DNS Resolution",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/",
+    "find": "EndpointSlices",
+    "why": "Read the client’s nameserver and locate that exact Service. A Ready resolver with no selected addresses cannot receive normal queries. Compare an explicit resolver Pod query with the default path after repair."
+  },
+  "L5b": {
+    "query": "debugging DNS resolution",
+    "title": "Debugging DNS Resolution",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/",
+    "find": "EndpointSlices",
+    "why": "Read the client’s nameserver and locate that exact Service. A Ready resolver with no selected addresses cannot receive normal queries. Compare an explicit resolver Pod query with the default path after repair."
+  },
+  "J33": {
+    "query": "customizing DNS service",
+    "title": "Customizing DNS Service",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/dns-custom-nameservers/",
+    "find": "Corefile",
+    "why": "Compare the requested suffix with the zone handled by the kubernetes plugin. Check whether queries arrive before changing the configuration. Preserve unrelated directives and retest more than one name."
+  },
+  "J26": {
+    "query": "customizing DNS service",
+    "title": "Customizing DNS Service",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/dns-custom-nameservers/",
+    "find": "Corefile",
+    "why": "Compare the requested suffix with the zone handled by the kubernetes plugin. Check whether queries arrive before changing the configuration. Preserve unrelated directives and retest more than one name."
+  },
+  "J11": {
+    "query": "customizing DNS service",
+    "title": "Customizing DNS Service",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/dns-custom-nameservers/",
+    "find": "forward",
+    "why": "Read the previous container log before restarting. Trace the upstream resolver back to its destination. If forwarded queries return to the same listener, correct the upstream path and confirm stable restarts and fresh lookups."
+  },
+  "L32a": {
+    "query": "customizing DNS service",
+    "title": "Customizing DNS Service",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/dns-custom-nameservers/",
+    "find": "forward",
+    "why": "Read the previous container log before restarting. Trace the upstream resolver back to its destination. If forwarded queries return to the same listener, correct the upstream path and confirm stable restarts and fresh lookups."
+  },
+  "X19a": {
+    "query": "DNS services pods",
+    "title": "DNS for Services and Pods",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/",
+    "find": "ClusterFirstWithHostNet",
+    "why": "Inspect hostNetwork and dnsPolicy together. Host networking can inherit the node resolver. Verify the effective resolv.conf inside the Pod and repeat a cluster-domain query."
+  },
+  "N27": {
+    "query": "DNS services pods",
+    "title": "DNS for Services and Pods",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/",
+    "find": "SRV",
+    "why": "Compare a named Service port with the endpoint port. SRV includes a port and target whereas an address record supplies only an IP. A headless Service can publish individual backend names."
+  },
+  "J31": {
+    "query": "DNS services pods",
+    "title": "DNS for Services and Pods",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/",
+    "find": "SRV",
+    "why": "Compare a named Service port with the endpoint port. SRV includes a port and target whereas an address record supplies only an IP. A headless Service can publish individual backend names."
+  },
+  "J12": {
+    "query": "DNS services pods",
+    "title": "DNS for Services and Pods",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/",
+    "find": "headless",
+    "why": "Distinguish a timeout from a negative answer. Inspect the Service type, ready endpoints and publishNotReadyAddresses. A headless Service can lack an address answer while its API object exists."
+  },
+  "J30": {
+    "query": "DNS services pods",
+    "title": "DNS for Services and Pods",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/",
+    "find": "headless",
+    "why": "Distinguish a timeout from a negative answer. Inspect the Service type, ready endpoints and publishNotReadyAddresses. A headless Service can lack an address answer while its API object exists."
+  },
+  "J5": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "Prerequisites",
+    "why": "Prove both clients can reach the same live Pod IP before isolation. Repeat both tests afterward. Flannel by itself supplies connectivity without policy enforcement. Check for a policy engine and provider-specific denies."
+  },
+  "J13": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "Prerequisites",
+    "why": "Prove both clients can reach the same live Pod IP before isolation. Repeat both tests afterward. Flannel by itself supplies connectivity without policy enforcement. Check for a policy engine and provider-specific denies."
+  },
+  "J14": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "Prerequisites",
+    "why": "Prove both clients can reach the same live Pod IP before isolation. Repeat both tests afterward. Flannel by itself supplies connectivity without policy enforcement. Check for a policy engine and provider-specific denies."
+  },
+  "B7": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "Prerequisites",
+    "why": "Prove both clients can reach the same live Pod IP before isolation. Repeat both tests afterward. Flannel by itself supplies connectivity without policy enforcement. Check for a policy engine and provider-specific denies."
+  },
+  "N5": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "namespaceSelector",
+    "why": "Compare labels on the namespace and the source Pod. Conditions inside one peer are cumulative. Separate list entries allow alternatives. Test the correct Pod, a wrong label and the right label in the wrong namespace."
+  },
+  "J32": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "namespaceSelector",
+    "why": "Compare labels on the namespace and the source Pod. Conditions inside one peer are cumulative. Separate list entries allow alternatives. Test the correct Pod, a wrong label and the right label in the wrong namespace."
+  },
+  "L30a": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "namespaceSelector",
+    "why": "Compare labels on the namespace and the source Pod. Conditions inside one peer are cumulative. Separate list entries allow alternatives. Test the correct Pod, a wrong label and the right label in the wrong namespace."
+  },
+  "m7": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "namespaceSelector",
+    "why": "Compare labels on the namespace and the source Pod. Conditions inside one peer are cumulative. Separate list entries allow alternatives. Test the correct Pod, a wrong label and the right label in the wrong namespace."
+  },
+  "X15a": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "namespaceSelector",
+    "why": "Compare labels on the namespace and the source Pod. Conditions inside one peer are cumulative. Separate list entries allow alternatives. Test the correct Pod, a wrong label and the right label in the wrong namespace."
+  },
+  "q9": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "ingress",
+    "why": "First identify the destination Pods selected by the policy. Read the allowed source labels and the destination port independently. Test a matching and a nonmatching client so a server outage cannot masquerade as isolation."
+  },
+  "q13": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "ingress",
+    "why": "First identify the destination Pods selected by the policy. Read the allowed source labels and the destination port independently. Test a matching and a nonmatching client so a server outage cannot masquerade as isolation."
+  },
+  "q14": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "egress",
+    "why": "Follow the request in both directions of policy evaluation. The client must be allowed to send and the server to receive. Test the numeric application address separately from its DNS name."
+  },
+  "N6": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "egress",
+    "why": "Follow the request in both directions of policy evaluation. The client must be allowed to send and the server to receive. Test the numeric application address separately from its DNS name."
+  },
+  "J15": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "egress",
+    "why": "Follow the request in both directions of policy evaluation. The client must be allowed to send and the server to receive. Test the numeric application address separately from its DNS name."
+  },
+  "L29b": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "egress",
+    "why": "Follow the request in both directions of policy evaluation. The client must be allowed to send and the server to receive. Test the numeric application address separately from its DNS name."
+  },
+  "J10": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "egress",
+    "why": "Inspect the resolver actually used by the client. Check UDP and TCP 53 separately because a truncated response may require TCP. Retest name resolution and application access while preserving default isolation."
+  },
+  "L6a": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "egress",
+    "why": "Inspect the resolver actually used by the client. Check UDP and TCP 53 separately because a truncated response may require TCP. Retest name resolution and application access while preserving default isolation."
+  },
+  "L29a": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "egress",
+    "why": "Inspect the resolver actually used by the client. Check UDP and TCP 53 separately because a truncated response may require TCP. Retest name resolution and application access while preserving default isolation."
+  },
+  "q15": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "egress",
+    "why": "Inspect the resolver actually used by the client. Check UDP and TCP 53 separately because a truncated response may require TCP. Retest name resolution and application access while preserving default isolation."
+  },
+  "X19b": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "egress",
+    "why": "Inspect the resolver actually used by the client. Check UDP and TCP 53 separately because a truncated response may require TCP. Retest name resolution and application access while preserving default isolation."
+  },
+  "N25": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "ipBlock",
+    "why": "Read the source CIDR and exclusions together. Check the address seen at the policy boundary because translation can change the apparent source. Test one included address and one exception."
+  },
+  "N7": {
+    "query": "ingress",
+    "title": "Ingress",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+    "find": "pathType",
+    "why": "Check the class, Host header and path type before editing a backend. A default response means a listener answered. Test the requested path plus an adjacent path to detect an overly broad match."
+  },
+  "L15a": {
+    "query": "ingress",
+    "title": "Ingress",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+    "find": "pathType",
+    "why": "Check the class, Host header and path type before editing a backend. A default response means a listener answered. Test the requested path plus an adjacent path to detect an overly broad match."
+  },
+  "L31b": {
+    "query": "ingress",
+    "title": "Ingress",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+    "find": "pathType",
+    "why": "Check the class, Host header and path type before editing a backend. A default response means a listener answered. Test the requested path plus an adjacent path to detect an overly broad match."
+  },
+  "X18a": {
+    "query": "ingress",
+    "title": "Ingress",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+    "find": "pathType",
+    "why": "Check the class, Host header and path type before editing a backend. A default response means a listener answered. Test the requested path plus an adjacent path to detect an overly broad match."
+  },
+  "X18b": {
+    "query": "ingress",
+    "title": "Ingress",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+    "find": "pathType",
+    "why": "Check the class, Host header and path type before editing a backend. A default response means a listener answered. Test the requested path plus an adjacent path to detect an overly broad match."
+  },
+  "N26": {
+    "query": "ingress",
+    "title": "Ingress",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+    "find": "IngressClass",
+    "why": "Find the controller responsible for the class. An Ingress object alone does not start a proxy. Confirm one controller owns the requested class and test traffic with the specified host."
+  },
+  "L34a": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "GatewayClass",
+    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane."
+  },
+  "L34b": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "GatewayClass",
+    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane."
+  },
+  "L43b": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "GatewayClass",
+    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane."
+  },
+  "L44a": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "GatewayClass",
+    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane."
+  },
+  "L44b": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "GatewayClass",
+    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane."
+  },
+  "L45a": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "GatewayClass",
+    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane."
+  },
+  "N17": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "GatewayClass",
+    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane."
+  },
+  "L35a": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "Gateway",
+    "why": "Read the class and listener before attaching a route. Match the parent name, namespace and sectionName. Confirm the Gateway is Programmed, then inspect the conditions for the intended route parent."
+  },
+  "N8": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "Gateway",
+    "why": "Read the class and listener before attaching a route. Match the parent name, namespace and sectionName. Confirm the Gateway is Programmed, then inspect the conditions for the intended route parent."
+  },
+  "G2": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "Gateway",
+    "why": "Read the class and listener before attaching a route. Match the parent name, namespace and sectionName. Confirm the Gateway is Programmed, then inspect the conditions for the intended route parent."
+  },
+  "m10": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "Gateway",
+    "why": "Read the class and listener before attaching a route. Match the parent name, namespace and sectionName. Confirm the Gateway is Programmed, then inspect the conditions for the intended route parent."
+  },
+  "G1": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Follow the backend reference to a Service and use its published port. Resolve the target separately in the EndpointSlice. Compare response bodies to establish which backend actually served the request."
+  },
+  "L35b": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Follow the backend reference to a Service and use its published port. Resolve the target separately in the EndpointSlice. Compare response bodies to establish which backend actually served the request."
+  },
+  "L37b": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Follow the backend reference to a Service and use its published port. Resolve the target separately in the EndpointSlice. Compare response bodies to establish which backend actually served the request."
+  },
+  "L47a": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Follow the backend reference to a Service and use its published port. Resolve the target separately in the EndpointSlice. Compare response bodies to establish which backend actually served the request."
+  },
+  "G4": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Compare specific matches with the fallback rule. Test both a matching request and a near miss. For weighting, repeat requests and compare the trend since one response cannot prove a distribution."
+  },
+  "N15": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Compare specific matches with the fallback rule. Test both a matching request and a near miss. For weighting, repeat requests and compare the trend since one response cannot prove a distribution."
+  },
+  "L36a": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Compare specific matches with the fallback rule. Test both a matching request and a near miss. For weighting, repeat requests and compare the trend since one response cannot prove a distribution."
+  },
+  "L36b": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Compare specific matches with the fallback rule. Test both a matching request and a near miss. For weighting, repeat requests and compare the trend since one response cannot prove a distribution."
+  },
+  "L37a": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Compare specific matches with the fallback rule. Test both a matching request and a near miss. For weighting, repeat requests and compare the trend since one response cannot prove a distribution."
+  },
+  "L38a": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "Migrating from Ingress",
+    "why": "Inventory the original host, path, TLS name and Service port. Send the same request through the new endpoint before removing the old entry. Preserve the hostname even when testing by IP."
+  },
+  "N10": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "Migrating from Ingress",
+    "why": "Inventory the original host, path, TLS name and Service port. Send the same request through the new endpoint before removing the old entry. Preserve the hostname even when testing by IP."
+  },
+  "L38b": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "Request flow",
+    "why": "Locate the proxy Service belonging to the intended Gateway. Port-forward that Service and supply the expected Host header. A working local request proves the proxy path while external address provisioning remains separate."
+  },
+  "L43a": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "Request flow",
+    "why": "Locate the proxy Service belonging to the intended Gateway. Port-forward that Service and supply the expected Host header. A working local request proves the proxy path while external address provisioning remains separate."
+  },
+  "L46a": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "Request flow",
+    "why": "Locate the proxy Service belonging to the intended Gateway. Port-forward that Service and supply the expected Host header. A working local request proves the proxy path while external address provisioning remains separate."
+  },
+  "L47b": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "Request flow",
+    "why": "Locate the proxy Service belonging to the intended Gateway. Port-forward that Service and supply the expected Host header. A working local request proves the proxy path while external address provisioning remains separate."
+  },
+  "G3": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "Request flow",
+    "why": "Locate the proxy Service belonging to the intended Gateway. Port-forward that Service and supply the expected Host header. A working local request proves the proxy path while external address provisioning remains separate."
+  },
+  "L39a": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Check the exact parent status entry, listener name, allowed namespace and overlapping hostnames. An attachment failure occurs before backend routing. Recheck Accepted for the same listener after repair."
+  },
+  "L42a": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Check the exact parent status entry, listener name, allowed namespace and overlapping hostnames. An attachment failure occurs before backend routing. Recheck Accepted for the same listener after repair."
+  },
+  "L33a": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Check the exact parent status entry, listener name, allowed namespace and overlapping hostnames. An attachment failure occurs before backend routing. Recheck Accepted for the same listener after repair."
+  },
+  "L16a": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Check the exact parent status entry, listener name, allowed namespace and overlapping hostnames. An attachment failure occurs before backend routing. Recheck Accepted for the same listener after repair."
+  },
+  "X17a": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Check the exact parent status entry, listener name, allowed namespace and overlapping hostnames. An attachment failure occurs before backend routing. Recheck Accepted for the same listener after repair."
+  },
+  "L41a": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Check the exact parent status entry, listener name, allowed namespace and overlapping hostnames. An attachment failure occurs before backend routing. Recheck Accepted for the same listener after repair."
+  },
+  "G5": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "Gateway",
+    "why": "Compare the HTTPS listener hostname, certificate reference and certificate SAN. Test with the correct SNI name and a trusted CA. A successful TLS handshake alone cannot prove the intended route matched."
+  },
+  "L39b": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "Gateway",
+    "why": "Compare the HTTPS listener hostname, certificate reference and certificate SAN. Test with the correct SNI name and a trusted CA. A successful TLS handshake alone cannot prove the intended route matched."
+  },
+  "L15b": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "Gateway",
+    "why": "Compare the HTTPS listener hostname, certificate reference and certificate SAN. Test with the correct SNI name and a trusted CA. A successful TLS handshake alone cannot prove the intended route matched."
+  },
+  "G6": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Inspect the response code and Location before following a redirect. A rewrite changes what the upstream receives while the client URL stays fixed. Confirm the backend path independently."
+  },
+  "L40a": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Inspect the response code and Location before following a redirect. A rewrite changes what the upstream receives while the client URL stays fixed. Confirm the backend path independently."
+  },
+  "L40b": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Inspect the response code and Location before following a redirect. A rewrite changes what the upstream receives while the client URL stays fixed. Confirm the backend path independently."
+  },
+  "N9": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination."
+  },
+  "G7": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination."
+  },
+  "L16b": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination."
+  },
+  "L33b": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination."
+  },
+  "L41b": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination."
+  },
+  "L42b": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination."
+  },
+  "m11": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination."
+  },
+  "X17b": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination."
+  },
+  "N11": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "Request flow",
+    "why": "Compare observedGeneration with the current object generation and select the matching parent and controller. A previous success can outlive a failed edit. Retest the current rule through the intended listener."
+  },
+  "G8": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "Request flow",
+    "why": "Compare observedGeneration with the current object generation and select the matching parent and controller. A previous success can outlive a failed edit. Retest the current rule through the intended listener."
+  },
+  "L45b": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "Request flow",
+    "why": "Compare observedGeneration with the current object generation and select the matching parent and controller. A previous success can outlive a failed edit. Retest the current rule through the intended listener."
+  },
+  "L46b": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "Request flow",
+    "why": "Compare observedGeneration with the current object generation and select the matching parent and controller. A previous success can outlive a failed edit. Retest the current rule through the intended listener."
+  },
+  "N16": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "GRPCRoute",
+    "why": "Match the parent protocol and the exact gRPC service and method. Check the backend Service port and application protocol. Test with a gRPC client because a plain HTTP status cannot validate the method."
+  }
+}

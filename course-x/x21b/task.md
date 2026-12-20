@@ -20,6 +20,16 @@ Projected files update asynchronously. A subPath mount does not receive the usua
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Check the target key and Secret type without exposing data. A trailing newline changes the bytes. Reference the selected key and verify presence in the intended container.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **secrets**. Choose [Distribute Credentials Securely Using Secrets](https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/), then use Ctrl+F for `secretKeyRef`.
+
+**Worked solution**
+
 Save this line in `~/X21b.answer`
 
 ```plain

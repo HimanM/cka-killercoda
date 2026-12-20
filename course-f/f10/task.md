@@ -20,6 +20,16 @@ Run the directory check only with these five files present. A client dry run can
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Generate a minimal object locally and check the namespace, API version and nesting. A server dry run adds schema and admission checks. Inspect the result before removing the dry-run flag.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **kubectl quick reference**. Choose [kubectl Quick Reference](https://kubernetes.io/docs/reference/kubectl/quick-reference/), then use Ctrl+F for `dry-run`.
+
+**Worked solution**
+
 Save this line in `~/F10.answer`
 
 ```plain

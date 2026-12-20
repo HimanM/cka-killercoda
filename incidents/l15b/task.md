@@ -14,6 +14,16 @@ Inspect current generations and parent conditions. Use cat ~/gateway.txt for exa
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare the HTTPS listener hostname, certificate reference and certificate SAN. Test with the correct SNI name and a trusted CA. A successful TLS handshake alone cannot prove the intended route matched.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **gateway API**. Choose [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/), then use Ctrl+F for `Gateway`. For exact route fields, use the Gateway API reference and kubectl explain on the installed version.
+
+**Worked solution**
+
 ```bash
 kubectl -n cka-gw edit gateway edge
 ```{{copy}}

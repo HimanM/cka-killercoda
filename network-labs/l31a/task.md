@@ -14,6 +14,16 @@ Use the node port provided by the local cluster.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Start from where the caller runs. A pending external address can reflect absent load-balancer infrastructure while the Service already has endpoints. Test the supported path and report which address was actually reached.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **virtual IPs service proxies**. Choose [Service](https://kubernetes.io/docs/concepts/services-networking/service/), then use Ctrl+F for `LoadBalancer`.
+
+**Worked solution**
+
 Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.
 
 

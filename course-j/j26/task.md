@@ -20,6 +20,16 @@ Preserve the old Corefile and existing zone blocks. Fix just the failing upstrea
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare the requested suffix with the zone handled by the kubernetes plugin. Check whether queries arrive before changing the configuration. Preserve unrelated directives and retest more than one name.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **customizing DNS service**. Choose [Customizing DNS Service](https://kubernetes.io/docs/tasks/administer-cluster/dns-custom-nameservers/), then use Ctrl+F for `Corefile`.
+
+**Worked solution**
+
 Save this line in `~/J26.answer`
 
 ```plain

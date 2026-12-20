@@ -14,6 +14,16 @@ A LimitRange sets per-object defaults or constraints. A ResourceQuota counts agg
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Trace Deployment to ReplicaSet events. FailedCreate indicates admission stopped creation before scheduling. Compare required fields and namespace usage with quota hard limits before changing node capacity.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **resource quotas**. Choose [Resource Quotas](https://kubernetes.io/docs/concepts/policy/resource-quotas/), then use Ctrl+F for `quota`.
+
+**Worked solution**
+
 **admission.yaml**
 
 ```yaml

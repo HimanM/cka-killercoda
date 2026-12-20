@@ -20,6 +20,16 @@ The service field in a method match names the protobuf service. The backend name
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Match the parent protocol and the exact gRPC service and method. Check the backend Service port and application protocol. Test with a gRPC client because a plain HTTP status cannot validate the method.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **gateway API**. Choose [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/), then use Ctrl+F for `GRPCRoute`. For exact route fields, use the Gateway API reference and kubectl explain on the installed version.
+
+**Worked solution**
+
 Save this line in `~/N16.answer`
 
 ```plain

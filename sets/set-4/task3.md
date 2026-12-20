@@ -16,6 +16,16 @@ Run each command separately. For the full set, grade with verifyexam cka-mock 4.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Capture the requested release revision before layering changes. Keep the exported resource unchanged in the base and compare the render before adding an overlay.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **kustomization**. Choose [Declarative Management of Kubernetes Objects Using Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/), then use Ctrl+F for `resources`.
+
+**Worked solution**
+
 03   Reuse the released manifest
 
 ```bash

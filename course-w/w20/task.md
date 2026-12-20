@@ -20,6 +20,16 @@ If the observer must capture setup logs, the reorder violates the requirement. F
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Identify restartable init containers by their container-level restart policy. They overlap later phases. Count overlapping requests when finding the peak and verify that the main Job can still complete.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **sidecar containers**. Choose [Sidecar Containers](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/), then use Ctrl+F for `restartPolicy`.
+
+**Worked solution**
+
 Save this line in `~/W20.answer`
 
 ```plain

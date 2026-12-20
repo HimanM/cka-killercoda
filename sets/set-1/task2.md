@@ -14,6 +14,16 @@ Run each command separately. For the full set, grade with verifyexam cka-mock 1.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Find the resident dependency and its labels before writing the rule. The selector matches a Pod. topologyKey then maps its assigned node into a domain. Compare both Pod placements after rollout.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **assigning pods to nodes**. Choose [Assigning Pods to Nodes](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/), then use Ctrl+F for `podAffinity`.
+
+**Worked solution**
+
 Answer A2   Match the cache dynamically
 
 Save this merge patch as near.yaml. This is a patch file. Its root is the Deployment spec wrapper, so the Pod rule belongs under template.spec.

@@ -20,6 +20,16 @@ Use --overwrite only after checking the existing value. Save static Pod backups 
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Inspect the live collection and its merge key first. Strategic merge can address a named container. A merge patch replaces arrays, so compare the before and after list to protect siblings.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **kubectl patch**. Choose [Update API Objects in Place Using kubectl patch](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/update-api-object-kubectl-patch/), then use Ctrl+F for `strategic`.
+
+**Worked solution**
+
 Save this line in `~/F8.answer`
 
 ```plain

@@ -14,6 +14,16 @@ One Ready backend means peers and shelf.peers return the same Pod address. The b
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Match serviceName or subdomain to a headless Service, then follow its selector to Ready Pod IPs. Resolve the individual hostname and compare its answer with the Pod address, since a Service-wide lookup can hide a missing record.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **StatefulSets**. Choose [StatefulSets](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/), then use Ctrl+F for `stable network`.
+
+**Worked solution**
+
 **shelf.yaml**
 
 ```yaml

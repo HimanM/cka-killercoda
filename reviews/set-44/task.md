@@ -20,6 +20,16 @@ Existing Pods retain their admitted priority. Look at newly created replicas. A 
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Check the numeric priority and preemption policy independently. A high-priority Pod can move ahead in the queue without permission to evict a lower-priority Pod.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **priority preemption**. Choose [Pod Priority and Preemption](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/), then use Ctrl+F for `preemptionPolicy`.
+
+**Worked solution**
+
 Save this line in `~/W8.answer`
 
 ```plain

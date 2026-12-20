@@ -14,6 +14,16 @@ Read the last terminated state.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the previous termination reason and the configured limit. CPU requests influence placement, while a memory limit can cause termination. Check the replacement container under the same command and workload.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **resource management containers**. Choose [Resource Management for Pods and Containers](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/), then use Ctrl+F for `memory`.
+
+**Worked solution**
+
 ```bash
 kubectl -n shop describe pod -l app=worker
 kubectl -n shop set resources deploy/worker -c app --limits=memory=64Mi

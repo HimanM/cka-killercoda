@@ -14,6 +14,16 @@ See M14 for the prerequisites. Cases 12 and 14 use evidence in the playground. U
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare both mount names, directories and the filename the reader follows. Containers share a network namespace but have separate root filesystems. Matching volume mounts connect the writer and reader.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **sidecar containers**. Choose [Sidecar Containers](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/), then use Ctrl+F for `volumeMounts`.
+
+**Worked solution**
+
 **13   Share a file across containers**
 
 **logger.yaml**

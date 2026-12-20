@@ -14,6 +14,16 @@ Inspect current generations and parent conditions. Use cat ~/gateway.txt for exa
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the class and listener before attaching a route. Match the parent name, namespace and sectionName. Confirm the Gateway is Programmed, then inspect the conditions for the intended route parent.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **gateway API**. Choose [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/), then use Ctrl+F for `Gateway`. For exact route fields, use the Gateway API reference and kubectl explain on the installed version.
+
+**Worked solution**
+
 ```bash
 vi repair.yaml
 kubectl apply -f repair.yaml

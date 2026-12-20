@@ -20,6 +20,16 @@ With top pod -A the first field is the namespace and the second is the Pod. Save
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Inspect per-container usage and make sure the requested scope and sort key match the question. A recent metrics sample describes consumption. It cannot substitute for requested CPU in a scheduling calculation.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **kubectl top**. Choose [kubectl top pod](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_top/kubectl_top_pod/), then use Ctrl+F for `containers`.
+
+**Worked solution**
+
 Save this line in `~/X3a.answer`
 
 ```plain

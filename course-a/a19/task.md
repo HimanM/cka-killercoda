@@ -20,6 +20,16 @@ A certificate may cover several addresses. A SAN establishes coverage, not which
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare the recorded kubeadm settings with the live manifests. Preserve service CIDR, endpoint, certificates and version. A generated default is only a starting point when original settings are missing.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **kubeadm config**. Choose [kubeadm Configuration (v1beta4)](https://kubernetes.io/docs/reference/config-api/kubeadm-config.v1beta4/), then use Ctrl+F for `ClusterConfiguration`.
+
+**Worked solution**
+
 Save this line in `~/A19.answer`
 
 ```plain

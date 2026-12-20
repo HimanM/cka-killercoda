@@ -1,5 +1,5 @@
 """Build all Killercoda Markdown steps and their individual Check handlers."""
-import json,re,practice
+import json,re,practice,advanced,navigation
 from pathlib import Path
 from collections import defaultdict
 r=Path(__file__).resolve().parent
@@ -53,6 +53,7 @@ def generate(selection,qs,folder,title,group):
         intro+='\n<details><summary>Tip</summary>\n\n'+a['tip']+'\n\n</details>\n'
         intro+='\n<details><summary>Solution and commands</summary>\n\n'
         # Copy only. Never execute a repair by opening the answer.
+        intro+=navigation.guidance(q)
         solution=re.sub(r'(?m)^```$', '```{{copy}}',a['solution'])
         intro+=solution.strip()+'\n\n</details>\n\nTerminal help: `startexam help '+q+'`\n'
         write(d/task,intro)
@@ -127,6 +128,8 @@ for q in sorted(bank,key=order):
         group='incidents' if number<=23 else 'network-labs' if number<=33 else 'gateway-labs'
     path=('course-'+group.lower() if len(group)==1 else group)+'/'+slug(q)
     generate(q,[q],path,q+' · '+c['title'],group)
+    if q in advanced.IDS:
+        matrix.append(f"| [{q}]({path}/task.md) | Two-node kubeadm | {c['prompt']} |")
     if q in practice.CASES:
         scope=practice.NATIVE.get(q) or c['note'].split(' Use only kind-exam.')[0].split(' Envoy Gateway is installed.')[0]
         image={'cluster':'Two-node kubeadm','kind':'Isolated kind','gateway':'Envoy Gateway'}[c['mode']]

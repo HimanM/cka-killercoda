@@ -20,6 +20,16 @@ If eviction is blocked, inspect the PodDisruptionBudget and available replicas. 
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the installed versions and the offered upgrade path first. Complete the control plane before the workers, respecting minor version ordering. Verify Ready and schedulability after each maintenance window.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **upgrading kubeadm clusters**. Choose [Upgrading kubeadm clusters](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/), then use Ctrl+F for `upgrade plan`.
+
+**Worked solution**
+
 Save this line in `~/A8.answer`
 
 ```plain

@@ -20,6 +20,16 @@ A CRD makes the object storable. A controller reconciles it. A data plane carrie
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **gateway API**. Choose [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/), then use Ctrl+F for `GatewayClass`. For exact route fields, use the Gateway API reference and kubectl explain on the installed version.
+
+**Worked solution**
+
 Save this line in `~/N17.answer`
 
 ```plain

@@ -20,6 +20,16 @@ Retain preserves a storage asset after release. It cannot protect against applic
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the reclaim policy and claimRef UID before any change. A Released volume can still refer to the old claim. Preserve the underlying disk and verify the new binding points to the original volume.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **persistent volumes**. Choose [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), then use Ctrl+F for `Retain`.
+
+**Worked solution**
+
 Save this line in `~/X26b.answer`
 
 ```plain

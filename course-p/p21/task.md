@@ -14,6 +14,16 @@ Recover the last good release first. Then use the chart with its original select
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare Helm history, the manifest of the attempted revision and the live Deployment. A rejected update can appear in history while the previous workload keeps running. Verify the intended release status and live image separately.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **deployments**. Choose [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), then use Ctrl+F for `revision`. The Kubernetes page covers the objects. Use helm help and the chart values for Helm syntax.
+
+**Worked solution**
+
 ```bash
 cd ~/cka-mock/release
 helm history pilot -n flight

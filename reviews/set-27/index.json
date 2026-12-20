@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L32a · Name resolution and proxy bootstrap",
+        "title": "L32a · Internal names stop resolving",
         "text": "task.md",
         "verify": "verify.sh"
       },

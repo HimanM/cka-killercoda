@@ -428,6 +428,8 @@ def main():
         if not code:sys.exit('Unknown ID. Use startexam list.')
         review=labs.STATE.is_file() and json.loads(labs.STATE.read_text()).get('review')
         answers=json.loads((SOURCE/'answers/help.json').read_text())
+        import navigation
+        if args[1]!='tip':print(navigation.guidance(code))
         print(answers[('review/' if review and 'review/'+code in answers else '')+code]['tip' if args[1]=='tip' else 'solution'])
         return 0
     if args==['install']:

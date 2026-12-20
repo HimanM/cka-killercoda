@@ -20,6 +20,16 @@ Quote wildcard rules and cron expressions. The date command prints UTC. To contr
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Use command completion to check the resource and flags available in this client. Inspect the generated object for default names or selectors before saving time with an imperative change.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **kubectl quick reference**. Choose [kubectl Quick Reference](https://kubernetes.io/docs/reference/kubectl/quick-reference/), then use Ctrl+F for `autocomplete`.
+
+**Worked solution**
+
 Save this line in `~/F6.answer`
 
 ```plain

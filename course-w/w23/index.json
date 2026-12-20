@@ -1,0 +1,21 @@
+{
+  "title": "W23 · One replica still serves the old release",
+  "description": "Cluster exercise · W23",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W23 · One replica still serves the old release",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

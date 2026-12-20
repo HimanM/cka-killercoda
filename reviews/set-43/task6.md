@@ -20,6 +20,16 @@ If liveness checks the database, a database outage can restart every healthy web
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the probe result in Events before changing a timer. A 404 proves a server answered on that port. Readiness controls endpoint eligibility, so success means both Ready and a published backend.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **Configure probes**. Choose [Configure Liveness, Readiness and Startup Probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/), then use Ctrl+F for `periodSeconds`.
+
+**Worked solution**
+
 Save this line in `~/W5.answer`
 
 ```plain

@@ -1,5 +1,5 @@
 {
-  "title": "J11 · CoreDNS is stuck in a forwarding loop",
+  "title": "J11 · Applications cannot resolve names",
   "description": "Kind exercise · J11",
   "backend": {
     "imageid": "ubuntu-4GB"
@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J11 · CoreDNS is stuck in a forwarding loop",
+        "title": "J11 · Applications cannot resolve names",
         "text": "task.md",
         "verify": "verify.sh"
       }

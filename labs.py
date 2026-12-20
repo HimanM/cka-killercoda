@@ -42,6 +42,8 @@ def primary(q):
     return {'m3':'A4','m4':'P2','m5':'P4','m7':'N5','m8':'S3','m9':'N2','m13':'W7','J32':'N5'}.get(q,q)
 
 def prepare(q,state):
+    import advanced
+    if q in advanced.IDS:return advanced.setup(q,state)
     c=BANK[q]
     if c['mode']=='kind':
         import nodes
@@ -148,6 +150,8 @@ def subset(actual,want):
     return actual==want
 
 def check(q,state):
+    import advanced
+    if q in advanced.IDS:return advanced.check(q,state)
     c=BANK[q]
     if c['mode']=='kind':
         import nodes

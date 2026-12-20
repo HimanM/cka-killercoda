@@ -1,6 +1,6 @@
 {
   "title": "Administration and access",
-  "description": "29 scenarios",
+  "description": "32 scenarios",
   "items": [
     {
       "path": "a1"
@@ -88,6 +88,15 @@
     },
     {
       "path": "a29"
+    },
+    {
+      "path": "a30"
+    },
+    {
+      "path": "a31"
+    },
+    {
+      "path": "a32"
     }
   ]
 }

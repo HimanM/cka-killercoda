@@ -14,6 +14,16 @@ Check both the routing rule and the backend endpoints.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Check the class, Host header and path type before editing a backend. A default response means a listener answered. Test the requested path plus an adjacent path to detect an overly broad match.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **ingress**. Choose [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/), then use Ctrl+F for `pathType`.
+
+**Worked solution**
+
 ```bash
 kubectl -n shop edit ingress store
 kubectl -n shop edit svc web

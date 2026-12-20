@@ -20,6 +20,16 @@ Run kubeadm init phase --help on the installed version. Regenerating every phase
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Identify the last intact output, such as a client file, static manifest or published configuration. Run only the phase that owns the missing artifact. Verify it before continuing to later phases.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **kubeadm init phase**. Choose [kubeadm init phase](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init-phase/), then use Ctrl+F for `phase`.
+
+**Worked solution**
+
 Save this line in `~/A12.answer`
 
 ```plain

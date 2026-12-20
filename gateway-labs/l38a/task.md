@@ -14,6 +14,16 @@ Inspect current generations and parent conditions. Use cat ~/gateway.txt for exa
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Inventory the original host, path, TLS name and Service port. Send the same request through the new endpoint before removing the old entry. Preserve the hostname even when testing by IP.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **gateway API**. Choose [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/), then use Ctrl+F for `Migrating from Ingress`. For exact route fields, use the Gateway API reference and kubectl explain on the installed version.
+
+**Worked solution**
+
 ```bash
 vi repair.yaml
 kubectl apply -f repair.yaml

@@ -20,6 +20,16 @@ IgnoredDuringExecution means a node label change alone does not cause the schedu
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Evaluate each selector term separately. Terms are alternatives, expressions within one term are cumulative. Required rules filter candidates while preferred weights rank the survivors.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **assigning pods to nodes**. Choose [Assigning Pods to Nodes](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/), then use Ctrl+F for `node affinity`.
+
+**Worked solution**
+
 Save this line in `~/D4.answer`
 
 ```plain

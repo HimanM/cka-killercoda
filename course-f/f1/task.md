@@ -14,6 +14,16 @@ Return to base before each new SSH connection. Never reboot base. The exam brows
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the current context and server before editing. Compare the same operation using a known-good client. If only one client fails, repair its local selection or identity and repeat the request as that user.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **configure access multiple clusters**. Choose [Configure Access to Multiple Clusters](https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/), then use Ctrl+F for `current-context`.
+
+**Worked solution**
+
 **Establish the boundary**
 
 ```bash

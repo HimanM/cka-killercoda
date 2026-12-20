@@ -14,6 +14,16 @@ A RoleBinding’s roleRef is immutable. If it points to the wrong role, plan a c
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Check the API group and verb first. Restrict a named read with resourceNames. Test a different object as the same user because a broad grant in another binding can still allow it.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **RBAC authorization**. Choose [Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/), then use Ctrl+F for `resourceNames`.
+
+**Worked solution**
+
 **Answer B   Restrict the resource name**
 
 ```bash

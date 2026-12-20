@@ -1,10 +1,10 @@
-## L32a · Name resolution and proxy bootstrap
+## L32a · Internal names stop resolving
 
-Network 14   /   CoreDNS restarts and its previous log reports a loop. Workloads fail internal and external lookups.
+Clients cannot resolve kubernetes.default.svc.cluster.local. A direct connection to the API address succeeds. Use the observations below to plan your investigation.
 
 **Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
 
-Give the previous-log flag and plugin detecting recursion
+The last process exited after receiving its own forwarded query repeatedly. Give the logs flag for that instance and the plugin that diagnoses this condition.
 
 Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
 
@@ -19,6 +19,16 @@ Use the evidence in the question. Enter only the values in the requested order.
 </details>
 
 <details><summary>Solution and commands</summary>
+
+**How to read the evidence**
+
+Read the previous container log before restarting. Trace the upstream resolver back to its destination. If forwarded queries return to the same listener, correct the upstream path and confirm stable restarts and fresh lookups.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **customizing DNS service**. Choose [Customizing DNS Service](https://kubernetes.io/docs/tasks/administer-cluster/dns-custom-nameservers/), then use Ctrl+F for `forward`.
+
+**Worked solution**
 
 Save this line in `~/L32a.answer`
 

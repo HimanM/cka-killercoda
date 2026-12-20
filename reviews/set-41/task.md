@@ -20,6 +20,16 @@ Do not delete files under member/snap or member/wal to reclaim space. Database m
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read alarms and database size. Deleting keys creates revisions and may leave allocated space unchanged. Compact old history and reclaim space before disarming the alarm and proving a small write.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `etcdctl`. Confirm version-specific flags with etcdctl or etcdutl help on the lab host.
+
+**Worked solution**
+
 Save this line in `~/T14.answer`
 
 ```plain

@@ -14,6 +14,16 @@ See M14 for the prerequisites. Cases 12 and 14 use evidence in the playground. U
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare the selector with live Pod labels and inspect endpoint addresses. An empty slice explains an unreachable Service even when its ClusterIP exists. Preserve the Service IP and check the selected port after endpoints appear.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **debug services**. Choose [Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/), then use Ctrl+F for `EndpointSlices`.
+
+**Worked solution**
+
 **09   Correct a selector and target port**
 
 Record the original IP. Confirm a single port before using index zero.

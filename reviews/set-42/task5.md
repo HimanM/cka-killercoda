@@ -20,6 +20,16 @@ Keep preserved host files, the old data directory and rollback material until th
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Validate dependencies from storage through API readiness, controller activity and a fresh Pod. Each layer can appear healthy while the next one is still unable to serve requests.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **cluster troubleshooting**. Choose [Troubleshooting Clusters](https://kubernetes.io/docs/tasks/debug/debug-cluster/), then use Ctrl+F for `cluster failure modes`.
+
+**Worked solution**
+
 Save this line in `~/T24.answer`
 
 ```plain

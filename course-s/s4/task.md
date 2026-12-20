@@ -20,6 +20,16 @@ Edit the PVC request to expand. Editing PV capacity first can make the controlle
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the StorageClass expansion setting and PVC conditions. Increase the claim request and inspect the controller or filesystem resize status. Editing the PV capacity directly can bypass provisioning.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **persistent volumes**. Choose [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), then use Ctrl+F for `expanding`.
+
+**Worked solution**
+
 Save this line in `~/S4.answer`
 
 ```plain

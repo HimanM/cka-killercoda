@@ -1,0 +1,21 @@
+{
+  "title": "D20 · Deploy an additional scheduler",
+  "description": "Cluster exercise · D20",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "D20 · Deploy an additional scheduler",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

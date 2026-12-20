@@ -14,6 +14,16 @@ Clients use the Service port. The receiving process listens on the target port. 
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare the selector with live Pod labels and inspect endpoint addresses. An empty slice explains an unreachable Service even when its ClusterIP exists. Preserve the Service IP and check the selected port after endpoints appear.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **debug services**. Choose [Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/), then use Ctrl+F for `EndpointSlices`.
+
+**Worked solution**
+
 **Distinguish discovery from forwarding**
 
 ```bash

@@ -14,6 +14,16 @@ Describe the waiting Pod to identify the missing source.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the current phase and binding UID before treating an old event as current. Then inspect the consumer’s mount events. A Bound claim cannot supply a separate missing ConfigMap or Secret.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **persistent volumes**. Choose [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), then use Ctrl+F for `Bound`.
+
+**Worked solution**
+
 ```bash
 kubectl -n shop describe pod reports
 kubectl -n shop create cm reports-config --from-literal=mode=prod

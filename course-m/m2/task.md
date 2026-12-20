@@ -14,6 +14,16 @@ Use the healthcheck client on 2379. A raw backend copy lacks the live snapshot c
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Verify that the chosen endpoint can serve a read before saving. Snapshot status reports revision and key count. Record a separate checksum so a later transfer can be checked without touching production data.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `snapshot save`.
+
+**Worked solution**
+
 ```bash
 umask 077
 cd /etc/kubernetes/pki/etcd

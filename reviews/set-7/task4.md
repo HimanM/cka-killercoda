@@ -20,6 +20,16 @@ Compare the container ID before and after a controlled restart and check the lea
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Inventory manifests, service flags, CA files and the datastore separately. A snapshot recovers API objects but cannot recreate host-only signing keys. Confirm which trust material survives before rebuilding.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **cluster troubleshooting**. Choose [Troubleshooting Clusters](https://kubernetes.io/docs/tasks/debug/debug-cluster/), then use Ctrl+F for `control plane nodes`.
+
+**Worked solution**
+
 Save this line in `~/A17.answer`
 
 ```plain

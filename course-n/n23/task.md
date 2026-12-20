@@ -14,6 +14,16 @@ Use a client image with a compatible nc. A selectorless external endpoint cannot
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Decide whether the consumer needs a DNS alias or a virtual IP backed by explicit endpoints. Inspect the returned record type. An alias does not proxy traffic or rewrite an HTTP Host header.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **virtual IPs service proxies**. Choose [Service](https://kubernetes.io/docs/concepts/services-networking/service/), then use Ctrl+F for `ExternalName`.
+
+**Worked solution**
+
 **external-db.yaml**
 
 ```yaml

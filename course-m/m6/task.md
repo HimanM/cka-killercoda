@@ -14,6 +14,16 @@ If you cannot identify the next check after a few minutes, flag the task. Record
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Add a CPU request to each measured container before setting the percentage target. Check the live requests and scale-down behavior. Missing metrics may reflect a missing adapter rather than an incorrect HPA.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **horizontal pod autoscaling**. Choose [Horizontal Pod Autoscaling](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/), then use Ctrl+F for `utilization`.
+
+**Worked solution**
+
 **06   Configure both the denominator and the policy**
 
 ```bash

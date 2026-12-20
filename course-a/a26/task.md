@@ -20,6 +20,16 @@ A trusted client certificate can still receive Forbidden. Confirm the authentica
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Approved is an authorization decision. Issued means a signer has populated status.certificate. Wait for both before decoding the result and check whoami with the new identity.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **certificate signing requests**. Choose [Issue a Certificate for a Kubernetes API Client Using a CertificateSigningRequest](https://kubernetes.io/docs/tasks/tls/certificate-issue-client-csr/), then use Ctrl+F for `Get the certificate`.
+
+**Worked solution**
+
 Save this line in `~/A26.answer`
 
 ```plain

@@ -14,6 +14,16 @@ Look at the Service frontend, not the backend port.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Check initContainerStatuses and logs for the first unmet prerequisite. Verify the dependency’s Service port from the client namespace. The main process cannot start until initialization succeeds.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **debug pods**. Choose [Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/), then use Ctrl+F for `init`.
+
+**Worked solution**
+
 ```bash
 kubectl -n shop get svc db
 kubectl -n shop edit deploy init-shop

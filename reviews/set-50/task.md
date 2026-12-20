@@ -20,6 +20,16 @@ A paused rollout must be resumed before undo. If the task starts with a delibera
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read history before undoing a change. Pick the revision containing the working template and confirm the new ReplicaSet reaches Ready. Undo creates a new revision and does not repair external configuration.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **deployments**. Choose [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), then use Ctrl+F for `rollout history`.
+
+**Worked solution**
+
 Save this line in `~/X20a.answer`
 
 ```plain

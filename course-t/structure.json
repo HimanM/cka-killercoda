@@ -1,6 +1,6 @@
 {
   "title": "Recovery",
-  "description": "28 scenarios",
+  "description": "29 scenarios",
   "items": [
     {
       "path": "t1"
@@ -85,6 +85,9 @@
     },
     {
       "path": "t28"
+    },
+    {
+      "path": "t29"
     }
   ]
 }

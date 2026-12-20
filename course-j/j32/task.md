@@ -14,6 +14,16 @@ Two separate peers make the namespace and Pod alternatives. Putting both selecto
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare labels on the namespace and the source Pod. Conditions inside one peer are cumulative. Separate list entries allow alternatives. Test the correct Pod, a wrong label and the right label in the wrong namespace.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **network policies**. Choose [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/), then use Ctrl+F for `namespaceSelector`.
+
+**Worked solution**
+
 **01   Establish a working baseline**
 
 Use the case 07 starter in a fresh lab with an enforcing provider. Wait until each client is Running and the server is Ready. Check existing policies in both namespaces. Replace the sample address with the current API Pod IP.

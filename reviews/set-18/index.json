@@ -27,7 +27,7 @@
         "verify": "verify3.sh"
       },
       {
-        "title": "L5b · Namespace failure or DNS outage",
+        "title": "L5b · An outage across namespaces",
         "text": "task4.md",
         "verify": "verify4.sh"
       },

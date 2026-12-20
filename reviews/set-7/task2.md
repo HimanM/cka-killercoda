@@ -20,6 +20,16 @@ For intentionally restricted discovery, use a trusted discovery file or the assi
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare the advertised endpoint, bootstrap token lifetime and CA pin. An obsolete URL fails before authentication. Confirm discovery and kubelet registration separately before attempting another join.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **kubeadm join**. Choose [kubeadm join](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/), then use Ctrl+F for `discovery`.
+
+**Worked solution**
+
 Save this line in `~/A15.answer`
 
 ```plain

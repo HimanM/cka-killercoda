@@ -14,6 +14,16 @@ Check the lease and inspect both worker services before choosing one.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the kubelet client certificate dates and identity before examining pending requests. Approve only a verified node identity and confirm a new heartbeat after the kubelet reconnects.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **kubelet certificate rotation**. Choose [Configure Certificate Rotation for the Kubelet](https://kubernetes.io/docs/tasks/tls/certificate-rotation/), then use Ctrl+F for `rotation`.
+
+**Worked solution**
+
 ```bash
 kubectl get nodes
 kubectl -n kube-node-lease get lease node01 -o yaml

@@ -20,6 +20,16 @@ Docker Engine alone does not expose CRI. A lab that specifies cri-dockerd needs 
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Check which CRI socket responds before editing kubelet settings. A running engine alone is insufficient. Match the runtime and kubelet cgroup drivers and confirm a sandbox can start.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **container runtimes systemd**. Choose [Container Runtimes](https://kubernetes.io/docs/setup/production-environment/container-runtimes/), then use Ctrl+F for `cgroup`.
+
+**Worked solution**
+
 Save this line in `~/A5.answer`
 
 ```plain

@@ -14,6 +14,16 @@ Check the control-plane taint.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare eligible nodes with desiredNumberScheduled. A missing toleration can exclude a node before a Pod exists. Fix the template and compare desired, current and ready counts.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **daemonset**. Choose [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/), then use Ctrl+F for `taints`.
+
+**Worked solution**
+
 Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.
 
 

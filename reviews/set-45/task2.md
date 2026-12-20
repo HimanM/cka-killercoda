@@ -20,6 +20,16 @@ Ready is a health condition. Unschedulable is a placement decision. A stale leas
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare two Lease renewal times and the node conditions. A stale heartbeat and a SchedulingDisabled flag have different causes. After repair verify fresh renewal and whether a new Pod can be assigned.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **leases**. Choose [Leases](https://kubernetes.io/docs/concepts/architecture/leases/), then use Ctrl+F for `Node heartbeats`.
+
+**Worked solution**
+
 Save this line in `~/X1a.answer`
 
 ```plain

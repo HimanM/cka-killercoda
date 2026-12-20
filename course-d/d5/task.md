@@ -14,6 +14,16 @@ A required dependency on a different Pod type can block the first client forever
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Find the resident dependency and its labels before writing the rule. The selector matches a Pod. topologyKey then maps its assigned node into a domain. Compare both Pod placements after rollout.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **assigning pods to nodes**. Choose [Assigning Pods to Nodes](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/), then use Ctrl+F for `podAffinity`.
+
+**Worked solution**
+
 **Locate the anchor**
 
 ```bash

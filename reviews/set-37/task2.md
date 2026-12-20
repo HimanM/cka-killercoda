@@ -20,6 +20,16 @@ Use helm rollback for Helm release history. A kubectl rollout undo modifies a wo
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare Helm history, the manifest of the attempted revision and the live Deployment. A rejected update can appear in history while the previous workload keeps running. Verify the intended release status and live image separately.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **deployments**. Choose [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), then use Ctrl+F for `revision`. The Kubernetes page covers the objects. Use helm help and the chart values for Helm syntax.
+
+**Worked solution**
+
 Save this line in `~/P21.answer`
 
 ```plain

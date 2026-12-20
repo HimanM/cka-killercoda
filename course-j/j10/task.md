@@ -14,6 +14,16 @@ Inspect both directions. DNS and application traffic are separate.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Inspect the resolver actually used by the client. Check UDP and TCP 53 separately because a truncated response may require TCP. Retest name resolution and application access while preserving default isolation.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **network policies**. Choose [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/), then use Ctrl+F for `egress`.
+
+**Worked solution**
+
 ```bash
 vi policy.yaml
 kubectl apply -f policy.yaml

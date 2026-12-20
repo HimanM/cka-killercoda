@@ -14,6 +14,16 @@ Run each command separately. For the full set, grade with verifyexam cka-mock 3.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Follow the request in both directions of policy evaluation. The client must be allowed to send and the server to receive. Test the numeric application address separately from its DNS name.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **network policies**. Choose [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/), then use Ctrl+F for `egress`.
+
+**Worked solution**
+
 04 and 05   Keep the two destinations separate
 
 **probe-out.yaml**

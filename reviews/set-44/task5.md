@@ -20,6 +20,16 @@ Read k -n shop describe pod NAME after creation. An admission error, a Pending s
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Trace Deployment to ReplicaSet events. FailedCreate indicates admission stopped creation before scheduling. Compare required fields and namespace usage with quota hard limits before changing node capacity.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **resource quotas**. Choose [Resource Quotas](https://kubernetes.io/docs/concepts/policy/resource-quotas/), then use Ctrl+F for `quota`.
+
+**Worked solution**
+
 Save this line in `~/W17.answer`
 
 ```plain

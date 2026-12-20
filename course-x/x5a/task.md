@@ -14,6 +14,16 @@ When one request in three fails, inspect every endpoint and port group before ch
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare loopback, Pod IP and Service access in order. Containers in one Pod share a network namespace. A loopback-only listener can answer locally while peers fail, and a second process cannot own the same socket.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **debug services**. Choose [Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/), then use Ctrl+F for `Pods working`.
+
+**Worked solution**
+
 **Answer A   Let the named port resolve per Pod**
 
 ```bash

@@ -20,6 +20,16 @@ diff returns status 1 when differences exist. In a timed task that can be the in
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Inspect the resource identity and the patch target. A successful build can match zero objects. Compare the rendered container, selector and replicas, then check immutable fields before applying.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **kustomization**. Choose [Declarative Management of Kubernetes Objects Using Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/), then use Ctrl+F for `patches`.
+
+**Worked solution**
+
 Save this line in `~/X11b.answer`
 
 ```plain

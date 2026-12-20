@@ -14,6 +14,16 @@ Make one correction at a time. A surviving fault teaches you which observation c
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Verify the context and starting objects before counting an attempt. Reusing an old session can leave successful objects behind or trigger AlreadyExists. Course controls are explained in K20. The kubectl reference covers the terminal checks.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **kubectl quick reference**. Choose [kubectl Quick Reference](https://kubernetes.io/docs/reference/kubectl/quick-reference/), then use Ctrl+F for `context`.
+
+**Worked solution**
+
 **Build the lab from the terminal**
 
 Run one command at a time. Stop if the namespace already exists. The Service generator sets app=front. Change it to app=weeb to reproduce the selector typo.

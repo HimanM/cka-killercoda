@@ -14,6 +14,16 @@ Environment values are captured at process start. Normal projected file mounts c
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Trace the exact key into the container’s environment or mounted path. Existing process environments do not refresh after a ConfigMap edit. Check the value in the replacement container.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **configmaps**. Choose [Configure a Pod to Use a ConfigMap](https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/), then use Ctrl+F for `configMapKeyRef`.
+
+**Worked solution**
+
 **Create narrowly scoped inputs**
 
 Assume /opt/lab/token contains the exact bytes required, without an unwanted trailing newline. Restrict file access and use the named input key. Avoid embedding credentials in shell history.

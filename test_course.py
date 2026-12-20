@@ -39,7 +39,7 @@ if __name__=='__main__':
     for q,task in practice.NATIVE.items():
         assert any(f'[{q}](' in row and task in row for row in matrix.splitlines()),q
     folders=list(walk(ROOT))
-    assert len(folders)==len(set(folders))==448
+    assert len(folders)==len(set(folders))==463
     assert set(folders)=={i.parent for i in ROOT.rglob('index.json')}
     assert all((ROOT/i['path']/'structure.json').exists() for i in read(ROOT/'structure.json')['items'])
     native=set(re.findall(r'\[Open\]\(https://killercoda.com/himan-cka/course/([^)]*)\)',(ROOT/'CATALOG.md').read_text()+(ROOT/'SETS.md').read_text()))
@@ -63,8 +63,15 @@ if __name__=='__main__':
                 assert json.loads((ROOT/'questions.json').read_text())[q]['prompt'] in task,q
             assert task.count('</details>')==task.count('<details>')==2 and 'startexam help '+q in task,q
             assert (p/item['verify']).read_text().strip().endswith('verifyexam '+q)
+            import navigation
+            answer=task.split('<summary>Solution and commands</summary>')[1]
+            assert navigation.guidance(q) in answer,q
+            assert len(navigation.NOTES[q]['why'])>100,q
+            if q in ('J33','J34','J11','L32a','L5b','B3'):
+                prompt=task.split('<details>')[0]
+                assert all(x not in prompt.lower() for x in ['old.local','loop','selector','coredns','corefile','legacy']),q
             steps+=1
-    assert sorted(singles)==sorted(labs.BANK) and steps==726
+    assert sorted(singles)==sorted(labs.BANK) and steps==741
     for body in {f.read_text() for f in ROOT.rglob('*.sh')}:subprocess.run(['bash','-n'],input=body,text=True,check=True)
     print(len(folders),'scenarios,',steps,'steps,',len(singles),'individual IDs')
     print(Counter(c['mode'] for c in labs.BANK.values()))

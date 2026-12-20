@@ -14,6 +14,16 @@ Subtract reserved requests, then divide by three.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare total requests with allocatable capacity after reservations and existing workloads. The scheduler uses requested resources even when current usage is low. Multiply the per-replica figure before deciding the workload fits.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **resource management containers**. Choose [Resource Management for Pods and Containers](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/), then use Ctrl+F for `requests`.
+
+**Worked solution**
+
 ```bash
 kubectl -n shop set resources deploy/web --requests=cpu=700m
 ```{{copy}}

@@ -14,6 +14,16 @@ When the task says never, do not change required to preferred just to make the s
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Count distinct eligible hostname values and inspect rules on already scheduled Pods. Required anti-affinity can reject an incoming Pod on behalf of a resident. Use FailedScheduling events to confirm that constraint.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **assigning pods to nodes**. Choose [Assigning Pods to Nodes](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/), then use Ctrl+F for `anti-affinity`.
+
+**Worked solution**
+
 **payments.yaml**
 
 ```yaml

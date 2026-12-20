@@ -14,6 +14,16 @@ See M14 for the prerequisites. Cases 12 and 14 use evidence in the playground. U
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the client search suffix and resolver address. Compare the short name with a fully qualified name from the same Pod, then repeat from another node. A scope-specific failure narrows the component to investigate.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **debugging DNS resolution**. Choose [Debugging DNS Resolution](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/), then use Ctrl+F for `resolv.conf`.
+
+**Worked solution**
+
 **15   Correct the caller in its own namespace**
 
 The short name api starts in tools. The target Service is in shop. First reproduce the scope difference. The first query is expected to fail in this exercise.

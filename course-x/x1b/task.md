@@ -14,6 +14,16 @@ Check the lease and inspect both worker services before choosing one.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare two Lease renewal times and the node conditions. A stale heartbeat and a SchedulingDisabled flag have different causes. After repair verify fresh renewal and whether a new Pod can be assigned.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **leases**. Choose [Leases](https://kubernetes.io/docs/concepts/architecture/leases/), then use Ctrl+F for `Node heartbeats`.
+
+**Worked solution**
+
 ```bash
 kubectl get nodes
 kubectl -n kube-node-lease get lease node01 -o yaml

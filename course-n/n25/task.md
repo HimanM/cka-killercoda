@@ -14,6 +14,16 @@ Both ends must be numeric, ordered and supported by the plugin. Denying all egre
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the source CIDR and exclusions together. Check the address seen at the policy boundary because translation can change the apparent source. Test one included address and one exception.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **network policies**. Choose [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/), then use Ctrl+F for `ipBlock`.
+
+**Worked solution**
+
 **restricted-egress.yaml**
 
 ```yaml

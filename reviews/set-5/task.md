@@ -20,6 +20,16 @@ Renewal copies existing certificate attributes. It will not add the missing SAN.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the issuer, validity dates and subject alternative names against the endpoint the client actually uses. Renewal preserves existing identity attributes. A missing leaf or changed address requires the matching signing workflow.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **kubeadm certificates**. Choose [Certificate Management with kubeadm](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/), then use Ctrl+F for `renew`.
+
+**Worked solution**
+
 Save this line in `~/A1.answer`
 
 ```plain

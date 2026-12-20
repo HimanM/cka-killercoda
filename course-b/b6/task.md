@@ -14,6 +14,16 @@ Check for a running scheduler and a manifest in the watched path.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare desired replicas with actual Pods. No new Pods suggests a controller problem. Existing unbound Pods point toward scheduling. Verify a fresh scheduling decision after restoring the responsible component.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **cluster troubleshooting**. Choose [Troubleshooting Clusters](https://kubernetes.io/docs/tasks/debug/debug-cluster/), then use Ctrl+F for `Control Plane nodes`.
+
+**Worked solution**
+
 Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.
 
 

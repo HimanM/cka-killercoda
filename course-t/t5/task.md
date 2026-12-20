@@ -14,6 +14,16 @@ Keep both originals. Change only the hostPath once the old processes have stoppe
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Record an original object UID and expected value. Restore to a fresh host directory and inspect the running mount after restart. A healthy API backed by the wrong database can still return objects with familiar names.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `restoring`. Confirm version-specific flags with etcdctl or etcdutl help on the lab host.
+
+**Worked solution**
+
 ```bash
 cd /etc/kubernetes/manifests
 grep -E -- '--name=|--initial-advertise-peer-urls=' etcd.yaml

@@ -14,6 +14,16 @@ Run each command separately. For the full set, grade with verifyexam cka-mock 1.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare key, value and effect with the taint on an otherwise eligible node. A toleration removes one exclusion but does not select the host or supply resources. Check the next scheduling event.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **taints tolerations**. Choose [Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/), then use Ctrl+F for `NoSchedule`.
+
+**Worked solution**
+
 Answer A4   Add one specific toleration
 
 **batch-patch.yaml**

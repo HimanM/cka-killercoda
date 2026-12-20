@@ -14,6 +14,16 @@ Compare node labels with the selector.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read FailedCreatePodSandBox for the exact plugin and operation. Compare the affected node’s configuration and allocation range with a working node. Preserve live allocations and test a fresh sandbox after repair.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **network plugins**. Choose [Network Plugins](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/), then use Ctrl+F for `CNI`.
+
+**Worked solution**
+
 ```bash
 cat ~/events.txt
 vi ~/calico-node.yaml

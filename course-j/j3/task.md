@@ -14,6 +14,16 @@ Check the route to the exact destination before changing the overlay.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Compare local and remote direct Pod traffic. A cross-node-only failure warrants checking the route to the remote Pod CIDR and its next hop. A more specific route can override the expected tunnel.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **services networking**. Choose [Services, Load Balancing, and Networking](https://kubernetes.io/docs/concepts/services-networking/), then use Ctrl+F for `Pod network`.
+
+**Worked solution**
+
 Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.
 
 

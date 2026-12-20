@@ -20,6 +20,16 @@ Cilium can run alongside kube-proxy or replace it. Installing a second forwardin
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Identify the component implementing virtual IPs. A replacement agent can be healthy without kube-proxy, but it needs a direct API endpoint during bootstrap. Check its effective mode and a real Service request.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **virtual IPs service proxies**. Choose [Virtual IPs and Service Proxies](https://kubernetes.io/docs/reference/networking/virtual-ips/), then use Ctrl+F for `Proxy modes`.
+
+**Worked solution**
+
 Save this line in `~/J8.answer`
 
 ```plain

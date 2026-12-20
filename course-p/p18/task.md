@@ -14,6 +14,16 @@ The prefix transformer handles recognized Kubernetes name references. A free-for
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the final prefixed name of the source and the exact target field. A replacement should carry the generated value through the build. Check the rendered reference instead of assuming a literal survived.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **kustomization**. Choose [Declarative Management of Kubernetes Objects Using Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/), then use Ctrl+F for `replacements`.
+
+**Worked solution**
+
 ```bash
 cd ~/cka-mock/05
 ```{{copy}}

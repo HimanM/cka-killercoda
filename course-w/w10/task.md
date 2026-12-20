@@ -14,6 +14,16 @@ Forbid applies to scheduled Jobs from this same CronJob. A manually created Job 
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the schedule and jobTemplate separately. A one-off Job should use the template without changing the recurring schedule. Check its owner, completion and logs.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **cronjob**. Choose [CronJob](https://kubernetes.io/docs/reference/kubernetes-api/batch/cron-job-v1/), then use Ctrl+F for `schedule`.
+
+**Worked solution**
+
 **report.yaml**
 
 ```yaml

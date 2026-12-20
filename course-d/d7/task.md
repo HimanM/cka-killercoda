@@ -14,6 +14,16 @@ Increasing maxSurge alone cannot create another hostname. Check old and new Repl
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Check whether sharing a host is permitted when capacity is scarce. A preferred rule changes the score without eliminating the last candidate. Verify the weight on the template even if the final distribution looks uneven.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **assigning pods to nodes**. Choose [Assigning Pods to Nodes](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/), then use Ctrl+F for `preferredDuringSchedulingIgnoredDuringExecution`.
+
+**Worked solution**
+
 **Edit the Pod template**
 
 Run kubectl -n shop edit deploy front. Under spec.template.spec.affinity use the following podAntiAffinity field. Remove a conflicting required rule only if this workload is supposed to allow co-location.

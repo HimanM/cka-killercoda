@@ -21,8 +21,8 @@ node('L7b m12','Restore kubelet connectivity to containerd on exam-worker. Prese
 node('L8b B6','Recover scheduling from the displaced manifest in /root on exam-control-plane. Allow drill/waiting to schedule normally.')
 node('L24a B1','Install the supplied ~/fault/flannel.yaml and confirm Pod networking and DNS from drill/probe.')
 node('L30b B2','Restore the missing Flannel agent with ~/fault/flannel.yaml. Create another BusyBox Pod named fresh in drill and verify DNS from it.')
-node('L5b B3','Restore DNS selection in kube-system. Keep the original Service and test resolution from drill/probe.')
-node('L32a J11','Recover the looping CoreDNS deployment. A working Corefile is available in ~/fault/Corefile. Restart CoreDNS after repair.')
+node('L5b B3','Restore the original lookup path. Verify the result from drill/probe.')
+node('L32a J11','Restore the original lookup path without replacing the cluster. Verify a fresh lookup from the affected client.')
 node('L24b J2','Recover CNI ADD on exam-worker. A misplaced plugin is under /root on that node. Recover drill/waiting without deleting the cluster.')
 node('L28a J7 B5','Restore kube-proxy placement. Prove drill/probe can reach the new Service site on port 80. Leave the application intact.')
 node('L2a L19b','exam-worker represents w2. Get the batch Deployment in drill running there. Keep disk=ssd, dedicated=batch:NoSchedule and the existing scheduling requirements. Add only a precise toleration.')
@@ -94,6 +94,8 @@ def enrich(bank):
             # Keep paper IPs, alternate hostnames and synthetic symptoms out of the live instructions.
             item['prompt']=task
             item['note']='Use the machines and files in this session. Inspect the current state before making changes.'
+        if q in ('J11','L32a','L5b'):
+            item['prompt']='From drill/probe, restore access by name to kubernetes.default.svc.cluster.local. Keep the original client and Service. Investigate before making changes.'
         if mode==K:
             item['note']+=' Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.'
         if mode==G:

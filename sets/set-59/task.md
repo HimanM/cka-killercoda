@@ -14,6 +14,16 @@ The name of the Deployment and the name of the HPA can differ. A second HPA poin
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Read the existing metrics array before changing scale behavior. Keep every metric and change the requested window only. Validate the autoscaling/v2 render and inspect its target.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **horizontal pod autoscaling**. Choose [Horizontal Pod Autoscaling](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/), then use Ctrl+F for `behavior`.
+
+**Worked solution**
+
 **Answer B   Edit the existing object by its own name**
 
 ```bash

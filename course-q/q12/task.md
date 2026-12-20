@@ -14,6 +14,16 @@ Run each command separately. For the full set, grade with verifyexam cka-mock 3.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Trace Service port to targetPort and then to the actual socket. A named target must match the container port name. Check the resolved port in the EndpointSlice before retrying from a client.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **virtual IPs service proxies**. Choose [Service](https://kubernetes.io/docs/concepts/services-networking/service/), then use Ctrl+F for `targetPort`.
+
+**Worked solution**
+
 02   Retain the Service IP and frontend port
 
 ```bash

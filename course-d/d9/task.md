@@ -20,6 +20,16 @@ ScheduleAnyway favors reduced skew but allows imbalanced placement. Multiple con
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Count matching Pods by topology value, including eligible empty domains. Compare the candidate count with the global minimum. A hard rule rejects excess skew while ScheduleAnyway only changes ranking.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **pod topology spread constraints**. Choose [Pod Topology Spread Constraints](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/), then use Ctrl+F for `maxSkew`.
+
+**Worked solution**
+
 Save this line in `~/D9.answer`
 
 ```plain

@@ -14,6 +14,16 @@ Target the training ports only. Two members can still commit.
 
 <details><summary>Solution and commands</summary>
 
+**How to read the evidence**
+
+Count voting members and exclude learners. A majority of the configured voters must agree to commit. Prove a write and retain a backup before considering a membership change.
+
+**Find it from kubernetes.io**
+
+Open kubernetes.io and use **Search this site**. Enter **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `member`. Confirm version-specific flags with etcdctl or etcdutl help on the lab host.
+
+**Worked solution**
+
 ```bash
 etcdctl --endpoints=127.0.0.1:16379 member list -w table
 etcdctl --endpoints=127.0.0.1:16379,127.0.0.1:16389,127.0.0.1:16399 endpoint health
