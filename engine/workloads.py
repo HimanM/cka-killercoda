@@ -187,7 +187,6 @@ def setup(q,s):
         remember(s,resource('PodDisruptionBudget','web','shop','policy/v1',spec=dict(minAvailable=2,selector=dict(matchLabels={'app':'web'}))))
         until(lambda:rolled('primary',count=2),'two healthy replicas')
     elif q=='L20a':
-        create(deploy('logs',[container('writer','while true; do echo invoice >>/log/file; sleep 3; done',volumeMounts=[dict(name='shared',mountPath='/log')]),container('reader','touch /log/file; tail -f /log/file',volumeMounts=[dict(name='other',mountPath='/log')])],volumes=[dict(name=n,emptyDir={}) for n in ('shared','other')]))
         writer=container('writer','while true; do echo invoice >>/log/file; sleep 3; done',volumeMounts=[dict(name='shared',mountPath='/log')])
         reader=container('reader','touch /log/file; tail -f /log/file',volumeMounts=[dict(name='other',mountPath='/log')])
         create(deploy('logs',[writer,reader],volumes=[dict(name=n,emptyDir={}) for n in ('shared','other')]))

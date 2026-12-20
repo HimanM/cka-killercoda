@@ -17,6 +17,20 @@ class Checks(unittest.TestCase):
             mock.start()
             self.addCleanup(mock.stop)
 
+    def test_shared_log_starts_with_two_separate_mounts(self):
+        import workloads as w
+        state={}
+        with patch.object(w,'ns_init'), patch.object(w,'create') as create, \
+                patch.object(w,'rolled',return_value=True), patch.object(w,'k',side_effect=['invoice','']):
+            w.setup('L20a',state)
+        create.assert_called_once()
+        deploy=create.call_args.args[0]
+        self.assertEqual(deploy['metadata']['name'],'logs')
+        containers=deploy['spec']['template']['spec']['containers']
+        self.assertEqual({c['name']:c['volumeMounts'][0]['name'] for c in containers},
+                         {'writer':'shared','reader':'other'})
+        self.assertEqual({c['name']:c['command'] for c in containers},state['commands'])
+
     def verify(self, code):
         try:
             return a.check(code,self.state)
