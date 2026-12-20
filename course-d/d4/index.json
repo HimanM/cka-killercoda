@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "D4 · Preferred affinity and operators",
+        "title": "D4 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

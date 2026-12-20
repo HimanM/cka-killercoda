@@ -1,10 +1,8 @@
-## X10a · High availability under partial failure
-
 **Written checkpoint.** No resources are provisioned.
 
-### A   Three control planes sit behind api.lab. Every third client request fails. Direct checks show cp2 failing readyz. Identify the failing dependency before taking another node down.
+#### A   Three control planes sit behind api.lab. Every third client request fails. Direct checks show cp2 failing readyz. Identify the failing dependency before taking another node down.
 
-### Question
+#### Question
 
 Give the failing host and the verbose readiness path to query directly
 

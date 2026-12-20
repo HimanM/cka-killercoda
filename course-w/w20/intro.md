@@ -1,10 +1,8 @@
-## W20 · CPU peaks during initialization
-
 **Written checkpoint.** No resources are provisioned.
 
-### The only worker in pool compact has 1000m of unreserved CPU. The application requests 100m, a native sidecar requests 350m and setup needs 800m. Preserve all requests. The observer is required only while the application is running.
+#### The only worker in pool compact has 1000m of unreserved CPU. The application requests 100m, a native sidecar requests 350m and setup needs 800m. Preserve all requests. The observer is required only while the application is running.
 
-### Question
+#### Question
 
 Peak CPU with observer first and then with setup first, including units
 

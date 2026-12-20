@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A24 · Recovery when the original trust is lost",
+        "title": "A24 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

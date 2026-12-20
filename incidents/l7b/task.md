@@ -1,6 +1,4 @@
-## L7b · Read the host before changing the node
-
-### Native two-node lab. Worker w2 is node01. Use ssh node01. Restore the original worker, a renewing lease and cka-proof/waiting. Keep the worker registration and data intact.
+#### Native two-node lab. Worker w2 is node01. Use ssh node01. Restore the original worker, a renewing lease and cka-proof/waiting. Keep the worker registration and data intact.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X26a · One node, one Pod and one retained disk",
+        "title": "X26a · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "F10 · Draft five resources under time pressure",
+        "title": "F10 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

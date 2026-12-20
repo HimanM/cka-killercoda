@@ -64,9 +64,9 @@ def courses():
                 q = step["title"].split(" ")[0]
                 row = (raw if written else live)[q]
                 prompt = (ROOT / path / step["text"]).read_text().split("<details>", 1)[0]
-                if row["prompt"] not in prompt or row["title"] not in step["title"]:
+                if row["prompt"] not in prompt or row["title"] not in (step if is_set else index)["title"]:
                     raise ValueError(f"Regenerate the course before building {path} / {q}")
-                material.append(dict(id=q, data=row, text=re.sub(r"(?m)^### ", "", prompt.split("\n", 1)[1]).strip()))
+                material.append(dict(id=q, data=row, text=re.sub(r"(?m)^#### ", "", prompt).strip()))
             lab = dict(path=path, title=index["title"], host=HOSTS[index["backend"]["imageid"]],
                        steps=material, written=written, group=slug)
             if is_set:

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L33a · The listener and its backend disagree",
+        "title": "L33a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

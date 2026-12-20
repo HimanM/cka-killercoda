@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "F9 · A second two-hour rehearsal",
+        "title": "F9 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

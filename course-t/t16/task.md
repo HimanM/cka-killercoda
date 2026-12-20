@@ -1,6 +1,4 @@
-## T16 · When a Deployment has zero ready Pods
-
-### Native two-node lab. Recover the two web replicas in cka-proof. Keep the image and the HTTP readiness probe. The application serves its index on port 8080.
+#### Native two-node lab. Recover the two web replicas in cka-proof. Keep the image and the HTTP readiness probe. The application serves its index on port 8080.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 

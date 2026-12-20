@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X9b · Maintain a cluster without losing evidence",
+        "title": "X9b · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

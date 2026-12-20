@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W19 · Repair admission without lowering policy",
+        "title": "W19 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

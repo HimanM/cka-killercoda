@@ -1,6 +1,4 @@
-## T19 · Diagnose an unhealthy etcd TLS client
-
-### Native two-node lab. Inspect the failed client in /root/cka-recovery/client.txt. Save successful endpoint health output to ~/health.txt. Leave the member running.
+#### Native two-node lab. Inspect the failed client in /root/cka-recovery/client.txt. Save successful endpoint health output to ~/health.txt. Leave the member running.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 

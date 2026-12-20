@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J29 · DNS works on one node only",
+        "title": "J29 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -1,10 +1,8 @@
-## L7b · Read the host before changing the node
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 33   /   Kubelet logs a CRI connection failure. crictl without a specified endpoint also fails.
+#### Repair 33   /   Kubelet logs a CRI connection failure. crictl without a specified endpoint also fails.
 
-### Question
+#### Question
 
 Give the crictl flag for choosing a socket and command for reporting runtime information
 

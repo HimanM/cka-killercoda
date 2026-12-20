@@ -1,10 +1,10 @@
-## W21 · Find the CPU added at admission
+**W21 · Find the CPU added at admission**
 
 **Written checkpoint.** No resources are provisioned.
 
-### A 950m Pod cannot use an idle one-core worker. In another namespace a request for 600m is rejected before a Pod exists. Determine which component changed each resource calculation.
+#### A 950m Pod cannot use an idle one-core worker. In another namespace a request for 600m is rejected before a Pod exists. Determine which component changed each resource calculation.
 
-### Question
+#### Question
 
 The admitted Pod has overhead and the rejected one inherited a limit. Name the two configuration kinds in order
 

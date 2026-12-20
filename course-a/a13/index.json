@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A13 · Back up the host and its trust chain",
+        "title": "A13 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

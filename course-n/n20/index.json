@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N20 · Choose one CNI installation path",
+        "title": "N20 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

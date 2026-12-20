@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "B2 · Recover a removed Flannel agent",
+        "title": "B2 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

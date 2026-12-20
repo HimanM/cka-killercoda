@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "D20 · Deploy an additional scheduler",
+        "title": "D20 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

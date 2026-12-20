@@ -1,10 +1,8 @@
-## N8 · Build a Gateway and attach a route
-
 **Written checkpoint.** No resources are provisioned.
 
-### Send HTTP requests for store.lab/api to shop/api port 80 using the accepted GatewayClass public. Place both resources in shop. The cluster already runs the corresponding controller.
+#### Send HTTP requests for store.lab/api to shop/api port 80 using the accepted GatewayClass public. Place both resources in shop. The cluster already runs the corresponding controller.
 
-### Question
+#### Question
 
 Gateway class, HTTPRoute hostname and Service port
 

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L14a · Stale values after a rollout",
+        "title": "L14a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W24 · A running process gets no requests",
+        "title": "W24 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -1,10 +1,8 @@
-## L12a · Unknown targets and an idle queue
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 18   /   The HPA target is unknown even though top shows CPU use. A sidecar was added in the latest deployment.
+#### Repair 18   /   The HPA target is unknown even though top shows CPU use. A sidecar was added in the latest deployment.
 
-### Question
+#### Question
 
 Give the sidecar resources subfield required for utilization, in dot notation from requests
 

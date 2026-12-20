@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "S5 · Build a local PV with node affinity",
+        "title": "S5 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

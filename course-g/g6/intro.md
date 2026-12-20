@@ -1,10 +1,8 @@
-## G6 · Redirects and rewrites in working YAML
-
 **Written checkpoint.** No resources are provisioned.
 
-### Choose a redirect to change the URL seen by the browser. Choose a rewrite when the browser should retain the URL and the upstream application needs a different path.
+#### Choose a redirect to change the URL seen by the browser. Choose a rewrite when the browser should retain the URL and the upstream application needs a different path.
 
-### Question
+#### Question
 
 Filter types for client-visible redirection and upstream-only rewriting, in order
 

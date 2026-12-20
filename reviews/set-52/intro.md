@@ -1,12 +1,12 @@
-## m10 · Timed case 10
+**m10 · Timed case 10**
 
 **Written checkpoint.** No resources are provisioned.
 
-### On the public GatewayClass, build shop/edge and an HTTPRoute for store.lab/api. The backend is shop/api on Service port 80. Preserve the URL and demonstrate a successful response.
+#### On the public GatewayClass, build shop/edge and an HTTPRoute for store.lab/api. The backend is shop/api on Service port 80. Preserve the URL and demonstrate a successful response.
 
 Use the supplied scenario evidence. No Gateway controller is required.
 
-### Question
+#### Question
 
 Name the two Gateway API kinds to create and the backend Service port
 

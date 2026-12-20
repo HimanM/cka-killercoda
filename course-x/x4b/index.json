@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X4b · Retrieve the right log stream",
+        "title": "X4b · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

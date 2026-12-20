@@ -1,10 +1,8 @@
-## F6 · Six shortcuts worth rehearsing
-
 **Written checkpoint.** No resources are provisioned.
 
-### Create drafts for six independent tasks. Use a public IngressClass, NodePort 30080, an app=web selector, a non-preempting priority of 8999, a namespace quota and an hourly UTC date command.
+#### Create drafts for six independent tasks. Use a public IngressClass, NodePort 30080, an app=web selector, a non-preempting priority of 8999, a namespace quota and an hourly UTC date command.
 
-### Question
+#### Question
 
 Non-preempting policy value, priority and five-field hourly cron expression
 

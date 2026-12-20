@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "P11 · Patch by name or by position",
+        "title": "P11 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

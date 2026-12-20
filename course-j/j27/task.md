@@ -1,10 +1,8 @@
-## J27 · Find the active Service implementation
-
 **Written checkpoint.** No resources are provisioned.
 
-### All ready backends respond directly but one node misses the Service. Identify the active forwarding mechanism before reading a packet table. Use the affected node for the local checks.
+#### All ready backends respond directly but one node misses the Service. Identify the active forwarding mechanism before reading a packet table. Use the affected node for the local checks.
 
-### Question
+#### Question
 
 Which kube-system DaemonSet should be checked first in standard kubeadm, then which common eBPF replacement?
 

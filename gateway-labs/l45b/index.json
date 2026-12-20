@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L45b · Wrong identity and stale observations",
+        "title": "L45b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

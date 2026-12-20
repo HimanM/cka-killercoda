@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X23a · Startup failures and blocked maintenance",
+        "title": "X23a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

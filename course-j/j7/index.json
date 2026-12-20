@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J7 · One node lost Service forwarding",
+        "title": "J7 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

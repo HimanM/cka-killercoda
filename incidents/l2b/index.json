@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L2b · Scheduling filters and deliberate holds",
+        "title": "L2b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

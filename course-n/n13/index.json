@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N13 · Render a CNI before installing it",
+        "title": "N13 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

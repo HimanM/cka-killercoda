@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L17a · Discovery and reconciliation fail differently",
+        "title": "L17a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

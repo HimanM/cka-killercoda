@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T18 · Read one failure at a time",
+        "title": "T18 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

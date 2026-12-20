@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "m5 · Timed case 05",
+        "title": "m5 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -1,10 +1,8 @@
-## G7 · Authorize a shared Gateway narrowly
-
 **Written checkpoint.** No resources are provisioned.
 
-### A Route in apps needs to use the http listener on cka-gw/edge and the Service cka-gw/web. Only namespaces with gateway-access=allowed may attach. Confirm the served ReferenceGrant version before using this example.
+#### A Route in apps needs to use the http listener on cka-gw/edge and the Service cka-gw/web. Only namespaces with gateway-access=allowed may attach. Confirm the served ReferenceGrant version before using this example.
 
-### Question
+#### Question
 
 Name the listener field enabling cross-namespace routes and the kind authorizing backend access
 

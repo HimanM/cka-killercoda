@@ -1,10 +1,10 @@
-## T26 · Two identical names, two different objects
+**T26 · Two identical names, two different objects**
 
 **Written checkpoint.** No resources are provisioned.
 
-### The restored checkout namespace contains invoice with batch=may. A replacement created after the snapshot also carried that value. Prove that the original object returned. This exercise uses a fresh disposable cluster with one local member.
+#### The restored checkout namespace contains invoice with batch=may. A replacement created after the snapshot also carried that value. Prove that the original object returned. This exercise uses a fresh disposable cluster with one local member.
 
-### Question
+#### Question
 
 Immutable metadata field that distinguishes the two objects
 

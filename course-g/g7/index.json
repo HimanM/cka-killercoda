@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "G7 · Authorize a shared Gateway narrowly",
+        "title": "G7 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

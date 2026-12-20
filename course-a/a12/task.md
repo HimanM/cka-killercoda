@@ -1,10 +1,8 @@
-## A12 · Choose the narrowest kubeadm phase
-
 **Written checkpoint.** No resources are provisioned.
 
-### A host still has its original CA, etcd data and confirmed configuration. Only kube-controller-manager.yaml is absent. Restore that manifest and explain which other phases could be dangerous here.
+#### A host still has its original CA, etcd data and confirmed configuration. Only kube-controller-manager.yaml is absent. Restore that manifest and explain which other phases could be dangerous here.
 
-### Question
+#### Question
 
 After kubeadm init phase, which two words regenerate only the controller manager?
 

@@ -1,10 +1,8 @@
-## P14 · Check Helm syntax in twenty seconds
-
 **Written checkpoint.** No resources are provisioned.
 
-### A command copied from an older lab returns unknown flag: --all. Locate release pilot4 in any namespace, inspect its history and show both user-set values and effective chart values.
+#### A command copied from an older lab returns unknown flag: --all. Locate release pilot4 in any namespace, inspect its history and show both user-set values and effective chart values.
 
-### Question
+#### Question
 
 Give the short Helm flag for searching all namespaces and the command word used for revision records
 

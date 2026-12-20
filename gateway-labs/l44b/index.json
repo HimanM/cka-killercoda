@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L44b · Find the controller outside kube-system",
+        "title": "L44b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

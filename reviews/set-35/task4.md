@@ -1,10 +1,8 @@
-## P3 · Repair a failed Helm revision
-
 **Written checkpoint.** No resources are provisioned.
 
-### An upgrade of scout in tools selected a nonexistent image tag. Restore the known good revision 3 and preserve the release. A similarly named release exists in dev.
+#### An upgrade of scout in tools selected a nonexistent image tag. Restore the known good revision 3 and preserve the release. A similarly named release exists in dev.
 
-### Question
+#### Question
 
 Give the shortest Helm rollback command with release, revision and namespace flag in that order
 

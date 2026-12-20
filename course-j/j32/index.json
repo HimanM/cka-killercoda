@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J32 · Prove a policy with three clients",
+        "title": "J32 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

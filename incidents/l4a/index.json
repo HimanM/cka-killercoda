@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L4a · First fix selection, then the socket",
+        "title": "L4a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

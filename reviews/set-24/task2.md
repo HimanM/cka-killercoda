@@ -1,10 +1,8 @@
-## L23a · The base image survives an overlay
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 43   /   A dev overlay should emit west-web in dev using nginx:1.29. It still emits shop and nginx:1.27.
+#### Repair 43   /   A dev overlay should emit west-web in dev using nginx:1.29. It still emits shop and nginx:1.27.
 
-### Question
+#### Question
 
 Give the desired namePrefix, namespace and newTag
 

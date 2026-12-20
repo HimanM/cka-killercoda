@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "S7 · Access modes, reclaim policy and data",
+        "title": "S7 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

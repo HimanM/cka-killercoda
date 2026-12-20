@@ -1,10 +1,8 @@
-## X26a · One node, one Pod and one retained disk
-
 **Written checkpoint.** No resources are provisioned.
 
-### A   Two Pods on the same worker mount a ReadWriteOnce claim. The task needs a single writer Pod cluster-wide. Explain the observation and choose a suitable mode for a new claim.
+#### A   Two Pods on the same worker mount a ReadWriteOnce claim. The task needs a single writer Pod cluster-wide. Explain the observation and choose a suitable mode for a new claim.
 
-### Question
+#### Question
 
 Current and desired Kubernetes access modes, in full
 

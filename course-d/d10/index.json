@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "D10 · Remove one scheduling gate safely",
+        "title": "D10 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

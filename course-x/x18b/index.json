@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X18b · Fix an Ingress class and a path",
+        "title": "X18b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

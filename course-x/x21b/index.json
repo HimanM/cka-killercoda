@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X21b · Update a key without exposing a Secret",
+        "title": "X21b · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

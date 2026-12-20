@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "S4 · Expand a claim and diagnose Pending",
+        "title": "S4 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -1,10 +1,8 @@
-## L26b · A broken tunnel or an overlapping subnet
-
 **Written checkpoint.** No resources are provisioned.
 
-### Network 19   /   Connecting a VPN diverts a Pod subnet. Traffic to that subnet fails, while another remote subnet works.
+#### Network 19   /   Connecting a VPN diverts a Pod subnet. Traffic to that subnet fails, while another remote subnet works.
 
-### Question
+#### Question
 
 Which three command words reveal the winning route to the Pod?
 

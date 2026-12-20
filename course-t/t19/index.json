@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T19 · Diagnose an unhealthy etcd TLS client",
+        "title": "T19 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

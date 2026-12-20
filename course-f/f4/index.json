@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "F4 · Extract exact answers without a header",
+        "title": "F4 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

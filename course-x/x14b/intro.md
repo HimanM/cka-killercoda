@@ -1,10 +1,8 @@
-## X14b · Localhost or the Pod network?
-
 **Written checkpoint.** No resources are provisioned.
 
-### B   A newly added sidecar fails with address already in use even though each container has a different name. Both processes bind 0.0.0.0:8080.
+#### B   A newly added sidecar fails with address already in use even though each container has a different name. Both processes bind 0.0.0.0:8080.
 
-### Question
+#### Question
 
 Can both processes independently bind that socket by default? Give yes/no and the conflicting port
 

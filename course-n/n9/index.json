@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N9 · Resolve cross-namespace references",
+        "title": "N9 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -33,6 +33,7 @@ case $id in
     kubectl -n shop delete pod/logger --wait=true --grace-period=1
     example | sed 's/sleep 60/sleep 12/' | kubectl apply -f -
     kubectl -n shop wait pod/logger --for=condition=Ready --timeout=90s
+    bash "$lab/verify.sh" && { echo "Accepted without a writer restart"; exit 1; }
     kubectl -n shop wait pod/logger --for=jsonpath='{.status.containerStatuses[?(@.name=="writer")].restartCount}'=1 --timeout=90s
     sleep 3
     test "$(kubectl -n shop logs logger -c reader | grep -cx tick)" -ge 2

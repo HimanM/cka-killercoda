@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "G8 · Read a controller observation in context",
+        "title": "G8 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

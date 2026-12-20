@@ -1,10 +1,10 @@
-## A1 · Read the certificate chain
+**A1 · Read the certificate chain**
 
 **Written checkpoint.** No resources are provisioned.
 
-### The administrator receives an x509 error after a control-plane IP change. Determine whether a renewal, a new serving certificate or a kubeconfig correction will fix it.
+#### The administrator receives an x509 error after a control-plane IP change. Determine whether a renewal, a new serving certificate or a kubeconfig correction will fix it.
 
-### Question
+#### Question
 
 OpenSSL extension name to check for the new IP
 

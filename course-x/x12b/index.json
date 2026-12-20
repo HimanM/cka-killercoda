@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X12b · CNI, CRI or CSI on the same node?",
+        "title": "X12b · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

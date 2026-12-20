@@ -1,6 +1,4 @@
-## L17a · Discovery and reconciliation fail differently
-
-### Repair 25   /   A newly installed kind reports no matches even though a CRD with that plural exists.
+#### Repair 25   /   A newly installed kind reports no matches even though a CRD with that plural exists.
 
 Repair ~/widget.yaml using discovery and create shop/blue. Keep the installed CRD.
 

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "F6 · Six shortcuts worth rehearsing",
+        "title": "F6 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

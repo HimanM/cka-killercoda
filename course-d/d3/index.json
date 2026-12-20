@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "D3 · Required node affinity and OR logic",
+        "title": "D3 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

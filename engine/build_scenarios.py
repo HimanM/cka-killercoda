@@ -42,19 +42,22 @@ def generate(selection,qs,folder,title,group):
     for i,q in enumerate(qs):
         c=bank[q];suffix=str(i+1) if i else ''
         task='task'+suffix+'.md';verify='verify'+suffix+'.sh'
-        intro='## '+q+' · '+c['title']+'\n\n'
+        # The player prints the scenario and step titles above the Markdown.
+        intro=''
         if mode=='decision':
             intro+='**Written checkpoint.** No resources are provisioned.\n\n'
         if mode=='mock':
             intro+='**Namespace** `'+exam.NS[exam.group(int(q[1:]))]+'`\n\n'
-        intro+='### '+c['prompt']+'\n\n'
+        intro+='#### '+c['prompt']+'\n\n'
         if c.get('note'):intro+=c['note']+'\n\n'
         if mode=='decision':
-            intro+='### Question\n\n'+c['challenge']+'\n\nWrite only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.\n\n`vi ~/'+q+'.answer`\n\n'
+            intro+='#### Question\n\n'+c['challenge']+'\n\nWrite only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.\n\n`vi ~/'+q+'.answer`\n\n'
         elif mode=='fault':
             intro+='Use only this nested cluster. In every terminal run `source ~/fault/env` and confirm `kubectl config current-context` returns `kind-exam` before working.\n\n'
         elif q in ['q16','q17','q18','q19','q20']:intro+='`cd ~/cka-mock/release`\n\n'
-        if not i:first_question=intro.rstrip()
+        if not i:
+            label=('**'+q+' · '+c['title']+'**\n\n') if len(qs)>1 else ''
+            first_question=label+intro.rstrip()
         intro+='Select **Check** or run `verifyexam '+q+'`.\n'
         a=helpdata.get('review/'+q,helpdata[q]) if group=='reviews' else helpdata[q]
         intro+='\n<details><summary>Tip</summary>\n\n'+a['tip']+'\n\n</details>\n'
@@ -65,7 +68,8 @@ def generate(selection,qs,folder,title,group):
         intro+=solution.strip()+(navigation.inspection(q) if group!="reviews" else "")+'\n\n</details>\n\nTerminal help: `startexam help '+q+'`\n'
         write(d/task,intro)
         write(d/verify,'#!/bin/bash\nexport PATH="$HOME/.local/bin:$PATH"\ntest -f "$HOME/.cka-start/ready" || exit 1\nexec verifyexam '+q)
-        steps.append({'title':q+' · '+c['title'],'text':task,'verify':verify})
+        step_title=q+' · '+(c['title'] if len(qs)>1 else ('Written checkpoint' if mode=='decision' else 'Hands-on'))
+        steps.append({'title':step_title,'text':task,'verify':verify})
     backend='ubuntu-4GB' if mode=='kind' else 'kubernetes-kubeadm-1node-4GB' if mode=='gateway' else 'kubernetes-kubeadm-2nodes'
     dump(d/'index.json',dict(title=title,description=('Written checkpoint · ' if mode=='decision' else 'Native two-node lab · ' if selection in practice.NATIVE else mode.capitalize()+' exercise · ')+', '.join(qs),backend=dict(imageid=backend),details=dict(intro=dict(text='intro.md',background='background.sh',foreground='foreground.sh'),steps=steps)))
     warning=('**Disposable two-node cluster.** Setup interrupts a control-plane dependency. The API outage is intentional. Stay in this terminal. Ready means the incident has been confirmed.\n\n' if selection in ['T25','T11'] else '**Native two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.\n\n' if selection in practice.NATIVE else '**Written review on Kubernetes.** This step grades a short answer. It does not inject the incident.\n\n' if mode=='decision' else '')

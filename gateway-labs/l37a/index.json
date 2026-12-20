@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L37a · Canary weights and the Service port",
+        "title": "L37a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

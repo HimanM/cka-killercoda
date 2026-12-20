@@ -1,10 +1,8 @@
-## L34a · Find the implementation and register its class
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 01   /   Identify the Gateway kinds and controllers available on the current cluster. Leave it unchanged.
+#### Gateway 01   /   Identify the Gateway kinds and controllers available on the current cluster. Leave it unchanged.
 
-### Question
+#### Question
 
 Which kubectl command word lists API resources and which kind records the controller name?
 

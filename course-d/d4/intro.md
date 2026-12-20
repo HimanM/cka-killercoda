@@ -1,10 +1,8 @@
-## D4 · Preferred affinity and operators
-
 **Written checkpoint.** No resources are provisioned.
 
-### Keep a Deployment on Linux nodes. Prefer zone east with weight 80 and SSD nodes with weight 20. Never make either preference mandatory.
+#### Keep a Deployment on Linux nodes. Prefer zone east with weight 80 and SSD nodes with weight 20. Never make either preference mandatory.
 
-### Question
+#### Question
 
 Name the required node label for Linux and the preferred node affinity field
 

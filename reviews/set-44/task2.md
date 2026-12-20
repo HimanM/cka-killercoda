@@ -1,10 +1,8 @@
-## W11 · Deployment, DaemonSet or StatefulSet
-
 **Written checkpoint.** No resources are provisioned.
 
-### A log agent must run on every eligible Linux node. A separate database needs a stable per-replica identity and separate claims. Choose a controller for each and explain the difference from a Deployment.
+#### A log agent must run on every eligible Linux node. A separate database needs a stable per-replica identity and separate claims. Choose a controller for each and explain the difference from a Deployment.
 
-### Question
+#### Question
 
 Controller for per-node placement, then controller for stable replicas
 

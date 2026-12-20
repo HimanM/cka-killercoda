@@ -1,10 +1,8 @@
-## A28 · A worker failed halfway through joining
-
 **Written checkpoint.** No resources are provisioned.
 
-### A previously joined worker named node01 needs to return after a control-plane recovery. Decide whether to repair discovery, resume kubelet registration or reset just this disposable worker. The cluster also has a schedulable control plane.
+#### A previously joined worker named node01 needs to return after a control-plane recovery. Decide whether to repair discovery, resume kubelet registration or reset just this disposable worker. The cluster also has a schedulable control plane.
 
-### Question
+#### Question
 
 Which Node identity field distinguishes replacement objects with the same name? Use dot notation
 

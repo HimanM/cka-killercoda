@@ -1,10 +1,8 @@
-## L7a · Read the host before changing the node
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 11   /   A worker stops updating its lease after a reboot. The runtime is active but kubelet is failed.
+#### Repair 11   /   A worker stops updating its lease after a reboot. The runtime is active but kubelet is failed.
 
-### Question
+#### Question
 
 Give the systemd service and the Lease spec field used to confirm recovery
 

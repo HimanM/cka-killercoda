@@ -1,6 +1,4 @@
-## T21 · A healthy member serves the wrong state
-
-### Native two-node lab. The earlier state is already restored in /var/lib/etcd-may. Switch to it. Keep /var/lib/etcd. Recover the original checkout/invoice with batch=may.
+#### Native two-node lab. The earlier state is already restored in /var/lib/etcd-may. Switch to it. Keep /var/lib/etcd. Recover the original checkout/invoice with batch=may.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 

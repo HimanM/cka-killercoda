@@ -1,10 +1,8 @@
-## L34b · Find the implementation and register its class
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 02   /   Envoy Gateway is already installed. Define cka-eg only if the lab needs a new class.
+#### Gateway 02   /   Envoy Gateway is already installed. Define cka-eg only if the lab needs a new class.
 
-### Question
+#### Question
 
 Give the default Envoy Gateway controllerName for the new class
 

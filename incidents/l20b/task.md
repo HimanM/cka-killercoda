@@ -1,6 +1,4 @@
-## L20b · Sidecar paths and admission rules
-
-### Repair 42   /   An admission rejection names runAsNonRoot, capabilities and seccomp. No Pod exists to describe.
+#### Repair 42   /   An admission rejection names runAsNonRoot, capabilities and seccomp. No Pod exists to describe.
 
 Make ~/rejected.yaml comply with restricted admission. Create shop/safe and keep the namespace policy. Use non-root UID 1000.
 

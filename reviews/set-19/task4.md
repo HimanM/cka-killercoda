@@ -1,10 +1,8 @@
-## L8b · Static files and a silent scheduler
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 14   /   Three new Pods have empty nodeName fields. There are no scheduler events. Existing Pods still serve traffic.
+#### Repair 14   /   Three new Pods have empty nodeName fields. There are no scheduler events. Existing Pods still serve traffic.
 
-### Question
+#### Question
 
 Give the component to inspect and its default static manifest filename
 

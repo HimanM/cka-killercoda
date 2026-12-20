@@ -1,10 +1,8 @@
-## L24a · No network after bootstrap
-
 **Written checkpoint.** No resources are provisioned.
 
-### Network 01   /   All nodes are NotReady after init. The runtime reports NetworkPluginNotReady. Decide whether to install a plugin.
+#### Network 01   /   All nodes are NotReady after init. The runtime reports NetworkPluginNotReady. Decide whether to install a plugin.
 
-### Question
+#### Question
 
 Which standard directory should be checked for primary network configuration before installing another plugin?
 

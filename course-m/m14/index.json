@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "m14 · Timed case 14",
+        "title": "m14 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

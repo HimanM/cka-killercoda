@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A25 · Choose the command for a missing phase",
+        "title": "A25 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X24a · Place replicas without violating admission",
+        "title": "X24a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N26 · Install an Ingress controller deliberately",
+        "title": "N26 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X2b · API refusal or storage failure?",
+        "title": "X2b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

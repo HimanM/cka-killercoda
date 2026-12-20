@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T24 · Sign off a recovery in dependency order",
+        "title": "T24 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

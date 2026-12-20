@@ -189,7 +189,7 @@ def setup(q,s):
     elif q=='L20a':
         writer=container('writer','while true; do echo invoice >>/log/file; sleep 3; done',volumeMounts=[dict(name='shared',mountPath='/log')])
         reader=container('reader','touch /log/file; tail -f /log/file',volumeMounts=[dict(name='other',mountPath='/log')])
-        create(deploy('logs',[writer,reader],volumes=[dict(name=n,emptyDir={}) for n in ('shared','other')]))
+        create(deploy('logs',[writer,reader],terminationGracePeriodSeconds=2,volumes=[dict(name=n,emptyDir={}) for n in ('shared','other')]))
         s['commands']={c['name']:c['command'] for c in (writer,reader)}
         until(lambda:rolled('logs') and 'invoice' in k('-n','shop','exec','deploy/logs','-c','writer','--','tail','-1','/log/file'),'writer output')
         require(not k('-n','shop','logs','deploy/logs','-c','reader','--tail=5'),'Reader should start silent')
@@ -276,9 +276,16 @@ def check(q,s):
         return same(o,s) and o['spec']['minAvailable']==2 and o['status']['disruptionsAllowed']>=1 and rolled('spare') and rolled('primary',count=2)
     if q=='L20a':
         cs=spec('logs')['containers']
-        return (rolled('logs') and {c['name']:c['command'] for c in cs}==s['commands']
-                and len({next(m['name'] for m in c['volumeMounts'] if m['mountPath']=='/log') for c in cs})==1
-                and 'invoice' in k('-n','shop','logs','deploy/logs','-c','reader','--tail=5').splitlines())
+        if not rolled('logs') or {c['name']:c['command'] for c in cs}!=s['commands']:
+            return False
+        mounts={next(m['name'] for m in c['volumeMounts'] if m['mountPath']=='/log') for c in cs}
+        if len(mounts)!=1:return False
+        # A terminating replica may still be chosen by kubectl logs deploy/logs.
+        pod=current('logs')['metadata']['name']
+        for attempt in range(4):
+            if attempt:time.sleep(2)
+            if 'invoice' in k('-n','shop','logs',pod,'-c','reader','--tail=5').splitlines():return True
+        return False
     if q=='L20b':return ready('safe') and get('ns/shop')['metadata']['labels']['pod-security.kubernetes.io/enforce']=='restricted' and k('-n','shop','exec','safe','--','id','-u')=='1000'
     if q=='L21a':
         pv=get('pv/exam-reports');claim=obj('pvc/reports')

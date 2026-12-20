@@ -1,10 +1,8 @@
-## L42a · Missing references and empty backends
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 17   /   The route names web-typo. Resolve BackendNotFound without creating another Service.
+#### Gateway 17   /   The route names web-typo. Resolve BackendNotFound without creating another Service.
 
-### Question
+#### Question
 
 Give the corrected backend name
 

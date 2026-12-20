@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L26b · A broken tunnel or an overlapping subnet",
+        "title": "L26b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

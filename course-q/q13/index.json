@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "q13 · Service traffic",
+        "title": "q13 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

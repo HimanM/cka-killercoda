@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "P14 · Check Helm syntax in twenty seconds",
+        "title": "P14 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

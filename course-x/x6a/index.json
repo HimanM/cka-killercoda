@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X6a · Grant access without widening scope",
+        "title": "X6a · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

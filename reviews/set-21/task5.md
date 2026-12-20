@@ -1,10 +1,8 @@
-## L15a · Find the failing virtual host
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 23   /   The public IP returns a default page instead of the store. Preserve the other Ingress rules.
+#### Repair 23   /   The public IP returns a default page instead of the store. Preserve the other Ingress rules.
 
-### Question
+#### Question
 
 Which HTTP header and URL component identify the virtual route?
 

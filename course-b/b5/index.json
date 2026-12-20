@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "B5 · Restore forwarding for a new Service",
+        "title": "B5 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

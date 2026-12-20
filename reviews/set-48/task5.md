@@ -1,10 +1,8 @@
-## X13a · An API exists but nothing reconciles
-
 **Written checkpoint.** No resources are provisioned.
 
-### A   kubectl reports no matches for kind Issuer. The chart release exists. Decide whether the API is missing, still registering or being called with the wrong version.
+#### A   kubectl reports no matches for kind Issuer. The chart release exists. Decide whether the API is missing, still registering or being called with the wrong version.
 
-### Question
+#### Question
 
 Give the CRD condition and the kubectl command word to discover the served kind
 

@@ -1,10 +1,8 @@
-## A23 · Finish configuration, discovery and add-ons
-
 **Written checkpoint.** No resources are provisioned.
 
-### The recovered API now accepts writes. Determine which remaining phases are missing. Work from a root shell with the intended administrative kubeconfig. Restore any required snapshot first so it cannot roll back newly repaired objects.
+#### The recovered API now accepts writes. Determine which remaining phases are missing. Work from a root shell with the intended administrative kubeconfig. Restore any required snapshot first so it cannot roll back newly repaired objects.
 
-### Question
+#### Question
 
 Phase for bootstrap discovery tokens and phase group for DNS and proxy
 

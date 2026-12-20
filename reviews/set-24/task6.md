@@ -1,10 +1,8 @@
-## L25b · IP pools and remote Pod paths
-
 **Written checkpoint.** No resources are provisioned.
 
-### Network 04   /   Two Pods on w1 communicate. The same client times out only against a backend on w2.
+#### Network 04   /   Two Pods on w1 communicate. The same client times out only against a backend on w2.
 
-### Question
+#### Question
 
 Give the Linux command prefix for looking up the remote Pod IP route
 

@@ -1,10 +1,8 @@
-## X15b · Policy directions and port translation
-
 **Written checkpoint.** No resources are provisioned.
 
-### B   The frontend Service exposes 80 and sends to 8080. An ingress policy permits only TCP 80 on the server Pods. Direct access to 8080 fails from an otherwise eligible Pod.
+#### B   The frontend Service exposes 80 and sends to 8080. An ingress policy permits only TCP 80 on the server Pods. Direct access to 8080 fails from an otherwise eligible Pod.
 
-### Question
+#### Question
 
 Transport and port to allow at the server Pod
 

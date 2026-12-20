@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X14a · Localhost or the Pod network?",
+        "title": "X14a · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

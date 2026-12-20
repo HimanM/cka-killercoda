@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "D7 · Soft anti-affinity and rollout stalls",
+        "title": "D7 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

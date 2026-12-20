@@ -1,6 +1,4 @@
-## L20a · Sidecar paths and admission rules
-
-### Repair 34   /   A log reader is running but silent. The writer reports successful writes.
+#### Repair 34   /   A log reader is running but silent. The writer reports successful writes.
 
 In shop make both containers in Deployment logs share the writer’s log. Retain their commands. Prove the reader now prints invoice.
 

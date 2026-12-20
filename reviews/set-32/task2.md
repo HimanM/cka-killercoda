@@ -1,10 +1,8 @@
-## L47b · Distinguish two port failures
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 28   /   Port forwarding through the proxy works. The public address still times out.
+#### Gateway 28   /   Port forwarding through the proxy works. The public address still times out.
 
-### Question
+#### Question
 
 Which path remains unverified, internal or external?
 

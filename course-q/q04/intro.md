@@ -1,8 +1,6 @@
-## q4 · Placement
-
 **Namespace** `place`
 
-### Add an Equal toleration to Deployment batch for dedicated=batch:NoSchedule. Do not create a taint.
+#### Add an Equal toleration to Deployment batch for dedicated=batch:NoSchedule. Do not create a taint.
 
 Use Deployment Pod templates. Wait for cache to be scheduled before Q1. Do not change nodes.
 

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W10 · Run a scheduled job once on demand",
+        "title": "W10 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

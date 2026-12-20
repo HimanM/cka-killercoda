@@ -1,10 +1,8 @@
-## L14b · Stale values after a rollout
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 22   /   The ConfigMap contains MODE=prod but the process still prints dev.
+#### Repair 22   /   The ConfigMap contains MODE=prod but the process still prints dev.
 
-### Question
+#### Question
 
 Which two-word kubectl operation refreshes env-based configuration in Deployment Pods?
 

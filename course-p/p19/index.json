@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "P19 · A harmless label breaks an upgrade",
+        "title": "P19 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

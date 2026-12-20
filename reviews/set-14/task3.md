@@ -1,10 +1,8 @@
-## J7 · One node lost Service forwarding
-
 **Written checkpoint.** No resources are provisioned.
 
-### From w2, every ready backend works by Pod IP but the numeric ClusterIP times out. The same Service works from w1. Both clients have the same labels. Find the proxy responsible for the failing path.
+#### From w2, every ready backend works by Pod IP but the numeric ClusterIP times out. The same Service works from w1. Both clients have the same labels. Find the proxy responsible for the failing path.
 
-### Question
+#### Question
 
 In a conventional kubeadm cluster which node agent installs Service forwarding rules?
 

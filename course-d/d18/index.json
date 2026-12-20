@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "D18 · Co-locate the reader and its cache",
+        "title": "D18 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

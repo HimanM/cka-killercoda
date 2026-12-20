@@ -1,10 +1,8 @@
-## A22 · The API works but the node is missing
-
 **Written checkpoint.** No resources are provisioned.
 
-### In a failed bootstrap, upload-config completed but mark-control-plane could not find controlplane. An administrator can now list Nodes. Kubelet logs Unauthorized. Decide when it is safe to resume.
+#### In a failed bootstrap, upload-config completed but mark-control-plane could not find controlplane. An administrator can now list Nodes. Kubelet logs Unauthorized. Decide when it is safe to resume.
 
-### Question
+#### Question
 
 Node condition and kubelet service to check before marking the node
 

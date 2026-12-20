@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L19a · Drain blocked and high priority waiting",
+        "title": "L19a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

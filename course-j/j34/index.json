@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J34 · Requests time out after maintenance",
+        "title": "J34 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

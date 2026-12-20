@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J3 · Flannel fails between nodes",
+        "title": "J3 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L40b · Redirect the client or rewrite upstream",
+        "title": "L40b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

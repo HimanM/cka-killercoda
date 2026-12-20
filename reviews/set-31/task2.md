@@ -1,10 +1,8 @@
-## L44b · Find the controller outside kube-system
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 22   /   Gateway resources appear in discovery. Class status stays Pending and no proxy appears.
+#### Gateway 22   /   Gateway resources appear in discovery. Class status stays Pending and no proxy appears.
 
-### Question
+#### Question
 
 Which GatewayClass spec field must match the running implementation?
 

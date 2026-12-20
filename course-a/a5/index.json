@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A5 · Prepare Linux and the runtime",
+        "title": "A5 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "S3 · Recover a retained disk safely",
+        "title": "S3 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

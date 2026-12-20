@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "S8 · A Bound claim still shows FailedBinding",
+        "title": "S8 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

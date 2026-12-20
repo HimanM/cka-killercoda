@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "B3 · Clients lose access by name",
+        "title": "B3 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

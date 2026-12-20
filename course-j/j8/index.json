@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J8 · No kube-proxy DaemonSet",
+        "title": "J8 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

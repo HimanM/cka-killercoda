@@ -1,6 +1,4 @@
-## D21 · Observe a scheduler failover
-
-### In placement, record the complete current holder of audit-lock in ~/first-holder. Demonstrate a controlled handoff by replacing only the active audit-scheduler Pod. Restore two available replicas. Keep the original invoice Pod, Lease and default scheduler intact.
+#### In placement, record the complete current holder of audit-lock in ~/first-holder. Demonstrate a controlled handoff by replacing only the active audit-scheduler Pod. Restore two available replicas. Keep the original invoice Pod, Lease and default scheduler intact.
 
 Select **Check** or run `verifyexam D21`.
 

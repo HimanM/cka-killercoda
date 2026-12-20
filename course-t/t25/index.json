@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T25 · The API replies while storage is down",
+        "title": "T25 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

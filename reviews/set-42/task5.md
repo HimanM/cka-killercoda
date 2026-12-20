@@ -1,10 +1,8 @@
-## T24 · Sign off a recovery in dependency order
-
 **Written checkpoint.** No resources are provisioned.
 
-### The API now answers. A colleague asks whether the restore is complete. Collect evidence for the node, database contents, controllers, network and persistent application state. Do not declare success solely from a green health endpoint.
+#### The API now answers. A colleague asks whether the restore is complete. Collect evidence for the node, database contents, controllers, network and persistent application state. Do not declare success solely from a green health endpoint.
 
-### Question
+#### Question
 
 Give the readiness endpoint and the DNS Service name to verify after recovery
 

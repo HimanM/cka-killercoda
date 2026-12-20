@@ -1,10 +1,8 @@
-## L42b · Missing references and empty backends
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 18   /   The name is now correct but web selects app=wrong. No healthy backend receives the request.
+#### Gateway 18   /   The name is now correct but web selects app=wrong. No healthy backend receives the request.
 
-### Question
+#### Question
 
 The backend Pods have app=web. Give the repaired selector in key=value form
 

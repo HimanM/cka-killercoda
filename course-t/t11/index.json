@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T11 · An API that answers but cannot serve",
+        "title": "T11 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

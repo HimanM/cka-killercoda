@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "S9 · A free local volume on the wrong node",
+        "title": "S9 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

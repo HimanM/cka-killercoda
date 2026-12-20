@@ -1,10 +1,8 @@
-## T4 · Make a verifiable etcd backup
-
 **Written checkpoint.** No resources are provisioned.
 
-### On cp1, save a live snapshot at /var/backups/cka/before.db. Record a checksum and inspect the revision. The cluster has one local etcd member and uses kubeadm certificates.
+#### On cp1, save a live snapshot at /var/backups/cka/before.db. Record a checksum and inspect the revision. The cluster has one local etcd member and uses kubeadm certificates.
 
-### Question
+#### Question
 
 Give the two three-word commands for online capture and offline status in etcd 3.6
 

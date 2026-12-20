@@ -1,10 +1,8 @@
-## T12 · Prove a Kubernetes object came back
-
 **Written checkpoint.** No resources are provisioned.
 
-### A previous snapshot contains shop/release with color blue. The current value is green. Restore the earlier state in an isolated lab and show that new writes work. Do not count a healthy socket as success.
+#### A previous snapshot contains shop/release with color blue. The current value is green. Restore the earlier state in an isolated lab and show that new writes work. Do not count a healthy socket as success.
 
-### Question
+#### Question
 
 Expected recovered color and the kubectl verb for changing one field to test a write
 

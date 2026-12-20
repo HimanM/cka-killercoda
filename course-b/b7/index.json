@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "B7 · Find the extra Cilium deny rule",
+        "title": "B7 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

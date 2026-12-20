@@ -188,7 +188,11 @@ def live_workload(sid, obj):
             return False
     lines=k('-n','shop','exec','logger','-c','reader','--','tail','-n','5','/logs/app.log').splitlines()
     log=k('-n','shop','logs','logger','-c','reader','--tail=5').splitlines()
-    return bool(lines) and lines[-1]=='tick' and 'tick' in log
+    restarts=next(st['restartCount'] for st in obj['status']['containerStatuses'] if st['name']=='writer')
+    if not restarts:
+        print('Wait for a writer restart in the same Pod before checking persistence.')
+        return False
+    return lines.count('tick')>=2 and lines[-1]=='tick' and 'tick' in log
 
 def check(q,state):
     import advanced

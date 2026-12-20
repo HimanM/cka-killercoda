@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N12 · Choose addresses and ports by caller",
+        "title": "N12 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

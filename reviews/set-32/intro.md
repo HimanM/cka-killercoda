@@ -1,10 +1,10 @@
-## L47a · Distinguish two port failures
+**L47a · Distinguish two port failures**
 
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 27   /   A backendRef uses the Pod port 8080 while the Service publishes 80. The route reports a reference problem.
+#### Gateway 27   /   A backendRef uses the Pod port 8080 while the Service publishes 80. The route reports a reference problem.
 
-### Question
+#### Question
 
 Give the correct numeric route backend port
 

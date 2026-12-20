@@ -1,10 +1,8 @@
-## S4 · Expand a claim and diagnose Pending
-
 **Written checkpoint.** No resources are provisioned.
 
-### Grow shop/orders from 5Gi to 8Gi without replacing it. A second claim stays Pending. Explain what each status means and when a consumer is needed.
+#### Grow shop/orders from 5Gi to 8Gi without replacing it. A second claim stays Pending. Explain what each status means and when a consumer is needed.
 
-### Question
+#### Question
 
 Target capacity and binding mode requiring a scheduled consumer
 

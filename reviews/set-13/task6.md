@@ -1,10 +1,8 @@
-## J3 · Flannel fails between nodes
-
 **Written checkpoint.** No resources are provisioned.
 
-### Requests to a local Pod work. The same server on w2 works from w2 but times out from w1. A second test succeeds for small responses and stalls for large ones. Investigate the two symptoms separately.
+#### Requests to a local Pod work. The same server on w2 works from w2 but times out from w1. A second test succeeds for small responses and stalls for large ones. Investigate the two symptoms separately.
 
-### Question
+#### Question
 
 Which interface parameter should you compare if only large transfers stall?
 

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X6b · Grant access without widening scope",
+        "title": "X6b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

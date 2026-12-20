@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N18 · Map the address before testing it",
+        "title": "N18 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

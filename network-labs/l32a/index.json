@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L32a · Internal names stop resolving",
+        "title": "L32a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

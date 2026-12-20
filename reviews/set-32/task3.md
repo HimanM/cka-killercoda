@@ -1,10 +1,8 @@
-## N1 · Trace a request across nodes
-
 **Written checkpoint.** No resources are provisioned.
 
-### In shop, client can reach a local backend but times out reaching the same app on w2. Find the first failing hop. All examples use an existing curl-capable Pod named client.
+#### In shop, client can reach a local backend but times out reaching the same app on w2. Find the first failing hop. All examples use an existing curl-capable Pod named client.
 
-### Question
+#### Question
 
 After testing a local Pod, which numeric address avoids DNS and Service translation on the remote worker? Use PodIP or ClusterIP
 

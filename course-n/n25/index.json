@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N25 · Isolate by default and allow one CIDR",
+        "title": "N25 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

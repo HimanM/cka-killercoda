@@ -1,6 +1,4 @@
-## W9 · Protect availability during a drain
-
-### Three shop/web replicas share app=web. Ensure at least two remain available during voluntary eviction. Explain when a second eviction would be blocked.
+#### Three shop/web replicas share app=web. Ensure at least two remain available during voluntary eviction. Explain when a second eviction would be blocked.
 
 Create PDB web. Inspect the budget without draining a node.
 

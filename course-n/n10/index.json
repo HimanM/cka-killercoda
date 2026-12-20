@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N10 · Migrate HTTPS without losing the host",
+        "title": "N10 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

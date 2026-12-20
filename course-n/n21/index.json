@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N21 · Cilium before the first Service works",
+        "title": "N21 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

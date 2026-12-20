@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "P6 · Install an operator and prove it works",
+        "title": "P6 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

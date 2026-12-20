@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "K9 · Reset the right lab and retry",
+        "title": "K9 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "D13 · Why replica three stays Pending",
+        "title": "D13 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

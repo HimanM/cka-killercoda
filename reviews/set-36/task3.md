@@ -1,10 +1,8 @@
-## P11 · Patch by name or by position
-
 **Written checkpoint.** No resources are provisioned.
 
-### In the production overlay, set the nginx container memory limit to 256Mi. The base might gain a sidecar later. Compare a named strategic merge patch with a positional JSON patch that verifies the selected item.
+#### In the production overlay, set the nginx container memory limit to 256Mi. The base might gain a sidecar later. Compare a named strategic merge patch with a positional JSON patch that verifies the selected item.
 
-### Question
+#### Question
 
 Which merge key identifies the right container independently of its index? Give key and value
 

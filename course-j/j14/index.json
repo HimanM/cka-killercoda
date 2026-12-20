@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J14 · Read the results of a policy test",
+        "title": "J14 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

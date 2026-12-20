@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "F8 · Change one field and preserve the rest",
+        "title": "F8 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

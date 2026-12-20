@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T8 · Isolate a NotReady worker",
+        "title": "T8 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

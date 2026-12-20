@@ -1,10 +1,8 @@
-## P10 · Prove an operator created a Secret
-
 **Written checkpoint.** No resources are provisioned.
 
-### With P9 running, issue a demonstration self-signed certificate for store.lab in shop. Create a namespaced Issuer and a Certificate. Verify the resulting Secret without exposing its private key.
+#### With P9 running, issue a demonstration self-signed certificate for store.lab in shop. Create a namespaced Issuer and a Certificate. Verify the resulting Secret without exposing its private key.
 
-### Question
+#### Question
 
 Two namespaced kinds to create in order, followed by the resulting credential kind
 

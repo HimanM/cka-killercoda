@@ -1,10 +1,8 @@
-## L35b · Create the listener and attach the route
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 04   /   Route all matching requests through http to web on Service port 80.
+#### Gateway 04   /   Route all matching requests through http to web on Service port 80.
 
-### Question
+#### Question
 
 Give route kind, backend name and Service port
 

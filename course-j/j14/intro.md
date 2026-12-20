@@ -1,10 +1,8 @@
-## J14 · Read the results of a policy test
-
 **Written checkpoint.** No resources are provisioned.
 
-### The J13 baseline succeeded for both clients. Score each possible result and explain why a second policy can silently widen access.
+#### The J13 baseline succeeded for both clients. Score each possible result and explain why a second policy can silently widen access.
 
-### Question
+#### Question
 
 The only allow selects good. Give expected results for good then bad using allow or deny
 

@@ -1,12 +1,10 @@
-## m11 · Timed case 11
-
 **Written checkpoint.** No resources are provisioned.
 
-### Route shop/store targets data/orders. Its attachment succeeds but status reports RefNotPermitted. Authorize HTTPRoutes from shop to reference only that Service in data.
+#### Route shop/store targets data/orders. Its attachment succeeds but status reports RefNotPermitted. Authorize HTTPRoutes from shop to reference only that Service in data.
 
 Use the supplied scenario evidence. No Gateway controller is required.
 
-### Question
+#### Question
 
 Give the permission kind, its namespace and the permitted target name
 

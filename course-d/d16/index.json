@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "D16 · Two nodes can still mean one domain",
+        "title": "D16 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

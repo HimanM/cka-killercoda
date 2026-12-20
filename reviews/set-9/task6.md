@@ -1,10 +1,8 @@
-## D8 · Taints, tolerations and dedicated nodes
-
 **Written checkpoint.** No resources are provisioned.
 
-### Reserve w2 for batch work in a disposable lab. Existing general Pods may remain. A new batch Pod must run only on a batch node. Verify the rule without evicting existing Pods.
+#### Reserve w2 for batch work in a disposable lab. Existing general Pods may remain. A new batch Pod must run only on a batch node. Verify the rule without evicting existing Pods.
 
-### Question
+#### Question
 
 Give the taint and the additional Pod field for selecting a dedicated node by exact labels
 

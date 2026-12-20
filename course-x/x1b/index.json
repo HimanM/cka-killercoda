@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X1b · A worker stops accepting Pods",
+        "title": "X1b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

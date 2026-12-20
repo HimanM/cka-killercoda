@@ -1,10 +1,8 @@
-## J26 · Read a Corefile without replacing it
-
 **Written checkpoint.** No resources are provisioned.
 
-### A change to upstream DNS broke only names outside the cluster. Preserve internal records and diagnose the forwarding path. This excerpt is an example, never a drop-in replacement for your cluster.
+#### A change to upstream DNS broke only names outside the cluster. Preserve internal records and diagnose the forwarding path. This excerpt is an example, never a drop-in replacement for your cluster.
 
-### Question
+#### Question
 
 Corefile plugin for internal discovery followed by the upstream forwarding plugin
 

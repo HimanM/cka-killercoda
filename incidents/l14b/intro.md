@@ -1,6 +1,4 @@
-## L14b · Stale values after a rollout
-
-### Repair 22   /   The ConfigMap contains MODE=prod but the process still prints dev.
+#### Repair 22   /   The ConfigMap contains MODE=prod but the process still prints dev.
 
 Reconcile shop/web with its ConfigMap without hardcoding MODE. Verify prod inside the running Pod.
 

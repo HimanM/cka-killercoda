@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J10 · A DNS timeout after isolation",
+        "title": "J10 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

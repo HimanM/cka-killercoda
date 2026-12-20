@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T20 · When snapshot status hides damage",
+        "title": "T20 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

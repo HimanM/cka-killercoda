@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A2 · Renew or recover a missing leaf",
+        "title": "A2 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

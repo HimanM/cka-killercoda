@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W13 · Repair an existing HPA without replacing it",
+        "title": "W13 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

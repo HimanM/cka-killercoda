@@ -1,10 +1,8 @@
-## L41a · Two different namespace permissions
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 15   /   Allow attachment to listener http only from namespaces labeled gateway-access=allowed. The route is in apps.
+#### Gateway 15   /   Allow attachment to listener http only from namespaces labeled gateway-access=allowed. The route is in apps.
 
-### Question
+#### Question
 
 Give the allowedRoutes namespaces.from value and label in key=value form
 

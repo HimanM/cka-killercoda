@@ -1,10 +1,8 @@
-## L11a · Access denied and kubelet identity
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 17   /   The audit account can get Pods but receives Forbidden for logs in shop.
+#### Repair 17   /   The audit account can get Pods but receives Forbidden for logs in shop.
 
-### Question
+#### Question
 
 Give the RBAC subresource and required read verb
 

@@ -1,10 +1,8 @@
-## T6 · Switch storage and prove recovery
-
 **Written checkpoint.** No resources are provisioned.
 
-### Continue T5. The static Pod mounts host /var/lib/etcd at /var/lib/etcd inside the container. Start from the restored database, then verify a ConfigMap that existed at snapshot time.
+#### Continue T5. The static Pod mounts host /var/lib/etcd at /var/lib/etcd inside the container. Start from the restored database, then verify a ConfigMap that existed at snapshot time.
 
-### Question
+#### Question
 
 Which volume field points to the restored directory on the host? Use dot notation starting with hostPath
 

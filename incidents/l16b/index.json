@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L16b · Two independent attachment checks",
+        "title": "L16b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

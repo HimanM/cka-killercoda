@@ -1,10 +1,8 @@
-## L6b · Two ways to lose policy connectivity
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 32   /   The Tigera operator is Ready. New Pods still fail to obtain addresses on w2.
+#### Repair 32   /   The Tigera operator is Ready. New Pods still fail to obtain addresses on w2.
 
-### Question
+#### Question
 
 Name the standard Calico node DaemonSet and IP allocation subsystem acronym
 

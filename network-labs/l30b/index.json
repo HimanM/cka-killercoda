@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L30b · Policy scope and leftover Flannel state",
+        "title": "L30b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

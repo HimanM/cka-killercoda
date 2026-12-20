@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L36a · An exact path and a beta header",
+        "title": "L36a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

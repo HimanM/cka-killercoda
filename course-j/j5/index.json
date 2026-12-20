@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J5 · Flannel and NetworkPolicy enforcement",
+        "title": "J5 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L23a · The base image survives an overlay",
+        "title": "L23a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

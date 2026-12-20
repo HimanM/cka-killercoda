@@ -1,10 +1,8 @@
-## T16 · When a Deployment has zero ready Pods
-
 **Written checkpoint.** No resources are provisioned.
 
-### An application owner sees 0/2 Ready and blames image pull. Decide whether the evidence supports that conclusion. Find the furthest successful stage in reconciliation.
+#### An application owner sees 0/2 Ready and blames image pull. Decide whether the evidence supports that conclusion. Find the furthest successful stage in reconciliation.
 
-### Question
+#### Question
 
 First child kind below a Deployment, then event reason when it cannot create Pods
 

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L47b · Distinguish two port failures",
+        "title": "L47b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

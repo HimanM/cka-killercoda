@@ -1,10 +1,10 @@
-## L4a · First fix selection, then the socket
+**L4a · First fix selection, then the socket**
 
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 06   /   Service catalog has an IP but its slices contain no addresses. The intended Pods are Ready and carry app=catalog.
+#### Repair 06   /   Service catalog has an IP but its slices contain no addresses. The intended Pods are Ready and carry app=catalog.
 
-### Question
+#### Question
 
 Give the required selector in key=value form
 

@@ -1,10 +1,8 @@
-## L46b · Find the proxy that serves this Gateway
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 26   /   An old route still responds. A new route never gets status. Identify which workload to inspect.
+#### Gateway 26   /   An old route still responds. A new route never gets status. Identify which workload to inspect.
 
-### Question
+#### Question
 
 Which component reconciles new routes, controller or proxy?
 

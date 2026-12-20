@@ -1,10 +1,10 @@
-## X7b · Prepare the right runtime socket
+**X7b · Prepare the right runtime socket**
 
 **Written checkpoint.** No resources are provisioned.
 
-### B   A new host also has containerd. kubeadm reports multiple CRI endpoints. The task explicitly requires containerd. Select it without uninstalling the other runtime.
+#### B   A new host also has containerd. kubeadm reports multiple CRI endpoints. The task explicitly requires containerd. Select it without uninstalling the other runtime.
 
-### Question
+#### Question
 
 Give the kubeadm endpoint selection flag and the absolute containerd socket URI
 

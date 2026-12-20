@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X5a · The request works on only one path",
+        "title": "X5a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -1,10 +1,8 @@
-## L33b · The listener and its backend disagree
-
 **Written checkpoint.** No resources are provisioned.
 
-### Network 17   /   The same route now attaches, but ResolvedRefs is false with RefNotPermitted. It targets a Service in data.
+#### Network 17   /   The same route now attaches, but ResolvedRefs is false with RefNotPermitted. It targets a Service in data.
 
-### Question
+#### Question
 
 Which permission object and target namespace are needed?
 

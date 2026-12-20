@@ -1,6 +1,4 @@
-## T20 · When snapshot status hides damage
-
-### Native two-node lab. Compare before.db and second.db in /var/backups/cka against trusted.sha256. Copy only the verified snapshot to selected.db.
+#### Native two-node lab. Compare before.db and second.db in /var/backups/cka against trusted.sha256. Copy only the verified snapshot to selected.db.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 

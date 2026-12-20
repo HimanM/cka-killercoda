@@ -1,10 +1,8 @@
-## L2b · Scheduling filters and deliberate holds
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 36   /   The queue controller has approved one of two scheduling gates. Let the job advance only past that gate.
+#### Repair 36   /   The queue controller has approved one of two scheduling gates. Let the job advance only past that gate.
 
-### Question
+#### Question
 
 Name the Pod spec array that must keep the other gate
 

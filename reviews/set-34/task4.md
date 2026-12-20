@@ -1,10 +1,8 @@
-## N19 · Read ports as paths between peers
-
 **Written checkpoint.** No resources are provisioned.
 
-### A firewall change restored kubectl get pods but cross-node traffic still fails. Determine the protocol, source and destination before requesting any rule.
+#### A firewall change restored kubectl get pods but cross-node traffic still fails. Determine the protocol, source and destination before requesting any rule.
 
-### Question
+#### Question
 
 For standard Flannel VXLAN on Linux give transport and default destination port
 

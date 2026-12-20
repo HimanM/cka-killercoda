@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "B4 · Repair the API with kubectl offline",
+        "title": "B4 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

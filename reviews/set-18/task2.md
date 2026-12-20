@@ -1,10 +1,8 @@
-## L4b · First fix selection, then the socket
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 07   /   Slice addresses now exist. Requests to Service port 80 fail while a direct connection to Pod port 8080 succeeds.
+#### Repair 07   /   Slice addresses now exist. Requests to Service port 80 fail while a direct connection to Pod port 8080 succeeds.
 
-### Question
+#### Question
 
 Give the Service field and numeric target
 

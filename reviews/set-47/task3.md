@@ -1,10 +1,8 @@
-## X8b · Replace a join token or a stale address
-
 **Written checkpoint.** No resources are provisioned.
 
-### B   The token is valid. Discovery tries an old load-balancer address. Find whether the stale value is in the command, published data or local client configuration.
+#### B   The token is valid. Discovery tries an old load-balancer address. Find whether the stale value is in the command, published data or local client configuration.
 
-### Question
+#### Question
 
 Name the public discovery namespace and its ConfigMap
 

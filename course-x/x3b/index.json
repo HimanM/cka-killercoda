@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X3b · Find the busiest workload accurately",
+        "title": "X3b · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

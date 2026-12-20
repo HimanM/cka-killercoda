@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "P22 · A patch succeeds without matching anything",
+        "title": "P22 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

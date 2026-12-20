@@ -1,10 +1,10 @@
-## X10b · High availability under partial failure
+**X10b · High availability under partial failure**
 
 **Written checkpoint.** No resources are provisioned.
 
-### B   A three-voter etcd cluster also has one learner. One voter is unavailable. Is it safe to restart another healthy voter?
+#### B   A three-voter etcd cluster also has one learner. One voter is unavailable. Is it safe to restart another healthy voter?
 
-### Question
+#### Question
 
 Is another voter restart safe? Give yes/no and the required number of available voters
 

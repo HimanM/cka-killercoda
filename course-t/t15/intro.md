@@ -1,6 +1,4 @@
-## T15 · A broken kubelet client rotation
-
-### Native two-node lab. Worker w2 is node01. Use ssh node01. Restore the original worker, a renewing lease and cka-proof/waiting. The broken rotation is modeled by a displaced client symlink in /root. Its target is still valid.
+#### Native two-node lab. Worker w2 is node01. Use ssh node01. Restore the original worker, a renewing lease and cka-proof/waiting. The broken rotation is modeled by a displaced client symlink in /root. Its target is still valid.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 

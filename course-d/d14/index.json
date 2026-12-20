@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "D14 · The matching host is tainted",
+        "title": "D14 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

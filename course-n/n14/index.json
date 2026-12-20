@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N14 · Read EndpointSlices and proxy behavior",
+        "title": "N14 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

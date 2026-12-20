@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "D11 · Debug a Pod that cannot fit",
+        "title": "D11 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

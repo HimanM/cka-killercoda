@@ -1,8 +1,6 @@
-## q17 · Release handoff
-
 **Namespace** `release-lab`
 
-### Upgrade beacon to nginx:1.29 using ./agent. Retain two replicas without passing lab.yaml again. Confirm that release revision two is deployed.
+#### Upgrade beacon to nginx:1.29 using ./agent. Retain two replicas without passing lab.yaml again. Confirm that release revision two is deployed.
 
 Work from ~/cka-mock/release. Use the starter chart there. Use a fresh lab for a new attempt.
 

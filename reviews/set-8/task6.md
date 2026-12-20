@@ -1,10 +1,8 @@
-## A25 · Choose the command for a missing phase
-
 **Written checkpoint.** No resources are provisioned.
 
-### A recovery checklist names phases but does not specify what to type. Match the confirmed missing output with its command. These are independent alternatives on the intended host. Never run the whole page as a sequence.
+#### A recovery checklist names phases but does not specify what to type. Match the confirmed missing output with its command. These are independent alternatives on the intended host. Never run the whole page as a sequence.
 
-### Question
+#### Question
 
 Two arguments after kubeadm init phase to rebuild only the API manifest
 

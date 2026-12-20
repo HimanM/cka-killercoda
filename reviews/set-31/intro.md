@@ -1,10 +1,10 @@
-## L44a · Find the controller outside kube-system
+**L44a · Find the controller outside kube-system**
 
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 21   /   There is no Gateway controller in kube-system. Locate it without modifying the cluster.
+#### Gateway 21   /   There is no Gateway controller in kube-system. Locate it without modifying the cluster.
 
-### Question
+#### Question
 
 Give the short kubectl flag for listing objects across all namespaces
 

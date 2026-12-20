@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "S1 · Choose a default StorageClass",
+        "title": "S1 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

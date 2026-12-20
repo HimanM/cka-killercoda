@@ -1,10 +1,8 @@
-## A19 · Reconstruct settings when the API is down
-
 **Written checkpoint.** No resources are provisioned.
 
-### No ConfigMap is reachable. Decide which values are sufficiently established to restore a missing manifest and which need more evidence. Keep surviving state untouched.
+#### No ConfigMap is reachable. Decide which values are sufficiently established to restore a missing manifest and which need more evidence. Keep surviving state untouched.
 
-### Question
+#### Question
 
 Name the API server flags for the Service CIDR and datastore endpoints
 

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A22 · The API works but the node is missing",
+        "title": "A22 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

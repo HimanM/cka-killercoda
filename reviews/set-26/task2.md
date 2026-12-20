@@ -1,10 +1,8 @@
-## L29b · A blocked request and a blocked lookup
-
 **Written checkpoint.** No resources are provisioned.
 
-### Network 10   /   The client still reaches a known Pod IP. A newly added default-deny egress policy broke all name lookups.
+#### Network 10   /   The client still reaches a known Pod IP. A newly added default-deny egress policy broke all name lookups.
 
-### Question
+#### Question
 
 Give protocol names and destination port needed for normal DNS, UDP first
 

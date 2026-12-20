@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "U3 · Build a direct command from the task",
+        "title": "U3 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

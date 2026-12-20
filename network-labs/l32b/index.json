@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L32b · Name resolution and proxy bootstrap",
+        "title": "L32b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

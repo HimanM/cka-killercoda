@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "G6 · Redirects and rewrites in working YAML",
+        "title": "G6 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

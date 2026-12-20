@@ -1,10 +1,8 @@
-## X17a · A route attaches to the wrong listener
-
 **Written checkpoint.** No resources are provisioned.
 
-### A   Gateway edge in shop has HTTP listener public and HTTPS listener secure. HTTPRoute store attaches to public. Move only that route to secure without creating a new Gateway.
+#### A   Gateway edge in shop has HTTP listener public and HTTPS listener secure. HTTPRoute store attaches to public. Move only that route to secure without creating a new Gateway.
 
-### Question
+#### Question
 
 Parent reference field and listener name to use
 

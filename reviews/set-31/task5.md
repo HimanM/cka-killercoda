@@ -1,10 +1,8 @@
-## L46a · Find the proxy that serves this Gateway
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 25   /   Two namespaces have Gateways named edge. Identify only the Envoy frontend for cka-gw.
+#### Gateway 25   /   Two namespaces have Gateways named edge. Identify only the Envoy frontend for cka-gw.
 
-### Question
+#### Question
 
 Give the owning Gateway namespace and name in that order
 

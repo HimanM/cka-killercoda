@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W1 · Roll forward and roll back",
+        "title": "W1 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

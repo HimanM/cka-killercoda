@@ -71,9 +71,12 @@ if __name__=='__main__':
         for step,item in enumerate(o['details']['steps']):
             q=item['title'].split()[0];task=(p/item['text']).read_text()
             panel=task.split('Select **Check**',1)[0].strip()
-            if not step:assert preview==panel,(p,q)
+            if not step:
+                label='**'+item['title']+'**\n\n' if len(o['details']['steps'])>1 else ''
+                assert preview==label+panel,(p,q)
+            assert not panel.startswith('## ') and item['title']!=o['title'],q
             row=raw[q] if p.parent.name=='reviews' else labs.BANK[q]
-            assert '### '+row['prompt'] in panel and row.get('note','') in panel,q
+            assert '#### '+row['prompt'] in panel and row.get('note','') in panel,q
             if row['mode']=='decision':
                 assert row['challenge'] in panel and q+'.answer' in panel,q
             elif row['mode']=='mock':

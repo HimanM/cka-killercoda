@@ -1,10 +1,8 @@
-## L15b · Find the failing virtual host
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 31   /   The Gateway serves a valid certificate for one site. A second hostname reports a mismatch.
+#### Repair 31   /   The Gateway serves a valid certificate for one site. A second hostname reports a mismatch.
 
-### Question
+#### Question
 
 Name the TLS handshake extension acronym selecting the host, then certificate name extension acronym
 

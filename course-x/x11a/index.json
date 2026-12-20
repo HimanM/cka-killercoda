@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X11a · Render Helm and Kustomize under time pressure",
+        "title": "X11a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

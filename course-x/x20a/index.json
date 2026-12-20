@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X20a · Stop a bad rollout and pause a good one",
+        "title": "X20a · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

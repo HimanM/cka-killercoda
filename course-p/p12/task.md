@@ -1,10 +1,8 @@
-## P12 · Install a node component with Kustomize
-
 **Written checkpoint.** No resources are provisioned.
 
-### The platform team supplies the W11 node-agent DaemonSet. Deploy it in ops with a lab-specific environment variable and a CPU request of 25m. Use Kustomize without editing the supplied component.
+#### The platform team supplies the W11 node-agent DaemonSet. Deploy it in ops with a lab-specific environment variable and a CPU request of 25m. Use Kustomize without editing the supplied component.
 
-### Question
+#### Question
 
 Which kubectl apply flag reads a Kustomization directory? Give its short form
 

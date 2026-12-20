@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T16 · When a Deployment has zero ready Pods",
+        "title": "T16 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

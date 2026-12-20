@@ -1,10 +1,8 @@
-## P6 · Install an operator and prove it works
-
 **Written checkpoint.** No resources are provisioned.
 
-### Written case for set 35. A namespaced Book CRD and a controller running as a Deployment are planned. Identify how to confirm API registration and which workload runs the controller. No operator files are provided in this review.
+#### Written case for set 35. A namespaced Book CRD and a controller running as a Deployment are planned. Identify how to confirm API registration and which workload runs the controller. No operator files are provided in this review.
 
-### Question
+#### Question
 
 Condition required for a CRD to finish registration, then the controller workload kind used by this lab
 

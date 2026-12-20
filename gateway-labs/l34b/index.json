@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L34b · Find the implementation and register its class",
+        "title": "L34b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

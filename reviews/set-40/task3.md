@@ -1,10 +1,8 @@
-## T10 · Read the last failure and measure load
-
 **Written checkpoint.** No resources are provisioned.
 
-### Pod checkout in shop has two containers. Save the last failed app instance’s logs to /tmp/previous.log. Find the highest-CPU Pod in shop and decide whether a memory limit caused the restart.
+#### Pod checkout in shop has two containers. Save the last failed app instance’s logs to /tmp/previous.log. Find the highest-CPU Pod in shop and decide whether a memory limit caused the restart.
 
-### Question
+#### Question
 
 Log flag for a prior instance, then sort flag for busiest Pod
 
