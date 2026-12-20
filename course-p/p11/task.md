@@ -16,11 +16,15 @@ Merge resources under the existing nginx container.
 
 **How to read the evidence**
 
-Inspect the resource identity and the patch target. A successful build can match zero objects. Compare the rendered container, selector and replicas, then check immutable fields before applying.
+Merge by container name so a sidecar cannot move the target. A positional JSON patch should test the name before changing the array item. Confirm the limit and the existing CPU request under the same container.
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kustomization**. Choose [Declarative Management of Kubernetes Objects Using Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/), then use Ctrl+F for `patches`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kustomization**. Choose [Declarative Management of Kubernetes Objects Using Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/), then use Ctrl+F for `patches`.
+
+[kubectl kustomize](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/)
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

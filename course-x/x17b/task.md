@@ -26,7 +26,11 @@ Read Accepted separately from ResolvedRefs. A permitted route can still lack aut
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **gateway API**. Choose [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/), then use Ctrl+F for `HTTPRoute`. For exact route fields, use the Gateway API reference and kubectl explain on the installed version.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **gateway API**. Choose [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/), then use Ctrl+F for `HTTPRoute`. Check the installed version with kubectl explain.
+
+[ReferenceGrant](https://gateway-api.sigs.k8s.io/reference/api-types/referencegrant/)
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -48,6 +52,21 @@ k -n shop get httproute store -o yaml
 Use N9 to add a narrow ReferenceGrant in data from HTTPRoute in shop to Service orders. Check the Service port, current conditions and a TLS request using the intended hostname.
 
 allowedRoutes controls which routes may attach to a listener. ReferenceGrant authorizes a cross-namespace object reference in the destination namespace. A change to one cannot substitute for the other.
+
+**Follow the parent listener and backend Service port**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  parentRefs:
+    - name: edge
+      sectionName: http
+  rules:
+    - backendRefs:
+        - name: api
+          port: 80
+```
 
 </details>
 

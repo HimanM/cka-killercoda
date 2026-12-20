@@ -26,7 +26,9 @@ Read the reclaim policy and claimRef UID before any change. A Released volume ca
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **persistent volumes**. Choose [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), then use Ctrl+F for `Retain`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **persistent volumes**. Choose [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), then use Ctrl+F for `Retain`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

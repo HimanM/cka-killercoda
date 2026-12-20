@@ -20,7 +20,9 @@ Keep source and destination fixed and vary payload size. Small replies with fail
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **services networking**. Choose [Services, Load Balancing, and Networking](https://kubernetes.io/docs/concepts/services-networking/), then use Ctrl+F for `Pod network`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **services networking**. Choose [Services, Load Balancing, and Networking](https://kubernetes.io/docs/concepts/services-networking/), then use Ctrl+F for `Pod network`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -36,6 +38,20 @@ exit
 ```{{copy}}
 
 Replace CORRECT_MTU with the printed value minus 50.
+
+**Read node networking evidence alongside CNI logs**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  podCIDR: 10.244.1.0/24
+status:
+  conditions:
+    - type: Ready
+      status: "False"
+      reason: KubeletNotReady
+```
 
 </details>
 

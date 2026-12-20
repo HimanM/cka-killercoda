@@ -26,7 +26,9 @@ Read the reclaim policy and claimRef UID before any change. A Released volume ca
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **persistent volumes**. Choose [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), then use Ctrl+F for `Retain`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **persistent volumes**. Choose [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), then use Ctrl+F for `Retain`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -48,6 +50,20 @@ k -n data get pvc db-storage -o wide
 A 5Gi PV cannot satisfy an 8Gi request. Prepare the 5Gi prebound manifest in S3. If the replacement claim already exists, verify it is unbound, unused and authorized for replacement before recreating it. Preserve the original disk. Check the reservation, volumeMode and class, then match the new claim UID.
 
 A Bound claim proves the control plane paired two objects. Verify the device or expected application files from a real consumer before declaring recovery complete.
+
+**Check the bound claim before touching the volume**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  persistentVolumeReclaimPolicy: Retain
+  claimRef:
+    namespace: shop
+    name: data
+status:
+  phase: Bound
+```
 
 </details>
 

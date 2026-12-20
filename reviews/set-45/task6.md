@@ -26,7 +26,9 @@ Inspect per-container usage and make sure the requested scope and sort key match
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubectl top**. Choose [kubectl top pod](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_top/kubectl_top_pod/), then use Ctrl+F for `containers`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubectl top**. Choose [kubectl top pod](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_top/kubectl_top_pod/), then use Ctrl+F for `containers`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

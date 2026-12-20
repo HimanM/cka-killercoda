@@ -26,7 +26,9 @@ Validate dependencies from storage through API readiness, controller activity an
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **cluster troubleshooting**. Choose [Troubleshooting Clusters](https://kubernetes.io/docs/tasks/debug/debug-cluster/), then use Ctrl+F for `cluster failure modes`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **cluster troubleshooting**. Choose [Troubleshooting Clusters](https://kubernetes.io/docs/tasks/debug/debug-cluster/), then use Ctrl+F for `cluster failure modes`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

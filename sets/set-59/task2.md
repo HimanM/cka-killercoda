@@ -20,7 +20,9 @@ Inspect hostNetwork and dnsPolicy together. Host networking can inherit the node
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **DNS services pods**. Choose [DNS for Services and Pods](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/), then use Ctrl+F for `ClusterFirstWithHostNet`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **DNS services pods**. Choose [DNS for Services and Pods](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/), then use Ctrl+F for `ClusterFirstWithHostNet`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -36,6 +38,17 @@ k -n ops get pods -o wide
 ```{{copy}}
 
 Confirm the new agent’s /etc/resolv.conf and test the qualified name. This exercise assumes Linux. Keep the cluster domain and nameserver consistent with other working Pods on that node.
+
+**Check Pod DNS policy and the peer subdomain**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  dnsPolicy: ClusterFirst
+  hostname: db-0
+  subdomain: peers
+```
 
 </details>
 

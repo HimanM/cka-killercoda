@@ -20,7 +20,9 @@ Prove both clients can reach the same live Pod IP before isolation. Repeat both 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **network policies**. Choose [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/), then use Ctrl+F for `Prerequisites`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **network policies**. Choose [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/), then use Ctrl+F for `Prerequisites`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -60,6 +62,22 @@ verifyexam B7
 Expect ok from good and a failed connection from bad. The verifier sends both requests. Allow time for endpoint policy updates. Keep the original Kubernetes policy in place.
 
 No CNI replacement is required. This fault is confined to the new namespace. In an automatic session omit the startexam line.
+
+**Read the destination selector and allowed source together**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  podSelector:
+    matchLabels:
+      app: api
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: tools
+```
 
 </details>
 

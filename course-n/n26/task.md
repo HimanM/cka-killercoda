@@ -26,7 +26,9 @@ Find the controller responsible for the class. An Ingress object alone does not 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **ingress**. Choose [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/), then use Ctrl+F for `IngressClass`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **ingress**. Choose [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/), then use Ctrl+F for `IngressClass`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

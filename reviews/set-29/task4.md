@@ -26,7 +26,11 @@ Compare the HTTPS listener hostname, certificate reference and certificate SAN. 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **gateway API**. Choose [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/), then use Ctrl+F for `Gateway`. For exact route fields, use the Gateway API reference and kubectl explain on the installed version.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **gateway API**. Choose [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/), then use Ctrl+F for `Gateway`. Check the installed version with kubectl explain.
+
+[TLS Configuration](https://gateway-api.sigs.k8s.io/guides/user-guides/tls/)
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

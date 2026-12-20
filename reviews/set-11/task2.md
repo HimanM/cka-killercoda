@@ -26,7 +26,9 @@ Read one object as YAML to choose the exact field, then iterate over items. Insp
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **jsonpath**. Choose [JSONPath Support](https://kubernetes.io/docs/reference/kubectl/jsonpath/), then use Ctrl+F for `range`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **jsonpath**. Choose [JSONPath Support](https://kubernetes.io/docs/reference/kubectl/jsonpath/), then use Ctrl+F for `range`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

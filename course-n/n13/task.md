@@ -26,7 +26,11 @@ Read the cluster address plan and proxy ownership before rendering values. A suc
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **network plugins**. Choose [Network Plugins](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/), then use Ctrl+F for `CNI`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **network plugins**. Choose [Network Plugins](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/), then use Ctrl+F for `CNI`.
+
+[helm install](https://helm.sh/docs/helm/helm_install/)
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -47,6 +51,8 @@ ipam:
       - 10.244.0.0/16
     clusterPoolIPv4MaskSize: 24
 ```{{copy}}
+
+Chart download for separate practice only. On an exam host use the chart location supplied with the task. Read the installed chart values with helm show values.
 
 ```bash
 helm repo add cilium https://helm.cilium.io/

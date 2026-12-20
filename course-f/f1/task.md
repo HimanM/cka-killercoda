@@ -20,7 +20,9 @@ Read the current context and server before editing. Compare the same operation u
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **configure access multiple clusters**. Choose [Configure Access to Multiple Clusters](https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/), then use Ctrl+F for `current-context`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **configure access multiple clusters**. Choose [Configure Access to Multiple Clusters](https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/), then use Ctrl+F for `current-context`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -55,6 +57,20 @@ Confirm the count matches the selected Pods. A dollar sign from cat -A marks a l
 The Linux Foundation lists 120 minutes and a 66% pass score. Try 75 minutes for a first pass, 35 for flagged problems and 10 for final checks. Record the host and exact unfinished step when you move on. These time splits are practice advice.
 
 Return to base before each new SSH connection. Never reboot base. The exam browser permits Kubernetes documentation and blog, Helm docs, Gateway API docs for CKA and task-specific links. Recheck the current rules. Keep this book, Reddit and GitHub outside the exam.
+
+**Check the active context and its user**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+current-context: practice
+contexts:
+  - name: practice
+    context:
+      cluster: lab
+      user: learner
+      namespace: shop
+```
 
 </details>
 

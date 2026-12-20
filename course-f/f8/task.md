@@ -26,7 +26,9 @@ Inspect the live collection and its merge key first. Strategic merge can address
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubectl patch**. Choose [Update API Objects in Place Using kubectl patch](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/update-api-object-kubectl-patch/), then use Ctrl+F for `strategic`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubectl patch**. Choose [Update API Objects in Place Using kubectl patch](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/update-api-object-kubectl-patch/), then use Ctrl+F for `strategic`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -77,6 +79,22 @@ JSON merge · Replace a simple map value. An array supplied in a merge patch rep
 JSON Patch · Target a precise path. Use a test operation before relying on an array index. Escape / as ~1 and ~ as ~0 inside a path component.  
 
 Use --overwrite only after checking the existing value. Save static Pod backups outside the watched directory.
+
+**Read object identity before editing a draft**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  namespace: shop
+spec:
+  containers:
+    - name: web
+      image: nginx:1.27
+```
 
 </details>
 

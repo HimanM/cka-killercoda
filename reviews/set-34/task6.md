@@ -26,7 +26,11 @@ Identify the component implementing virtual IPs. A replacement agent can be heal
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **virtual IPs service proxies**. Choose [Virtual IPs and Service Proxies](https://kubernetes.io/docs/reference/networking/virtual-ips/), then use Ctrl+F for `Proxy modes`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **virtual IPs service proxies**. Choose [Virtual IPs and Service Proxies](https://kubernetes.io/docs/reference/networking/virtual-ips/), then use Ctrl+F for `Proxy modes`.
+
+[helm install](https://helm.sh/docs/helm/helm_install/)
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -45,6 +49,8 @@ sudo kubeadm init --skip-phases=addon/kube-proxy
 Only use this initialization on a new designated host, adding the lab’s approved initialization options. Configure kubectl using the admin instructions. Verify every node can reach the actual API endpoint directly. A virtual IP may not work until the first Service rules exist.
 
 **02   Start from the cluster-pool values in N13**
+
+Chart download for separate practice only. On an exam host use the chart location supplied with the task. Read the installed chart values with helm show values.
 
 ```bash
 helm repo add cilium https://helm.cilium.io/

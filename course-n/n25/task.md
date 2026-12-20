@@ -20,7 +20,9 @@ Read the source CIDR and exclusions together. Check the address seen at the poli
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **network policies**. Choose [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/), then use Ctrl+F for `ipBlock`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **network policies**. Choose [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/), then use Ctrl+F for `ipBlock`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

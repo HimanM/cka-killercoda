@@ -26,7 +26,9 @@ Approved is an authorization decision. Issued means a signer has populated statu
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **certificate signing requests**. Choose [Issue a Certificate for a Kubernetes API Client Using a CertificateSigningRequest](https://kubernetes.io/docs/tasks/tls/certificate-issue-client-csr/), then use Ctrl+F for `Get the certificate`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **certificate signing requests**. Choose [Issue a Certificate for a Kubernetes API Client Using a CertificateSigningRequest](https://kubernetes.io/docs/tasks/tls/certificate-issue-client-csr/), then use Ctrl+F for `Get the certificate`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

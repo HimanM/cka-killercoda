@@ -26,7 +26,9 @@ Read history before undoing a change. Pick the revision containing the working t
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **deployments**. Choose [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), then use Ctrl+F for `rollout history`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **deployments**. Choose [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), then use Ctrl+F for `rollout history`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -49,6 +51,18 @@ k -n shop get deploy web -o wide
 ```{{copy}}
 
 Verify the image and application response. A rollback restores a Pod template. It cannot recover an older ConfigMap value stored under the same name. Check the live configuration separately.
+
+**Compare desired, updated and available replicas**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  replicas: 3
+status:
+  updatedReplicas: 3
+  availableReplicas: 2
+```
 
 </details>
 

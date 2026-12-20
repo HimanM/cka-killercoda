@@ -20,7 +20,9 @@ Inspect all gate names and identify the one the task authorizes you to release. 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **scheduling gates**. Choose [Pod Scheduling Readiness](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/), then use Ctrl+F for `schedulingGates`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **scheduling gates**. Choose [Pod Scheduling Readiness](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/), then use Ctrl+F for `schedulingGates`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

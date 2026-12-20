@@ -26,7 +26,9 @@ From the same client compare a Pod IP with the Service IP. If only the virtual a
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **debug services**. Choose [Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/), then use Ctrl+F for `kube-proxy`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **debug services**. Choose [Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/), then use Ctrl+F for `kube-proxy`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -49,6 +51,20 @@ k -n shop get netpol -o yaml
 A port-forward reaches a selected Pod through the API path. It cannot establish whether the client can resolve DNS, reach the Service VIP or pass the original network policy. Use J1 to compare direct Pod IP and numeric Service IP from probe.
 
 When one request in three fails, inspect every endpoint and port group before changing CoreDNS. Session affinity and connection reuse can hide a bad replica.
+
+**Compare the EndpointSlice backend port and readiness**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+ports:
+  - port: 8080
+    protocol: TCP
+endpoints:
+  - addresses: ["10.244.2.8"]
+    conditions:
+      ready: true
+```
 
 </details>
 

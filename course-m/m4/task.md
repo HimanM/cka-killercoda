@@ -20,7 +20,11 @@ Inspect how the chart emits its custom definitions. Helm treats the crds directo
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **custom resource definitions**. Choose [Extend the Kubernetes API with CustomResourceDefinitions](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/), then use Ctrl+F for `CustomResourceDefinition`. The Kubernetes page covers the objects. Use helm help and the chart values for Helm syntax.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **custom resource definitions**. Choose [Extend the Kubernetes API with CustomResourceDefinitions](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/), then use Ctrl+F for `CustomResourceDefinition`. Confirm the Helm version and inspect the supplied chart values.
+
+[helm template](https://helm.sh/docs/helm/helm_template/)
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -35,6 +39,22 @@ helm list -n ops
 ```{{copy}}
 
 Expect 55 resources, zero CRDs and no release changes. The second grep returns status 1 with zero matches.
+
+**Check the served version and CRD establishment**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  versions:
+    - name: v1
+      served: true
+      storage: true
+status:
+  conditions:
+    - type: Established
+      status: "True"
+```
 
 </details>
 

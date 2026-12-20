@@ -26,7 +26,9 @@ Compare the advertised endpoint, bootstrap token lifetime and CA pin. An obsolet
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubeadm join**. Choose [kubeadm join](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/), then use Ctrl+F for `discovery`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubeadm join**. Choose [kubeadm join](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/), then use Ctrl+F for `discovery`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -50,6 +52,18 @@ kubectl get csr
 kubectl get nodes -o wide
 kubectl -n kube-node-lease get lease w3 -o yaml
 ```{{copy}}
+
+**Compare the join endpoint with the advertised address**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+kind: JoinConfiguration
+apiVersion: kubeadm.k8s.io/v1beta4
+discovery:
+  bootstrapToken:
+    apiServerEndpoint: api.lab:6443
+```
 
 </details>
 

@@ -26,7 +26,9 @@ Compare a named Service port with the endpoint port. SRV includes a port and tar
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **DNS services pods**. Choose [DNS for Services and Pods](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/), then use Ctrl+F for `SRV`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **DNS services pods**. Choose [DNS for Services and Pods](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/), then use Ctrl+F for `SRV`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -79,6 +81,17 @@ k -n catalog patch svc peers -p '{"spec":{"publishNotReadyAddresses":false}}'
 ```{{copy}}
 
 With early publication enabled in the lab, the endpoint’s A and SRV records returned while the Pod was still unready. DNS can help peers discover one another before startup completes. Keep readiness protection on normal client traffic.
+
+**Check Pod DNS policy and the peer subdomain**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  dnsPolicy: ClusterFirst
+  hostname: db-0
+  subdomain: peers
+```
 
 </details>
 

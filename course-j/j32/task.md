@@ -20,7 +20,9 @@ Compare labels on the namespace and the source Pod. Conditions inside one peer a
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **network policies**. Choose [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/), then use Ctrl+F for `namespaceSelector`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **network policies**. Choose [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/), then use Ctrl+F for `namespaceSelector`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -68,6 +70,22 @@ k -n tools exec good -- wget -T 3 -O- http://api.shop/health
 If all three still succeed, check for a broad second allow and test the provider using J5. If all fail, inspect namespace labels, Pod labels, target selection and source egress. Wait for convergence and use fresh connections.
 
 Two separate peers make the namespace and Pod alternatives. Putting both selectors beneath one dash requires both. A negative test is meaningful only after you showed that the path worked before isolation.
+
+**Read the destination selector and allowed source together**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  podSelector:
+    matchLabels:
+      app: api
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: tools
+```
 
 </details>
 

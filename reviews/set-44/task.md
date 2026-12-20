@@ -26,7 +26,9 @@ Check the numeric priority and preemption policy independently. A high-priority 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **priority preemption**. Choose [Pod Priority and Preemption](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/), then use Ctrl+F for `preemptionPolicy`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **priority preemption**. Choose [Pod Priority and Preemption](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/), then use Ctrl+F for `preemptionPolicy`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

@@ -20,7 +20,9 @@ Separate registration from reconciliation. A stored resource still needs a healt
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **operator pattern**. Choose [Operator pattern](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/), then use Ctrl+F for `controller`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **operator pattern**. Choose [Operator pattern](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/), then use Ctrl+F for `controller`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -31,6 +33,22 @@ kubectl -n shop get secret site-tls
 ```{{copy}}
 
 Change spec.issuerRef.name to local.
+
+**Check the served version and CRD establishment**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  versions:
+    - name: v1
+      served: true
+      storage: true
+status:
+  conditions:
+    - type: Established
+      status: "True"
+```
 
 </details>
 

@@ -20,7 +20,9 @@ Read the issuer, validity dates and subject alternative names against the endpoi
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubeadm certificates**. Choose [Certificate Management with kubeadm](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/), then use Ctrl+F for `renew`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubeadm certificates**. Choose [Certificate Management with kubeadm](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/), then use Ctrl+F for `renew`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -30,6 +32,18 @@ echo 'subjectAltName=IP:10.0.0.12' > san
 openssl x509 -req -in server.csr -CA ca.crt -CAkey ca.key -CAcreateserial -extfile san -out server.crt
 openssl verify -CAfile ca.crt -verify_ip 10.0.0.12 server.crt
 ```{{copy}}
+
+**Trace the API certificate to its mounted files**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+command:
+  - kube-apiserver
+  - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt
+  - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key
+  - --client-ca-file=/etc/kubernetes/pki/ca.crt
+```
 
 </details>
 

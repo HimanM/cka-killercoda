@@ -26,7 +26,9 @@ Read the installed versions and the offered upgrade path first. Complete the con
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **upgrading kubeadm clusters**. Choose [Upgrading kubeadm clusters](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/), then use Ctrl+F for `upgrade plan`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **upgrading kubeadm clusters**. Choose [Upgrading kubeadm clusters](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/), then use Ctrl+F for `upgrade plan`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

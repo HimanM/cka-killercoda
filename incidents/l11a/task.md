@@ -20,7 +20,9 @@ A Pod read and its log stream are distinct authorization checks. Test get on the
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **RBAC authorization**. Choose [Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/), then use Ctrl+F for `pods/log`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **RBAC authorization**. Choose [Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/), then use Ctrl+F for `pods/log`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -30,6 +32,17 @@ kubectl -n shop auth can-i get pods --subresource=log --as=system:serviceaccount
 ```{{copy}}
 
 Include pods/log in the existing get rule. Do not add Secrets.
+
+**Check the API group and exact verbs in a Role**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+```
 
 </details>
 

@@ -1,22 +1,30 @@
-# CKA practice on Killercoda · Edition 15
+<img src="web/assets/cka.jpeg" alt="CKA Exam Exercises · astronaut cat beside the Kubernetes wheel" width="155" align="right">
 
-**[Start the labs on the himan-cka Killercoda profile](https://killercoda.com/himan-cka/)** · [Read the field guide](docs/CKA-Field-Guide-v15.pdf) · [Download the PDF](https://raw.githubusercontent.com/HimanM/cka-killercoda/main/docs/CKA-Field-Guide-v15.pdf)
+# CKA practice on Killercoda · Edition 16
 
-Choose a question on the profile, wait for **Ready** and press **Start**. Setup runs automatically. Use **Check** to test your work, **Tip** for a clue and **Solution and commands** to see what to inspect and why. The solution includes the search phrase, result title and Ctrl+F term to use from [kubernetes.io](https://kubernetes.io/).
+**[Start the labs on the himan-cka Killercoda profile](https://killercoda.com/himan-cka/)** · [Read the field guide](docs/CKA-Field-Guide-v16.pdf) · [Download the PDF](https://raw.githubusercontent.com/HimanM/cka-killercoda/main/docs/CKA-Field-Guide-v16.pdf)
+
+Choose a question on the profile, wait for **Ready** and press **Start**. Setup runs automatically. Use **Check** to test your work, **Tip** for a clue and **Solution and commands** to see what to inspect and why. The solution includes the search phrase, result title and Ctrl+F term to use from [Kubernetes documentation](https://kubernetes.io/docs/).
+
+[Browse the practice website](https://himanm.github.io/cka-killercoda/) · [All 403 questions](CATALOG.md) · [60 mock sets](SETS.md) · [Site deployment](web/README.md)
+
+The site and guide are for preparation. In the exam VM use [Kubernetes documentation](https://kubernetes.io/docs/), the [Kubernetes blog](https://kubernetes.io/blog/), [Helm documentation](https://helm.sh/docs/) and [Gateway API documentation](https://gateway-api.sigs.k8s.io/). Skip external search results. Use additional documentation when supplied in the task’s Quick Reference. Check the [Linux Foundation rules](https://docs.linuxfoundation.org/tc-docs/certification/certification-resources-allowed) before exam day.
+
+For Kustomize, search for [Declarative Management of Kubernetes Objects Using Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/). Compare the rendered output with the base using `kubectl kustomize`. In P19 check both the selector and the Pod labels. P22 shows why a successful build can still miss the target.
 
 ## New two-node labs
 
-Open one disposable session at a time. Page **522** of the 603-page PDF also launches these exercises without revealing the solutions.
+Open one disposable session at a time. Page **525** of the 620-page PDF also launches these exercises without revealing the solutions.
 
 | Lab | Open in Killercoda | Guide pages |
 | --- | --- | --- |
-| StatefulSet peer discovery and staged rollouts | [W22](https://killercoda.com/himan-cka/course/course-w/w22) [W23](https://killercoda.com/himan-cka/course/course-w/w23) | 450–451 |
-| HTTP readiness, TCP liveness and startup timing | [W24](https://killercoda.com/himan-cka/course/course-w/w24) [W25](https://killercoda.com/himan-cka/course/course-w/w25) [W26](https://killercoda.com/himan-cka/course/course-w/w26) | 452–454 |
-| Issue a client certificate, install a restricted kubeconfig and regenerate admin access | [A30](https://killercoda.com/himan-cka/course/course-a/a30) [A31](https://killercoda.com/himan-cka/course/course-a/a31) [A32](https://killercoda.com/himan-cka/course/course-a/a32) | 159–163 |
-| Pod affinity and hard topology spread | [D18](https://killercoda.com/himan-cka/course/course-d/d18) [D19](https://killercoda.com/himan-cka/course/course-d/d19) | 488–489 |
-| Deploy another scheduler and observe leader failover | [D20](https://killercoda.com/himan-cka/course/course-d/d20) [D21](https://killercoda.com/himan-cka/course/course-d/d21) | 490–492 |
-| Two client-reported outages to diagnose independently | [J33](https://killercoda.com/himan-cka/course/course-j/j33) [J34](https://killercoda.com/himan-cka/course/course-j/j34) | 388–390 |
-| Transfer leadership between three etcd voters | [T29](https://killercoda.com/himan-cka/course/course-t/t29) | 108 |
+| StatefulSet peer discovery and staged rollouts | [W22](https://killercoda.com/himan-cka/course/course-w/w22) [W23](https://killercoda.com/himan-cka/course/course-w/w23) | 453–454 |
+| HTTP readiness, TCP liveness and startup timing | [W24](https://killercoda.com/himan-cka/course/course-w/w24) [W25](https://killercoda.com/himan-cka/course/course-w/w25) [W26](https://killercoda.com/himan-cka/course/course-w/w26) | 455–457 |
+| Issue a client certificate, install a restricted kubeconfig and regenerate admin access | [A30](https://killercoda.com/himan-cka/course/course-a/a30) [A31](https://killercoda.com/himan-cka/course/course-a/a31) [A32](https://killercoda.com/himan-cka/course/course-a/a32) | 160–164 |
+| Pod affinity and hard topology spread | [D18](https://killercoda.com/himan-cka/course/course-d/d18) [D19](https://killercoda.com/himan-cka/course/course-d/d19) | 491–492 |
+| Deploy another scheduler and observe leader failover | [D20](https://killercoda.com/himan-cka/course/course-d/d20) [D21](https://killercoda.com/himan-cka/course/course-d/d21) | 493–495 |
+| Two client-reported outages to diagnose independently | [J33](https://killercoda.com/himan-cka/course/course-j/j33) [J34](https://killercoda.com/himan-cka/course/course-j/j34) | 391–393 |
+| Transfer leadership between three etcd voters | [T29](https://killercoda.com/himan-cka/course/course-t/t29) | 109 |
 
 The identity exercises use a disposable cluster. A31 and A32 create a local learner account, so the default configuration goes under that user’s home. A32 grants administrative access in that exercise only. D20 supplies the scheduler image, permissions and deployment template. T29 has a separate training store on loopback. Keep the kubeadm member on port 2379 untouched.
 
@@ -24,13 +32,14 @@ The identity exercises use a disposable cluster. A31 and A32 create a local lear
 
 | Start here | Pages | What to do |
 | --- | --- | --- |
-| Documentation search | 29 | Follow the **DOCS** link on each question. Use the page title if search results appear in another order. |
-| API and etcd recovery | 47–48, 82–83 | Diagnose the storage check in T25 or restore a snapshot in T5. |
-| Helm and Kustomize | 168–213 | Compare release history with live workloads and verify overlay targets. |
-| Network troubleshooting | 320–399 | Trace DNS, Service routing, CNI and policy enforcement. |
-| Pod placement | 465–497 | Practice selectors, affinity, anti-affinity, spread and scheduling. |
-| Killercoda labs | 520–530 | The left panel is on page 521. Live sets are on 525 and written sets on 526–528. |
-| Timed exam | 572–596 | Prepare the lab, start on page 574 and check answers from page 582. |
+| Documentation search | 30 | Follow the **DOCS** link on each question. Use the page title if search results appear in another order. |
+| API and etcd recovery | 48–49, 83–84 | Diagnose the storage check in T25 or restore a snapshot in T5. |
+| Helm and Kustomize | 169–216 | Compare release history with live workloads and verify overlay targets. |
+| Network troubleshooting | 323–402 | Trace DNS, Service routing, CNI and policy enforcement. |
+| Pod placement | 468–500 | Practice selectors, affinity, anti-affinity, spread and scheduling. |
+| Killercoda labs | 523–533 | The left panel is on page 524. Live sets are on 528 and written sets on 529–531. |
+| Timed exam | 575–599 | Prepare the lab, start on page 577 and check answers from page 585. |
+| YAML examples | 607–620 | Read fields in example output for command-based exercises. The excerpts are for inspection only. |
 
 Choose **OPEN** beside a question ID in the PDF. Wait for **Ready**, start the task and select **Check** when finished. Expand **Tip** for a clue or **Solution and commands** for the worked answer. When a lesson has a **LAB** page, use its names, paths and starting state for the hosted exercise. Use the printed `startexam` command only for a manual playground session.
 
@@ -105,7 +114,7 @@ Use `startexam list` to find IDs and `startexam sets` for set numbers. The earli
 
 **All 92 L-series IDs now have standalone exercises.** The original written scenarios remain the reference. Some conditions are modeled with a quota, editable configuration or local traffic when the external provider is unavailable. Each lab describes which result is graded. The matrix distinguishes these cases.
 
-For `X` and `L` pages, use the printed suffix, for example `X22a`, `X22b` or `L1a`. The timed paper has `m1` through `m16`. Its full [rubric](answers/timed/M3.md) includes live checks beyond the verifier. In the mock chapter follow the global `q` ID. For example, the local label B1 in mock B means `q6`. The command `startexam B1` starts the standalone Flannel exercise.
+For `X` and `L` pages, use the printed suffix, for example `X22a`, `X22b` or `L1a`. The timed paper has `m1` through `m16`. Its full [rubric](engine/answers/timed/M3.md) includes live checks beyond the verifier. In the mock chapter follow the global `q` ID. For example, the local label B1 in mock B means `q6`. The command `startexam B1` starts the standalone Flannel exercise.
 
 ## Left panel and Check button
 
@@ -117,7 +126,7 @@ A shell command cannot change the instructions of Killercoda’s generic playgro
 4. Open a set or navigate to a chapter and select an ID. Wait for **Ready**, then advance from the introduction. Each step shows one question. Setup installs the launcher and prepares the attempt in the background. Skip the manual clone and `startexam` in this mode.
 5. Solve the task and click **Check**. Each step calls its own verifier. Exit code 0 passes. A failure leaves the step available for another attempt. Use `verifyexam q1` or the printed ID for more detail. On setup failure use `tail -30 ~/.cka-start/setup.log`.
 
-In a hosted scenario the initializer fetches main from this public repository. If maintaining a fork, change the clone URL in `build_scenarios.py`, regenerate with `python3 build_scenarios.py` and push the resulting files to your repository.
+In a hosted scenario the initializer fetches main from this public repository. If maintaining a fork, change the clone URL in `engine/build_scenarios.py`, regenerate with `python3 engine/build_scenarios.py` and push the resulting files to your repository.
 
 ## Worked example of a written check
 
@@ -127,7 +136,7 @@ cat ~/A1.txt
 vi ~/A1.answer
 ```
 
-Write only `subjectAltName` on one line. Save, then use `verifyexam A1` or **Check**. Use exact spelling and case. In a set put each answer in its own file. [Short-answer key](answers/decisions.md).
+Write only `subjectAltName` on one line. Save, then use `verifyexam A1` or **Check**. Use exact spelling and case. In a set put each answer in its own file. [Short-answer key](engine/answers/decisions.md).
 
 ## One set or a whole attempt
 
@@ -141,7 +150,7 @@ verifyexam 3
 
 Run the checks after working. `verifyexam` checks every question in the current attempt. Set 4 uses `cd ~/cka-mock/release`. The setup includes the agent chart, starter values and earlier revisions for individual questions. File exercises use the specified paths. For relative files use your home directory unless a question names another folder. Use `alias k=kubectl` for the manual commands in the book.
 
-**Worked keys** · [Placement](answers/mock-a/README.md) · [Repairs](answers/mock-b/README.md) · [Traffic](answers/mock-c/README.md) · [Releases](answers/mock-d/README.md) · [Timed paper](answers/timed) · [Fault labs](answers/faults.md)
+**Worked keys** · [Placement](engine/answers/mock-a/README.md) · [Repairs](engine/answers/mock-b/README.md) · [Traffic](engine/answers/mock-c/README.md) · [Releases](engine/answers/mock-d/README.md) · [Timed paper](engine/answers/timed) · [Fault labs](engine/answers/faults.md)
 
 ## What runs on the hosted cluster
 
@@ -183,13 +192,25 @@ These are original practice problems. The checker measures specific conditions, 
 
 The installer creates three commands in /usr/local/bin for root or ~/.local/bin otherwise. For a non-root account add `export PATH="$HOME/.local/bin:$PATH"` if needed. Without installation use `python3 exam.py start D6` or `python3 exam.py verify D6` from the clone. Helm exercises use the existing Helm installation or fetch a checksum-verified official Helm 4.0.5 binary on Linux amd64 when absent. No pip packages are required.
 
+## Repository layout
+
+| Location | Purpose |
+| --- | --- |
+| [engine](engine/) | Launcher implementation, grading, question data, answers, test fixtures and scenario generator |
+| [docs](docs/) | Versioned field guides |
+| [web](web/) | Static site generator, artwork, styles and [Pages setup](web/README.md) |
+| [structure.json](structure.json) and course folders | Published Killercoda routes. Keep the existing folder names when regenerating tasks. |
+| [exam.py](exam.py) | Stable command for manual installation and the hosted setup scripts |
+
 ## Testing and maintenance
 
-Run `python3 test_advanced.py` for grader regressions and `python3 test_recovery.py` for recovery tests. The new lab definitions are in `advanced.py`. Update `answers/navigation.json` alongside question changes, then regenerate the hosted steps with `python3 build_scenarios.py`.
+Use the [release checklist](engine/README.md) to update the PDF, course, website and documentation links together. A stale guide index fails the site build.
 
-The Edition 15 search paths were checked against the English Kubernetes Pagefind index and the corresponding documentation pages. Search ranking and content may change. Local tests included an issued Kubernetes client certificate, a restricted kubeconfig, kubeadm admin generation, two scheduler processes with simulated nodes, CoreDNS queries over TCP and UDP, and a real three-member training store. Worker behavior and end-to-end hosting for the new scenarios still need confirmation on Killercoda.
+Run `python3 engine/test_advanced.py` for grader regressions and `python3 engine/test_recovery.py` for recovery tests. The new lab definitions are in `engine/advanced.py`. Update `engine/answers/navigation.json` alongside question changes, then regenerate the hosted steps with `python3 engine/build_scenarios.py`.
 
-Run `python3 test_course.py` for offline checks. It walks the published tree, validates launch images, step links, tip and solution blocks, checks shell syntax and tests written grading. Standalone overrides live in practice.py, workload preparation and grading in workloads.py, recovery.py, native_control.py, secondary.py and packaging_labs.py, nested node labs in nodes.py and Gateway labs in gateway.py. The committed answers/help.json supplies the same text to the generator and the CLI. After editing the registry or answers run `python3 build_scenarios.py` then repeat the tests. Use a new throwaway environment for runtime testing.
+The Edition 16 search paths were checked against the English Kubernetes Pagefind index and the corresponding documentation pages. Search ranking and content may change. Local tests included an issued Kubernetes client certificate, a restricted kubeconfig, kubeadm admin generation, two scheduler processes with simulated nodes, CoreDNS queries over TCP and UDP, and a real three-member training store. Worker behavior and end-to-end hosting for the new scenarios still need confirmation on Killercoda.
+
+Run `python3 engine/test_course.py` for offline checks. It walks the published tree, validates launch images, step links, tip and solution blocks, checks shell syntax and tests written grading. Standalone overrides live in engine/practice.py, workload preparation and grading in workloads.py, recovery.py, native_control.py, secondary.py and packaging_labs.py, nested node labs in nodes.py and Gateway labs in gateway.py. The committed engine/answers/help.json supplies the same text to the generator and the CLI. After editing the registry or answers run `python3 engine/build_scenarios.py` then repeat the tests. Use a new throwaway environment for runtime testing.
 
 The scenario format follows [Killercoda creator documentation](https://killercoda.com/creators). The hosted CKA inventory was checked directly. The offline checks do not prove all hosted behaviors. The full Docker and Gateway sequences require separate runtime validation. The local rootless Docker host lacked the cgroup delegation required by kind.
 

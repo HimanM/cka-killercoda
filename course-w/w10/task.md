@@ -20,7 +20,9 @@ Read the schedule and jobTemplate separately. A one-off Job should use the templ
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **cronjob**. Choose [CronJob](https://kubernetes.io/docs/reference/kubernetes-api/batch/cron-job-v1/), then use Ctrl+F for `schedule`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **cronjob**. Choose [CronJob](https://kubernetes.io/docs/reference/kubernetes-api/batch/cron-job-v1/), then use Ctrl+F for `schedule`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

@@ -26,7 +26,9 @@ Distinguish a timeout from a negative answer. Inspect the Service type, ready en
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **DNS services pods**. Choose [DNS for Services and Pods](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/), then use Ctrl+F for `headless`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **DNS services pods**. Choose [DNS for Services and Pods](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/), then use Ctrl+F for `headless`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -72,6 +74,17 @@ Misspelled Service · NXDOMAIN   /   NXDOMAIN
 For books, match the selector to the Pod and verify its readiness probe. If the intended rule hides empty Services, restore the missing ready endpoint. Repeat the original lookup after cache expiry and test the listener. Keep the DNS configuration unchanged.
 
 A timeout means no timely answer. NXDOMAIN is an answer. Compare the exact queried name, Service type, endpoint readiness and active plugin configuration before restarting DNS.
+
+**Check Pod DNS policy and the peer subdomain**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  dnsPolicy: ClusterFirst
+  hostname: db-0
+  subdomain: peers
+```
 
 </details>
 

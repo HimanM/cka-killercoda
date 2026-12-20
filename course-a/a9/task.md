@@ -26,7 +26,9 @@ Follow the active context to its cluster and user. Embedded credentials remove d
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **configure access multiple clusters**. Choose [Configure Access to Multiple Clusters](https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/), then use Ctrl+F for `set-credentials`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **configure access multiple clusters**. Choose [Configure Access to Multiple Clusters](https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/), then use Ctrl+F for `set-credentials`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -74,6 +76,20 @@ k --kubeconfig=mira.config -n data get pods
 The signed certificate authenticated as mira. The shop Pod list worked and the three authorization checks returned yes, no and no. Listing Pods in data returned Forbidden naming mira and data. The final failure is intentional.
 
 The embedded kubeconfig now contains private key material. Protect it like mira.key. If whoami shows admin, check which kubeconfig and user your command actually selected.
+
+**Check the active context and its user**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+current-context: practice
+contexts:
+  - name: practice
+    context:
+      cluster: lab
+      user: learner
+      namespace: shop
+```
 
 </details>
 

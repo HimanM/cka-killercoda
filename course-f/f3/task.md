@@ -20,7 +20,9 @@ Verify the context and starting objects before counting an attempt. Reusing an o
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubectl quick reference**. Choose [kubectl Quick Reference](https://kubernetes.io/docs/reference/kubectl/quick-reference/), then use Ctrl+F for `context`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubectl quick reference**. Choose [kubectl Quick Reference](https://kubernetes.io/docs/reference/kubectl/quick-reference/), then use Ctrl+F for `context`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -63,6 +65,22 @@ k -n shop exec probe -- wget -T 3 -O- http://front/
 ```{{copy}}
 
 Make one correction at a time. A surviving fault teaches you which observation confirmed the first repair.
+
+**Read object identity before editing a draft**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  namespace: shop
+spec:
+  containers:
+    - name: web
+      image: nginx:1.27
+```
 
 </details>
 

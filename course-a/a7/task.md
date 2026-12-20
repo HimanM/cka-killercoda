@@ -26,7 +26,9 @@ Check the stable control-plane endpoint and the current voting members. Join one
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubeadm high availability**. Choose [Creating Highly Available Clusters with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/), then use Ctrl+F for `control plane`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubeadm high availability**. Choose [Creating Highly Available Clusters with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/), then use Ctrl+F for `control plane`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -69,6 +71,18 @@ sudo kubeadm join api.lab:6443 --token TOKEN \
 Verify readiness, local static Pods and the API through the balancer. With the T4 environment run etcdctl member list and etcdctl endpoint health --cluster. Add the healthy backend before repeating for cp3.
 
 External etcd has separate membership. Adding an API server there does not add an etcd voter. When quorum survives, follow the member replacement procedure for that topology.
+
+**Distinguish the shared endpoint from a node address**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: ClusterConfiguration
+controlPlaneEndpoint: api.lab:6443
+networking:
+  serviceSubnet: 10.96.0.0/12
+```
 
 </details>
 

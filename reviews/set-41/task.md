@@ -26,7 +26,9 @@ Read alarms and database size. Deleting keys creates revisions and may leave all
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `etcdctl`. Confirm version-specific flags with etcdctl or etcdutl help on the lab host.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `etcdctl`. Check version-specific flags with etcdctl or etcdutl help on the host.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

@@ -22,7 +22,11 @@ Capture the requested release revision before layering changes. Keep the exporte
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kustomization**. Choose [Declarative Management of Kubernetes Objects Using Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/), then use Ctrl+F for `resources`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kustomization**. Choose [Declarative Management of Kubernetes Objects Using Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/), then use Ctrl+F for `resources`.
+
+[kubectl kustomize](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/) · [helm get manifest](https://helm.sh/docs/helm/helm_get_manifest/)
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -49,9 +53,6 @@ k kustomize drill/base | grep -E 'namespace:|replicas:|image:'
 ```{{copy}}
 
 > **Tip** Give one point per target and one per check. D1 requires the recorded initial values. D2 needs the correct revision and image. D3 must render the unmodified base. On a worker cluster verify the rollout separately.
-
-
-# K16 · Answers D4 and D5  /  files only
 
 </details>
 

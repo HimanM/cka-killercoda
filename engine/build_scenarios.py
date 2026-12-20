@@ -2,9 +2,10 @@
 import json,re,practice,advanced,navigation
 from pathlib import Path
 from collections import defaultdict
-r=Path(__file__).resolve().parent
-bank=json.loads((r/'questions.json').read_text())
-helpdata=json.loads((r/'answers/help.json').read_text())
+engine=Path(__file__).resolve().parent
+r=engine.parent
+bank=json.loads((engine/'questions.json').read_text())
+helpdata=json.loads((engine/'answers/help.json').read_text())
 def write(p,s):
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text(s.rstrip()+'\n')
@@ -22,7 +23,7 @@ sets.update({'53':['D6','X16b','D12','N28'],'54':['W3','X15a','J6','J13'],
 for n in range(53,61):
     spaces=[ns for q in sets[str(n)] for ns in bank[q]['spaces']]
     assert len(spaces)==len(set(spaces)),(n,spaces)
-dump(r/'sets.json',sets)
+dump(engine/'sets.json',sets)
 groups=defaultdict(list)
 courses={'q':'Single mock questions','m':'Timed paper','B':'Break and repair','D':'Scheduling','W':'Workloads','N':'Services and networking','J':'Network troubleshooting','A':'Administration and access','P':'Helm and Kustomize','G':'Gateway API','T':'Recovery','S':'Storage','F':'Exam techniques','U':'Quick access','X':'Curriculum pairs','L':'Incident drills','K':'Killercoda practice','sets':'Live mock sets','reviews':'Written review sets'}
 brief=['Placement','Application repair','Service traffic','Release handoff']
@@ -55,7 +56,7 @@ def generate(selection,qs,folder,title,group):
         # Copy only. Never execute a repair by opening the answer.
         intro+=navigation.guidance(q)
         solution=re.sub(r'(?m)^```$', '```{{copy}}',a['solution'])
-        intro+=solution.strip()+'\n\n</details>\n\nTerminal help: `startexam help '+q+'`\n'
+        intro+=solution.strip()+(navigation.inspection(q) if group!="reviews" else "")+'\n\n</details>\n\nTerminal help: `startexam help '+q+'`\n'
         write(d/task,intro)
         write(d/verify,'#!/bin/bash\nexport PATH="$HOME/.local/bin:$PATH"\ntest -f "$HOME/.cka-start/ready" || exit 1\nexec verifyexam '+q)
         steps.append({'title':q+' · '+c['title'],'text':task,'verify':verify})
@@ -144,6 +145,6 @@ for g in ['sets','q','m','B','incidents','network-labs','gateway-labs','T','J','
     dump(r/group/'structure.json',dict(title=title,description=str(len(groups[g]))+' scenarios',items=groups[g]))
     root.append({'path':group})
 dump(r/'structure.json',dict(items=root))
-for name,lines in [('CATALOG.md',table),('SETS.md',idx),('answers/decisions.md',keys)]:write(r/name,'\n'.join(lines))
+for name,lines in [('CATALOG.md',table),('SETS.md',idx),('engine/answers/decisions.md',keys)]:write(r/name,'\n'.join(lines))
 print('Scenarios:',sum(map(len,groups.values())))
 

@@ -26,7 +26,9 @@ Check the stable control-plane endpoint and the current voting members. Join one
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubeadm high availability**. Choose [Creating Highly Available Clusters with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/), then use Ctrl+F for `control plane`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubeadm high availability**. Choose [Creating Highly Available Clusters with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/), then use Ctrl+F for `control plane`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -46,6 +48,18 @@ k --server=https://cp3.lab:6443 --request-timeout=4s get --raw='/readyz?verbose'
 ```{{copy}}
 
 This assumes those names appear on the respective serving certificates and are routable from the admin host. Otherwise use the valid local endpoint on each host. If cp2 fails, withdraw it from rotation through the assigned load-balancer procedure. Keep the healthy pair available. Repair cp2 and recheck readiness before readmitting it.
+
+**Distinguish the shared endpoint from a node address**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: ClusterConfiguration
+controlPlaneEndpoint: api.lab:6443
+networking:
+  serviceSubnet: 10.96.0.0/12
+```
 
 </details>
 

@@ -18,7 +18,9 @@ Compare the revision label of each ordinal with updateRevision. A partition prot
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **StatefulSets**. Choose [StatefulSets](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/), then use Ctrl+F for `partition`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **StatefulSets**. Choose [StatefulSets](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/), then use Ctrl+F for `partition`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -49,6 +51,20 @@ kubectl -n studio exec ledger-1 -- printenv TRACK
 ```{{copy}}
 
 Both values must now be blue. Compare currentRevision and updateRevision on the StatefulSet if the rollout still waits.
+
+**Identify the StatefulSet peer Service and rollout boundary**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  serviceName: peers
+  replicas: 3
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      partition: 2
+```
 
 </details>
 

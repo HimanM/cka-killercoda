@@ -1502,224 +1502,420 @@
     "title": "Declarative Management of Kubernetes Objects Using Kustomize",
     "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
     "find": "Bases and Overlays",
-    "why": "Render from the overlay directory and inspect final namespace, names and image. A valid base can still be referenced from the wrong relative path. Compare the base afterward to ensure it remains reusable."
+    "why": "Render from the overlay directory and inspect final namespace, names and image. A valid base can still be referenced from the wrong relative path. Compare the base afterward to ensure it remains reusable.",
+    "references": [
+      {
+        "title": "kubectl kustomize",
+        "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/"
+      }
+    ]
   },
   "P12": {
     "query": "kustomization",
     "title": "Declarative Management of Kubernetes Objects Using Kustomize",
     "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
     "find": "Bases and Overlays",
-    "why": "Render from the overlay directory and inspect final namespace, names and image. A valid base can still be referenced from the wrong relative path. Compare the base afterward to ensure it remains reusable."
+    "why": "Render from the overlay directory and inspect final namespace, names and image. A valid base can still be referenced from the wrong relative path. Compare the base afterward to ensure it remains reusable.",
+    "references": [
+      {
+        "title": "kubectl kustomize",
+        "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/"
+      }
+    ]
   },
   "P17": {
     "query": "kustomization",
     "title": "Declarative Management of Kubernetes Objects Using Kustomize",
     "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
-    "find": "Bases and Overlays",
-    "why": "Render from the overlay directory and inspect final namespace, names and image. A valid base can still be referenced from the wrong relative path. Compare the base afterward to ensure it remains reusable."
+    "find": "namePrefix",
+    "why": "A prefix changes the Service name. The replacement supplies that final value to HOST. Check that the Service selector still matches the Pod labels and that both resources have the intended namespace.",
+    "references": [
+      {
+        "title": "kubectl kustomize",
+        "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/"
+      }
+    ]
   },
   "L23a": {
     "query": "kustomization",
     "title": "Declarative Management of Kubernetes Objects Using Kustomize",
     "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
-    "find": "Bases and Overlays",
-    "why": "Render from the overlay directory and inspect final namespace, names and image. A valid base can still be referenced from the wrong relative path. Compare the base afterward to ensure it remains reusable."
+    "find": "images",
+    "why": "Compare the image name in the base with the images entry. Use the image repository as the match and quote the new tag. Render the overlay and check both the namespace and the final image.",
+    "references": [
+      {
+        "title": "kubectl kustomize",
+        "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/"
+      }
+    ]
   },
   "m5": {
     "query": "kustomization",
     "title": "Declarative Management of Kubernetes Objects Using Kustomize",
     "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
-    "find": "Bases and Overlays",
-    "why": "Render from the overlay directory and inspect final namespace, names and image. A valid base can still be referenced from the wrong relative path. Compare the base afterward to ensure it remains reusable."
+    "find": "images",
+    "why": "Choose the overlay directory as the build target. Point resources at the base relative to the overlay file. Redirect only the rendered YAML and compare its namespace, replicas and image against the base.",
+    "references": [
+      {
+        "title": "kubectl kustomize",
+        "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/"
+      }
+    ]
   },
   "q19": {
     "query": "kustomization",
     "title": "Declarative Management of Kubernetes Objects Using Kustomize",
     "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
-    "find": "Bases and Overlays",
-    "why": "Render from the overlay directory and inspect final namespace, names and image. A valid base can still be referenced from the wrong relative path. Compare the base afterward to ensure it remains reusable."
+    "find": "replicas",
+    "why": "Reference the base directory. The replicas transformer matches the original resource name. Render both trees and compare the namespace, replica count and prefix while checking that the image stayed unchanged.",
+    "references": [
+      {
+        "title": "kubectl kustomize",
+        "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/"
+      }
+    ]
   },
   "P5": {
     "query": "kustomization",
     "title": "Declarative Management of Kubernetes Objects Using Kustomize",
     "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
-    "find": "patches",
-    "why": "Inspect the resource identity and the patch target. A successful build can match zero objects. Compare the rendered container, selector and replicas, then check immutable fields before applying."
+    "find": "configMapGenerator",
+    "why": "Use the logical name in envFrom. A generator appends a content hash and rewrites known references. Match both names in the rendered output and verify that MODE is present in the ConfigMap.",
+    "references": [
+      {
+        "title": "kubectl kustomize",
+        "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/"
+      }
+    ]
   },
   "P11": {
     "query": "kustomization",
     "title": "Declarative Management of Kubernetes Objects Using Kustomize",
     "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
     "find": "patches",
-    "why": "Inspect the resource identity and the patch target. A successful build can match zero objects. Compare the rendered container, selector and replicas, then check immutable fields before applying."
+    "why": "Merge by container name so a sidecar cannot move the target. A positional JSON patch should test the name before changing the array item. Confirm the limit and the existing CPU request under the same container.",
+    "references": [
+      {
+        "title": "kubectl kustomize",
+        "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/"
+      }
+    ]
   },
   "P19": {
     "query": "kustomization",
     "title": "Declarative Management of Kubernetes Objects Using Kustomize",
     "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
-    "find": "patches",
-    "why": "Inspect the resource identity and the patch target. A successful build can match zero objects. Compare the rendered container, selector and replicas, then check immutable fields before applying."
+    "find": "includeSelectors",
+    "why": "Compare the live selector with the rendered one. With includeTemplates true and includeSelectors false, the Pod template gains team=orders while the Deployment and Service keep app=web. A change to COLOR should change the generated name and the Pod reference together.",
+    "references": [
+      {
+        "title": "kubectl kustomize",
+        "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/"
+      }
+    ]
   },
   "P22": {
     "query": "kustomization",
     "title": "Declarative Management of Kubernetes Objects Using Kustomize",
     "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
     "find": "patches",
-    "why": "Inspect the resource identity and the patch target. A successful build can match zero objects. Compare the rendered container, selector and replicas, then check immutable fields before applying."
+    "why": "A successful build can match zero objects. Match the original Deployment name, group and version. Compare the nginx resources before and after the repair. The CPU request proves that the earlier patch still ran.",
+    "references": [
+      {
+        "title": "kubectl kustomize",
+        "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/"
+      }
+    ]
   },
   "X11b": {
     "query": "kustomization",
     "title": "Declarative Management of Kubernetes Objects Using Kustomize",
     "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
     "find": "patches",
-    "why": "Inspect the resource identity and the patch target. A successful build can match zero objects. Compare the rendered container, selector and replicas, then check immutable fields before applying."
+    "why": "Inspect the resource identity and the patch target. A successful build can match zero objects. Compare the rendered container, selector and replicas, then check immutable fields before applying.",
+    "references": [
+      {
+        "title": "kubectl kustomize",
+        "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/"
+      }
+    ]
   },
   "P18": {
     "query": "kustomization",
     "title": "Declarative Management of Kubernetes Objects Using Kustomize",
     "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
     "find": "replacements",
-    "why": "Read the final prefixed name of the source and the exact target field. A replacement should carry the generated value through the build. Check the rendered reference instead of assuming a literal survived."
+    "why": "Read the final prefixed name of the source and the exact target field. A replacement should carry the generated value through the build. Check the rendered reference instead of assuming a literal survived.",
+    "references": [
+      {
+        "title": "kubectl kustomize",
+        "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/"
+      }
+    ]
   },
   "P23": {
     "query": "managing secrets kustomize",
     "title": "Managing Secrets using Kustomize",
     "url": "https://kubernetes.io/docs/tasks/configmap-secret/managing-secret-using-kustomize/",
     "find": "secretGenerator",
-    "why": "Trace the generated name and the consuming reference together. The hash changes when the input bytes change. Inspect the Pod template to prove it refers to this output."
+    "why": "Trace the generated name and the consuming reference together. The hash changes when the input bytes change. Inspect the Pod template to prove it refers to this output.",
+    "references": [
+      {
+        "title": "kubectl kustomize",
+        "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/"
+      }
+    ]
   },
   "q18": {
     "query": "kustomization",
     "title": "Declarative Management of Kubernetes Objects Using Kustomize",
     "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
     "find": "resources",
-    "why": "Capture the requested release revision before layering changes. Keep the exported resource unchanged in the base and compare the render before adding an overlay."
+    "why": "Capture the requested release revision before layering changes. Keep the exported resource unchanged in the base and compare the render before adding an overlay.",
+    "references": [
+      {
+        "title": "kubectl kustomize",
+        "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/"
+      },
+      {
+        "title": "helm get manifest",
+        "url": "https://helm.sh/docs/helm/helm_get_manifest/"
+      }
+    ]
   },
   "P1": {
     "query": "deployments",
     "title": "Deployments",
     "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
     "find": "replicas",
-    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags."
+    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags.",
+    "references": [
+      {
+        "title": "helm list",
+        "url": "https://helm.sh/docs/helm/helm_list/"
+      }
+    ]
   },
   "P8": {
     "query": "deployments",
     "title": "Deployments",
     "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
     "find": "replicas",
-    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags."
+    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags.",
+    "references": [
+      {
+        "title": "helm upgrade",
+        "url": "https://helm.sh/docs/helm/helm_upgrade/"
+      }
+    ]
   },
   "P13": {
     "query": "deployments",
     "title": "Deployments",
     "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
     "find": "replicas",
-    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags."
+    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags.",
+    "references": [
+      {
+        "title": "helm template",
+        "url": "https://helm.sh/docs/helm/helm_template/"
+      }
+    ]
   },
   "P14": {
     "query": "deployments",
     "title": "Deployments",
     "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
     "find": "replicas",
-    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags."
+    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags.",
+    "references": [
+      {
+        "title": "helm list",
+        "url": "https://helm.sh/docs/helm/helm_list/"
+      }
+    ]
   },
   "P15": {
     "query": "deployments",
     "title": "Deployments",
     "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
     "find": "replicas",
-    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags."
+    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags.",
+    "references": [
+      {
+        "title": "helm upgrade",
+        "url": "https://helm.sh/docs/helm/helm_upgrade/"
+      }
+    ]
   },
   "P16": {
     "query": "deployments",
     "title": "Deployments",
     "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
     "find": "replicas",
-    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags."
+    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags.",
+    "references": [
+      {
+        "title": "helm show values",
+        "url": "https://helm.sh/docs/helm/helm_show_values/"
+      }
+    ]
   },
   "X11a": {
     "query": "deployments",
     "title": "Deployments",
     "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
     "find": "replicas",
-    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags."
+    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags.",
+    "references": [
+      {
+        "title": "helm template",
+        "url": "https://helm.sh/docs/helm/helm_template/"
+      }
+    ]
   },
   "q16": {
     "query": "deployments",
     "title": "Deployments",
     "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
     "find": "replicas",
-    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags."
+    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags.",
+    "references": [
+      {
+        "title": "helm get values",
+        "url": "https://helm.sh/docs/helm/helm_get_values/"
+      }
+    ]
   },
   "q17": {
     "query": "deployments",
     "title": "Deployments",
     "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
     "find": "replicas",
-    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags."
+    "why": "Inspect chart values, then the rendered Deployment. A client flag or chart version alone cannot prove the final replica count or image. Compare the release manifest with the running template. Use helm help for client-specific flags.",
+    "references": [
+      {
+        "title": "helm upgrade",
+        "url": "https://helm.sh/docs/helm/helm_upgrade/"
+      }
+    ]
   },
   "P3": {
     "query": "deployments",
     "title": "Deployments",
     "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
     "find": "revision",
-    "why": "Compare Helm history, the manifest of the attempted revision and the live Deployment. A rejected update can appear in history while the previous workload keeps running. Verify the intended release status and live image separately."
+    "why": "Compare Helm history, the manifest of the attempted revision and the live Deployment. A rejected update can appear in history while the previous workload keeps running. Verify the intended release status and live image separately.",
+    "references": [
+      {
+        "title": "helm rollback",
+        "url": "https://helm.sh/docs/helm/helm_rollback/"
+      }
+    ]
   },
   "P20": {
     "query": "deployments",
     "title": "Deployments",
     "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
     "find": "revision",
-    "why": "Compare Helm history, the manifest of the attempted revision and the live Deployment. A rejected update can appear in history while the previous workload keeps running. Verify the intended release status and live image separately."
+    "why": "Compare Helm history, the manifest of the attempted revision and the live Deployment. A rejected update can appear in history while the previous workload keeps running. Verify the intended release status and live image separately.",
+    "references": [
+      {
+        "title": "helm get manifest",
+        "url": "https://helm.sh/docs/helm/helm_get_manifest/"
+      }
+    ]
   },
   "P21": {
     "query": "deployments",
     "title": "Deployments",
     "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
     "find": "revision",
-    "why": "Compare Helm history, the manifest of the attempted revision and the live Deployment. A rejected update can appear in history while the previous workload keeps running. Verify the intended release status and live image separately."
+    "why": "Compare Helm history, the manifest of the attempted revision and the live Deployment. A rejected update can appear in history while the previous workload keeps running. Verify the intended release status and live image separately.",
+    "references": [
+      {
+        "title": "helm rollback",
+        "url": "https://helm.sh/docs/helm/helm_rollback/"
+      }
+    ]
   },
   "B8": {
     "query": "deployments",
     "title": "Deployments",
     "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
     "find": "revision",
-    "why": "Compare Helm history, the manifest of the attempted revision and the live Deployment. A rejected update can appear in history while the previous workload keeps running. Verify the intended release status and live image separately."
+    "why": "Compare Helm history, the manifest of the attempted revision and the live Deployment. A rejected update can appear in history while the previous workload keeps running. Verify the intended release status and live image separately.",
+    "references": [
+      {
+        "title": "helm rollback",
+        "url": "https://helm.sh/docs/helm/helm_rollback/"
+      }
+    ]
   },
   "L18a": {
     "query": "deployments",
     "title": "Deployments",
     "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
     "find": "revision",
-    "why": "Compare Helm history, the manifest of the attempted revision and the live Deployment. A rejected update can appear in history while the previous workload keeps running. Verify the intended release status and live image separately."
+    "why": "Compare Helm history, the manifest of the attempted revision and the live Deployment. A rejected update can appear in history while the previous workload keeps running. Verify the intended release status and live image separately.",
+    "references": [
+      {
+        "title": "helm history",
+        "url": "https://helm.sh/docs/helm/helm_history/"
+      }
+    ]
   },
   "P2": {
     "query": "custom resource definitions",
     "title": "Extend the Kubernetes API with CustomResourceDefinitions",
     "url": "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/",
     "find": "CustomResourceDefinition",
-    "why": "Inspect how the chart emits its custom definitions. Helm treats the crds directory differently from ordinary templates. Count kinds in a nonempty render. Read helm template --help for flags and check the release list afterward."
+    "why": "Inspect how the chart emits its custom definitions. Helm treats the crds directory differently from ordinary templates. Count kinds in a nonempty render. Read helm template --help for flags and check the release list afterward.",
+    "references": [
+      {
+        "title": "helm template",
+        "url": "https://helm.sh/docs/helm/helm_template/"
+      }
+    ]
   },
   "P9": {
     "query": "custom resource definitions",
     "title": "Extend the Kubernetes API with CustomResourceDefinitions",
     "url": "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/",
     "find": "CustomResourceDefinition",
-    "why": "Inspect how the chart emits its custom definitions. Helm treats the crds directory differently from ordinary templates. Count kinds in a nonempty render. Read helm template --help for flags and check the release list afterward."
+    "why": "Inspect how the chart emits its custom definitions. Helm treats the crds directory differently from ordinary templates. Count kinds in a nonempty render. Read helm template --help for flags and check the release list afterward.",
+    "references": [
+      {
+        "title": "helm show values",
+        "url": "https://helm.sh/docs/helm/helm_show_values/"
+      }
+    ]
   },
   "L18b": {
     "query": "custom resource definitions",
     "title": "Extend the Kubernetes API with CustomResourceDefinitions",
     "url": "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/",
     "find": "CustomResourceDefinition",
-    "why": "Inspect how the chart emits its custom definitions. Helm treats the crds directory differently from ordinary templates. Count kinds in a nonempty render. Read helm template --help for flags and check the release list afterward."
+    "why": "Inspect how the chart emits its custom definitions. Helm treats the crds directory differently from ordinary templates. Count kinds in a nonempty render. Read helm template --help for flags and check the release list afterward.",
+    "references": [
+      {
+        "title": "helm template",
+        "url": "https://helm.sh/docs/helm/helm_template/"
+      }
+    ]
   },
   "m4": {
     "query": "custom resource definitions",
     "title": "Extend the Kubernetes API with CustomResourceDefinitions",
     "url": "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/",
     "find": "CustomResourceDefinition",
-    "why": "Inspect how the chart emits its custom definitions. Helm treats the crds directory differently from ordinary templates. Count kinds in a nonempty render. Read helm template --help for flags and check the release list afterward."
+    "why": "Inspect how the chart emits its custom definitions. Helm treats the crds directory differently from ordinary templates. Count kinds in a nonempty render. Read helm template --help for flags and check the release list afterward.",
+    "references": [
+      {
+        "title": "helm template",
+        "url": "https://helm.sh/docs/helm/helm_template/"
+      }
+    ]
   },
   "P6": {
     "query": "operator pattern",
@@ -1936,7 +2132,13 @@
     "title": "Virtual IPs and Service Proxies",
     "url": "https://kubernetes.io/docs/reference/networking/virtual-ips/",
     "find": "Proxy modes",
-    "why": "Identify the component implementing virtual IPs. A replacement agent can be healthy without kube-proxy, but it needs a direct API endpoint during bootstrap. Check its effective mode and a real Service request."
+    "why": "Identify the component implementing virtual IPs. A replacement agent can be healthy without kube-proxy, but it needs a direct API endpoint during bootstrap. Check its effective mode and a real Service request.",
+    "references": [
+      {
+        "title": "helm install",
+        "url": "https://helm.sh/docs/helm/helm_install/"
+      }
+    ]
   },
   "L32b": {
     "query": "virtual IPs service proxies",
@@ -2118,7 +2320,13 @@
     "title": "Network Plugins",
     "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/",
     "find": "CNI",
-    "why": "Read the cluster address plan and proxy ownership before rendering values. A successful chart render does not prove the kernel, privileges or address pools are compatible. Compare actual per-node allocations after installation."
+    "why": "Read the cluster address plan and proxy ownership before rendering values. A successful chart render does not prove the kernel, privileges or address pools are compatible. Compare actual per-node allocations after installation.",
+    "references": [
+      {
+        "title": "helm install",
+        "url": "https://helm.sh/docs/helm/helm_install/"
+      }
+    ]
   },
   "J3": {
     "query": "services networking",
@@ -2461,363 +2669,675 @@
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "GatewayClass",
-    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane."
+    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane.",
+    "references": [
+      {
+        "title": "GatewayClass",
+        "url": "https://gateway-api.sigs.k8s.io/reference/api-types/gatewayclass/"
+      }
+    ]
   },
   "L34b": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "GatewayClass",
-    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane."
+    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane.",
+    "references": [
+      {
+        "title": "GatewayClass",
+        "url": "https://gateway-api.sigs.k8s.io/reference/api-types/gatewayclass/"
+      }
+    ]
   },
   "L43b": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "GatewayClass",
-    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane."
+    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane.",
+    "references": [
+      {
+        "title": "GatewayClass",
+        "url": "https://gateway-api.sigs.k8s.io/reference/api-types/gatewayclass/"
+      }
+    ]
   },
   "L44a": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "GatewayClass",
-    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane."
+    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane.",
+    "references": [
+      {
+        "title": "GatewayClass",
+        "url": "https://gateway-api.sigs.k8s.io/reference/api-types/gatewayclass/"
+      }
+    ]
   },
   "L44b": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "GatewayClass",
-    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane."
+    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane.",
+    "references": [
+      {
+        "title": "GatewayClass",
+        "url": "https://gateway-api.sigs.k8s.io/reference/api-types/gatewayclass/"
+      }
+    ]
   },
   "L45a": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "GatewayClass",
-    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane."
+    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane.",
+    "references": [
+      {
+        "title": "GatewayClass",
+        "url": "https://gateway-api.sigs.k8s.io/reference/api-types/gatewayclass/"
+      }
+    ]
   },
   "N17": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "GatewayClass",
-    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane."
+    "why": "Separate API discovery from controller ownership. Match controllerName to the running implementation, then inspect the class Accepted condition. A stored class alone cannot program a data plane.",
+    "references": [
+      {
+        "title": "GatewayClass",
+        "url": "https://gateway-api.sigs.k8s.io/reference/api-types/gatewayclass/"
+      }
+    ]
   },
   "L35a": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "Gateway",
-    "why": "Read the class and listener before attaching a route. Match the parent name, namespace and sectionName. Confirm the Gateway is Programmed, then inspect the conditions for the intended route parent."
+    "why": "Read the class and listener before attaching a route. Match the parent name, namespace and sectionName. Confirm the Gateway is Programmed, then inspect the conditions for the intended route parent.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "N8": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "Gateway",
-    "why": "Read the class and listener before attaching a route. Match the parent name, namespace and sectionName. Confirm the Gateway is Programmed, then inspect the conditions for the intended route parent."
+    "why": "Read the class and listener before attaching a route. Match the parent name, namespace and sectionName. Confirm the Gateway is Programmed, then inspect the conditions for the intended route parent.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "G2": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "Gateway",
-    "why": "Read the class and listener before attaching a route. Match the parent name, namespace and sectionName. Confirm the Gateway is Programmed, then inspect the conditions for the intended route parent."
+    "why": "Read the class and listener before attaching a route. Match the parent name, namespace and sectionName. Confirm the Gateway is Programmed, then inspect the conditions for the intended route parent.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "m10": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "Gateway",
-    "why": "Read the class and listener before attaching a route. Match the parent name, namespace and sectionName. Confirm the Gateway is Programmed, then inspect the conditions for the intended route parent."
+    "why": "Read the class and listener before attaching a route. Match the parent name, namespace and sectionName. Confirm the Gateway is Programmed, then inspect the conditions for the intended route parent.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "G1": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Follow the backend reference to a Service and use its published port. Resolve the target separately in the EndpointSlice. Compare response bodies to establish which backend actually served the request."
+    "why": "Follow the backend reference to a Service and use its published port. Resolve the target separately in the EndpointSlice. Compare response bodies to establish which backend actually served the request.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "L35b": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Follow the backend reference to a Service and use its published port. Resolve the target separately in the EndpointSlice. Compare response bodies to establish which backend actually served the request."
+    "why": "Follow the backend reference to a Service and use its published port. Resolve the target separately in the EndpointSlice. Compare response bodies to establish which backend actually served the request.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "L37b": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Follow the backend reference to a Service and use its published port. Resolve the target separately in the EndpointSlice. Compare response bodies to establish which backend actually served the request."
+    "why": "Follow the backend reference to a Service and use its published port. Resolve the target separately in the EndpointSlice. Compare response bodies to establish which backend actually served the request.",
+    "references": [
+      {
+        "title": "HTTP traffic splitting",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/traffic-splitting/"
+      }
+    ]
   },
   "L47a": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Follow the backend reference to a Service and use its published port. Resolve the target separately in the EndpointSlice. Compare response bodies to establish which backend actually served the request."
+    "why": "Follow the backend reference to a Service and use its published port. Resolve the target separately in the EndpointSlice. Compare response bodies to establish which backend actually served the request.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "G4": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Compare specific matches with the fallback rule. Test both a matching request and a near miss. For weighting, repeat requests and compare the trend since one response cannot prove a distribution."
+    "why": "Compare specific matches with the fallback rule. Test both a matching request and a near miss. For weighting, repeat requests and compare the trend since one response cannot prove a distribution.",
+    "references": [
+      {
+        "title": "HTTP traffic splitting",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/traffic-splitting/"
+      }
+    ]
   },
   "N15": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Compare specific matches with the fallback rule. Test both a matching request and a near miss. For weighting, repeat requests and compare the trend since one response cannot prove a distribution."
+    "why": "Compare specific matches with the fallback rule. Test both a matching request and a near miss. For weighting, repeat requests and compare the trend since one response cannot prove a distribution.",
+    "references": [
+      {
+        "title": "HTTP traffic splitting",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/traffic-splitting/"
+      }
+    ]
   },
   "L36a": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Compare specific matches with the fallback rule. Test both a matching request and a near miss. For weighting, repeat requests and compare the trend since one response cannot prove a distribution."
+    "why": "Compare specific matches with the fallback rule. Test both a matching request and a near miss. For weighting, repeat requests and compare the trend since one response cannot prove a distribution.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "L36b": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Compare specific matches with the fallback rule. Test both a matching request and a near miss. For weighting, repeat requests and compare the trend since one response cannot prove a distribution."
+    "why": "Compare specific matches with the fallback rule. Test both a matching request and a near miss. For weighting, repeat requests and compare the trend since one response cannot prove a distribution.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "L37a": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Compare specific matches with the fallback rule. Test both a matching request and a near miss. For weighting, repeat requests and compare the trend since one response cannot prove a distribution."
+    "why": "Compare specific matches with the fallback rule. Test both a matching request and a near miss. For weighting, repeat requests and compare the trend since one response cannot prove a distribution.",
+    "references": [
+      {
+        "title": "HTTP traffic splitting",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/traffic-splitting/"
+      }
+    ]
   },
   "L38a": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "Migrating from Ingress",
-    "why": "Inventory the original host, path, TLS name and Service port. Send the same request through the new endpoint before removing the old entry. Preserve the hostname even when testing by IP."
+    "why": "Inventory the original host, path, TLS name and Service port. Send the same request through the new endpoint before removing the old entry. Preserve the hostname even when testing by IP.",
+    "references": [
+      {
+        "title": "Migrating from Ingress",
+        "url": "https://gateway-api.sigs.k8s.io/guides/getting-started/migrating-from-ingress/"
+      }
+    ]
   },
   "N10": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "Migrating from Ingress",
-    "why": "Inventory the original host, path, TLS name and Service port. Send the same request through the new endpoint before removing the old entry. Preserve the hostname even when testing by IP."
+    "why": "Inventory the original host, path, TLS name and Service port. Send the same request through the new endpoint before removing the old entry. Preserve the hostname even when testing by IP.",
+    "references": [
+      {
+        "title": "Migrating from Ingress",
+        "url": "https://gateway-api.sigs.k8s.io/guides/getting-started/migrating-from-ingress/"
+      }
+    ]
   },
   "L38b": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "Request flow",
-    "why": "Locate the proxy Service belonging to the intended Gateway. Port-forward that Service and supply the expected Host header. A working local request proves the proxy path while external address provisioning remains separate."
+    "why": "Locate the proxy Service belonging to the intended Gateway. Port-forward that Service and supply the expected Host header. A working local request proves the proxy path while external address provisioning remains separate.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "L43a": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "Request flow",
-    "why": "Locate the proxy Service belonging to the intended Gateway. Port-forward that Service and supply the expected Host header. A working local request proves the proxy path while external address provisioning remains separate."
+    "why": "Locate the proxy Service belonging to the intended Gateway. Port-forward that Service and supply the expected Host header. A working local request proves the proxy path while external address provisioning remains separate.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "L46a": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "Request flow",
-    "why": "Locate the proxy Service belonging to the intended Gateway. Port-forward that Service and supply the expected Host header. A working local request proves the proxy path while external address provisioning remains separate."
+    "why": "Locate the proxy Service belonging to the intended Gateway. Port-forward that Service and supply the expected Host header. A working local request proves the proxy path while external address provisioning remains separate.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "L47b": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "Request flow",
-    "why": "Locate the proxy Service belonging to the intended Gateway. Port-forward that Service and supply the expected Host header. A working local request proves the proxy path while external address provisioning remains separate."
+    "why": "Locate the proxy Service belonging to the intended Gateway. Port-forward that Service and supply the expected Host header. A working local request proves the proxy path while external address provisioning remains separate.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "G3": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "Request flow",
-    "why": "Locate the proxy Service belonging to the intended Gateway. Port-forward that Service and supply the expected Host header. A working local request proves the proxy path while external address provisioning remains separate."
+    "why": "Locate the proxy Service belonging to the intended Gateway. Port-forward that Service and supply the expected Host header. A working local request proves the proxy path while external address provisioning remains separate.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "L39a": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Check the exact parent status entry, listener name, allowed namespace and overlapping hostnames. An attachment failure occurs before backend routing. Recheck Accepted for the same listener after repair."
+    "why": "Check the exact parent status entry, listener name, allowed namespace and overlapping hostnames. An attachment failure occurs before backend routing. Recheck Accepted for the same listener after repair.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "L42a": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Check the exact parent status entry, listener name, allowed namespace and overlapping hostnames. An attachment failure occurs before backend routing. Recheck Accepted for the same listener after repair."
+    "why": "Check the exact parent status entry, listener name, allowed namespace and overlapping hostnames. An attachment failure occurs before backend routing. Recheck Accepted for the same listener after repair.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "L33a": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Check the exact parent status entry, listener name, allowed namespace and overlapping hostnames. An attachment failure occurs before backend routing. Recheck Accepted for the same listener after repair."
+    "why": "Check the exact parent status entry, listener name, allowed namespace and overlapping hostnames. An attachment failure occurs before backend routing. Recheck Accepted for the same listener after repair.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "L16a": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Check the exact parent status entry, listener name, allowed namespace and overlapping hostnames. An attachment failure occurs before backend routing. Recheck Accepted for the same listener after repair."
+    "why": "Check the exact parent status entry, listener name, allowed namespace and overlapping hostnames. An attachment failure occurs before backend routing. Recheck Accepted for the same listener after repair.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "X17a": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Check the exact parent status entry, listener name, allowed namespace and overlapping hostnames. An attachment failure occurs before backend routing. Recheck Accepted for the same listener after repair."
+    "why": "Check the exact parent status entry, listener name, allowed namespace and overlapping hostnames. An attachment failure occurs before backend routing. Recheck Accepted for the same listener after repair.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "L41a": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Check the exact parent status entry, listener name, allowed namespace and overlapping hostnames. An attachment failure occurs before backend routing. Recheck Accepted for the same listener after repair."
+    "why": "Check the exact parent status entry, listener name, allowed namespace and overlapping hostnames. An attachment failure occurs before backend routing. Recheck Accepted for the same listener after repair.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "G5": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "Gateway",
-    "why": "Compare the HTTPS listener hostname, certificate reference and certificate SAN. Test with the correct SNI name and a trusted CA. A successful TLS handshake alone cannot prove the intended route matched."
+    "why": "Compare the HTTPS listener hostname, certificate reference and certificate SAN. Test with the correct SNI name and a trusted CA. A successful TLS handshake alone cannot prove the intended route matched.",
+    "references": [
+      {
+        "title": "TLS Configuration",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/tls/"
+      }
+    ]
   },
   "L39b": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "Gateway",
-    "why": "Compare the HTTPS listener hostname, certificate reference and certificate SAN. Test with the correct SNI name and a trusted CA. A successful TLS handshake alone cannot prove the intended route matched."
+    "why": "Compare the HTTPS listener hostname, certificate reference and certificate SAN. Test with the correct SNI name and a trusted CA. A successful TLS handshake alone cannot prove the intended route matched.",
+    "references": [
+      {
+        "title": "TLS Configuration",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/tls/"
+      }
+    ]
   },
   "L15b": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "Gateway",
-    "why": "Compare the HTTPS listener hostname, certificate reference and certificate SAN. Test with the correct SNI name and a trusted CA. A successful TLS handshake alone cannot prove the intended route matched."
+    "why": "Compare the HTTPS listener hostname, certificate reference and certificate SAN. Test with the correct SNI name and a trusted CA. A successful TLS handshake alone cannot prove the intended route matched.",
+    "references": [
+      {
+        "title": "TLS Configuration",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/tls/"
+      }
+    ]
   },
   "G6": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Inspect the response code and Location before following a redirect. A rewrite changes what the upstream receives while the client URL stays fixed. Confirm the backend path independently."
+    "why": "Inspect the response code and Location before following a redirect. A rewrite changes what the upstream receives while the client URL stays fixed. Confirm the backend path independently.",
+    "references": [
+      {
+        "title": "HTTP path redirects and rewrites",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-redirect-rewrite/"
+      }
+    ]
   },
   "L40a": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Inspect the response code and Location before following a redirect. A rewrite changes what the upstream receives while the client URL stays fixed. Confirm the backend path independently."
+    "why": "Inspect the response code and Location before following a redirect. A rewrite changes what the upstream receives while the client URL stays fixed. Confirm the backend path independently.",
+    "references": [
+      {
+        "title": "HTTP path redirects and rewrites",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-redirect-rewrite/"
+      }
+    ]
   },
   "L40b": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Inspect the response code and Location before following a redirect. A rewrite changes what the upstream receives while the client URL stays fixed. Confirm the backend path independently."
+    "why": "Inspect the response code and Location before following a redirect. A rewrite changes what the upstream receives while the client URL stays fixed. Confirm the backend path independently.",
+    "references": [
+      {
+        "title": "HTTP path redirects and rewrites",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-redirect-rewrite/"
+      }
+    ]
   },
   "N9": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination."
+    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination.",
+    "references": [
+      {
+        "title": "ReferenceGrant",
+        "url": "https://gateway-api.sigs.k8s.io/reference/api-types/referencegrant/"
+      }
+    ]
   },
   "G7": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination."
+    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "L16b": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination."
+    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination.",
+    "references": [
+      {
+        "title": "ReferenceGrant",
+        "url": "https://gateway-api.sigs.k8s.io/reference/api-types/referencegrant/"
+      }
+    ]
   },
   "L33b": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination."
+    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination.",
+    "references": [
+      {
+        "title": "ReferenceGrant",
+        "url": "https://gateway-api.sigs.k8s.io/reference/api-types/referencegrant/"
+      }
+    ]
   },
   "L41b": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination."
+    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination.",
+    "references": [
+      {
+        "title": "ReferenceGrant",
+        "url": "https://gateway-api.sigs.k8s.io/reference/api-types/referencegrant/"
+      }
+    ]
   },
   "L42b": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination."
+    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination.",
+    "references": [
+      {
+        "title": "ReferenceGrant",
+        "url": "https://gateway-api.sigs.k8s.io/reference/api-types/referencegrant/"
+      }
+    ]
   },
   "m11": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination."
+    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination.",
+    "references": [
+      {
+        "title": "ReferenceGrant",
+        "url": "https://gateway-api.sigs.k8s.io/reference/api-types/referencegrant/"
+      }
+    ]
   },
   "X17b": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "HTTPRoute",
-    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination."
+    "why": "Read Accepted separately from ResolvedRefs. A permitted route can still lack authorization to use a backend. Check the grant in the target namespace and restrict it to the required source kind and destination.",
+    "references": [
+      {
+        "title": "ReferenceGrant",
+        "url": "https://gateway-api.sigs.k8s.io/reference/api-types/referencegrant/"
+      }
+    ]
   },
   "N11": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "Request flow",
-    "why": "Compare observedGeneration with the current object generation and select the matching parent and controller. A previous success can outlive a failed edit. Retest the current rule through the intended listener."
+    "why": "Compare observedGeneration with the current object generation and select the matching parent and controller. A previous success can outlive a failed edit. Retest the current rule through the intended listener.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "G8": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "Request flow",
-    "why": "Compare observedGeneration with the current object generation and select the matching parent and controller. A previous success can outlive a failed edit. Retest the current rule through the intended listener."
+    "why": "Compare observedGeneration with the current object generation and select the matching parent and controller. A previous success can outlive a failed edit. Retest the current rule through the intended listener.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "L45b": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "Request flow",
-    "why": "Compare observedGeneration with the current object generation and select the matching parent and controller. A previous success can outlive a failed edit. Retest the current rule through the intended listener."
+    "why": "Compare observedGeneration with the current object generation and select the matching parent and controller. A previous success can outlive a failed edit. Retest the current rule through the intended listener.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "L46b": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "Request flow",
-    "why": "Compare observedGeneration with the current object generation and select the matching parent and controller. A previous success can outlive a failed edit. Retest the current rule through the intended listener."
+    "why": "Compare observedGeneration with the current object generation and select the matching parent and controller. A previous success can outlive a failed edit. Retest the current rule through the intended listener.",
+    "references": [
+      {
+        "title": "HTTP routing",
+        "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/"
+      }
+    ]
   },
   "N16": {
     "query": "gateway API",
     "title": "Gateway API",
     "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
     "find": "GRPCRoute",
-    "why": "Match the parent protocol and the exact gRPC service and method. Check the backend Service port and application protocol. Test with a gRPC client because a plain HTTP status cannot validate the method."
+    "why": "Match the parent protocol and the exact gRPC service and method. Check the backend Service port and application protocol. Test with a gRPC client because a plain HTTP status cannot validate the method.",
+    "references": [
+      {
+        "title": "GRPCRoute",
+        "url": "https://gateway-api.sigs.k8s.io/reference/api-types/grpcroute/"
+      }
+    ]
   }
 }

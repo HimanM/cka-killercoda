@@ -20,7 +20,9 @@ Trace the exact key into the container’s environment or mounted path. Existing
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **configmaps**. Choose [Configure a Pod to Use a ConfigMap](https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/), then use Ctrl+F for `configMapKeyRef`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **configmaps**. Choose [Configure a Pod to Use a ConfigMap](https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/), then use Ctrl+F for `configMapKeyRef`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -34,6 +36,19 @@ kubectl -n repair exec deploy/web -- printenv MODE
 ```{{copy}}
 
 The supplied ConfigMap contains one key. The command produces a valueFrom reference to that key. Verify prod in the new container. For a multi-key map, select only the required key.
+
+**Trace an environment variable to its ConfigMap key**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+env:
+  - name: MODE
+    valueFrom:
+      configMapKeyRef:
+        name: mode
+        key: MODE
+```
 
 </details>
 

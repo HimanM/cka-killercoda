@@ -26,7 +26,9 @@ Compare the advertised endpoint, bootstrap token lifetime and CA pin. An obsolet
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubeadm join**. Choose [kubeadm join](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/), then use Ctrl+F for `discovery`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubeadm join**. Choose [kubeadm join](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/), then use Ctrl+F for `discovery`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -66,6 +68,18 @@ kubectl get pods -A -o wide
 If the join times out, test DNS and TCP 6443 from w2. A bad discovery hash points to incorrect trust material. A node that registers but stays NotReady needs kubelet and CNI diagnostics.
 
 Install one suitable Pod network. Installing two overlays to fix an empty /etc/cni/net.d can leave conflicting configurations. A working kubeadm init does not prove cross-node reachability.
+
+**Compare the join endpoint with the advertised address**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+kind: JoinConfiguration
+apiVersion: kubeadm.k8s.io/v1beta4
+discovery:
+  bootstrapToken:
+    apiServerEndpoint: api.lab:6443
+```
 
 </details>
 

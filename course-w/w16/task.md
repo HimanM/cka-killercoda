@@ -28,7 +28,9 @@ Compare total requests with allocatable capacity after reservations and existing
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **resource management containers**. Choose [Resource Management for Pods and Containers](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/), then use Ctrl+F for `requests`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **resource management containers**. Choose [Resource Management for Pods and Containers](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/), then use Ctrl+F for `requests`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -78,6 +80,19 @@ k -n shop get pods -o wide
 8000m minus 5500m leaves 2500m. 8192Mi minus 6144Mi leaves 2048Mi. With no additional reserve, divide by three and round down to 833m and 682Mi per Pod. Check existing limits, init requests, overhead and surge separately.
 
 If asked for a reserve based on allocatable, use W4’s order of operations. The denominator changes the answer.
+
+**Compare requests and limits in the same container**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+resources:
+  requests:
+    cpu: 200m
+    memory: 64Mi
+  limits:
+    memory: 256Mi
+```
 
 </details>
 

@@ -26,7 +26,9 @@ Inspect the live collection and its merge key first. Strategic merge can address
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubectl patch**. Choose [Update API Objects in Place Using kubectl patch](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/update-api-object-kubectl-patch/), then use Ctrl+F for `strategic`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubectl patch**. Choose [Update API Objects in Place Using kubectl patch](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/update-api-object-kubectl-patch/), then use Ctrl+F for `strategic`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

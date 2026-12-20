@@ -26,7 +26,9 @@ Compare loopback, Pod IP and Service access in order. Containers in one Pod shar
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **debug services**. Choose [Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/), then use Ctrl+F for `Pods working`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **debug services**. Choose [Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/), then use Ctrl+F for `Pods working`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -67,6 +69,20 @@ Only Service IP · Compare EndpointSlice addresses, port and ready conditions. I
 Only DNS name · Inspect resolv.conf, DNS Service and egress for TCP and UDP 53.  
 
 A successful ping cannot prove TCP access. Use the requested protocol and port. Pod CIDRs may be managed by the CNI outside Node.spec.podCIDR.
+
+**Compare the EndpointSlice backend port and readiness**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+ports:
+  - port: 8080
+    protocol: TCP
+endpoints:
+  - addresses: ["10.244.2.8"]
+    conditions:
+      ready: true
+```
 
 </details>
 

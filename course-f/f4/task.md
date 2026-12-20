@@ -26,7 +26,9 @@ Read one object as YAML to choose the exact field, then iterate over items. Insp
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **jsonpath**. Choose [JSONPath Support](https://kubernetes.io/docs/reference/kubectl/jsonpath/), then use Ctrl+F for `range`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **jsonpath**. Choose [JSONPath Support](https://kubernetes.io/docs/reference/kubectl/jsonpath/), then use Ctrl+F for `range`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -73,6 +75,22 @@ kubectl get crd certificates.cert-manager.io \
 ```{{copy}}
 
 Read whether the task asks for metadata.name, kind, resource type or a whole manifest. The same resource can legitimately yield four different files.
+
+**Read object identity before editing a draft**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  namespace: shop
+spec:
+  containers:
+    - name: web
+      image: nginx:1.27
+```
 
 </details>
 

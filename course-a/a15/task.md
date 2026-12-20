@@ -26,7 +26,9 @@ Compare the advertised endpoint, bootstrap token lifetime and CA pin. An obsolet
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubeadm join**. Choose [kubeadm join](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/), then use Ctrl+F for `discovery`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubeadm join**. Choose [kubeadm join](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/), then use Ctrl+F for `discovery`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -70,6 +72,18 @@ kubeadm token create --ttl 15m --print-join-command
 Use the printed command privately on the prepared worker. The phase may create its own token. Inventory any extra tokens and follow the lab credential lifecycle. Verify the CA pin, signed discovery data, worker CSR and final node Ready condition.
 
 For intentionally restricted discovery, use a trusted discovery file or the assigned workflow. Avoid opening anonymous access cluster-wide. A bad endpoint, expired token and missing permission need different repairs.
+
+**Compare the join endpoint with the advertised address**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+kind: JoinConfiguration
+apiVersion: kubeadm.k8s.io/v1beta4
+discovery:
+  bootstrapToken:
+    apiServerEndpoint: api.lab:6443
+```
 
 </details>
 

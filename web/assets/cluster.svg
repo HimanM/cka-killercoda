@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304 140">
+ <defs>
+  <pattern id="dots" width="15" height="9" patternUnits="userSpaceOnUse">
+   <circle r="1.1" fill="#6998e0" cx="2" cy="2"/><circle r="1.1" fill="#6998e0" cx="9.5" cy="6.5"/>
+  </pattern>
+  <radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="m"><rect width="304" height="140" fill="url(#fade)"/></mask>
+  <linearGradient id="top" y2="1" x2=".2"><stop stop-color="#76bcff"/><stop offset="1" stop-color="#3984f6"/></linearGradient>
+  <g id="worker">
+   <path d="m-28 18 28-15 28 15-28 15z" fill="#91bbfa" opacity=".25" />
+   <path d="m-23-9 23 12.5v24L-23 15z" fill="#266cec"/><path d="m23-9-23 12.5v24L23 15z" fill="#1242aa"/>
+   <path d="m-23-9 23-12.5L23-9 0 3.5z" fill="url(#top)"/>
+   <path d="m-17 3 11 6m-11 0 11 6" stroke="#aadaff" stroke-width="2"/>
+   <circle cx="16" cy="2" r="2" fill="#75f1df"/>
+  </g>
+  <g id="dot"><circle r="4" stroke="#4d90f4" stroke-width="2" fill="#c5e5ff"/></g>
+ </defs>
+ <rect width="304" height="140" fill="url(#dots)" mask="url(#m)"/>
+ <g fill="none" stroke="#6da5fa" stroke-linejoin="round" stroke-width="1.6">
+  <path d="M28 73 77 46l75 40 75-40 49 27m-124 37L62 61l90-48 90 48-90 49" stroke-dasharray="4 4"/>
+  <path d="m77 78 75-41 75 41m-75-41v68M77 78 49 93m178-15 28 15M152 55 102 28m50 27 50-27" stroke="#4182ef"/>
+ </g>
+ <use href="#dot" x="49" y="93"/><use href="#dot" x="255" y="93"/><use href="#dot" x="102" y="28"/>
+ <use href="#dot" x="202" y="28"/><use href="#worker" x="77" y="72"/><use href="#worker" x="227" y="72"/>
+ <use href="#worker" x="152" y="99"/><use href="#worker" x="152" y="31"/>
+</svg>

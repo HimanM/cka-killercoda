@@ -20,7 +20,9 @@ Trace the exact key into the container’s environment or mounted path. Existing
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **configmaps**. Choose [Configure a Pod to Use a ConfigMap](https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/), then use Ctrl+F for `configMapKeyRef`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **configmaps**. Choose [Configure a Pod to Use a ConfigMap](https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/), then use Ctrl+F for `configMapKeyRef`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -38,6 +40,19 @@ k -n shop exec deploy/checkout -c app -- printenv MODE
 ```{{copy}}
 
 Check the configMapKeyRef in the live template. Environment variables are read when a container starts. If only the ConfigMap content changes later, restart the authorized Deployment and verify new Pods.
+
+**Trace an environment variable to its ConfigMap key**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+env:
+  - name: MODE
+    valueFrom:
+      configMapKeyRef:
+        name: mode
+        key: MODE
+```
 
 </details>
 

@@ -26,7 +26,9 @@ Inventory manifests, service flags, CA files and the datastore separately. A sna
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **cluster troubleshooting**. Choose [Troubleshooting Clusters](https://kubernetes.io/docs/tasks/debug/debug-cluster/), then use Ctrl+F for `control plane nodes`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **cluster troubleshooting**. Choose [Troubleshooting Clusters](https://kubernetes.io/docs/tasks/debug/debug-cluster/), then use Ctrl+F for `control plane nodes`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -71,6 +73,18 @@ sha256sum -c SHA256SUMS
 Store the backup in approved encrypted storage off the failing host. Test access and compare a trusted checksum. Keep PKI separate from public lab materials. Use T4 for the live database and the storage provider’s backup process for application volumes.
 
 A ConfigMap export is an API object. Extract its embedded ClusterConfiguration before using kubeadm --config. A worker’s private key belongs to that worker.
+
+**Trace the API certificate to its mounted files**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+command:
+  - kube-apiserver
+  - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt
+  - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key
+  - --client-ca-file=/etc/kubernetes/pki/ca.crt
+```
 
 </details>
 

@@ -26,7 +26,9 @@ Identify the last intact output, such as a client file, static manifest or publi
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubeadm init phase**. Choose [kubeadm init phase](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init-phase/), then use Ctrl+F for `phase`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubeadm init phase**. Choose [kubeadm init phase](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init-phase/), then use Ctrl+F for `phase`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -74,6 +76,18 @@ kubectl -n kube-system rollout status deploy/coredns
 For a standard missing proxy use kubeadm init phase addon kube-proxy with the same config. Skip it in an intentional replacement design. Check the DaemonSet. show-join-command displays instructions. A fresh kubeadm token create --print-join-command supplies a live bootstrap token.
 
 Validate a new join, scheduling, application logs, Pod-to-Pod traffic and a DNS lookup. A successful init phase establishes only that phase’s result.
+
+**Distinguish the shared endpoint from a node address**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: ClusterConfiguration
+controlPlaneEndpoint: api.lab:6443
+networking:
+  serviceSubnet: 10.96.0.0/12
+```
 
 </details>
 

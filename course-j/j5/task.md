@@ -26,7 +26,9 @@ Prove both clients can reach the same live Pod IP before isolation. Repeat both 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **network policies**. Choose [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/), then use Ctrl+F for `Prerequisites`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **network policies**. Choose [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/), then use Ctrl+F for `Prerequisites`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -67,6 +69,22 @@ A broad allow also matches · Kubernetes adds allowed traffic across applicable 
 No enforcement engine · Keep the requested object. Record the missing capability and run J13 to demonstrate the gap. Install a provider only if explicitly assigned.  
 
 A DaemonSet listing can miss a policy controller inside another Pod or distribution. Inspect all container images and test fresh connections. Finding the word Flannel alone cannot settle the question.
+
+**Read the destination selector and allowed source together**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  podSelector:
+    matchLabels:
+      app: api
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: tools
+```
 
 </details>
 

@@ -26,7 +26,9 @@ Read the rejection field by field. Check the container user, escalation, dropped
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **pod security standards**. Choose [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/), then use Ctrl+F for `runAsNonRoot`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **pod security standards**. Choose [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/), then use Ctrl+F for `runAsNonRoot`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

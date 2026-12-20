@@ -26,7 +26,9 @@ Count voting members and exclude learners. A majority of the configured voters m
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `member`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `member`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -57,6 +59,18 @@ Voters · Minimum votes required
 5 · 3. Two failures can be tolerated.  
 
 Load-balancer backend count and etcd voter count can differ. Check the actual topology, especially with external etcd.
+
+**Distinguish the client listener from the peer listener**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+command:
+  - etcd
+  - --name=cp1
+  - --listen-client-urls=https://127.0.0.1:2379
+  - --listen-peer-urls=https://10.0.0.11:2380
+```
 
 </details>
 

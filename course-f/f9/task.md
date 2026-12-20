@@ -28,7 +28,9 @@ Verify the context and starting objects before counting an attempt. Reusing an o
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubectl quick reference**. Choose [kubectl Quick Reference](https://kubernetes.io/docs/reference/kubectl/quick-reference/), then use Ctrl+F for `context`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubectl quick reference**. Choose [kubectl Quick Reference](https://kubernetes.io/docs/reference/kubectl/quick-reference/), then use Ctrl+F for `context`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -47,6 +49,20 @@ Return to the assigned host. Compare file paths, object names, namespace, desire
 Replace the packaging and traffic interval with A8, W9 and A6. Rehearse the upgrade order, PDB decision and worker join on a separate resettable cluster.
 
 In the real exam follow its displayed timer, tasks and allowed resources. This book and the GitHub exercises are preparation materials.
+
+**Check the active context and its user**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+current-context: practice
+contexts:
+  - name: practice
+    context:
+      cluster: lab
+      user: learner
+      namespace: shop
+```
 
 </details>
 

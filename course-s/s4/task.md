@@ -26,7 +26,9 @@ Read the StorageClass expansion setting and PVC conditions. Increase the claim r
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **persistent volumes**. Choose [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), then use Ctrl+F for `expanding`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **persistent volumes**. Choose [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), then use Ctrl+F for `expanding`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -69,6 +71,20 @@ FailedAttachVolume · Check existing attachments and CSI controller events. Avoi
 emptyDir lives with the Pod. hostPath exposes a path on a specific node. A persistent claim outlives its consuming Pod. A local PV expresses node affinity and requires the matching storage to exist on that node.
 
 Edit the PVC request to expand. Editing PV capacity first can make the controller think the resize is complete. Kubernetes does not support shrinking a volume this way.
+
+**Check the bound claim before touching the volume**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  persistentVolumeReclaimPolicy: Retain
+  claimRef:
+    namespace: shop
+    name: data
+status:
+  phase: Bound
+```
 
 </details>
 

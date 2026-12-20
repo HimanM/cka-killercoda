@@ -26,7 +26,9 @@ Identify the last intact output, such as a client file, static manifest or publi
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubeadm init phase**. Choose [kubeadm init phase](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init-phase/), then use Ctrl+F for `phase`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubeadm init phase**. Choose [kubeadm init phase](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init-phase/), then use Ctrl+F for `phase`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -72,6 +74,18 @@ kubectl --kubeconfig=/etc/kubernetes/admin.conf get --raw='/readyz?verbose'
 If local kubelet files were lost, review the node and kubelet documents before kubeadm init phase kubelet-start --config /root/recovery.yaml. This writes settings and restarts kubelet. wait-control-plane waits for health. Inspect exited containers if it times out.
 
 A running kubelet can immediately start any manifest written into its watched path. Keep API writers held during an offline restore.
+
+**Distinguish the shared endpoint from a node address**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: ClusterConfiguration
+controlPlaneEndpoint: api.lab:6443
+networking:
+  serviceSubnet: 10.96.0.0/12
+```
 
 </details>
 

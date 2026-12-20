@@ -20,7 +20,9 @@ Compare current capacity with maximum surge and allowed unavailability. A quota 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **deployments**. Choose [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), then use Ctrl+F for `maxSurge`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **deployments**. Choose [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), then use Ctrl+F for `maxSurge`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -55,6 +57,18 @@ kubectl -n shop get deploy web \
 Confirm the intended image, available replica count and application response. Deployment rollback restores the Pod template from the selected history. It does not restore the contents of a separately edited ConfigMap.
 
 A Deployment owns ReplicaSets, which own Pods. Change the Deployment template. Direct edits to a replacement Pod disappear on the next rollout.
+
+**Compare desired, updated and available replicas**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  replicas: 3
+status:
+  updatedReplicas: 3
+  availableReplicas: 2
+```
 
 </details>
 

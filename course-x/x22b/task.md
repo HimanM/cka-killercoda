@@ -20,7 +20,9 @@ Read the existing metrics array before changing scale behavior. Keep every metri
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **horizontal pod autoscaling**. Choose [Horizontal Pod Autoscaling](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/), then use Ctrl+F for `behavior`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **horizontal pod autoscaling**. Choose [Horizontal Pod Autoscaling](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/), then use Ctrl+F for `behavior`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -42,6 +44,20 @@ Set spec.maxReplicas to 10. In spec.metrics find the resource named cpu and upda
 At four replicas with 82% average CPU, the raw CPU recommendation is the ceiling of 4 × 82 / 55, or six. A competing memory metric can recommend more. Review current metrics and conditions before attributing a delay to broken scaling.
 
 The name of the Deployment and the name of the HPA can differ. A second HPA pointing at the same workload can produce competing decisions.
+
+**Read the CPU target as a percentage of requests**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 60
+```
 
 </details>
 

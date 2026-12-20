@@ -26,7 +26,9 @@ From the same client compare a Pod IP with the Service IP. If only the virtual a
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **debug services**. Choose [Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/), then use Ctrl+F for `kube-proxy`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **debug services**. Choose [Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/), then use Ctrl+F for `kube-proxy`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -70,6 +72,17 @@ sudo iptables-save -t nat | grep -F 10.96.12.30
 Use the last command only for an iptables path with that actual IP. If the agent cannot watch the API, repair its connectivity or identity, confirm synchronization and repeat the same client request.
 
 Reading rules is diagnostic. Flushing rules or forcing a different proxy mode can break unrelated connectivity and erase the evidence.
+
+**Identify the proxy mode if kube-proxy is installed**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+apiVersion: kubeproxy.config.k8s.io/v1alpha1
+kind: KubeProxyConfiguration
+mode: iptables
+clusterCIDR: 10.244.0.0/16
+```
 
 </details>
 

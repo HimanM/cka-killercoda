@@ -18,7 +18,9 @@ Read the endpoint from the existing cluster configuration and use an empty outpu
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubeadm init phase kubeconfig**. Choose [kubeadm init phase](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init-phase/), then use Ctrl+F for `kubeconfig admin`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubeadm init phase kubeconfig**. Choose [kubeadm init phase](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init-phase/), then use Ctrl+F for `kubeconfig admin`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -58,6 +60,20 @@ exit
 ```{{copy}}
 
 Expect yes. This credential is privileged. Use it only for the specifically authorized administrator in this disposable exercise. For ordinary users, issue restricted credentials as in A31.
+
+**Check the active context and its user**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+current-context: practice
+contexts:
+  - name: practice
+    context:
+      cluster: lab
+      user: learner
+      namespace: shop
+```
 
 </details>
 

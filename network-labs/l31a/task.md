@@ -20,7 +20,9 @@ Start from where the caller runs. A pending external address can reflect absent 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **virtual IPs service proxies**. Choose [Service](https://kubernetes.io/docs/concepts/services-networking/service/), then use Ctrl+F for `LoadBalancer`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **virtual IPs service proxies**. Choose [Service](https://kubernetes.io/docs/concepts/services-networking/service/), then use Ctrl+F for `LoadBalancer`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -32,6 +34,20 @@ Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` firs
 cat ~/node-address
 curl -fsS "$(cat ~/node-address)" > ~/response
 ```{{copy}}
+
+**Follow the Service port to the target port**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  selector:
+    app: api
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+```
 
 </details>
 

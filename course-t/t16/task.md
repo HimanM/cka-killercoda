@@ -20,7 +20,9 @@ Use Events to distinguish image pull, scheduling, volume setup and probe failure
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **debug pods**. Choose [Debug Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/), then use Ctrl+F for `Pending`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **debug pods**. Choose [Debug Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/), then use Ctrl+F for `Pending`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -32,6 +34,21 @@ kubectl -n cka-proof rollout status deploy/web
 ```{{copy}}
 
 Change readinessProbe.httpGet.path from /bad to / and keep port 8080.
+
+**Find the failed container before reading previous logs**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+status:
+  containerStatuses:
+    - name: api
+      restartCount: 4
+      lastState:
+        terminated:
+          reason: Error
+          exitCode: 1
+```
 
 </details>
 

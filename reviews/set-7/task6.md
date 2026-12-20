@@ -26,7 +26,9 @@ Compare the recorded kubeadm settings with the live manifests. Preserve service 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubeadm config**. Choose [kubeadm Configuration (v1beta4)](https://kubernetes.io/docs/reference/config-api/kubeadm-config.v1beta4/), then use Ctrl+F for `ClusterConfiguration`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubeadm config**. Choose [kubeadm Configuration (v1beta4)](https://kubernetes.io/docs/reference/config-api/kubeadm-config.v1beta4/), then use Ctrl+F for `ClusterConfiguration`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

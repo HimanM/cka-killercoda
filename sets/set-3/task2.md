@@ -20,7 +20,9 @@ Trace Service port to targetPort and then to the actual socket. A named target m
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **virtual IPs service proxies**. Choose [Service](https://kubernetes.io/docs/concepts/services-networking/service/), then use Ctrl+F for `targetPort`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **virtual IPs service proxies**. Choose [Service](https://kubernetes.io/docs/concepts/services-networking/service/), then use Ctrl+F for `targetPort`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -35,6 +37,20 @@ k -n pathlab exec outsider -- wget -T 3 -O- http://entry/
 ```{{copy}}
 
 Before C3 the outsider should receive the nginx page. The probe may still fail because isolate selects its egress. Keep this baseline so the later negative test has meaning.
+
+**Follow the Service port to the target port**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  selector:
+    app: api
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+```
 
 </details>
 

@@ -20,7 +20,9 @@ Trace Deployment to ReplicaSet events. FailedCreate indicates admission stopped 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **resource quotas**. Choose [Resource Quotas](https://kubernetes.io/docs/concepts/policy/resource-quotas/), then use Ctrl+F for `quota`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **resource quotas**. Choose [Resource Quotas](https://kubernetes.io/docs/concepts/policy/resource-quotas/), then use Ctrl+F for `quota`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

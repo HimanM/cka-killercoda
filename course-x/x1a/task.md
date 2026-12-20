@@ -20,7 +20,9 @@ Compare two Lease renewal times and the node conditions. A stale heartbeat and a
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **leases**. Choose [Leases](https://kubernetes.io/docs/concepts/architecture/leases/), then use Ctrl+F for `Node heartbeats`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **leases**. Choose [Leases](https://kubernetes.io/docs/concepts/architecture/leases/), then use Ctrl+F for `Node heartbeats`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -31,6 +33,20 @@ kubectl -n cka-proof get pod waiting -o wide
 ```{{copy}}
 
 The scheduler must be able to place a new workload on the recovered node.
+
+**Read the holder and heartbeat in a Lease**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+kind: Lease
+metadata:
+  name: node01
+  namespace: kube-node-lease
+spec:
+  holderIdentity: node01
+  renewTime: "2026-12-20T09:10:00Z"
+```
 
 </details>
 

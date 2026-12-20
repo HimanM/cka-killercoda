@@ -20,7 +20,9 @@ Read the kubelet journal for the socket it actually dials. Test the runtime at t
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **container runtimes systemd**. Choose [Container Runtimes](https://kubernetes.io/docs/setup/production-environment/container-runtimes/), then use Ctrl+F for `containerd`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **container runtimes systemd**. Choose [Container Runtimes](https://kubernetes.io/docs/setup/production-environment/container-runtimes/), then use Ctrl+F for `containerd`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -38,6 +40,17 @@ kubectl -n cka-proof get pod waiting -o wide
 ```{{copy}}
 
 Compare renewTime before and after. A cached Ready condition alone is weak evidence. Allow the worker time to pull the test image.
+
+**Compare the kubelet runtime socket and cgroup driver**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+kind: KubeletConfiguration
+apiVersion: kubelet.config.k8s.io/v1beta1
+containerRuntimeEndpoint: unix:///run/containerd/containerd.sock
+cgroupDriver: systemd
+```
 
 </details>
 

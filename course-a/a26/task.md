@@ -26,7 +26,9 @@ Approved is an authorization decision. Issued means a signer has populated statu
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **certificate signing requests**. Choose [Issue a Certificate for a Kubernetes API Client Using a CertificateSigningRequest](https://kubernetes.io/docs/tasks/tls/certificate-issue-client-csr/), then use Ctrl+F for `Get the certificate`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **certificate signing requests**. Choose [Issue a Certificate for a Kubernetes API Client Using a CertificateSigningRequest](https://kubernetes.io/docs/tasks/tls/certificate-issue-client-csr/), then use Ctrl+F for `Get the certificate`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -73,6 +75,17 @@ k --kubeconfig=mira.config -n shop auth can-i delete secrets
 Build the isolated kubeconfig as in A9 before the final checks. The common name identifies the user. Organization entries can become groups. Use a namespaced RoleBinding for ordinary access.
 
 A trusted client certificate can still receive Forbidden. Confirm the authenticated username before changing RBAC. Reissuing a broader credential obscures the original fault.
+
+**Read the client CSR signer and intended use**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  signerName: kubernetes.io/kube-apiserver-client
+  usages:
+    - client auth
+```
 
 </details>
 

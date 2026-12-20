@@ -1,0 +1,502 @@
+[
+  {
+    "ids": [
+      "A9",
+      "A31",
+      "A32",
+      "T17",
+      "T18",
+      "F1",
+      "K9",
+      "F9",
+      "K13"
+    ],
+    "title": "Check the active context and its user",
+    "yaml": "current-context: practice\ncontexts:\n  - name: practice\n    context:\n      cluster: lab\n      user: learner\n      namespace: shop"
+  },
+  {
+    "ids": [
+      "A14",
+      "A26"
+    ],
+    "title": "Read the client CSR signer and intended use",
+    "yaml": "spec:\n  signerName: kubernetes.io/kube-apiserver-client\n  usages:\n    - client auth"
+  },
+  {
+    "ids": [
+      "A1",
+      "A2",
+      "A21",
+      "L22a",
+      "A13",
+      "A24"
+    ],
+    "title": "Trace the API certificate to its mounted files",
+    "yaml": "command:\n  - kube-apiserver\n  - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt\n  - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key\n  - --client-ca-file=/etc/kubernetes/pki/ca.crt"
+  },
+  {
+    "ids": [
+      "X6a",
+      "q8",
+      "X6b",
+      "L11a"
+    ],
+    "title": "Check the API group and exact verbs in a Role",
+    "yaml": "rules:\n  - apiGroups: [\"\"]\n    resources: [\"pods\"]\n    verbs: [\"get\", \"list\"]"
+  },
+  {
+    "ids": [
+      "A5",
+      "X7a",
+      "L7b",
+      "m12"
+    ],
+    "title": "Compare the kubelet runtime socket and cgroup driver",
+    "yaml": "kind: KubeletConfiguration\napiVersion: kubelet.config.k8s.io/v1beta1\ncontainerRuntimeEndpoint: unix:///run/containerd/containerd.sock\ncgroupDriver: systemd"
+  },
+  {
+    "ids": [
+      "A6",
+      "A15",
+      "A22",
+      "A27",
+      "A28",
+      "X8a",
+      "X8b"
+    ],
+    "title": "Compare the join endpoint with the advertised address",
+    "yaml": "kind: JoinConfiguration\napiVersion: kubeadm.k8s.io/v1beta4\ndiscovery:\n  bootstrapToken:\n    apiServerEndpoint: api.lab:6443"
+  },
+  {
+    "ids": [
+      "A7",
+      "X10a",
+      "A10",
+      "A18",
+      "A19",
+      "A12",
+      "A16",
+      "A20",
+      "A23",
+      "A25",
+      "A8",
+      "X9a",
+      "X9b"
+    ],
+    "title": "Distinguish the shared endpoint from a node address",
+    "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
+  },
+  {
+    "ids": [
+      "A17",
+      "T3",
+      "B4",
+      "L8a",
+      "T1"
+    ],
+    "title": "Find the kubelet’s watched directory",
+    "yaml": "apiVersion: kubelet.config.k8s.io/v1beta1\nkind: KubeletConfiguration\nstaticPodPath: /etc/kubernetes/manifests"
+  },
+  {
+    "ids": [
+      "T2",
+      "T11",
+      "T25",
+      "T24",
+      "L8b",
+      "L9a",
+      "L9b",
+      "m1",
+      "X2a",
+      "X2b",
+      "T19"
+    ],
+    "title": "Match the API client endpoint and etcd trust files",
+    "yaml": "command:\n  - kube-apiserver\n  - --etcd-servers=https://127.0.0.1:2379\n  - --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt\n  - --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt\n  - --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key"
+  },
+  {
+    "ids": [
+      "T4",
+      "T23",
+      "m2",
+      "T13",
+      "X10b",
+      "T29",
+      "T14",
+      "T20"
+    ],
+    "title": "Distinguish the client listener from the peer listener",
+    "yaml": "command:\n  - etcd\n  - --name=cp1\n  - --listen-client-urls=https://127.0.0.1:2379\n  - --listen-peer-urls=https://10.0.0.11:2380"
+  },
+  {
+    "ids": [
+      "T5",
+      "T6",
+      "T7",
+      "T12",
+      "T21",
+      "T22",
+      "T26",
+      "T27"
+    ],
+    "title": "Follow the volume name from container to host",
+    "yaml": "containers:\n  - name: etcd\n    volumeMounts:\n      - name: etcd-data\n        mountPath: /var/lib/etcd\nvolumes:\n  - name: etcd-data\n    hostPath:\n      path: /var/lib/etcd-restored"
+  },
+  {
+    "ids": [
+      "T8",
+      "T28",
+      "L7a",
+      "X1b",
+      "X1a",
+      "D21",
+      "T9",
+      "B6"
+    ],
+    "title": "Read the holder and heartbeat in a Lease",
+    "yaml": "kind: Lease\nmetadata:\n  name: node01\n  namespace: kube-node-lease\nspec:\n  holderIdentity: node01\n  renewTime: \"2026-12-20T09:10:00Z\""
+  },
+  {
+    "ids": [
+      "T15",
+      "L11b"
+    ],
+    "title": "Check kubelet client rotation",
+    "yaml": "apiVersion: kubelet.config.k8s.io/v1beta1\nkind: KubeletConfiguration\nrotateCertificates: true"
+  },
+  {
+    "ids": [
+      "D1"
+    ],
+    "title": "Match every required node label",
+    "yaml": "spec:\n  nodeSelector:\n    kubernetes.io/hostname: node01"
+  },
+  {
+    "ids": [
+      "L2b"
+    ],
+    "title": "Identify a gate blocking scheduling",
+    "yaml": "spec:\n  schedulingGates:\n    - name: example.com/approved"
+  },
+  {
+    "ids": [
+      "W22",
+      "W23"
+    ],
+    "title": "Identify the StatefulSet peer Service and rollout boundary",
+    "yaml": "spec:\n  serviceName: peers\n  replicas: 3\n  updateStrategy:\n    type: RollingUpdate\n    rollingUpdate:\n      partition: 2"
+  },
+  {
+    "ids": [
+      "F3",
+      "F5",
+      "F10",
+      "U3",
+      "F6",
+      "F7",
+      "F4",
+      "F8"
+    ],
+    "title": "Read object identity before editing a draft",
+    "yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web\n  namespace: shop\nspec:\n  containers:\n    - name: web\n      image: nginx:1.27"
+  },
+  {
+    "ids": [
+      "D11",
+      "W4",
+      "W16",
+      "L1a",
+      "X3b",
+      "L14a",
+      "q10",
+      "X3a"
+    ],
+    "title": "Compare requests and limits in the same container",
+    "yaml": "resources:\n  requests:\n    cpu: 200m\n    memory: 64Mi\n  limits:\n    memory: 256Mi"
+  },
+  {
+    "ids": [
+      "X24b"
+    ],
+    "title": "Compare namespace usage against quota",
+    "yaml": "status:\n  hard:\n    requests.cpu: \"2\"\n  used:\n    requests.cpu: 1900m"
+  },
+  {
+    "ids": [
+      "L3a",
+      "T10",
+      "X4a",
+      "X4b",
+      "m16",
+      "T16",
+      "L3b",
+      "L13b"
+    ],
+    "title": "Find the failed container before reading previous logs",
+    "yaml": "status:\n  containerStatuses:\n    - name: api\n      restartCount: 4\n      lastState:\n        terminated:\n          reason: Error\n          exitCode: 1"
+  },
+  {
+    "ids": [
+      "W1",
+      "L1b",
+      "X20b",
+      "X20a"
+    ],
+    "title": "Compare desired, updated and available replicas",
+    "yaml": "spec:\n  replicas: 3\nstatus:\n  updatedReplicas: 3\n  availableReplicas: 2"
+  },
+  {
+    "ids": [
+      "P1",
+      "P8",
+      "P14",
+      "P15",
+      "P16",
+      "X11a",
+      "q16",
+      "q17",
+      "P3",
+      "P20",
+      "P21",
+      "B8",
+      "L18a"
+    ],
+    "title": "Compare the rendered Deployment with release history",
+    "yaml": "spec:\n  replicas: 2\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.28"
+  },
+  {
+    "ids": [
+      "X21a",
+      "L14b",
+      "q7"
+    ],
+    "title": "Trace an environment variable to its ConfigMap key",
+    "yaml": "env:\n  - name: MODE\n    valueFrom:\n      configMapKeyRef:\n        name: mode\n        key: MODE"
+  },
+  {
+    "ids": [
+      "X21b"
+    ],
+    "title": "Reference a key without exposing its contents",
+    "yaml": "env:\n  - name: DB_PASSWORD\n    valueFrom:\n      secretKeyRef:\n        name: login\n        key: password"
+  },
+  {
+    "ids": [
+      "W13",
+      "X22a",
+      "L12a",
+      "W14",
+      "X22b"
+    ],
+    "title": "Read the CPU target as a percentage of requests",
+    "yaml": "metrics:\n  - type: Resource\n    resource:\n      name: cpu\n      target:\n        type: Utilization\n        averageUtilization: 60"
+  },
+  {
+    "ids": [
+      "L20a"
+    ],
+    "title": "Recognize the restart policy of a native sidecar",
+    "yaml": "initContainers:\n  - name: log-reader\n    image: busybox:1.36\n    restartPolicy: Always\n    command: [\"tail\", \"-F\", \"/logs/app.log\"]"
+  },
+  {
+    "ids": [
+      "L19a",
+      "X23b"
+    ],
+    "title": "Check how many disruptions are currently allowed",
+    "yaml": "spec:\n  minAvailable: 2\nstatus:\n  currentHealthy: 2\n  disruptionsAllowed: 0"
+  },
+  {
+    "ids": [
+      "L21b",
+      "m14",
+      "L10a"
+    ],
+    "title": "Inspect the StorageClass binding and expansion settings",
+    "yaml": "kind: StorageClass\nvolumeBindingMode: WaitForFirstConsumer\nallowVolumeExpansion: true"
+  },
+  {
+    "ids": [
+      "S7",
+      "L21a",
+      "X26b",
+      "X27b",
+      "S4",
+      "S8",
+      "L10b",
+      "X12b"
+    ],
+    "title": "Check the bound claim before touching the volume",
+    "yaml": "spec:\n  persistentVolumeReclaimPolicy: Retain\n  claimRef:\n    namespace: shop\n    name: data\nstatus:\n  phase: Bound"
+  },
+  {
+    "ids": [
+      "X11b"
+    ],
+    "title": "Test the list entry before applying a positional patch",
+    "yaml": "- op: test\n  path: /spec/template/spec/containers/0/name\n  value: nginx\n- op: add\n  path: /spec/template/spec/containers/0/resources/limits\n  value:\n    memory: 256Mi"
+  },
+  {
+    "ids": [
+      "P2",
+      "P9",
+      "L18b",
+      "m4",
+      "P7",
+      "L17a",
+      "X13a",
+      "P6",
+      "L17b",
+      "X13b"
+    ],
+    "title": "Check the served version and CRD establishment",
+    "yaml": "spec:\n  versions:\n    - name: v1\n      served: true\n      storage: true\nstatus:\n  conditions:\n    - type: Established\n      status: \"True\""
+  },
+  {
+    "ids": [
+      "J1",
+      "J6",
+      "L4a",
+      "L27a",
+      "q6",
+      "q11",
+      "m9",
+      "B5",
+      "X5b",
+      "N1",
+      "N18",
+      "N19",
+      "X14a",
+      "X14b",
+      "X5a",
+      "J34"
+    ],
+    "title": "Compare the EndpointSlice backend port and readiness",
+    "yaml": "ports:\n  - port: 8080\n    protocol: TCP\nendpoints:\n  - addresses: [\"10.244.2.8\"]\n    conditions:\n      ready: true"
+  },
+  {
+    "ids": [
+      "J7",
+      "J27",
+      "L28a",
+      "J8",
+      "L28b"
+    ],
+    "title": "Identify the proxy mode if kube-proxy is installed",
+    "yaml": "apiVersion: kubeproxy.config.k8s.io/v1alpha1\nkind: KubeProxyConfiguration\nmode: iptables\nclusterCIDR: 10.244.0.0/16"
+  },
+  {
+    "ids": [
+      "N14",
+      "L4b",
+      "L27b",
+      "q12",
+      "X15b",
+      "N12",
+      "X16a",
+      "L31a",
+      "X16b",
+      "J9",
+      "L32b"
+    ],
+    "title": "Follow the Service port to the target port",
+    "yaml": "spec:\n  selector:\n    app: api\n  ports:\n    - name: http\n      port: 80\n      targetPort: 8080"
+  },
+  {
+    "ids": [
+      "B1",
+      "B2",
+      "N20",
+      "N22",
+      "L24a",
+      "L30b",
+      "J2",
+      "J4",
+      "L24b",
+      "L25a",
+      "L6b",
+      "X12a",
+      "J3",
+      "L25b",
+      "L26b",
+      "J28",
+      "L26a"
+    ],
+    "title": "Read node networking evidence alongside CNI logs",
+    "yaml": "spec:\n  podCIDR: 10.244.1.0/24\nstatus:\n  conditions:\n    - type: Ready\n      status: \"False\"\n      reason: KubeletNotReady"
+  },
+  {
+    "ids": [
+      "N4",
+      "J29",
+      "L5a",
+      "m15",
+      "B3",
+      "L5b",
+      "X19a",
+      "J31",
+      "J12",
+      "J30"
+    ],
+    "title": "Check Pod DNS policy and the peer subdomain",
+    "yaml": "spec:\n  dnsPolicy: ClusterFirst\n  hostname: db-0\n  subdomain: peers"
+  },
+  {
+    "ids": [
+      "J33",
+      "J26",
+      "J11",
+      "L32a"
+    ],
+    "title": "Inspect the Corefile inside the CoreDNS ConfigMap",
+    "yaml": "data:\n  Corefile: |\n    .:53 {\n        errors\n        kubernetes cluster.local\n        forward . /etc/resolv.conf\n        loop\n        reload\n    }"
+  },
+  {
+    "ids": [
+      "J5",
+      "B7",
+      "J32",
+      "X19b"
+    ],
+    "title": "Read the destination selector and allowed source together",
+    "yaml": "spec:\n  podSelector:\n    matchLabels:\n      app: api\n  ingress:\n    - from:\n        - namespaceSelector:\n            matchLabels:\n              kubernetes.io/metadata.name: tools"
+  },
+  {
+    "ids": [
+      "L15a",
+      "L31b",
+      "X18a",
+      "X18b"
+    ],
+    "title": "Trace the Ingress path to a Service port",
+    "yaml": "paths:\n  - path: /api\n    pathType: Prefix\n    backend:\n      service:\n        name: api\n        port:\n          number: 80"
+  },
+  {
+    "ids": [
+      "L34a",
+      "L43b",
+      "L44a",
+      "L44b",
+      "L45b",
+      "L46b"
+    ],
+    "title": "Check controller ownership and observed generation",
+    "yaml": "status:\n  conditions:\n    - type: Accepted\n      status: \"True\"\n      observedGeneration: 3"
+  },
+  {
+    "ids": [
+      "G1",
+      "L38b",
+      "L43a",
+      "L46a",
+      "L47b",
+      "G3",
+      "X17a",
+      "L15b",
+      "L42b",
+      "X17b"
+    ],
+    "title": "Follow the parent listener and backend Service port",
+    "yaml": "spec:\n  parentRefs:\n    - name: edge\n      sectionName: http\n  rules:\n    - backendRefs:\n        - name: api\n          port: 80"
+  }
+]

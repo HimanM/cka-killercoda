@@ -26,7 +26,9 @@ Check the selected CNI configuration, node agent and plugin binaries before maki
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **network plugins**. Choose [Network Plugins](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/), then use Ctrl+F for `CNI`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **network plugins**. Choose [Network Plugins](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/), then use Ctrl+F for `CNI`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -78,6 +80,20 @@ k -n calico-system get pods -o wide
 ```{{copy}}
 
 Wait for CRDs to establish before creating their instances. Review pool CIDR, encapsulation and node selectors before the last create. Verify new Pods on different nodes and both outcomes of a policy test.
+
+**Read node networking evidence alongside CNI logs**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  podCIDR: 10.244.1.0/24
+status:
+  conditions:
+    - type: Ready
+      status: "False"
+      reason: KubeletNotReady
+```
 
 </details>
 

@@ -20,7 +20,9 @@ Verify that the chosen endpoint can serve a read before saving. Snapshot status 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `snapshot save`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `snapshot save`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -36,6 +38,18 @@ sha256sum -c before.db.sha256
 ```{{copy}}
 
 Check verifies the live snapshot footer, the marker from this session, the checksum and unchanged API and etcd container IDs.
+
+**Distinguish the client listener from the peer listener**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+command:
+  - etcd
+  - --name=cp1
+  - --listen-client-urls=https://127.0.0.1:2379
+  - --listen-peer-urls=https://10.0.0.11:2380
+```
 
 </details>
 

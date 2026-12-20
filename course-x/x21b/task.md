@@ -26,7 +26,9 @@ Check the target key and Secret type without exposing data. A trailing newline c
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **secrets**. Choose [Distribute Credentials Securely Using Secrets](https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/), then use Ctrl+F for `secretKeyRef`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **secrets**. Choose [Distribute Credentials Securely Using Secrets](https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/), then use Ctrl+F for `secretKeyRef`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -48,6 +50,19 @@ wc -c /opt/lab/token
 Compare the key name and byte count. If the file has a trailing newline, that newline is part of the value. Use W2 to reference a Secret by name and key in a Pod template.
 
 Projected files update asynchronously. A subPath mount does not receive the usual projected volume updates. Recheck how the application reloads its configuration before declaring success.
+
+**Reference a key without exposing its contents**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+env:
+  - name: DB_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: login
+        key: password
+```
 
 </details>
 

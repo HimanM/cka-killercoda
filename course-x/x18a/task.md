@@ -20,7 +20,9 @@ Check the class, Host header and path type before editing a backend. A default r
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **ingress**. Choose [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/), then use Ctrl+F for `pathType`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **ingress**. Choose [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/), then use Ctrl+F for `pathType`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -37,6 +39,21 @@ k -n shop get ingress store -o wide
 ```{{copy}}
 
 Verify the controller watches this class and namespace. Inspect events and actual frontend reachability. A populated address alone is insufficient.
+
+**Trace the Ingress path to a Service port**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+paths:
+  - path: /api
+    pathType: Prefix
+    backend:
+      service:
+        name: api
+        port:
+          number: 80
+```
 
 </details>
 

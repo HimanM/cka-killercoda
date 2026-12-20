@@ -20,7 +20,9 @@ Start with the caller and the target namespace. The binding belongs where access
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **RBAC authorization**. Choose [Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/), then use Ctrl+F for `RoleBinding`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **RBAC authorization**. Choose [Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/), then use Ctrl+F for `RoleBinding`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -39,6 +41,17 @@ kubectl -n repair auth can-i get secrets \
 
 
 # K8 · Answers B4 and B5  /  verify the fix
+
+**Check the API group and exact verbs in a Role**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+```
 
 </details>
 

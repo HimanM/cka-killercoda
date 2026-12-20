@@ -26,7 +26,9 @@ Read the installed versions and the offered upgrade path first. Complete the con
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **upgrading kubeadm clusters**. Choose [Upgrading kubeadm clusters](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/), then use Ctrl+F for `upgrade plan`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **upgrading kubeadm clusters**. Choose [Upgrading kubeadm clusters](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/), then use Ctrl+F for `upgrade plan`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -76,6 +78,18 @@ kubectl get nodes -o wide
 On subsequent control planes and workers, upgrade kubeadm and run kubeadm upgrade node in place of plan/apply. Drain and uncordon the correct node from an admin shell. Upgrade the CNI as its provider directs.
 
 If eviction is blocked, inspect the PodDisruptionBudget and available replicas. Do not force deletion or discard emptyDir data without understanding what would be lost.
+
+**Distinguish the shared endpoint from a node address**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: ClusterConfiguration
+controlPlaneEndpoint: api.lab:6443
+networking:
+  serviceSubnet: 10.96.0.0/12
+```
 
 </details>
 

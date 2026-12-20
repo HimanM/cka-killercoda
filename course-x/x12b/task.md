@@ -26,7 +26,9 @@ A successful sandbox narrows the fault away from network initialization. Compare
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **persistent volumes**. Choose [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), then use Ctrl+F for `CSI`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **persistent volumes**. Choose [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), then use Ctrl+F for `CSI`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -50,6 +52,20 @@ k get volumeattachments
 Compare the PV driver with the node’s registered drivers. Repair the node plugin’s image, placement or registration error found in its events. Verify the mount and expected files. A missing CSI driver cannot be fixed by installing a second Pod network.
 
 CRI manages containers, CNI sets up Pod networking and CSI connects storage. Read the failing operation in the event before selecting a component.
+
+**Check the bound claim before touching the volume**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  persistentVolumeReclaimPolicy: Retain
+  claimRef:
+    namespace: shop
+    name: data
+status:
+  phase: Bound
+```
 
 </details>
 

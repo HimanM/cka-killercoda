@@ -26,7 +26,9 @@ Read the client search suffix and resolver address. Compare the short name with 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **debugging DNS resolution**. Choose [Debugging DNS Resolution](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/), then use Ctrl+F for `resolv.conf`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **debugging DNS resolution**. Choose [Debugging DNS Resolution](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/), then use Ctrl+F for `resolv.conf`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -72,6 +74,17 @@ SERVFAIL · Inspect CoreDNS logs, API permissions, plugin configuration and upst
 Only api failed. The Service and DNS are healthy. Change the application’s URL to http://api.shop and retest an HTTP request, then leave the DNS deployment untouched.
 
 A node-local resolver may use a link-local address. A policy selecting only CoreDNS Pods may miss that path. Test from the real workload after a policy change.
+
+**Check Pod DNS policy and the peer subdomain**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  dnsPolicy: ClusterFirst
+  hostname: db-0
+  subdomain: peers
+```
 
 </details>
 

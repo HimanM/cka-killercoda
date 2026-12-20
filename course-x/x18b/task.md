@@ -20,7 +20,9 @@ Check the class, Host header and path type before editing a backend. A default r
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **ingress**. Choose [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/), then use Ctrl+F for `pathType`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **ingress**. Choose [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/), then use Ctrl+F for `pathType`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -42,6 +44,21 @@ curl -si -m 4 -H 'Host: store.lab' http://10.0.0.80/apix
 The first two should reach the selected backend. The third should reach a different rule or the default handler. Distinguish the backend by its body or logs. An app may return 404 after correct routing.
 
 Prefix is element-wise matching. It does not strip /api from the forwarded request. Rewriting is a separate controller-specific operation in Ingress.
+
+**Trace the Ingress path to a Service port**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+paths:
+  - path: /api
+    pathType: Prefix
+    backend:
+      service:
+        name: api
+        port:
+          number: 80
+```
 
 </details>
 

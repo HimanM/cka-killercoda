@@ -18,7 +18,9 @@ Read the complete Lease holder and renewal time twice. Only the holder makes dec
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **multiple schedulers**. Choose [Configure Multiple Schedulers](https://kubernetes.io/docs/tasks/extend-kubernetes/configure-multiple-schedulers/), then use Ctrl+F for `leader election`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **multiple schedulers**. Choose [Configure Multiple Schedulers](https://kubernetes.io/docs/tasks/extend-kubernetes/configure-multiple-schedulers/), then use Ctrl+F for `leader election`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -50,6 +52,20 @@ kubectl -n placement get pods -o wide
 ```{{copy}}
 
 Confirm a new holder, advancing renewal and two scheduler replicas. invoice stays bound. This is a scheduler election, separate from the internal election among etcd voters.
+
+**Read the holder and heartbeat in a Lease**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+kind: Lease
+metadata:
+  name: node01
+  namespace: kube-node-lease
+spec:
+  holderIdentity: node01
+  renewTime: "2026-12-20T09:10:00Z"
+```
 
 </details>
 

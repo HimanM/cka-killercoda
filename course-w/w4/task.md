@@ -26,7 +26,9 @@ Compare total requests with allocatable capacity after reservations and existing
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **resource management containers**. Choose [Resource Management for Pods and Containers](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/), then use Ctrl+F for `requests`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **resource management containers**. Choose [Resource Management for Pods and Containers](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/), then use Ctrl+F for `requests`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -71,6 +73,19 @@ kubectl -n shop describe deploy worker
 Check limits, quota, init containers and rollout surge before using the theoretical maximum. A fourth Pod may have nowhere to run during an update.
 
 If the task says 10% of remaining capacity, subtract existing requests first. That changes the answer. CPU m means millicores. Memory Mi means mebibytes. Live top output is a different measurement.
+
+**Compare requests and limits in the same container**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+resources:
+  requests:
+    cpu: 200m
+    memory: 64Mi
+  limits:
+    memory: 256Mi
+```
 
 </details>
 

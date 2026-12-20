@@ -18,7 +18,9 @@ Compare the requested suffix with the zone handled by the kubernetes plugin. Che
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **customizing DNS service**. Choose [Customizing DNS Service](https://kubernetes.io/docs/tasks/administer-cluster/dns-custom-nameservers/), then use Ctrl+F for `Corefile`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **customizing DNS service**. Choose [Customizing DNS Service](https://kubernetes.io/docs/tasks/administer-cluster/dns-custom-nameservers/), then use Ctrl+F for `Corefile`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -66,6 +68,22 @@ kubectl -n lookup exec client -- wget -T 3 -O- http://orders.lookup.svc.cluster.
 ```{{copy}}
 
 Check that the orders answer matches its live ClusterIP. The second query confirms the corrected zone covers another namespace. The final body must be ok. These tests distinguish a general repair from a single hard-coded record.
+
+**Inspect the Corefile inside the CoreDNS ConfigMap**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+data:
+  Corefile: |
+    .:53 {
+        errors
+        kubernetes cluster.local
+        forward . /etc/resolv.conf
+        loop
+        reload
+    }
+```
 
 </details>
 

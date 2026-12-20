@@ -20,7 +20,11 @@ Inspect chart values, then the rendered Deployment. A client flag or chart versi
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **deployments**. Choose [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), then use Ctrl+F for `replicas`. The Kubernetes page covers the objects. Use helm help and the chart values for Helm syntax.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **deployments**. Choose [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), then use Ctrl+F for `replicas`. Confirm the Helm version and inspect the supplied chart values.
+
+[helm upgrade](https://helm.sh/docs/helm/helm_upgrade/)
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -63,6 +67,20 @@ kubectl -n tools rollout status deploy/scout --timeout=60s
 ```{{copy}}
 
 In the workerless test, Helm reported deployed and the Deployment had zero ready replicas. This exercise verifies release history. On a full cluster, wait for both replicas and verify application behavior.
+
+**Compare the rendered Deployment with release history**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  replicas: 2
+  template:
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.28
+```
 
 </details>
 

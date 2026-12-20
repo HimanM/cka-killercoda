@@ -26,7 +26,9 @@ Read the current phase and binding UID before treating an old event as current. 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **persistent volumes**. Choose [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), then use Ctrl+F for `Bound`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **persistent volumes**. Choose [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), then use Ctrl+F for `Bound`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -72,6 +74,20 @@ Compare the PV UID and backend handle to the original inventory. Compare the thi
 In the lab, the PV UID remained fd674d5f… and both claim identifiers began 9e7c6823. Both resources were Bound. Leave the reservation in place. In a real recovery, verify the contents using an approved read-only inspection before restarting the database.
 
 The included PV has a fictional CSI driver. It demonstrates the real binding controller without attaching a disk. Never attach the fixture to a workload or claim that the exercise proved file recovery.
+
+**Check the bound claim before touching the volume**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  persistentVolumeReclaimPolicy: Retain
+  claimRef:
+    namespace: shop
+    name: data
+status:
+  phase: Bound
+```
 
 </details>
 

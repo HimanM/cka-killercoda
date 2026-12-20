@@ -26,7 +26,9 @@ Compare eligible nodes with desiredNumberScheduled. A missing toleration can exc
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **daemonset**. Choose [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/), then use Ctrl+F for `taints`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **daemonset**. Choose [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/), then use Ctrl+F for `taints`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

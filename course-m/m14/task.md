@@ -29,7 +29,9 @@ Read the default-class annotations on every class and preserve existing names. M
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **storage classes**. Choose [Storage Classes](https://kubernetes.io/docs/concepts/storage/storage-classes/), then use Ctrl+F for `default`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **storage classes**. Choose [Storage Classes](https://kubernetes.io/docs/concepts/storage/storage-classes/), then use Ctrl+F for `default`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -81,6 +83,16 @@ Status 8Gi, file size unchanged · Confirm the exact mount path and inspect kube
 Different PV name · Stop. Verify whether another operation replaced the claim and whether the original data is still attached.  
 
 Check the original PV identity, status capacity and mounted filesystem. A new default applies to class selection. It does not move the existing claim.
+
+**Inspect the StorageClass binding and expansion settings**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+kind: StorageClass
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true
+```
 
 </details>
 

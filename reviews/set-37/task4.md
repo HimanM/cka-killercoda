@@ -26,7 +26,11 @@ Trace the generated name and the consuming reference together. The hash changes 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **managing secrets kustomize**. Choose [Managing Secrets using Kustomize](https://kubernetes.io/docs/tasks/configmap-secret/managing-secret-using-kustomize/), then use Ctrl+F for `secretGenerator`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **managing secrets kustomize**. Choose [Managing Secrets using Kustomize](https://kubernetes.io/docs/tasks/configmap-secret/managing-secret-using-kustomize/), then use Ctrl+F for `secretGenerator`.
+
+[kubectl kustomize](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/)
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

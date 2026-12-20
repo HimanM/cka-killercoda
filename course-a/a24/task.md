@@ -26,7 +26,9 @@ Inventory manifests, service flags, CA files and the datastore separately. A sna
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **cluster troubleshooting**. Choose [Troubleshooting Clusters](https://kubernetes.io/docs/tasks/debug/debug-cluster/), then use Ctrl+F for `control plane nodes`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **cluster troubleshooting**. Choose [Troubleshooting Clusters](https://kubernetes.io/docs/tasks/debug/debug-cluster/), then use Ctrl+F for `control plane nodes`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -63,6 +65,18 @@ kubectl get pods -A
 ```{{copy}}
 
 A new kubeadm init against existing state can make recovery harder. For a surviving HA quorum use member repair in T13. A fresh lab rebuild is a separate decision from restoring the original cluster.
+
+**Trace the API certificate to its mounted files**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+command:
+  - kube-apiserver
+  - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt
+  - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key
+  - --client-ca-file=/etc/kubernetes/pki/ca.crt
+```
 
 </details>
 

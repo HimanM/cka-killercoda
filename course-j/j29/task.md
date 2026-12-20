@@ -26,7 +26,9 @@ Read the client search suffix and resolver address. Compare the short name with 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **debugging DNS resolution**. Choose [Debugging DNS Resolution](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/), then use Ctrl+F for `resolv.conf`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **debugging DNS resolution**. Choose [Debugging DNS Resolution](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/), then use Ctrl+F for `resolv.conf`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -76,6 +78,17 @@ k -n kube-system logs CACHE_POD --previous --tail=40
 ```{{copy}}
 
 Substitute the observed name. Use current logs if the container never restarted. For a failed cache rollout fix the reported mount, config or binding error, wait for the DaemonSet and retry through the default resolver.
+
+**Check Pod DNS policy and the peer subdomain**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  dnsPolicy: ClusterFirst
+  hostname: db-0
+  subdomain: peers
+```
 
 </details>
 

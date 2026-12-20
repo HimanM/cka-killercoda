@@ -26,7 +26,9 @@ Compare loopback, Pod IP and Service access in order. Containers in one Pod shar
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **debug services**. Choose [Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/), then use Ctrl+F for `Pods working`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **debug services**. Choose [Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/), then use Ctrl+F for `Pods working`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -71,6 +73,20 @@ k -n shop get endpointslices -l kubernetes.io/service-name=web -o wide
 Dual-stack Services can have separate IPv4 and IPv6 entries. Read addressType on each slice. Test both families with a capable client. Enclose an IPv6 literal in brackets when composing a URL.
 
 A running Pod has a network namespace shared by its containers. A connection to localhost reaches that Pod’s network, unless the Pod deliberately shares the host network.
+
+**Compare the EndpointSlice backend port and readiness**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+ports:
+  - port: 8080
+    protocol: TCP
+endpoints:
+  - addresses: ["10.244.2.8"]
+    conditions:
+      ready: true
+```
 
 </details>
 

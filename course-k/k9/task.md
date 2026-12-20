@@ -26,7 +26,9 @@ Verify the context and starting objects before counting an attempt. Reusing an o
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubectl quick reference**. Choose [kubectl Quick Reference](https://kubernetes.io/docs/reference/kubectl/quick-reference/), then use Ctrl+F for `context`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubectl quick reference**. Choose [kubectl Quick Reference](https://kubernetes.io/docs/reference/kubectl/quick-reference/), then use Ctrl+F for `context`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -71,6 +73,20 @@ k apply --dry-run=server -f example.yaml
 Save your notes and scores before the playground expires. End the session through its controls. The four setups create separate namespaces and leave node labels and static manifests alone.
 
 If your network policy test fails, repeat the same request before and after applying the rule. Use J13 to isolate the enforcement question.
+
+**Check the active context and its user**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+current-context: practice
+contexts:
+  - name: practice
+    context:
+      cluster: lab
+      user: learner
+      namespace: shop
+```
 
 </details>
 

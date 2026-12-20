@@ -26,7 +26,9 @@ Identify the restarting container from its status. Read the previous instance qu
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubectl logs**. Choose [kubectl logs](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/), then use Ctrl+F for `previous`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubectl logs**. Choose [kubectl logs](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/), then use Ctrl+F for `previous`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -53,6 +55,21 @@ A selector can default to a short tail. Explicitly requesting the available line
 Inspect the container command and mounted volume. If the app writes only to a shared file and the sidecar streams it to standard output, use the sidecar for that file. W7 shows how to verify both mounts.
 
 Use --previous for the last terminated instance of one container in the same Pod. A replacement Pod from a rollout has a different history.
+
+**Find the failed container before reading previous logs**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+status:
+  containerStatuses:
+    - name: api
+      restartCount: 4
+      lastState:
+        terminated:
+          reason: Error
+          exitCode: 1
+```
 
 </details>
 

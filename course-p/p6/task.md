@@ -26,7 +26,9 @@ Separate registration from reconciliation. A stored resource still needs a healt
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **operator pattern**. Choose [Operator pattern](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/), then use Ctrl+F for `controller`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **operator pattern**. Choose [Operator pattern](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/), then use Ctrl+F for `controller`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -73,6 +75,22 @@ kubectl explain certificate.spec.issuerRef --api-version=cert-manager.io/v1
 ```{{copy}}
 
 Confirm the group, plural, scope and served version on the actual cluster. Deleting a CRD can delete all of its instances. It is a dangerous response to a controller problem.
+
+**Check the served version and CRD establishment**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  versions:
+    - name: v1
+      served: true
+      storage: true
+status:
+  conditions:
+    - type: Established
+      status: "True"
+```
 
 </details>
 

@@ -26,7 +26,9 @@ Read the node label value directly. The hostname label may differ from the node 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **assigning pods to nodes**. Choose [Assigning Pods to Nodes](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/), then use Ctrl+F for `nodeSelector`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **assigning pods to nodes**. Choose [Assigning Pods to Nodes](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/), then use Ctrl+F for `nodeSelector`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -67,6 +69,16 @@ kubectl -n shop get pods -o wide --show-labels
 For a standalone Pod the fields live under spec. For a Deployment, DaemonSet, StatefulSet or Job use spec.template.spec. A CronJob adds another level at spec.jobTemplate.spec.template.spec. Pod labels live under the template’s metadata.
 
 A Deployment selector decides which Pods it owns. A nodeSelector chooses eligible nodes. A Pod affinity labelSelector finds other Pods. Mixing up those three selectors changes the problem.
+
+**Match every required node label**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  nodeSelector:
+    kubernetes.io/hostname: node01
+```
 
 </details>
 

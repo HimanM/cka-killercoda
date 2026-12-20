@@ -26,7 +26,9 @@ Read the issuer, validity dates and subject alternative names against the endpoi
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubeadm certificates**. Choose [Certificate Management with kubeadm](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/), then use Ctrl+F for `renew`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubeadm certificates**. Choose [Certificate Management with kubeadm](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/), then use Ctrl+F for `renew`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -75,6 +77,18 @@ kubectl --kubeconfig=admin.conf -n kube-system get lease kube-scheduler -o yaml
 ```{{copy}}
 
 On a brand-new disposable build, certs ca creates the Kubernetes trust root and certs all handles the broader PKI. Neither operation repairs a missing scheduler.conf as directly as the scheduler kubeconfig phase.
+
+**Trace the API certificate to its mounted files**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+command:
+  - kube-apiserver
+  - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt
+  - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key
+  - --client-ca-file=/etc/kubernetes/pki/ca.crt
+```
 
 </details>
 

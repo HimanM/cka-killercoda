@@ -20,7 +20,11 @@ Inspect chart values, then the rendered Deployment. A client flag or chart versi
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **deployments**. Choose [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), then use Ctrl+F for `replicas`. The Kubernetes page covers the objects. Use helm help and the chart values for Helm syntax.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **deployments**. Choose [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), then use Ctrl+F for `replicas`. Confirm the Helm version and inspect the supplied chart values.
+
+[helm list](https://helm.sh/docs/helm/helm_list/)
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -64,6 +68,20 @@ kubectl -n tools get pods,svc
 ```{{copy}}
 
 Defaults are overridden by values files, with the last conflicting file winning. Command-line overrides take precedence. Use --set-string for an identifier like 0012. Rendered manifests and computed values can contain Secrets.
+
+**Compare the rendered Deployment with release history**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  replicas: 2
+  template:
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.28
+```
 
 </details>
 

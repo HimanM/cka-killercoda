@@ -20,7 +20,9 @@ Identify the restarting container from its status. Read the previous instance qu
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubectl logs**. Choose [kubectl logs](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/), then use Ctrl+F for `previous`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubectl logs**. Choose [kubectl logs](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/), then use Ctrl+F for `previous`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -41,6 +43,21 @@ The previous log file should contain only the requested stream. Read the actual 
 For each problem, compare the requested object, the effective field, the result on a live workload and the stated constraints. Recreate the weakest problem on a new host before moving on.
 
 A correct command can still target the wrong namespace. Read the resource name, context and saved file path one last time before exiting the host.
+
+**Find the failed container before reading previous logs**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+status:
+  containerStatuses:
+    - name: api
+      restartCount: 4
+      lastState:
+        terminated:
+          reason: Error
+          exitCode: 1
+```
 
 </details>
 

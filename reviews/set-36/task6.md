@@ -22,11 +22,15 @@ A multi-object apply can partially succeed. Check the Service selector as well a
 
 **How to read the evidence**
 
-Inspect the resource identity and the patch target. A successful build can match zero objects. Compare the rendered container, selector and replicas, then check immutable fields before applying.
+Compare the live selector with the rendered one. With includeTemplates true and includeSelectors false, the Pod template gains team=orders while the Deployment and Service keep app=web. A change to COLOR should change the generated name and the Pod reference together.
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kustomization**. Choose [Declarative Management of Kubernetes Objects Using Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/), then use Ctrl+F for `patches`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kustomization**. Choose [Declarative Management of Kubernetes Objects Using Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/), then use Ctrl+F for `includeSelectors`.
+
+[kubectl kustomize](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/)
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

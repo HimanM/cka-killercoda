@@ -20,7 +20,9 @@ Generate a minimal object locally and check the namespace, API version and nesti
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubectl quick reference**. Choose [kubectl Quick Reference](https://kubernetes.io/docs/reference/kubectl/quick-reference/), then use Ctrl+F for `dry-run`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubectl quick reference**. Choose [kubectl Quick Reference](https://kubernetes.io/docs/reference/kubectl/quick-reference/), then use Ctrl+F for `dry-run`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -62,6 +64,22 @@ Change a live field · Use k set or k patch for a known change. Use k edit for n
 Install several resources · Render the input once, inspect names and namespaces, then use a server dry run before applying.  
 
 The shell truncates the output file before the command runs. Redirect into a new file, especially when using -f. A failed command can leave an empty draft.
+
+**Read object identity before editing a draft**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  namespace: shop
+spec:
+  containers:
+    - name: web
+      image: nginx:1.27
+```
 
 </details>
 

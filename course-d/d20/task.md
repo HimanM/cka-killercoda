@@ -18,7 +18,9 @@ Trace the Pod’s schedulerName to a profile and compare the ConfigMap key with 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **multiple schedulers**. Choose [Configure Multiple Schedulers](https://kubernetes.io/docs/tasks/extend-kubernetes/configure-multiple-schedulers/), then use Ctrl+F for `schedulerName`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **multiple schedulers**. Choose [Configure Multiple Schedulers](https://kubernetes.io/docs/tasks/extend-kubernetes/configure-multiple-schedulers/), then use Ctrl+F for `schedulerName`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

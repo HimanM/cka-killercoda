@@ -26,7 +26,11 @@ Locate the proxy Service belonging to the intended Gateway. Port-forward that Se
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **gateway API**. Choose [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/), then use Ctrl+F for `Request flow`. For exact route fields, use the Gateway API reference and kubectl explain on the installed version.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **gateway API**. Choose [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/), then use Ctrl+F for `Request flow`. Check the installed version with kubectl explain.
+
+[HTTP routing](https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/)
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -75,6 +79,21 @@ Request reaches web · The controller has programmed at least the tested route. 
 404 or 503 · Compare proxy and backend logs. Check route matches, resolved references and healthy addresses before changing the listener.  
 
 Press Ctrl+C in terminal one when done. A tunnel to web instead of the proxy would bypass every route you are trying to test.
+
+**Follow the parent listener and backend Service port**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  parentRefs:
+    - name: edge
+      sectionName: http
+  rules:
+    - backendRefs:
+        - name: api
+          port: 80
+```
 
 </details>
 

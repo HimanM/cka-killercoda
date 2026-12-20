@@ -20,7 +20,9 @@ Read the existing metrics array before changing scale behavior. Keep every metri
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **horizontal pod autoscaling**. Choose [Horizontal Pod Autoscaling](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/), then use Ctrl+F for `behavior`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **horizontal pod autoscaling**. Choose [Horizontal Pod Autoscaling](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/), then use Ctrl+F for `behavior`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -54,6 +56,20 @@ k get apiservices | grep -E 'external.metrics|custom.metrics'
 ```{{copy}}
 
 For a percentage, always include %. The v1.37 command --cpu=60 selects a quantity. For an existing policy avoid a merge patch to the metrics list unless you intend to replace the list.
+
+**Read the CPU target as a percentage of requests**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 60
+```
 
 </details>
 

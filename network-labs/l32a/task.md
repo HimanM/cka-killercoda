@@ -20,7 +20,9 @@ Read the previous container log before restarting. Trace the upstream resolver b
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **customizing DNS service**. Choose [Customizing DNS Service](https://kubernetes.io/docs/tasks/administer-cluster/dns-custom-nameservers/), then use Ctrl+F for `forward`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **customizing DNS service**. Choose [Customizing DNS Service](https://kubernetes.io/docs/tasks/administer-cluster/dns-custom-nameservers/), then use Ctrl+F for `forward`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -47,6 +49,22 @@ kubectl -n drill exec probe -- nslookup kubernetes.default.svc.cluster.local.
 ```{{copy}}
 
 Restore the supplied forward directive in the ConfigMap.
+
+**Inspect the Corefile inside the CoreDNS ConfigMap**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+data:
+  Corefile: |
+    .:53 {
+        errors
+        kubernetes cluster.local
+        forward . /etc/resolv.conf
+        loop
+        reload
+    }
+```
 
 </details>
 

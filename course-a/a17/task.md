@@ -26,7 +26,9 @@ Inventory manifests, service flags, CA files and the datastore separately. A sna
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **cluster troubleshooting**. Choose [Troubleshooting Clusters](https://kubernetes.io/docs/tasks/debug/debug-cluster/), then use Ctrl+F for `control plane nodes`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **cluster troubleshooting**. Choose [Troubleshooting Clusters](https://kubernetes.io/docs/tasks/debug/debug-cluster/), then use Ctrl+F for `control plane nodes`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -70,6 +72,16 @@ kubectl --kubeconfig=admin.conf -n kube-system get lease kube-scheduler -o yaml
 ```{{copy}}
 
 Compare the container ID before and after a controlled restart and check the leader’s renewTime. Restarting kubelet alone may leave a healthy container running with the previous credentials.
+
+**Find the kubelet’s watched directory**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+apiVersion: kubelet.config.k8s.io/v1beta1
+kind: KubeletConfiguration
+staticPodPath: /etc/kubernetes/manifests
+```
 
 </details>
 

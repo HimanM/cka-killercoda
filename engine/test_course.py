@@ -3,7 +3,8 @@ import json,re,subprocess,tempfile
 from pathlib import Path
 import labs,practice
 from collections import Counter
-ROOT=Path(__file__).resolve().parent
+ENGINE=Path(__file__).resolve().parent
+ROOT=ENGINE.parent
 def read(p):return json.loads(p.read_text())
 def walk(p):
     if (p/'index.json').is_file():
@@ -21,7 +22,7 @@ if __name__=='__main__':
             assert not labs.check(q,{}),q
             f.write_text(c['answers'][0])
             assert labs.check(q,{}),q
-    answers=read(ROOT/'answers/help.json')
+    answers=read(ENGINE/'answers/help.json')
     for q in ('N5','N28','J13'):
         clients={(o['metadata']['namespace'],o['metadata']['name']):o['spec']['containers'][0]['image'] for o in labs.BANK[q]['setup'] if o['kind']=='Pod'}
         commands=re.findall(r'-n (\S+) exec (\S+) -- (\S+)',answers[q]['solution'])
@@ -60,7 +61,7 @@ if __name__=='__main__':
                     assert 'Native two-node lab.' in task and '.answer' not in task,q
                 assert labs.BANK[q]['prompt'] in task,q
             else:
-                assert json.loads((ROOT/'questions.json').read_text())[q]['prompt'] in task,q
+                assert json.loads((ENGINE/'questions.json').read_text())[q]['prompt'] in task,q
             assert task.count('</details>')==task.count('<details>')==2 and 'startexam help '+q in task,q
             assert (p/item['verify']).read_text().strip().endswith('verifyexam '+q)
             import navigation

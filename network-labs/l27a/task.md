@@ -20,7 +20,9 @@ Compare the selector with live Pod labels and inspect endpoint addresses. An emp
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **debug services**. Choose [Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/), then use Ctrl+F for `EndpointSlices`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **debug services**. Choose [Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/), then use Ctrl+F for `EndpointSlices`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -33,6 +35,20 @@ kubectl -n tools exec probe -- wget -T 3 -O- http://catalog.shop/
 ```{{copy}}
 
 Alternatively, use kubectl -n shop edit svc catalog and set spec.selector.track to stable. Keep port 80. The endpoint can appear before the Service starts forwarding. Retry the last request from the same client until it returns ok.
+
+**Compare the EndpointSlice backend port and readiness**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+ports:
+  - port: 8080
+    protocol: TCP
+endpoints:
+  - addresses: ["10.244.2.8"]
+    conditions:
+      ready: true
+```
 
 </details>
 

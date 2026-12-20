@@ -26,7 +26,9 @@ Compare the stored Pod resources with the controller template. A LimitRange can 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **limit ranges**. Choose [Limit Ranges](https://kubernetes.io/docs/concepts/policy/limit-range/), then use Ctrl+F for `default`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **limit ranges**. Choose [Limit Ranges](https://kubernetes.io/docs/concepts/policy/limit-range/), then use Ctrl+F for `default`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

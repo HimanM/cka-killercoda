@@ -18,7 +18,9 @@ Match serviceName or subdomain to a headless Service, then follow its selector t
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **StatefulSets**. Choose [StatefulSets](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/), then use Ctrl+F for `stable network`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **StatefulSets**. Choose [StatefulSets](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/), then use Ctrl+F for `stable network`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -43,6 +45,20 @@ kubectl -n studio exec client -- nslookup ledger-1.peers.studio.svc.cluster.loca
 ```{{copy}}
 
 Each answer should match the corresponding Pod IP. If the slice is populated but the old negative answer persists, wait for the DNS cache to expire and retry before editing anything else.
+
+**Identify the StatefulSet peer Service and rollout boundary**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  serviceName: peers
+  replicas: 3
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      partition: 2
+```
 
 </details>
 

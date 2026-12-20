@@ -26,7 +26,9 @@ Trace Deployment to ReplicaSet events. FailedCreate indicates admission stopped 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **resource quotas**. Choose [Resource Quotas](https://kubernetes.io/docs/concepts/policy/resource-quotas/), then use Ctrl+F for `quota`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **resource quotas**. Choose [Resource Quotas](https://kubernetes.io/docs/concepts/policy/resource-quotas/), then use Ctrl+F for `quota`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -48,6 +50,18 @@ k -n dev edit deploy worker
 Set Pod securityContext.runAsNonRoot to true, runAsUser to 1000 and seccompProfile.type to RuntimeDefault. Set allowPrivilegeEscalation to false and capabilities.drop to ["ALL"] inside each container’s securityContext. Check init containers too. Verify the new ReplicaSet creates Pods and they become ready.
 
 FailedCreate means admission can block the Pod before scheduling begins. No node label can correct a security admission rejection.
+
+**Compare namespace usage against quota**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+status:
+  hard:
+    requests.cpu: "2"
+  used:
+    requests.cpu: 1900m
+```
 
 </details>
 

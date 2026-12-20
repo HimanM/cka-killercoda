@@ -26,7 +26,9 @@ Check which CRI socket responds before editing kubelet settings. A running engin
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **container runtimes systemd**. Choose [Container Runtimes](https://kubernetes.io/docs/setup/production-environment/container-runtimes/), then use Ctrl+F for `cgroup`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **container runtimes systemd**. Choose [Container Runtimes](https://kubernetes.io/docs/setup/production-environment/container-runtimes/), then use Ctrl+F for `cgroup`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

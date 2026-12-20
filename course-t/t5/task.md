@@ -20,7 +20,9 @@ Record an original object UID and expected value. Restore to a fresh host direct
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `restoring`. Confirm version-specific flags with etcdctl or etcdutl help on the lab host.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `restoring`. Check version-specific flags with etcdctl or etcdutl help on the host.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -56,6 +58,22 @@ The mirror Pod can show stale snapshot data. Use crictl ps --name etcd and inspe
 ```bash
 crictl inspect CONTAINER_ID | grep -A 2 containerPath
 ```{{copy}}
+
+**Follow the volume name from container to host**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+containers:
+  - name: etcd
+    volumeMounts:
+      - name: etcd-data
+        mountPath: /var/lib/etcd
+volumes:
+  - name: etcd-data
+    hostPath:
+      path: /var/lib/etcd-restored
+```
 
 </details>
 

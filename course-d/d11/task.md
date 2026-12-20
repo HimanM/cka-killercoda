@@ -26,7 +26,9 @@ Compare total requests with allocatable capacity after reservations and existing
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **resource management containers**. Choose [Resource Management for Pods and Containers](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/), then use Ctrl+F for `requests`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **resource management containers**. Choose [Resource Management for Pods and Containers](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/), then use Ctrl+F for `requests`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -68,6 +70,19 @@ kubectl -n shop get pods -l app=front -o wide
 If 650Mi was intentional, do not falsify the request. Make room on an eligible node or add capacity. Inspect ordinary init containers, restartable sidecars, Pod overhead, PV topology and the actual admitted Pod when your arithmetic differs from the event.
 
 Scheduling is a per-node decision. Free memory across incompatible nodes cannot be pooled. The counts in FailedScheduling may overlap when a node fails more than one filter.
+
+**Compare requests and limits in the same container**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+resources:
+  requests:
+    cpu: 200m
+    memory: 64Mi
+  limits:
+    memory: 256Mi
+```
 
 </details>
 

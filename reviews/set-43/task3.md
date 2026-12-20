@@ -26,7 +26,9 @@ Compare two Lease renewal times and the node conditions. A stale heartbeat and a
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **leases**. Choose [Leases](https://kubernetes.io/docs/concepts/architecture/leases/), then use Ctrl+F for `Node heartbeats`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **leases**. Choose [Leases](https://kubernetes.io/docs/concepts/architecture/leases/), then use Ctrl+F for `Node heartbeats`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

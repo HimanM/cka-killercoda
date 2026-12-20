@@ -16,11 +16,15 @@ Read the selector in the live object and compare it with the invalid dry run.
 
 **How to read the evidence**
 
-Inspect the resource identity and the patch target. A successful build can match zero objects. Compare the rendered container, selector and replicas, then check immutable fields before applying.
+Compare the live selector with the rendered one. With includeTemplates true and includeSelectors false, the Pod template gains team=orders while the Deployment and Service keep app=web. A change to COLOR should change the generated name and the Pod reference together.
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kustomization**. Choose [Declarative Management of Kubernetes Objects Using Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/), then use Ctrl+F for `patches`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kustomization**. Choose [Declarative Management of Kubernetes Objects Using Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/), then use Ctrl+F for `includeSelectors`.
+
+[kubectl kustomize](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/)
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -35,6 +39,24 @@ kubectl -n dev get deploy,cm,svc
 ```{{copy}}
 
 The first dry run should fail. Keep COLOR=green. Set includeSelectors to false and keep includeTemplates true. Confirm the new ConfigMap reference and unchanged Deployment UID.
+
+**west/kustomization.yaml · keep the other fields**
+
+```yaml
+labels:
+  - pairs:
+      team: orders
+    includeTemplates: true
+    includeSelectors: false
+```{{copy}}
+
+Compare these fields before and after applying. The UID stays fixed. The Pod template points to a new ConfigMap containing COLOR=green.
+
+```bash
+kubectl -n dev get deploy west-web -o jsonpath='{.metadata.uid}'
+kubectl -n dev get svc west-web -o jsonpath='{.spec.selector}'
+kubectl -n dev describe deploy west-web
+```{{copy}}
 
 </details>
 

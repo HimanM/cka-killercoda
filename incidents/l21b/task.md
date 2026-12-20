@@ -20,7 +20,9 @@ Read the default-class annotations on every class and preserve existing names. M
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **storage classes**. Choose [Storage Classes](https://kubernetes.io/docs/concepts/storage/storage-classes/), then use Ctrl+F for `default`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **storage classes**. Choose [Storage Classes](https://kubernetes.io/docs/concepts/storage/storage-classes/), then use Ctrl+F for `default`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -35,6 +37,16 @@ kubectl annotate sc standard storageclass.kubernetes.io/is-default-class=false -
 ```{{copy}}
 
 Skip standard if it does not exist. Leave fast as the only default.
+
+**Inspect the StorageClass binding and expansion settings**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+kind: StorageClass
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true
+```
 
 </details>
 

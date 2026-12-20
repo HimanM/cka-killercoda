@@ -20,7 +20,9 @@ Distinguish a live snapshot from a copied backend. Inspect status first, then te
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `etcdutl`. Confirm version-specific flags with etcdctl or etcdutl help on the lab host.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `etcdutl`. Check version-specific flags with etcdctl or etcdutl help on the host.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -33,6 +35,22 @@ etcdutl snapshot status trial/member/snap/db -w table
 ```{{copy}}
 
 Stop if the trusted checksum fails. Never bypass a validation failure on a snapshot made by etcdctl.
+
+**Follow the volume name from container to host**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+containers:
+  - name: etcd
+    volumeMounts:
+      - name: etcd-data
+        mountPath: /var/lib/etcd
+volumes:
+  - name: etcd-data
+    hostPath:
+      path: /var/lib/etcd-restored
+```
 
 </details>
 

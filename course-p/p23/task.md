@@ -20,7 +20,11 @@ Trace the generated name and the consuming reference together. The hash changes 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **managing secrets kustomize**. Choose [Managing Secrets using Kustomize](https://kubernetes.io/docs/tasks/configmap-secret/managing-secret-using-kustomize/), then use Ctrl+F for `secretGenerator`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **managing secrets kustomize**. Choose [Managing Secrets using Kustomize](https://kubernetes.io/docs/tasks/configmap-secret/managing-secret-using-kustomize/), then use Ctrl+F for `secretGenerator`.
+
+[kubectl kustomize](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/)
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -71,6 +75,12 @@ spec:
 
 ```bash
 kubectl apply --dry-run=server -k vault
+```{{copy}}
+
+The input file name becomes the Secret key. Use the dummy data only. Compare the generated name with secretKeyRef.name without printing the encoded value.
+
+```bash
+kubectl kustomize vault | grep -E 'name: demo-login-|key: password'
 ```{{copy}}
 
 </details>

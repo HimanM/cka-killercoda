@@ -18,7 +18,9 @@ Follow the active context to its cluster and user. Embedded credentials remove d
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **configure access multiple clusters**. Choose [Configure Access to Multiple Clusters](https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/), then use Ctrl+F for `set-credentials`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **configure access multiple clusters**. Choose [Configure Access to Multiple Clusters](https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/), then use Ctrl+F for `set-credentials`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -68,6 +70,20 @@ Expect context reports and identity reporter. An empty list is a successful resp
 **04   Interpret failures**
 
 A file permission error happens before an API request. Check ownership of both the directory and the file. A trust error requires checking the endpoint and CA. A Forbidden response from reporter means the request reached authorization. Inspect the RoleBinding before changing credentials.
+
+**Check the active context and its user**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+current-context: practice
+contexts:
+  - name: practice
+    context:
+      cluster: lab
+      user: learner
+      namespace: shop
+```
 
 </details>
 

@@ -20,7 +20,9 @@ Check the class, Host header and path type before editing a backend. A default r
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **ingress**. Choose [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/), then use Ctrl+F for `pathType`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **ingress**. Choose [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/), then use Ctrl+F for `pathType`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -31,6 +33,21 @@ kubectl -n shop exec probe -- wget -O- http://web/
 ```{{copy}}
 
 Change stores.lab to store.lab and /shop to /store. Set the web Service selector to app=web.
+
+**Trace the Ingress path to a Service port**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+paths:
+  - path: /api
+    pathType: Prefix
+    backend:
+      service:
+        name: api
+        port:
+          number: 80
+```
 
 </details>
 

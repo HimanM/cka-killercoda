@@ -18,7 +18,9 @@ Read the client’s nameserver and locate that exact Service. A Ready resolver w
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **debugging DNS resolution**. Choose [Debugging DNS Resolution](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/), then use Ctrl+F for `EndpointSlices`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **debugging DNS resolution**. Choose [Debugging DNS Resolution](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/), then use Ctrl+F for `EndpointSlices`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -51,6 +53,20 @@ kubectl -n lookup exec client -- wget -T 3 -O- http://orders.lookup.svc.cluster.
 ```{{copy}}
 
 The resolver Pod IP must appear in the slice. Repeat both queries without naming a DNS server. This tests the Service that the application actually uses.
+
+**Compare the EndpointSlice backend port and readiness**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+ports:
+  - port: 8080
+    protocol: TCP
+endpoints:
+  - addresses: ["10.244.2.8"]
+    conditions:
+      ready: true
+```
 
 </details>
 

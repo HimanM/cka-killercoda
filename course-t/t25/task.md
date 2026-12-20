@@ -20,7 +20,9 @@ Compare a version reply with verbose readiness. The former proves a listener ans
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **cluster troubleshooting**. Choose [Troubleshooting Clusters](https://kubernetes.io/docs/tasks/debug/debug-cluster/), then use Ctrl+F for `control plane nodes`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **cluster troubleshooting**. Choose [Troubleshooting Clusters](https://kubernetes.io/docs/tasks/debug/debug-cluster/), then use Ctrl+F for `control plane nodes`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -53,6 +55,19 @@ kubectl get nodes
 ```{{copy}}
 
 Both readiness probes must return ok. The original ConfigMap must still hold state=before. Do not run kubeadm reset or recreate the database.
+
+**Match the API client endpoint and etcd trust files**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+command:
+  - kube-apiserver
+  - --etcd-servers=https://127.0.0.1:2379
+  - --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt
+  - --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt
+  - --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key
+```
 
 </details>
 

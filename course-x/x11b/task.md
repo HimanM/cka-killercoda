@@ -26,7 +26,11 @@ Inspect the resource identity and the patch target. A successful build can match
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kustomization**. Choose [Declarative Management of Kubernetes Objects Using Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/), then use Ctrl+F for `patches`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kustomization**. Choose [Declarative Management of Kubernetes Objects Using Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/), then use Ctrl+F for `patches`.
+
+[kubectl kustomize](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/)
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -51,6 +55,20 @@ kubectl apply --dry-run=server -k overlays/guarded
 Expect four replicas and nginx:1.28. Compare the generated ConfigMap name with the Pod template’s configMapRef. Inspect the original container name before trusting a positional patch.
 
 diff returns status 1 when differences exist. In a timed task that can be the intended result. Status 2 indicates an error. Keep manifests on standard output and diagnostics separate.
+
+**Test the list entry before applying a positional patch**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+- op: test
+  path: /spec/template/spec/containers/0/name
+  value: nginx
+- op: add
+  path: /spec/template/spec/containers/0/resources/limits
+  value:
+    memory: 256Mi
+```
 
 </details>
 

@@ -26,7 +26,9 @@ Compare the requested suffix with the zone handled by the kubernetes plugin. Che
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **customizing DNS service**. Choose [Customizing DNS Service](https://kubernetes.io/docs/tasks/administer-cluster/dns-custom-nameservers/), then use Ctrl+F for `Corefile`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **customizing DNS service**. Choose [Customizing DNS Service](https://kubernetes.io/docs/tasks/administer-cluster/dns-custom-nameservers/), then use Ctrl+F for `Corefile`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -72,6 +74,22 @@ k -n kube-system rollout status deploy/coredns
 ```{{copy}}
 
 Preserve the old Corefile and existing zone blocks. Fix just the failing upstream. Check automatic reload first. Restart a managed Deployment only if needed and authorized, then repeat both lookup types.
+
+**Inspect the Corefile inside the CoreDNS ConfigMap**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+data:
+  Corefile: |
+    .:53 {
+        errors
+        kubernetes cluster.local
+        forward . /etc/resolv.conf
+        loop
+        reload
+    }
+```
 
 </details>
 

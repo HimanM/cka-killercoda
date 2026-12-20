@@ -26,7 +26,9 @@ Identify the last intact output, such as a client file, static manifest or publi
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubeadm init phase**. Choose [kubeadm init phase](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init-phase/), then use Ctrl+F for `phase`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubeadm init phase**. Choose [kubeadm init phase](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init-phase/), then use Ctrl+F for `phase`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -71,6 +73,18 @@ addon and show-join-command · Verify CoreDNS and the intended Service routing d
 Find trusted off-host copies and any surviving control-plane peers. Recover original keys, encryption settings and a verified database together. Without a surviving store or usable snapshot, previous API objects cannot be reconstructed by init. A fresh build creates a new cluster and requires an explicit rebuild plan.
 
 A missing ConfigMap after an interrupted installation can justify a reviewed upload-config subphase. A missing original CA calls for a recovery decision before any certificate generation.
+
+**Distinguish the shared endpoint from a node address**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: ClusterConfiguration
+controlPlaneEndpoint: api.lab:6443
+networking:
+  serviceSubnet: 10.96.0.0/12
+```
 
 </details>
 

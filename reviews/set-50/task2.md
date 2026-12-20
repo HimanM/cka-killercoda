@@ -26,7 +26,9 @@ Check the target key and Secret type without exposing data. A trailing newline c
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **secrets**. Choose [Distribute Credentials Securely Using Secrets](https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/), then use Ctrl+F for `secretKeyRef`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **secrets**. Choose [Distribute Credentials Securely Using Secrets](https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/), then use Ctrl+F for `secretKeyRef`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 

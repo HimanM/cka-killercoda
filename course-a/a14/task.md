@@ -26,7 +26,9 @@ Read the CSR subject and usage before approving it. CN sets the username and org
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **certificate signing requests**. Choose [Issue a Certificate for a Kubernetes API Client Using a CertificateSigningRequest](https://kubernetes.io/docs/tasks/tls/certificate-issue-client-csr/), then use Ctrl+F for `Create private key`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **certificate signing requests**. Choose [Issue a Certificate for a Kubernetes API Client Using a CertificateSigningRequest](https://kubernetes.io/docs/tasks/tls/certificate-issue-client-csr/), then use Ctrl+F for `Create private key`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -74,6 +76,17 @@ Expect jane.crt: OK, issuer Training Root and the requested subject. The common 
 For a kubeadm practice cluster use A3 and A9. Submit the CSR, review the requested subject and usages before approval, retrieve the issued certificate and test the requested RBAC permissions.
 
 A certificate signed by this disposable CA should fail against your ordinary cluster. Keep private keys out of shared files.
+
+**Read the client CSR signer and intended use**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  signerName: kubernetes.io/kube-apiserver-client
+  usages:
+    - client auth
+```
 
 </details>
 

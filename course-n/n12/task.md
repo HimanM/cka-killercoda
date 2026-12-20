@@ -26,7 +26,9 @@ Start from where the caller runs. A pending external address can reflect absent 
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **virtual IPs service proxies**. Choose [Service](https://kubernetes.io/docs/concepts/services-networking/service/), then use Ctrl+F for `LoadBalancer`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **virtual IPs service proxies**. Choose [Service](https://kubernetes.io/docs/concepts/services-networking/service/), then use Ctrl+F for `LoadBalancer`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -69,6 +71,20 @@ UDP and TCP 53 · Pod DNS queries to the configured resolver. Larger responses m
 kubectl get pods works but kubectl logs fails with a timeout to a worker on 10250. Check API-to-worker reachability, the advertised node address and kubelet serving identity. Repairing the external 6443 load balancer is unlikely to help.
 
 These are defaults for diagnosis. Read the actual flags and Service ports. A troubleshooting table is not a firewall rule set.
+
+**Follow the Service port to the target port**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  selector:
+    app: api
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+```
 
 </details>
 

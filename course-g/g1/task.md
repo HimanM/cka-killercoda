@@ -26,7 +26,11 @@ Follow the backend reference to a Service and use its published port. Resolve th
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **gateway API**. Choose [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/), then use Ctrl+F for `HTTPRoute`. For exact route fields, use the Gateway API reference and kubectl explain on the installed version.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **gateway API**. Choose [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/), then use Ctrl+F for `HTTPRoute`. Check the installed version with kubectl explain.
+
+[HTTP routing](https://gateway-api.sigs.k8s.io/guides/user-guides/http-routing/)
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -70,6 +74,21 @@ k -n cka-gw logs deploy/web --tail=3
 The pipe supplies a word through standard input. The remote tee writes it into nginx’s default index and echoes it back. G2 defines the route. G3 sends a request through the generated proxy. The marker only affects the index path.
 
 Pod replacement removes the temporary marker. Reapply that one line if a lab Pod changes. For a path such as /health, check access logs even when the response is 404.
+
+**Follow the parent listener and backend Service port**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  parentRefs:
+    - name: edge
+      sectionName: http
+  rules:
+    - backendRefs:
+        - name: api
+          port: 80
+```
 
 </details>
 

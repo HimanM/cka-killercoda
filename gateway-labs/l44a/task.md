@@ -20,7 +20,11 @@ Separate API discovery from controller ownership. Match controllerName to the ru
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **gateway API**. Choose [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/), then use Ctrl+F for `GatewayClass`. For exact route fields, use the Gateway API reference and kubectl explain on the installed version.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **gateway API**. Choose [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/), then use Ctrl+F for `GatewayClass`. Check the installed version with kubectl explain.
+
+[GatewayClass](https://gateway-api.sigs.k8s.io/reference/api-types/gatewayclass/)
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -28,6 +32,18 @@ Open kubernetes.io and use **Search this site**. Enter **gateway API**. Choose [
 kubectl get deploy -A
 echo 'envoy-gateway-system envoy-gateway' > ~/controller
 ```{{copy}}
+
+**Check controller ownership and observed generation**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+status:
+  conditions:
+    - type: Accepted
+      status: "True"
+      observedGeneration: 3
+```
 
 </details>
 

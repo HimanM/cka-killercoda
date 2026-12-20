@@ -20,7 +20,9 @@ Check the API group and verb first. Restrict a named read with resourceNames. Te
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **RBAC authorization**. Choose [Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/), then use Ctrl+F for `resourceNames`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **RBAC authorization**. Choose [Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/), then use Ctrl+F for `resourceNames`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -40,6 +42,17 @@ k -n shop auth can-i list configmaps --as=lina
 Expect yes, no, no. Inspect the verbs and resourceNames fields if the result differs. Use A4 for separate Pod and log permissions.
 
 A RoleBinding’s roleRef is immutable. If it points to the wrong role, plan a controlled replacement while preserving the intended subjects. Avoid adding a second grant that leaves the old privilege active.
+
+**Check the API group and exact verbs in a Role**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+```
 
 </details>
 

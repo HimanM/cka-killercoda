@@ -26,7 +26,9 @@ Identify the component implementing virtual IPs. A replacement agent can be heal
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **virtual IPs service proxies**. Choose [Virtual IPs and Service Proxies](https://kubernetes.io/docs/reference/networking/virtual-ips/), then use Ctrl+F for `Proxy modes`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **virtual IPs service proxies**. Choose [Virtual IPs and Service Proxies](https://kubernetes.io/docs/reference/networking/virtual-ips/), then use Ctrl+F for `Proxy modes`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -68,6 +70,17 @@ Replacement is false · Check for another provider or a missing intended kube-pr
 Agent absent on w2 · Check desired versus ready counts, placement, init status and startup events on w2.  
 
 Cilium can run alongside kube-proxy or replace it. Installing a second forwarding implementation changes the problem. Test the same Service from the same node after the repair.
+
+**Identify the proxy mode if kube-proxy is installed**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+apiVersion: kubeproxy.config.k8s.io/v1alpha1
+kind: KubeProxyConfiguration
+mode: iptables
+clusterCIDR: 10.244.0.0/16
+```
 
 </details>
 

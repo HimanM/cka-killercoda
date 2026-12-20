@@ -18,7 +18,9 @@ Compare member IDs, health and applied indexes. Transfer to a healthy follower u
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `member`. Confirm version-specific flags with etcdctl or etcdutl help on the lab host.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **operating etcd clusters**. Choose [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/), then use Ctrl+F for `member`. Check version-specific flags with etcdctl or etcdutl help on the host.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -45,6 +47,18 @@ etcdctl --endpoints=127.0.0.1:16389 get marker
 ```{{copy}}
 
 Replace FOLLOWER_ID with the selected ID. Confirm the leader changed and the three member IDs stayed the same. The successful write and a linearizable read through another endpoint demonstrate working quorum. A three-voter store still needs two voters to commit.
+
+**Distinguish the client listener from the peer listener**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+command:
+  - etcd
+  - --name=cp1
+  - --listen-client-urls=https://127.0.0.1:2379
+  - --listen-peer-urls=https://10.0.0.11:2380
+```
 
 </details>
 

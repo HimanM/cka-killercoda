@@ -26,7 +26,9 @@ Distinguish a timeout from a negative answer. Inspect the Service type, ready en
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **DNS services pods**. Choose [DNS for Services and Pods](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/), then use Ctrl+F for `headless`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **DNS services pods**. Choose [DNS for Services and Pods](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/), then use Ctrl+F for `headless`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -72,6 +74,17 @@ k describe clusterrole system:coredns
 ```{{copy}}
 
 Use the observed identity. Restore missing list and watch permissions from the matching add-on manifest and verify its binding. Never give CoreDNS cluster-admin to repair discovery.
+
+**Check Pod DNS policy and the peer subdomain**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+spec:
+  dnsPolicy: ClusterFirst
+  hostname: db-0
+  subdomain: peers
+```
 
 </details>
 

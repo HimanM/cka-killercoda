@@ -26,7 +26,9 @@ Read the issuer, validity dates and subject alternative names against the endpoi
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **kubeadm certificates**. Choose [Certificate Management with kubeadm](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/), then use Ctrl+F for `renew`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **kubeadm certificates**. Choose [Certificate Management with kubeadm](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/), then use Ctrl+F for `renew`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -73,6 +75,18 @@ kubectl --kubeconfig=/etc/kubernetes/admin.conf get --raw=/readyz
 ```{{copy}}
 
 A missing scheduler.conf calls for kubeadm init phase kubeconfig scheduler with the verified config. A missing CA key requires its original backup or a planned trust migration. A new CA breaks existing trust.
+
+**Trace the API certificate to its mounted files**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+command:
+  - kube-apiserver
+  - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt
+  - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key
+  - --client-ca-file=/etc/kubernetes/pki/ca.crt
+```
 
 </details>
 

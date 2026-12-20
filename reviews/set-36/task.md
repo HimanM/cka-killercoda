@@ -26,7 +26,11 @@ Inspect how the chart emits its custom definitions. Helm treats the crds directo
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **custom resource definitions**. Choose [Extend the Kubernetes API with CustomResourceDefinitions](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/), then use Ctrl+F for `CustomResourceDefinition`. The Kubernetes page covers the objects. Use helm help and the chart values for Helm syntax.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **custom resource definitions**. Choose [Extend the Kubernetes API with CustomResourceDefinitions](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/), then use Ctrl+F for `CustomResourceDefinition`. Confirm the Helm version and inspect the supplied chart values.
+
+[helm show values](https://helm.sh/docs/helm/helm_show_values/)
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -37,6 +41,8 @@ crds.enabled=true
 ```{{copy}}
 
 **Inspect the selected release**
+
+Chart download for separate practice only. On an exam host use the chart location supplied with the task. Read the installed chart values with helm show values.
 
 ```bash
 helm repo add jetstack https://charts.jetstack.io

@@ -26,7 +26,9 @@ Start with the caller and the target namespace. The binding belongs where access
 
 **Find it from kubernetes.io**
 
-Open kubernetes.io and use **Search this site**. Enter **RBAC authorization**. Choose [Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/), then use Ctrl+F for `RoleBinding`.
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **RBAC authorization**. Choose [Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/), then use Ctrl+F for `RoleBinding`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
@@ -49,6 +51,17 @@ k -n shop auth can-i get pods --as="system:serviceaccount:tools:audit"
 ```{{copy}}
 
 Check the referenced role’s actual rules first. The subject lives in tools. The RoleBinding lives in reports. Other grants can affect the negative check.
+
+**Check the API group and exact verbs in a Role**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+```
 
 </details>
 
