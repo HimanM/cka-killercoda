@@ -17,9 +17,9 @@ jobs:
   exercise:
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 6
       matrix:
-        lab: [X23a, T10, L3a, m16, P6, W7, L20a, W12, W18, m13, F3, N27]
+        lab: [S10, T31, S11, S12, T33, S13, T30, T32, X23a, T10, L3a, m16, P6, W7, L20a, W12, W18, m13, F3, N27]
     runs-on: ubuntu-latest
     timeout-minutes: 14
     steps:

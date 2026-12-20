@@ -25,7 +25,7 @@ for n in range(53,61):
     assert len(spaces)==len(set(spaces)),(n,spaces)
 dump(engine/'sets.json',sets)
 groups=defaultdict(list)
-courses={'q':'Single mock questions','m':'Timed paper','B':'Break and repair','D':'Scheduling','W':'Workloads','N':'Services and networking','J':'Network troubleshooting','A':'Administration and access','P':'Helm and Kustomize','G':'Gateway API','T':'Recovery','S':'Storage','F':'Exam techniques','U':'Quick access','X':'Curriculum pairs','L':'Incident drills','K':'Killercoda practice','sets':'Live mock sets','reviews':'Written review sets'}
+courses={'q':'Single mock questions','m':'Timed paper','B':'Break and repair','D':'Scheduling','W':'Workloads','N':'Services and networking','J':'Network troubleshooting','A':'Administration and access','P':'Helm and Kustomize','G':'Gateway API','T':'Recovery, events and logs','S':'Storage','F':'Exam techniques','U':'Quick access','X':'Curriculum pairs','L':'Incident drills','K':'Killercoda practice','sets':'Live mock sets','reviews':'Written review sets'}
 brief=['Placement','Application repair','Service traffic','Release handoff']
 def launch(path):return 'https://killercoda.com/himan-cka/course/'+path
 table=['# Find a question by PDF ID','','Choose **Open** for the native lab with automatic setup. To read the question here, select its ID. The last two columns apply to a terminal installation.','','| ID | Course | Topic | Check | Start | Verify |','| --- | --- | --- | --- | --- | --- |']

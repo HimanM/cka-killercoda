@@ -50,13 +50,13 @@ if __name__=='__main__':
     practice.enrich(labs.BANK)
     import recovery
     assert set(practice.NATIVE)==set(recovery.IDS)|{'T11','T25'}
-    for q in set(practice.NATIVE)|{'T'+str(i) for i in range(1,29)}:
+    for q in set(practice.NATIVE)|{'T'+str(i) for i in range(1,34)}:
         assert labs.BANK[q]['mode']=='cluster',q
     matrix=(ROOT/'ENVIRONMENTS.md').read_text()
     for q,task in practice.NATIVE.items():
         assert any(f'[{q}](' in row and task in row for row in matrix.splitlines()),q
     folders=list(walk(ROOT))
-    assert len(folders)==len(set(folders))==463
+    assert len(folders)==len(set(folders))==471
     assert set(folders)=={i.parent for i in ROOT.rglob('index.json')}
     assert all((ROOT/i['path']/'structure.json').exists() for i in read(ROOT/'structure.json')['items'])
     native=set(re.findall(r'\[Open\]\(https://killercoda.com/himan-cka/course/([^)]*)\)',(ROOT/'CATALOG.md').read_text()+(ROOT/'SETS.md').read_text()))
@@ -102,7 +102,7 @@ if __name__=='__main__':
                 prompt=task.split('<details>')[0]
                 assert all(x not in prompt.lower() for x in ['old.local','loop','selector','coredns','corefile','legacy']),q
             steps+=1
-    assert sorted(singles)==sorted(labs.BANK) and steps==741
+    assert sorted(singles)==sorted(labs.BANK) and steps==749
     for body in {f.read_text() for f in ROOT.rglob('*.sh')}:subprocess.run(['bash','-n'],input=body,text=True,check=True)
     print(len(folders),'scenarios,',steps,'steps,',len(singles),'individual IDs')
     print(Counter(c['mode'] for c in labs.BANK.values()))

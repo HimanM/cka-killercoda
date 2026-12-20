@@ -13,6 +13,8 @@ def need(ids, *files):
         FILES.setdefault(q, []).extend(files)
 
 
+need('T32', 'relay-before.uid', 'relay-before.log')
+need('S11', 'disk.txt')
 need('W2', 'token')
 need('D20', 'scheduler.yaml', 'deployment.yaml')
 need('A31', 'access/client.key', 'access/client.crt', 'access/endpoint')

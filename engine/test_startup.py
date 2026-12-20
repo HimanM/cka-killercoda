@@ -101,5 +101,5 @@ if __name__=='__main__':
                 prompt = labs.prompt(first)
         startup(folder.parent, first, prompt, bank[first]['mode']=='kind')
         count += 1
-    assert count == 463
+    assert count == 471
     print(count, 'terminal handoffs on success and failure')

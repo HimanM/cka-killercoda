@@ -261,6 +261,10 @@ Choose **Open** for the native lab with automatic setup. To read the question he
 | [S7](course-s/s7/task.md) | [Open](https://killercoda.com/himan-cka/course/course-s/s7) | Access modes, reclaim policy and data | decision | `startexam S7` | `verifyexam S7` |
 | [S8](course-s/s8/task.md) | [Open](https://killercoda.com/himan-cka/course/course-s/s8) | A Bound claim still shows FailedBinding | decision | `startexam S8` | `verifyexam S8` |
 | [S9](course-s/s9/task.md) | [Open](https://killercoda.com/himan-cka/course/course-s/s9) | A free local volume on the wrong node | decision | `startexam S9` | `verifyexam S9` |
+| [S10](course-s/s10/task.md) | [Open](https://killercoda.com/himan-cka/course/course-s/s10) | Create a class for delayed local binding | cluster | `startexam S10` | `verifyexam S10` |
+| [S11](course-s/s11/task.md) | [Open](https://killercoda.com/himan-cka/course/course-s/s11) | Publish a worker disk as a local PV | cluster | `startexam S11` | `verifyexam S11` |
+| [S12](course-s/s12/task.md) | [Open](https://killercoda.com/himan-cka/course/course-s/s12) | Explain and repair a Pending claim | cluster | `startexam S12` | `verifyexam S12` |
+| [S13](course-s/s13/task.md) | [Open](https://killercoda.com/himan-cka/course/course-s/s13) | Read retained data from a new Pod | cluster | `startexam S13` | `verifyexam S13` |
 | [T1](course-t/t1/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t1) | When kubectl stops working | cluster | `startexam T1` | `verifyexam T1` |
 | [T2](course-t/t2/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t2) | Repair a crashing API server | cluster | `startexam T2` | `verifyexam T2` |
 | [T3](course-t/t3/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t3) | A static Pod never starts | cluster | `startexam T3` | `verifyexam T3` |
@@ -290,6 +294,10 @@ Choose **Open** for the native lab with automatic setup. To read the question he
 | [T27](course-t/t27/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t27) | Only the stopped member’s database survives | cluster | `startexam T27` | `verifyexam T27` |
 | [T28](course-t/t28/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t28) | A Ready node has an old heartbeat | cluster | `startexam T28` | `verifyexam T28` |
 | [T29](course-t/t29/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t29) | Transfer leadership without losing quorum | cluster | `startexam T29` | `verifyexam T29` |
+| [T30](course-t/t30/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t30) | Find the scheduling warning across namespaces | cluster | `startexam T30` | `verifyexam T30` |
+| [T31](course-t/t31/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t31) | Trace a request through a container restart | cluster | `startexam T31` | `verifyexam T31` |
+| [T32](course-t/t32/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t32) | Recover evidence from a replaced Pod | cluster | `startexam T32` | `verifyexam T32` |
+| [T33](course-t/t33/task.md) | [Open](https://killercoda.com/himan-cka/course/course-t/t33) | Investigate a volume startup event | cluster | `startexam T33` | `verifyexam T33` |
 | [U3](course-u/u3/task.md) | [Open](https://killercoda.com/himan-cka/course/course-u/u3) | Build a direct command from the task | decision | `startexam U3` | `verifyexam U3` |
 | [W1](course-w/w1/task.md) | [Open](https://killercoda.com/himan-cka/course/course-w/w1) | Roll forward and roll back | practical | `startexam W1` | `verifyexam W1` |
 | [W2](course-w/w2/task.md) | [Open](https://killercoda.com/himan-cka/course/course-w/w2) | Deliver configuration without leaks | practical | `startexam W2` | `verifyexam W2` |

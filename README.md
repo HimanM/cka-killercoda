@@ -17,10 +17,10 @@ Pick a Kubernetes task, try it in a disposable cluster and check your work. Each
 
 | Goal | Where to start |
 | --- | --- |
-| Practice one skill | [Search 403 exercises](https://cka.himanm.com/) by ID, topic or keyword. |
+| Practice one skill | [Search 411 exercises](https://cka.himanm.com/) by ID, topic or keyword. |
 | Work through several tasks | [Choose from 60 sets](https://cka.himanm.com/sets/). Sets 1–4 and 53–60 use live tasks. Sets 5–52 are written reviews. |
-| Rehearse under time pressure | [Start the timed paper](https://cka.himanm.com/guide.pdf#page=578) and use the [16-case scoring guide](engine/answers/timed/M3.md) after your attempt. |
-| Study offline | [Download edition 18](docs/CKA-Field-Guide-v18.pdf). Use the chapter index and the **OPEN**, **LAB** and **DOCS** links in the 621-page PDF. |
+| Rehearse under time pressure | [Start the timed paper](https://cka.himanm.com/guide.pdf#page=590) and use the [16-case scoring guide](engine/answers/timed/M3.md) after your attempt. |
+| Study offline | [Download edition 19](docs/CKA-Field-Guide-v19.pdf). Use the chapter index and the **OPEN**, **LAB** and **DOCS** links in the 633-page PDF. |
 
 ## Try a lab by topic
 
@@ -34,6 +34,23 @@ Pick a Kubernetes task, try it in a disposable cluster and check your work. Each
 | Operators | [P6 · Install a Book controller and verify reconciliation](https://cka.himanm.com/exercises/P6/) | [Open P6](https://killercoda.com/himan-cka/course/course-p/p6) |
 | Control plane | [T25 · Diagnose an API server that cannot reach storage](https://cka.himanm.com/exercises/T25/) | [Open T25](https://killercoda.com/himan-cka/course/course-t/t25) |
 | Recovery | [T5 · Restore an etcd snapshot into a fresh directory](https://cka.himanm.com/exercises/T5/) | [Open T5](https://killercoda.com/himan-cka/course/course-t/t5) |
+
+## Investigate events, logs and storage
+
+[Open the eight-lab index in the field guide](https://cka.himanm.com/guide.pdf#page=537). T31 and T32 cover two different kinds of history. A restarted container can have previous logs in the same Pod. A replacement Pod has a different UID, so T32 provides an archive of the original logs.
+
+| Exercise and solution | Start the lab |
+| --- | --- |
+| [T30 · Compare scheduling events across namespaces](https://cka.himanm.com/exercises/T30/) | [Open T30](https://killercoda.com/himan-cka/course/course-t/t30) |
+| [T31 · Find the previous error in a multi-container Pod](https://cka.himanm.com/exercises/T31/) | [Open T31](https://killercoda.com/himan-cka/course/course-t/t31) |
+| [T32 · Trace a replaced Pod using archived evidence](https://cka.himanm.com/exercises/T32/) | [Open T32](https://killercoda.com/himan-cka/course/course-t/t32) |
+| [T33 · Investigate a failed volume mount](https://cka.himanm.com/exercises/T33/) | [Open T33](https://killercoda.com/himan-cka/course/course-t/t33) |
+| [S10 · Create a StorageClass and bind a claim on first use](https://cka.himanm.com/exercises/S10/) | [Open S10](https://killercoda.com/himan-cka/course/course-s/s10) |
+| [S11 · Provide a node-local PV for a waiting claim](https://cka.himanm.com/exercises/S11/) | [Open S11](https://killercoda.com/himan-cka/course/course-s/s11) |
+| [S12 · Resolve a capacity mismatch without losing data](https://cka.himanm.com/exercises/S12/) | [Open S12](https://killercoda.com/himan-cka/course/course-s/s12) |
+| [S13 · Read saved data from a new Pod](https://cka.himanm.com/exercises/S13/) | [Open S13](https://killercoda.com/himan-cka/course/course-s/s13) |
+
+S13 uses the local-path provisioner when available and a prepared local volume otherwise. Both variants check that the replacement reader can retrieve the original receipt.
 
 > [!WARNING]
 > Use a fresh disposable session for each attempt. Recovery exercises intentionally interrupt cluster services. For isolated kind labs, run `source ~/fault/env` in each terminal and confirm `kubectl config current-context` returns `kind-exam` before making changes.

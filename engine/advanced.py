@@ -1,4 +1,5 @@
 """Independent two-node exercises. DNS and etcd are private copies, never the cluster's own services."""
+import evidence
 import base64
 import json
 import os
@@ -12,7 +13,7 @@ from workloads import (container, create, deploy, ns_init, pod, ready, require, 
                        rolled, server, service, until)
 from native_control import preflight, RESCUE
 
-IDS='W22 W23 W24 W25 W26 A30 A31 A32 D18 D19 D20 D21 J33 J34 T29'.split()
+IDS='W22 W23 W24 W25 W26 A30 A31 A32 D18 D19 D20 D21 J33 J34 T29'.split()+evidence.IDS
 HOST='kubernetes.io/hostname'
 TAINT='node-role.kubernetes.io/control-plane'
 RBAC='rbac.authorization.k8s.io/v1'
@@ -28,6 +29,7 @@ def put(o,s):
     s['uid']=uid(create(o))
 
 def setup(q,s):
+    if q in evidence.IDS:return evidence.setup(q,s)
     if q[0]=='W':
         ns_init(s,'studio')
         c=server()
@@ -220,6 +222,7 @@ def check_identity(q,s):
             and CFG.read_bytes()!=master.read_bytes() and json.loads(learner('get','ns/kube-system','-o','json'))['metadata']['uid']==s['cluster'])
 
 def check(q,s):
+    if q in evidence.IDS:return evidence.check(q,s)
     if q.startswith('A'):return check_identity(q,s)
     if q=='T29':
         import secondary

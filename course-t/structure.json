@@ -1,6 +1,6 @@
 {
-  "title": "Recovery",
-  "description": "29 scenarios",
+  "title": "Recovery, events and logs",
+  "description": "33 scenarios",
   "items": [
     {
       "path": "t1"
@@ -88,6 +88,18 @@
     },
     {
       "path": "t29"
+    },
+    {
+      "path": "t30"
+    },
+    {
+      "path": "t31"
+    },
+    {
+      "path": "t32"
+    },
+    {
+      "path": "t33"
     }
   ]
 }

@@ -498,5 +498,33 @@
     ],
     "title": "Follow the parent listener and backend Service port",
     "yaml": "spec:\n  parentRefs:\n    - name: edge\n      sectionName: http\n  rules:\n    - backendRefs:\n        - name: api\n          port: 80"
+  },
+  {
+    "ids": [
+      "T30"
+    ],
+    "title": "Identify the event object and reason",
+    "yaml": "type: Warning\nreason: FailedScheduling\ninvolvedObject:\n  kind: Pod\n  namespace: ops-blue\n  name: batch"
+  },
+  {
+    "ids": [
+      "T31"
+    ],
+    "title": "Locate the terminated instance",
+    "yaml": "status:\n  containerStatuses:\n    - name: app\n      restartCount: 1\n      lastState:\n        terminated:\n          exitCode: 12"
+  },
+  {
+    "ids": [
+      "T32"
+    ],
+    "title": "Distinguish a Pod name from its UID",
+    "yaml": "metadata:\n  name: relay\n  namespace: dispatch\n  uid: 342ca4e3-5120-4197-b756-ec869ae45378"
+  },
+  {
+    "ids": [
+      "T33"
+    ],
+    "title": "Read the source of a mounted volume",
+    "yaml": "spec:\n  volumes:\n    - name: settings\n      configMap:\n        name: billing"
   }
 ]

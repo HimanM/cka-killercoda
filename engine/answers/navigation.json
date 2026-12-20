@@ -3349,5 +3349,61 @@
         "url": "https://gateway-api.sigs.k8s.io/reference/api-types/grpcroute/"
       }
     ]
+  },
+  "T30": {
+    "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_events/",
+    "title": "kubectl events",
+    "find": "--for",
+    "query": "kubectl events",
+    "why": "Match the namespace and object name first. An empty node assignment directs attention to the scheduler. Compare the reason on its Warning event with the separate Pod condition."
+  },
+  "T31": {
+    "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/",
+    "title": "kubectl logs",
+    "find": "--previous",
+    "query": "kubectl logs",
+    "why": "A log stream belongs to one container in one Pod. A label or request ID alone can match healthy requests and audit records. Locate the restart before exporting the original error."
+  },
+  "T32": {
+    "url": "https://kubernetes.io/docs/concepts/cluster-administration/logging/",
+    "title": "Logging Architecture",
+    "find": "cluster-level",
+    "query": "logging architecture",
+    "why": "Compare the UIDs before selecting a log source. Pod replacement breaks continuity of the container history. Use an archive tied to the old UID for the original error."
+  },
+  "T33": {
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/",
+    "title": "Debug Pods",
+    "find": "Events",
+    "query": "debug pods",
+    "why": "Read the source named by the kubelet event. A namespaced input must exist beside the consumer. Compare the healthy environment’s structure while keeping the required value distinct."
+  },
+  "S10": {
+    "url": "https://kubernetes.io/docs/concepts/storage/storage-classes/",
+    "title": "Storage Classes",
+    "find": "WaitForFirstConsumer",
+    "query": "storage classes",
+    "why": "Delayed binding lets the scheduler account for a local volume’s node affinity. A matching storage class links an existing disk to an eligible request. The provisioner determines whether new disks can appear."
+  },
+  "S11": {
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "title": "Persistent Volumes",
+    "find": "nodeAffinity",
+    "query": "persistent volumes",
+    "why": "The claim identifies a specific volume. Match class, capacity and access mode, then match the path on the worker to its hostname label. A successful mount proves that placement and storage agree."
+  },
+  "S12": {
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "title": "Persistent Volumes",
+    "find": "Binding",
+    "query": "persistent volumes",
+    "why": "Compare requested capacity with the available volume and verify the claim has never bound. A replacement claim has a new UID. An existing data volume must keep its identity."
+  },
+  "S13": {
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "title": "Persistent Volumes",
+    "find": "persistentVolumeClaim",
+    "query": "persistent volumes",
+    "why": "Follow the bound claim to its PV. Compare reclaim policy, provisioning and container mount permissions separately. Check the original file through a new consumer without modifying the data."
   }
 }

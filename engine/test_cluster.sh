@@ -6,7 +6,7 @@ test "$(kubectl config current-context)" = kind-p6
 test "$(kubectl get nodes -o name | wc -l)" -eq 2
 id=$1
 case $id in
-  W7|W12|W18|m13|m16|N27|X23a|F3|T10|L3a|L20a) ;;
+  T30|T31|T32|T33|S10|S11|S12|S13|W7|W12|W18|m13|m16|N27|X23a|F3|T10|L3a|L20a) ;;
   *) exit 2 ;;
 esac
 lab=$(awk -v id="[$id]" 'index($2,id"(")==1 {print $2}' CATALOG.md | cut -d '(' -f2 | sed 's|/task.md).*||')
@@ -25,6 +25,57 @@ print(s.split("```yaml\n",1)[1].split("\n```",1)[0])
 PY
 }
 case $id in
+  T30)
+    kubectl -n ops-blue events --for pod/batch --types=Warning | grep FailedScheduling
+    echo 'ops-green batch FailedScheduling' > "$HOME/warning.txt"
+    bash "$lab/verify.sh" && exit 1
+    echo 'ops-blue batch FailedScheduling' > "$HOME/warning.txt"
+    ;;
+  T31)
+    echo 'ops-green checkout app' > "$HOME/source.txt"
+    kubectl -n ops-green logs checkout -c app > "$HOME/trace.log"
+    bash "$lab/verify.sh" && exit 1
+    kubectl -n ops-green logs checkout -c app --previous | grep '^ERROR id=42 ' > "$HOME/trace.log"
+    ;;
+  T32)
+    cat "$HOME/relay-before.uid" > "$HOME/relay.ids"
+    kubectl -n dispatch get pod relay -o jsonpath='{.metadata.uid}{"\n"}' >> "$HOME/relay.ids"
+    kubectl -n dispatch logs relay -c app > "$HOME/relay.error"
+    bash "$lab/verify.sh" && exit 1
+    grep '^ERROR ' "$HOME/relay-before.log" > "$HOME/relay.error"
+    ;;
+  T33)
+    kubectl -n ops-green events --for pod/invoice --types=Warning | grep FailedMount
+    echo 'ops-green invoice FailedMount' > "$HOME/mount.txt"
+    kubectl -n ops-green create configmap billing --from-literal=mode=prod
+    kubectl -n ops-green wait pod/invoice --for=condition=Ready --timeout=180s
+    ;;
+  S10)
+    example | kubectl apply -f -
+    kubectl -n vault wait pod/reader --for=condition=Ready --timeout=150s
+    kubectl -n vault exec reader -- cat /data/record
+    ;;
+  S11)
+    worker=$(sed -n 's/^hostname=//p' "$HOME/disk.txt")
+    disk=$(sed -n 's/^path=//p' "$HOME/disk.txt")
+    example | sed "s|WORKER_HOSTNAME|$worker|;s|DISK_PATH|$disk|" | kubectl apply -f -
+    kubectl -n vault wait pod/reader --for=condition=Ready --timeout=150s
+    kubectl -n vault exec reader -- cat /data/record
+    ;;
+  S12)
+    kubectl -n vault describe pvc archive | grep FailedBinding
+    echo FailedBinding > "$HOME/binding.txt"
+    test "$(kubectl -n vault get pvc archive -o jsonpath='{.status.phase}')" = Pending
+    kubectl -n vault delete pvc archive
+    example | kubectl apply -f -
+    kubectl -n vault wait pvc/archive --for=jsonpath='{.status.phase}'=Bound --timeout=90s
+    ;;
+  S13)
+    kubectl get sc cka-session
+    example | kubectl apply -f -
+    kubectl -n vault wait pod/reader --for=condition=Ready --timeout=120s
+    kubectl -n vault exec reader -- cat /data/receipt > "$HOME/receipt.txt"
+    ;;
   W7|m13)
     # An equivalent sleep interval must pass. A different reader mount must fail.
     example | sed 's|mountPath: /logs|mountPath: /wrong|' | kubectl apply -f -
