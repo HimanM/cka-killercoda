@@ -217,7 +217,7 @@ class Site:
     def metadata(self, path, title):
         canonical = self.base + path
         self.urls.append(canonical)
-        image = self.base + "assets/cka.jpeg"
+        image = self.base + "assets/cka-badge.png"
         image_alt = "Astronaut cat beside a Kubernetes badge with CKA Exam Exercises lettering"
         typ = "WebPage"
         if not path:
@@ -259,16 +259,16 @@ class Site:
 <link rel="canonical" href="{canonical}">
 <link rel="icon" href="@ROOT@assets/favicon.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="@ROOT@assets/cka.png" sizes="192x192">
-<link rel="image_src" href="@ROOT@assets/cka.jpeg">
+<link rel="image_src" href="@ROOT@assets/cka-badge.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CKA Practice">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{image}">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1024">
-<meta property="og:image:height" content="1024">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="768">
+<meta property="og:image:height" content="768">
 <meta property="og:image:alt" content="{image_alt}">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{esc(title)}">
