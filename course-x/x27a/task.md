@@ -1,10 +1,10 @@
 ## X27a · Mount a block device or recover a claim
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A   A Pod tries to mount a Bound raw Block claim as a filesystem directory. The task requires direct access to the device without formatting. The claim data/raw is already correct.
+### A   A Pod tries to mount a Bound raw Block claim as a filesystem directory. The task requires direct access to the device without formatting. The claim data/raw is already correct.
 
-**Question**
+### Question
 
 Give the container array key and path key for raw block access
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X27a.answer`
 
-Select **Check** after solving. For details run `verifyexam X27a`. Read the prompt again with `cat ~/X27a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X27a`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## L46b · Find the proxy that serves this Gateway
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 26   /   An old route still responds. A new route never gets status. Identify which workload to inspect.
+### Gateway 26   /   An old route still responds. A new route never gets status. Identify which workload to inspect.
 
-**Question**
+### Question
 
 Which component reconciles new routes, controller or proxy?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L46b.answer`
 
-Select **Check** after solving. For details run `verifyexam L46b`. Read the prompt again with `cat ~/L46b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L46b`.
 
 <details><summary>Tip</summary>
 

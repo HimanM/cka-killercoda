@@ -1,10 +1,10 @@
 ## T26 · Two identical names, two different objects
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-The restored checkout namespace contains invoice with batch=may. A replacement created after the snapshot also carried that value. Prove that the original object returned. This exercise uses a fresh disposable cluster with one local member.
+### The restored checkout namespace contains invoice with batch=may. A replacement created after the snapshot also carried that value. Prove that the original object returned. This exercise uses a fresh disposable cluster with one local member.
 
-**Question**
+### Question
 
 Immutable metadata field that distinguishes the two objects
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/T26.answer`
 
-Select **Check** after solving. For details run `verifyexam T26`. Read the prompt again with `cat ~/T26.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T26`.
 
 <details><summary>Tip</summary>
 

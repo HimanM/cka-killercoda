@@ -1,14 +1,14 @@
 ## X18a · Fix an Ingress class and a path
 
-A   Two Ingress controllers are installed. A new object was admitted with no class and has no address. The task requires the public class. Preserve the existing host and backend.
+### A   Ingress shop/store has been admitted but is missing its intended public class. Keep the existing host, path and backend.
 
-Repair Ingress store in place for store.lab/api.
+Repair the Ingress in place. Only the routing definition is graded.
 
-Select **Check** after solving. For details run `verifyexam X18a`. Read the prompt again with `cat ~/X18a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X18a`.
 
 <details><summary>Tip</summary>
 
-Prefix is element-wise matching. It does not strip /api from the forwarded request. Rewriting is a separate controller-specific operation in Ingress.
+Check which class the Ingress selects. A controller can ignore a valid object.
 
 </details>
 
@@ -30,15 +30,13 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 ```bash
 alias k=kubectl
-k get ingressclass -o wide
-k get ingressclass public -o yaml
 k -n shop describe ingress store
 k -n shop patch ingress store --type=merge \
   -p '{"spec":{"ingressClassName":"public"}}'
 k -n shop get ingress store -o wide
 ```{{copy}}
 
-Verify the controller watches this class and namespace. Inspect events and actual frontend reachability. A populated address alone is insufficient.
+Check the CLASS column for public. A running controller and an external address are outside this exercise.
 
 **Trace the Ingress path to a Service port**
 

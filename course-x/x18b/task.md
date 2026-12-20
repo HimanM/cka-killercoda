@@ -1,10 +1,10 @@
 ## X18b · Fix an Ingress class and a path
 
-B   Requests for /api succeed. Requests for /api/orders hit the default backend because the path uses Exact. Match child segments but leave /apix outside the rule.
+### B   Ingress shop/store matches /api but misses /api/orders. Match child segments while keeping /apix outside the rule.
 
-Repair Ingress store in place for store.lab/api.
+Preserve the class, host and backend. Only the routing definition is graded.
 
-Select **Check** after solving. For details run `verifyexam X18b`. Read the prompt again with `cat ~/X18b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X18b`.
 
 <details><summary>Tip</summary>
 
@@ -33,15 +33,13 @@ alias k=kubectl
 k -n shop edit ingress store
 ```{{copy}}
 
-Set path to /api and pathType to Prefix under the correct host. Preserve all other rules. For an HTTP listener at the example address compare the three paths.
+Set path to /api and pathType to Prefix under the correct host. Preserve all other rules. Check the stored rule.
 
 ```bash
-curl -si -m 4 -H 'Host: store.lab' http://10.0.0.80/api
-curl -si -m 4 -H 'Host: store.lab' http://10.0.0.80/api/orders
-curl -si -m 4 -H 'Host: store.lab' http://10.0.0.80/apix
+k -n shop get ingress store -o yaml
 ```{{copy}}
 
-The first two should reach the selected backend. The third should reach a different rule or the default handler. Distinguish the backend by its body or logs. An app may return 404 after correct routing.
+The first two paths match the rule. The third falls outside it. No external listener is provided.
 
 Prefix is element-wise matching. It does not strip /api from the forwarded request. Rewriting is a separate controller-specific operation in Ingress.
 

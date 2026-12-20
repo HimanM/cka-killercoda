@@ -1,10 +1,10 @@
 ## T11 · An API that answers but cannot serve
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A client reaches port 6443. kubectl returns InternalError for /readyz. The first two lines say ping and log are OK. Is this an authorization failure, a dead endpoint or an unhealthy dependency?
+### A client reaches port 6443. kubectl returns InternalError for /readyz. The first two lines say ping and log are OK. Is this an authorization failure, a dead endpoint or an unhealthy dependency?
 
-**Question**
+### Question
 
 Full verbose API readiness path including query string
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/T11.answer`
 
-Select **Check** after solving. For details run `verifyexam T11`. Read the prompt again with `cat ~/T11.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T11`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## L14b · Stale values after a rollout
 
-Repair 22   /   The ConfigMap contains MODE=prod but the process still prints dev.
+### Repair 22   /   The ConfigMap contains MODE=prod but the process still prints dev.
 
 Reconcile shop/web with its ConfigMap without hardcoding MODE. Verify prod inside the running Pod.
 
-Select **Check** after solving. For details run `verifyexam L14b`. Read the prompt again with `cat ~/L14b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L14b`.
 
 <details><summary>Tip</summary>
 

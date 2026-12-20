@@ -1,10 +1,10 @@
 ## L11a · Access denied and kubelet identity
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 17   /   The audit account can get Pods but receives Forbidden for logs in shop.
+### Repair 17   /   The audit account can get Pods but receives Forbidden for logs in shop.
 
-**Question**
+### Question
 
 Give the RBAC subresource and required read verb
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L11a.answer`
 
-Select **Check** after solving. For details run `verifyexam L11a`. Read the prompt again with `cat ~/L11a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L11a`.
 
 <details><summary>Tip</summary>
 

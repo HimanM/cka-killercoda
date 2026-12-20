@@ -1,10 +1,10 @@
 ## L47b · Distinguish two port failures
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 28   /   Port forwarding through the proxy works. The public address still times out.
+### Gateway 28   /   Port forwarding through the proxy works. The public address still times out.
 
-**Question**
+### Question
 
 Which path remains unverified, internal or external?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L47b.answer`
 
-Select **Check** after solving. For details run `verifyexam L47b`. Read the prompt again with `cat ~/L47b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L47b`.
 
 <details><summary>Tip</summary>
 

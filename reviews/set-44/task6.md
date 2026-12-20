@@ -1,10 +1,10 @@
 ## W20 · CPU peaks during initialization
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-The only worker in pool compact has 1000m of unreserved CPU. The application requests 100m, a native sidecar requests 350m and setup needs 800m. Preserve all requests. The observer is required only while the application is running.
+### The only worker in pool compact has 1000m of unreserved CPU. The application requests 100m, a native sidecar requests 350m and setup needs 800m. Preserve all requests. The observer is required only while the application is running.
 
-**Question**
+### Question
 
 Peak CPU with observer first and then with setup first, including units
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/W20.answer`
 
-Select **Check** after solving. For details run `verifyexam W20`. Read the prompt again with `cat ~/W20.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam W20`.
 
 <details><summary>Tip</summary>
 

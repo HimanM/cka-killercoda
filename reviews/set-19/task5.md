@@ -1,10 +1,10 @@
 ## L9a · The API points at the wrong database
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 13   /   The API container reports a TLS handshake error while local etcd is healthy.
+### Repair 13   /   The API container reports a TLS handshake error while local etcd is healthy.
 
-**Question**
+### Question
 
 Give the API server flags for etcd CA and client certificate, in order
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L9a.answer`
 
-Select **Check** after solving. For details run `verifyexam L9a`. Read the prompt again with `cat ~/L9a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L9a`.
 
 <details><summary>Tip</summary>
 

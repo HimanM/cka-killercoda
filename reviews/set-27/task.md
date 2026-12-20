@@ -1,10 +1,10 @@
 ## L32a · Internal names stop resolving
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Clients cannot resolve kubernetes.default.svc.cluster.local. A direct connection to the API address succeeds. Use the observations below to plan your investigation.
+### Clients cannot resolve kubernetes.default.svc.cluster.local. A direct connection to the API address succeeds. Use the observations below to plan your investigation.
 
-**Question**
+### Question
 
 The last process exited after receiving its own forwarded query repeatedly. Give the logs flag for that instance and the plugin that diagnoses this condition.
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L32a.answer`
 
-Select **Check** after solving. For details run `verifyexam L32a`. Read the prompt again with `cat ~/L32a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L32a`.
 
 <details><summary>Tip</summary>
 

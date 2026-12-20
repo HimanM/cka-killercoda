@@ -1,10 +1,10 @@
 ## X1a · A worker stops accepting Pods
 
-Native two-node lab. Node01 is cordoned. Return node01 to service without deleting the waiting Pod in cka-proof.
+### Native two-node lab. Node01 is cordoned. Return node01 to service without deleting the waiting Pod in cka-proof.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 
-Select **Check** after solving. For details run `verifyexam X1a`. Read the prompt again with `cat ~/X1a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X1a`.
 
 <details><summary>Tip</summary>
 

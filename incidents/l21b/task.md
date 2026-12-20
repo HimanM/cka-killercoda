@@ -1,10 +1,10 @@
 ## L21b · Keep the correct disk and class
 
-Repair 38   /   Two classes are marked default. Future claims must use fast. A bound claim must keep its existing storage.
+### Repair 38   /   Two classes are marked default. Future claims must use fast. A bound claim must keep its existing storage.
 
 Set fast as the only default StorageClass. Preserve slow and the original bound drill/history claim and volume. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
 
-Select **Check** after solving. For details run `verifyexam L21b`. Read the prompt again with `cat ~/L21b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L21b`.
 
 <details><summary>Tip</summary>
 

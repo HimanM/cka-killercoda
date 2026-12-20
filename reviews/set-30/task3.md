@@ -1,10 +1,10 @@
 ## L42a · Missing references and empty backends
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 17   /   The route names web-typo. Resolve BackendNotFound without creating another Service.
+### Gateway 17   /   The route names web-typo. Resolve BackendNotFound without creating another Service.
 
-**Question**
+### Question
 
 Give the corrected backend name
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L42a.answer`
 
-Select **Check** after solving. For details run `verifyexam L42a`. Read the prompt again with `cat ~/L42a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L42a`.
 
 <details><summary>Tip</summary>
 

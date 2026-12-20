@@ -1,10 +1,10 @@
 ## G4 · Design matches before assigning weights
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Test three independent changes to G2. Replace only spec.rules for each attempt. Keep the same Route, hostname and parent. Before testing each change, read the latest parent conditions.
+### Test three independent changes to G2. Replace only spec.rules for each attempt. Keep the same Route, hostname and parent. Before testing each change, read the latest parent conditions.
 
-**Question**
+### Question
 
 Path match type for /health only, then the field for proportional backend distribution
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/G4.answer`
 
-Select **Check** after solving. For details run `verifyexam G4`. Read the prompt again with `cat ~/G4.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam G4`.
 
 <details><summary>Tip</summary>
 

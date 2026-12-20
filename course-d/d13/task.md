@@ -1,10 +1,10 @@
 ## D13 · Why replica three stays Pending
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Three lab nodes have distinct hostnames. Nodes one and two have disk=ssd. Node three is still labelled disk=hdd after a confirmed SSD upgrade. Three Pods use the rules below. Correct only a stale node label and preserve hard separation.
+### Three lab nodes have distinct hostnames. Nodes one and two have disk=ssd. Node three is still labelled disk=hdd after a confirmed SSD upgrade. Three Pods use the rules below. Correct only a stale node label and preserve hard separation.
 
-**Question**
+### Question
 
 Which node and label assignment correct the stale hardware inventory?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/D13.answer`
 
-Select **Check** after solving. For details run `verifyexam D13`. Read the prompt again with `cat ~/D13.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam D13`.
 
 <details><summary>Tip</summary>
 

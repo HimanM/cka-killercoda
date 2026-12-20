@@ -1,10 +1,10 @@
 ## L33a · The listener and its backend disagree
 
-Network 16   /   No traffic reaches a route. The parent Gateway exists but the named listener has zero attached routes.
+### Network 16   /   No traffic reaches a route. The parent Gateway exists but the named listener has zero attached routes.
 
 Repair only the parent section of cka-gw/shop to attach to edge/http. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
 
-Select **Check** after solving. For details run `verifyexam L33a`. Read the prompt again with `cat ~/L33a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L33a`.
 
 <details><summary>Tip</summary>
 

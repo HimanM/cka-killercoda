@@ -1,14 +1,14 @@
-## W7 · Recover a shared-log sidecar
+## W7 · Share a log between two containers
 
-Create a Pod in shop with a writer and a reader. On each writer start append one tick to /var/log/app.log. Have reader stream the shared file. Preserve data across container restarts within the Pod.
+### Create Pod shop/logger with two regular containers, writer and reader, both using busybox:1.36. On each start, writer must append a line containing tick to /var/log/app.log. Stream the file to reader’s standard output.
 
-Name the Pod logger. Mount one emptyDir at /var/log for writer and /logs for reader.
+Mount one emptyDir named logs at /var/log in writer and /logs in reader. Confirm previous lines survive a writer restart within this Pod.
 
-Select **Check** after solving. For details run `verifyexam W7`. Read the prompt again with `cat ~/W7.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam W7`.
 
 <details><summary>Tip</summary>
 
-This example uses two regular containers. When a native sidecar is required, use an initContainers entry with restartPolicy set to Always. This also lets a Job complete after its main work ends.
+Inspect the writer restart count and compare the log before and after it increases. A replacement Pod gets a fresh emptyDir.
 
 </details>
 
@@ -56,11 +56,13 @@ spec:
 ```bash
 kubectl apply -f logger.yaml
 kubectl -n shop wait pod/logger --for=condition=Ready --timeout=90s
+kubectl -n shop get pod logger -o custom-columns=UID:.metadata.uid
+kubectl -n shop get pod logger
 kubectl -n shop logs logger -c reader --tail=5
 kubectl -n shop exec logger -c writer -- tail -2 /var/log/app.log
 ```{{copy}}
 
-The writer appends one line then sleeps for a minute. Its normal exit triggers a container restart under the Pod’s default Always policy. The two mounts refer to one emptyDir.
+The writer exits after a minute. Wait for its restart count to increase, then repeat the last four checks. Expect two tick lines and the same Pod UID. The shared emptyDir lives as long as the Pod.
 
 This example uses two regular containers. When a native sidecar is required, use an initContainers entry with restartPolicy set to Always. This also lets a Job complete after its main work ends.
 

@@ -1,10 +1,10 @@
 ## L23a · The base image survives an overlay
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 43   /   A dev overlay should emit west-web in dev using nginx:1.29. It still emits shop and nginx:1.27.
+### Repair 43   /   A dev overlay should emit west-web in dev using nginx:1.29. It still emits shop and nginx:1.27.
 
-**Question**
+### Question
 
 Give the desired namePrefix, namespace and newTag
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L23a.answer`
 
-Select **Check** after solving. For details run `verifyexam L23a`. Read the prompt again with `cat ~/L23a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L23a`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## L31a · No outside address and an HTTP error
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Network 13   /   A LoadBalancer Service has a working ClusterIP but the external address remains Pending.
+### Network 13   /   A LoadBalancer Service has a working ClusterIP but the external address remains Pending.
 
-**Question**
+### Question
 
 Which Service status path would contain a provisioned address? Start at status
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L31a.answer`
 
-Select **Check** after solving. For details run `verifyexam L31a`. Read the prompt again with `cat ~/L31a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L31a`.
 
 <details><summary>Tip</summary>
 

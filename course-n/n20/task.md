@@ -1,10 +1,10 @@
 ## N20 · Choose one CNI installation path
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A fresh kubeadm lab needs networking. Compare two supplied installation methods. Use the one named in the task. Never apply both to the same live lab.
+### A fresh kubeadm lab needs networking. Compare two supplied installation methods. Use the one named in the task. Never apply both to the same live lab.
 
-**Question**
+### Question
 
 How many independent primary Pod networks should be installed in this exercise? Give a digit
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/N20.answer`
 
-Select **Check** after solving. For details run `verifyexam N20`. Read the prompt again with `cat ~/N20.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam N20`.
 
 <details><summary>Tip</summary>
 

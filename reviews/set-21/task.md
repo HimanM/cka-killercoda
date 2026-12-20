@@ -1,10 +1,10 @@
 ## L13a · Missing agents and stalled initialization
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 19   /   A DaemonSet has a lower desired count than expected. One labeled worker has no agent.
+### Repair 19   /   A DaemonSet has a lower desired count than expected. One labeled worker has no agent.
 
-**Question**
+### Question
 
 Give the DaemonSet status field for desired coverage
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L13a.answer`
 
-Select **Check** after solving. For details run `verifyexam L13a`. Read the prompt again with `cat ~/L13a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L13a`.
 
 <details><summary>Tip</summary>
 

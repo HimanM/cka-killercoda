@@ -1,10 +1,10 @@
 ## L3a · A failed start and a failed pull
 
-In shop the app container of Deployment checkout restarts after a command edit. Capture its previous log before replacing the Pod.
+### In shop the app container of Deployment checkout restarts after a command edit. Capture its previous log before replacing the Pod.
 
-Inspect previous app logs for shop/checkout. Save those logs to ~/previous.log and fix the Deployment so both containers are Ready. Keep the app and sidecar names.
+Save that log to ~/previous.log. Restore both containers to Ready. Keep their names and images.
 
-Select **Check** after solving. For details run `verifyexam L3a`. Read the prompt again with `cat ~/L3a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L3a`.
 
 <details><summary>Tip</summary>
 
@@ -28,11 +28,19 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 ```bash
 kubectl -n shop logs deploy/checkout -c app --previous > ~/previous.log
-kubectl -n shop edit deploy checkout
-kubectl -n shop rollout status deploy/checkout
+cat ~/previous.log
+kubectl -n shop get deploy checkout -o yaml
 ```{{copy}}
 
-Set app command to ["sleep","7200"]. Keep the second container. Metrics may be unavailable.
+The app command prints config-missing and exits with code 12. No missing ConfigMap is involved. Replace only the app command with ["sleep", "7200"]. Keep both images and the sidecar intact.
+
+```bash
+kubectl -n shop edit deploy checkout
+kubectl -n shop rollout status deploy/checkout --timeout=120s
+kubectl -n shop get pods -l app=checkout
+```{{copy}}
+
+Expect 2/2 Ready. The old Pod’s previous log disappears when that Pod is removed.
 
 **Find the failed container before reading previous logs**
 

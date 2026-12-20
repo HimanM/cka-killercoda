@@ -1,10 +1,10 @@
 ## L25b · IP pools and remote Pod paths
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Network 04   /   Two Pods on w1 communicate. The same client times out only against a backend on w2.
+### Network 04   /   Two Pods on w1 communicate. The same client times out only against a backend on w2.
 
-**Question**
+### Question
 
 Give the Linux command prefix for looking up the remote Pod IP route
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L25b.answer`
 
-Select **Check** after solving. For details run `verifyexam L25b`. Read the prompt again with `cat ~/L25b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L25b`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## D11 · Debug a Pod that cannot fit
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A three-replica application has one Pending Pod. The scheduler reports one untolerated taint, one affinity mismatch and one node with insufficient memory. The cluster has 6Gi of unused memory overall.
+### A three-replica application has one Pending Pod. The scheduler reports one untolerated taint, one affinity mismatch and one node with insufficient memory. The cluster has 6Gi of unused memory overall.
 
-**Question**
+### Question
 
 Can the scheduler pool memory from different nodes? Give yes/no then the Pod resources field used for fit
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/D11.answer`
 
-Select **Check** after solving. For details run `verifyexam D11`. Read the prompt again with `cat ~/D11.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam D11`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## K9 · Reset the right lab and retry
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A second attempt starts with AlreadyExists errors. Another attempt shows an empty endpoint list and a third gives a perfect configuration score with failed requests. Recover the practice workflow safely.
+### A second attempt starts with AlreadyExists errors. Another attempt shows an empty endpoint list and a third gives a perfect configuration score with failed requests. Recover the practice workflow safely.
 
-**Question**
+### Question
 
 Safest way to obtain a pristine attempt, reuse or fresh?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/K9.answer`
 
-Select **Check** after solving. For details run `verifyexam K9`. Read the prompt again with `cat ~/K9.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam K9`.
 
 <details><summary>Tip</summary>
 

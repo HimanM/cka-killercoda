@@ -1,10 +1,10 @@
 ## T20 · When snapshot status hides damage
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Two files have the same size, reported revision, key count and displayed hash. The backup directory contains a trusted checksum for the original. Which evidence can distinguish the files before a cutover?
+### Two files have the same size, reported revision, key count and displayed hash. The backup directory contains a trusted checksum for the original. Which evidence can distinguish the files before a cutover?
 
-**Question**
+### Question
 
 Command and flag to verify a saved SHA-256 checklist
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/T20.answer`
 
-Select **Check** after solving. For details run `verifyexam T20`. Read the prompt again with `cat ~/T20.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T20`.
 
 <details><summary>Tip</summary>
 

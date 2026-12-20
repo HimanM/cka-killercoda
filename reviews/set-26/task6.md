@@ -1,10 +1,10 @@
 ## L31b · No outside address and an HTTP error
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Network 15   /   The controller returns 404 for one host and 503 for another. Neither reaches the application.
+### Network 15   /   The controller returns 404 for one host and 503 for another. Neither reaches the application.
 
-**Question**
+### Question
 
 Which status suggests route mismatch then which suggests upstream unavailability?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L31b.answer`
 
-Select **Check** after solving. For details run `verifyexam L31b`. Read the prompt again with `cat ~/L31b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L31b`.
 
 <details><summary>Tip</summary>
 

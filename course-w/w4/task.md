@@ -1,10 +1,10 @@
 ## W4 · Size three replicas on one node
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Three identical Pods must share one node. Leave 10% of allocatable CPU and memory free. Other workloads request 600m and 1024Mi. Each new Pod includes a sidecar requesting 50m and 64Mi. Calculate the maximum whole-unit request per main container.
+### Three identical Pods must share one node. Leave 10% of allocatable CPU and memory free. Other workloads request 600m and 1024Mi. Each new Pod includes a sidecar requesting 50m and 64Mi. Calculate the maximum whole-unit request per main container.
 
-**Question**
+### Question
 
 Allocatable is 4000m and 8192Mi. Give the CPU and memory per main container including units
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/W4.answer`
 
-Select **Check** after solving. For details run `verifyexam W4`. Read the prompt again with `cat ~/W4.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam W4`.
 
 <details><summary>Tip</summary>
 

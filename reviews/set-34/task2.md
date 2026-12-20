@@ -1,10 +1,10 @@
 ## N17 · Install a Gateway controller in a lab
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A fresh practice cluster has no Gateway API resources or controller. The exercise explicitly selects Envoy Gateway. Build a class named cka-eg and verify the controller takes ownership.
+### A fresh practice cluster has no Gateway API resources or controller. The exercise explicitly selects Envoy Gateway. Build a class named cka-eg and verify the controller takes ownership.
 
-**Question**
+### Question
 
 Full controllerName for the default Envoy Gateway controller
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/N17.answer`
 
-Select **Check** after solving. For details run `verifyexam N17`. Read the prompt again with `cat ~/N17.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam N17`.
 
 <details><summary>Tip</summary>
 

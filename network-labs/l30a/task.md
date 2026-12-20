@@ -1,10 +1,10 @@
 ## L30a · Policy scope and leftover Flannel state
 
-Network 11   /   An allow rule intended for role=front in team-a admits every Pod in team-a and matching Pods from elsewhere.
+### Network 11   /   An allow rule intended for role=front in team-a admits every Pod in team-a and matching Pods from elsewhere.
 
 Edit shop/allow to permit only role=front in team-a to api on TCP 8080. Test team-a/good, team-a/bad and team-b/good.
 
-Select **Check** after solving. For details run `verifyexam L30a`. Read the prompt again with `cat ~/L30a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L30a`.
 
 <details><summary>Tip</summary>
 

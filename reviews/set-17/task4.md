@@ -1,10 +1,10 @@
 ## L2b · Scheduling filters and deliberate holds
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 36   /   The queue controller has approved one of two scheduling gates. Let the job advance only past that gate.
+### Repair 36   /   The queue controller has approved one of two scheduling gates. Let the job advance only past that gate.
 
-**Question**
+### Question
 
 Name the Pod spec array that must keep the other gate
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L2b.answer`
 
-Select **Check** after solving. For details run `verifyexam L2b`. Read the prompt again with `cat ~/L2b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L2b`.
 
 <details><summary>Tip</summary>
 

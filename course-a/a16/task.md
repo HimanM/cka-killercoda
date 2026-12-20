@@ -1,10 +1,10 @@
 ## A16 · Resume init from a known checkpoint
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-An interrupted kubeadm initialization left a healthy local etcd and static API Pod. Determine how far initialization reached. A second host has lost its CA keys and all etcd data. Explain why the two cases need different decisions.
+### An interrupted kubeadm initialization left a healthy local etcd and static API Pod. Determine how far initialization reached. A second host has lost its CA keys and all etcd data. Explain why the two cases need different decisions.
 
-**Question**
+### Question
 
 Endpoint for API readiness, then the ConfigMap confirming cluster config upload
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/A16.answer`
 
-Select **Check** after solving. For details run `verifyexam A16`. Read the prompt again with `cat ~/A16.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam A16`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## L22a · A certificate for the former address
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 41   /   The API moved to 10.0.0.12. Its leaf certificate covers only 10.0.0.11. Retain the original CA.
+### Repair 41   /   The API moved to 10.0.0.12. Its leaf certificate covers only 10.0.0.11. Retain the original CA.
 
-**Question**
+### Question
 
 Give the missing IP and the kubeadm apiServer field for extra SANs
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L22a.answer`
 
-Select **Check** after solving. For details run `verifyexam L22a`. Read the prompt again with `cat ~/L22a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L22a`.
 
 <details><summary>Tip</summary>
 

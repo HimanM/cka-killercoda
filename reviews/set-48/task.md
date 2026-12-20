@@ -1,10 +1,10 @@
 ## X10b · High availability under partial failure
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-B   A three-voter etcd cluster also has one learner. One voter is unavailable. Is it safe to restart another healthy voter?
+### B   A three-voter etcd cluster also has one learner. One voter is unavailable. Is it safe to restart another healthy voter?
 
-**Question**
+### Question
 
 Is another voter restart safe? Give yes/no and the required number of available voters
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X10b.answer`
 
-Select **Check** after solving. For details run `verifyexam X10b`. Read the prompt again with `cat ~/X10b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X10b`.
 
 <details><summary>Tip</summary>
 

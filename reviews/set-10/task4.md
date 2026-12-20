@@ -1,10 +1,10 @@
 ## D14 · The matching host is tainted
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A standalone Pod named api-near requires a Pod with app=batch on the same hostname. The matching batch Pod runs on three, which has team=etl:NoSchedule. Add only the approved exception. Leave the other pending Pod untouched.
+### A standalone Pod named api-near requires a Pod with app=batch on the same hostname. The matching batch Pod runs on three, which has team=etl:NoSchedule. Add only the approved exception. Leave the other pending Pod untouched.
 
-**Question**
+### Question
 
 Give the one taint to tolerate and the precise toleration operator
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/D14.answer`
 
-Select **Check** after solving. For details run `verifyexam D14`. Read the prompt again with `cat ~/D14.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam D14`.
 
 <details><summary>Tip</summary>
 

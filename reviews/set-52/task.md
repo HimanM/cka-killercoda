@@ -1,12 +1,12 @@
 ## m10 · Timed case 10
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-On the public GatewayClass, build shop/edge and an HTTPRoute for store.lab/api. The backend is shop/api on Service port 80. Preserve the URL and demonstrate a successful response.
+### On the public GatewayClass, build shop/edge and an HTTPRoute for store.lab/api. The backend is shop/api on Service port 80. Preserve the URL and demonstrate a successful response.
 
 Use the supplied scenario evidence. No Gateway controller is required.
 
-**Question**
+### Question
 
 Name the two Gateway API kinds to create and the backend Service port
 
@@ -14,7 +14,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/m10.answer`
 
-Select **Check** after solving. For details run `verifyexam m10`. Read the prompt again with `cat ~/m10.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam m10`.
 
 <details><summary>Tip</summary>
 

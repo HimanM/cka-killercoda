@@ -1,10 +1,10 @@
 ## L43b · Pending address or absent controller
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 20   /   An existing class has no current acceptance. The authorized task says the controller Deployment was scaled to zero. Restore one replica.
+### Gateway 20   /   An existing class has no current acceptance. The authorized task says the controller Deployment was scaled to zero. Restore one replica.
 
-**Question**
+### Question
 
 Give the kubectl operation and the minimal positive target replica count
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L43b.answer`
 
-Select **Check** after solving. For details run `verifyexam L43b`. Read the prompt again with `cat ~/L43b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L43b`.
 
 <details><summary>Tip</summary>
 

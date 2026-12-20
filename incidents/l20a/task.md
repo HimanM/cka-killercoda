@@ -1,10 +1,10 @@
 ## L20a · Sidecar paths and admission rules
 
-Repair 34   /   A log reader is running but silent. The writer reports successful writes.
+### Repair 34   /   A log reader is running but silent. The writer reports successful writes.
 
 In shop make both containers in Deployment logs share the writer’s log. Retain their commands. Prove the reader now prints invoice.
 
-Select **Check** after solving. For details run `verifyexam L20a`. Read the prompt again with `cat ~/L20a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L20a`.
 
 <details><summary>Tip</summary>
 
@@ -27,11 +27,19 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 **Worked solution**
 
 ```bash
-kubectl -n shop edit deploy logs
-kubectl -n shop logs deploy/logs -c reader
+kubectl -n shop get deploy logs -o yaml
+kubectl -n shop logs deploy/logs -c reader --tail=5
 ```{{copy}}
 
-Point the reader volumeMount at shared as well.
+Both containers use /log/file, but writer mounts shared and reader mounts other. Each emptyDir is a different filesystem. In reader’s volumeMounts change only the name from other to shared. Keep /log and both commands.
+
+```bash
+kubectl -n shop edit deploy logs
+kubectl -n shop rollout status deploy/logs --timeout=120s
+kubectl -n shop logs deploy/logs -c reader --tail=5
+```{{copy}}
+
+Allow a few seconds for a write. Expect invoice in the new reader’s output.
 
 **Recognize the restart policy of a native sidecar**
 

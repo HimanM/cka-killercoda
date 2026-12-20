@@ -1,10 +1,10 @@
 ## A19 · Reconstruct settings when the API is down
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-No ConfigMap is reachable. Decide which values are sufficiently established to restore a missing manifest and which need more evidence. Keep surviving state untouched.
+### No ConfigMap is reachable. Decide which values are sufficiently established to restore a missing manifest and which need more evidence. Keep surviving state untouched.
 
-**Question**
+### Question
 
 Name the API server flags for the Service CIDR and datastore endpoints
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/A19.answer`
 
-Select **Check** after solving. For details run `verifyexam A19`. Read the prompt again with `cat ~/A19.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam A19`.
 
 <details><summary>Tip</summary>
 

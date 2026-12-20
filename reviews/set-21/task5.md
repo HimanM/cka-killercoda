@@ -1,10 +1,10 @@
 ## L15a · Find the failing virtual host
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 23   /   The public IP returns a default page instead of the store. Preserve the other Ingress rules.
+### Repair 23   /   The public IP returns a default page instead of the store. Preserve the other Ingress rules.
 
-**Question**
+### Question
 
 Which HTTP header and URL component identify the virtual route?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L15a.answer`
 
-Select **Check** after solving. For details run `verifyexam L15a`. Read the prompt again with `cat ~/L15a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L15a`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## X17a · A route attaches to the wrong listener
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A   Gateway edge in shop has HTTP listener public and HTTPS listener secure. HTTPRoute store attaches to public. Move only that route to secure without creating a new Gateway.
+### A   Gateway edge in shop has HTTP listener public and HTTPS listener secure. HTTPRoute store attaches to public. Move only that route to secure without creating a new Gateway.
 
-**Question**
+### Question
 
 Parent reference field and listener name to use
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X17a.answer`
 
-Select **Check** after solving. For details run `verifyexam X17a`. Read the prompt again with `cat ~/X17a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X17a`.
 
 <details><summary>Tip</summary>
 

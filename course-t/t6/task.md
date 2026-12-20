@@ -1,10 +1,10 @@
 ## T6 · Switch storage and prove recovery
 
-Native two-node lab. Restore /var/backups/cka/before.db into a new directory with revision bump and compaction. Use the real controlplane peer URL. Keep /var/lib/etcd. Recover the original shop/release with color=blue.
+### Native two-node lab. Restore /var/backups/cka/before.db into a new directory with revision bump and compaction. Use the real controlplane peer URL. Keep /var/lib/etcd. Recover the original shop/release with color=blue.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 
-Select **Check** after solving. For details run `verifyexam T6`. Read the prompt again with `cat ~/T6.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T6`.
 
 <details><summary>Tip</summary>
 

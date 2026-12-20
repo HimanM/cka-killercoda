@@ -1,10 +1,10 @@
 ## L46a · Find the proxy that serves this Gateway
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 25   /   Two namespaces have Gateways named edge. Identify only the Envoy frontend for cka-gw.
+### Gateway 25   /   Two namespaces have Gateways named edge. Identify only the Envoy frontend for cka-gw.
 
-**Question**
+### Question
 
 Give the owning Gateway namespace and name in that order
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L46a.answer`
 
-Select **Check** after solving. For details run `verifyexam L46a`. Read the prompt again with `cat ~/L46a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L46a`.
 
 <details><summary>Tip</summary>
 

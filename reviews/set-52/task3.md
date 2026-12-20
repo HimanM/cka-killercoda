@@ -1,13 +1,13 @@
 ## m12 · Timed case 12
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-The kubelet cannot contact the configured containerd endpoint after boot. The service is disabled. Restore the intended service and verify node readiness from the administration host.
+### The kubelet cannot contact the configured containerd endpoint after boot. The service is disabled. Restore the intended service and verify node readiness from the administration host.
 
 Evidence exercise only. Write your plan on this playground. Do not run host or storage changes here.
 Offline evidence or prepared w2 only. The host uses containerd and the kubelet points to unix:///run/containerd/containerd.sock. The socket is missing. The service is inactive and disabled, with no current configuration error. An administrator can query the Node and Lease separately. Do not stop a working runtime.
 
-**Question**
+### Question
 
 Give the systemctl command to start the runtime now and at future boots
 
@@ -15,7 +15,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/m12.answer`
 
-Select **Check** after solving. For details run `verifyexam m12`. Read the prompt again with `cat ~/m12.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam m12`.
 
 <details><summary>Tip</summary>
 

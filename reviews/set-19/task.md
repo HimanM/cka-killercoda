@@ -1,10 +1,10 @@
 ## L7a · Read the host before changing the node
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 11   /   A worker stops updating its lease after a reboot. The runtime is active but kubelet is failed.
+### Repair 11   /   A worker stops updating its lease after a reboot. The runtime is active but kubelet is failed.
 
-**Question**
+### Question
 
 Give the systemd service and the Lease spec field used to confirm recovery
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L7a.answer`
 
-Select **Check** after solving. For details run `verifyexam L7a`. Read the prompt again with `cat ~/L7a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L7a`.
 
 <details><summary>Tip</summary>
 

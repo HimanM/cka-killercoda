@@ -1,10 +1,10 @@
 ## L8a · Static files and a silent scheduler
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 12   /   The API mirror Pod disappeared. No running API container appears locally. Determine which manifest kubelet watches.
+### Repair 12   /   The API mirror Pod disappeared. No running API container appears locally. Determine which manifest kubelet watches.
 
-**Question**
+### Question
 
 Name the kubelet configuration field governing the watched directory
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L8a.answer`
 
-Select **Check** after solving. For details run `verifyexam L8a`. Read the prompt again with `cat ~/L8a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L8a`.
 
 <details><summary>Tip</summary>
 

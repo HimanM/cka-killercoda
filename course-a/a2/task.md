@@ -1,10 +1,10 @@
 ## A2 · Renew or recover a missing leaf
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-On a kubeadm lab node, the serving certificate expired. In a second exercise, the pair is missing but the original CA and saved cluster configuration are intact. Repair only the affected files.
+### On a kubeadm lab node, the serving certificate expired. In a second exercise, the pair is missing but the original CA and saved cluster configuration are intact. Repair only the affected files.
 
-**Question**
+### Question
 
 kubeadm certs subcommand for an expired intact pair, then init phase group for a missing pair
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/A2.answer`
 
-Select **Check** after solving. For details run `verifyexam A2`. Read the prompt again with `cat ~/A2.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam A2`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## L11b · Access denied and kubelet identity
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 28   /   The worker reports Unauthorized after certificate rotation. Request access works for an administrator.
+### Repair 28   /   The worker reports Unauthorized after certificate rotation. Request access works for an administrator.
 
-**Question**
+### Question
 
 Give the current kubelet client PEM symlink basename
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L11b.answer`
 
-Select **Check** after solving. For details run `verifyexam L11b`. Read the prompt again with `cat ~/L11b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L11b`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## L11b · Access denied and kubelet identity
 
-Native two-node lab. Worker w2 is node01. Use ssh node01. Restore the original worker, a renewing lease and cka-proof/waiting. The broken rotation is modeled by a displaced client symlink in /root. Its target is still valid.
+### Native two-node lab. Worker w2 is node01. Use ssh node01. Restore the original worker, a renewing lease and cka-proof/waiting. The broken rotation is modeled by a displaced client symlink in /root. Its target is still valid.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 
-Select **Check** after solving. For details run `verifyexam L11b`. Read the prompt again with `cat ~/L11b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L11b`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## A22 · The API works but the node is missing
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-In a failed bootstrap, upload-config completed but mark-control-plane could not find controlplane. An administrator can now list Nodes. Kubelet logs Unauthorized. Decide when it is safe to resume.
+### In a failed bootstrap, upload-config completed but mark-control-plane could not find controlplane. An administrator can now list Nodes. Kubelet logs Unauthorized. Decide when it is safe to resume.
 
-**Question**
+### Question
 
 Node condition and kubelet service to check before marking the node
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/A22.answer`
 
-Select **Check** after solving. For details run `verifyexam A22`. Read the prompt again with `cat ~/A22.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam A22`.
 
 <details><summary>Tip</summary>
 

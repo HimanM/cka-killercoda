@@ -1,10 +1,10 @@
 ## L5a · Namespace failure or DNS outage
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 08   /   A client in tools resolves api.shop but fails to resolve api. Clients in shop use api successfully.
+### Repair 08   /   A client in tools resolves api.shop but fails to resolve api. Clients in shop use api successfully.
 
-**Question**
+### Question
 
 Shortest namespace-qualified DNS name for this caller
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L5a.answer`
 
-Select **Check** after solving. For details run `verifyexam L5a`. Read the prompt again with `cat ~/L5a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L5a`.
 
 <details><summary>Tip</summary>
 

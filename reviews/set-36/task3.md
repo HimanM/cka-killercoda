@@ -1,10 +1,10 @@
 ## P11 · Patch by name or by position
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-In the production overlay, set the nginx container memory limit to 256Mi. The base might gain a sidecar later. Compare a named strategic merge patch with a positional JSON patch that verifies the selected item.
+### In the production overlay, set the nginx container memory limit to 256Mi. The base might gain a sidecar later. Compare a named strategic merge patch with a positional JSON patch that verifies the selected item.
 
-**Question**
+### Question
 
 Which merge key identifies the right container independently of its index? Give key and value
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/P11.answer`
 
-Select **Check** after solving. For details run `verifyexam P11`. Read the prompt again with `cat ~/P11.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam P11`.
 
 <details><summary>Tip</summary>
 

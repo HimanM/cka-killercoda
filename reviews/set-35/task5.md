@@ -1,10 +1,10 @@
 ## P6 · Install an operator and prove it works
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Written case for set 35. A namespaced Book CRD and a controller running as a Deployment are planned. Identify how to confirm API registration and which workload runs the controller. No operator files are provided in this review.
+### Written case for set 35. A namespaced Book CRD and a controller running as a Deployment are planned. Identify how to confirm API registration and which workload runs the controller. No operator files are provided in this review.
 
-**Question**
+### Question
 
 Condition required for a CRD to finish registration, then the controller workload kind used by this lab
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/P6.answer`
 
-Select **Check** after solving. For details run `verifyexam P6`. Read the prompt again with `cat ~/P6.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam P6`.
 
 <details><summary>Tip</summary>
 

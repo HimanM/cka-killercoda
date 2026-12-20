@@ -1,10 +1,10 @@
 ## X14b · Localhost or the Pod network?
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-B   A newly added sidecar fails with address already in use even though each container has a different name. Both processes bind 0.0.0.0:8080.
+### B   A newly added sidecar fails with address already in use even though each container has a different name. Both processes bind 0.0.0.0:8080.
 
-**Question**
+### Question
 
 Can both processes independently bind that socket by default? Give yes/no and the conflicting port
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X14b.answer`
 
-Select **Check** after solving. For details run `verifyexam X14b`. Read the prompt again with `cat ~/X14b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X14b`.
 
 <details><summary>Tip</summary>
 

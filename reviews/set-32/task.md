@@ -1,10 +1,10 @@
 ## L47a · Distinguish two port failures
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 27   /   A backendRef uses the Pod port 8080 while the Service publishes 80. The route reports a reference problem.
+### Gateway 27   /   A backendRef uses the Pod port 8080 while the Service publishes 80. The route reports a reference problem.
 
-**Question**
+### Question
 
 Give the correct numeric route backend port
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L47a.answer`
 
-Select **Check** after solving. For details run `verifyexam L47a`. Read the prompt again with `cat ~/L47a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L47a`.
 
 <details><summary>Tip</summary>
 

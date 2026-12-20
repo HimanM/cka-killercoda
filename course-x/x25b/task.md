@@ -1,10 +1,10 @@
 ## X25b · Delayed provisioning and an empty class
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-B   A new static claim must avoid all dynamic provisioning even though the cluster has a default class. What value goes into the PVC?
+### B   A new static claim must avoid all dynamic provisioning even though the cluster has a default class. What value goes into the PVC?
 
-**Question**
+### Question
 
 Give the storageClassName value as a double-quoted empty string
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X25b.answer`
 
-Select **Check** after solving. For details run `verifyexam X25b`. Read the prompt again with `cat ~/X25b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X25b`.
 
 <details><summary>Tip</summary>
 

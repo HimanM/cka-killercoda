@@ -1,10 +1,10 @@
 ## L25a · IP pools and remote Pod paths
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Network 03   /   Agents are Ready. One worker cannot allocate any more addresses, although its Node object still lists a Pod CIDR.
+### Network 03   /   Agents are Ready. One worker cannot allocate any more addresses, although its Node object still lists a Pod CIDR.
 
-**Question**
+### Question
 
 Give the allocation subsystem acronym and Node spec field containing one assigned network range
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L25a.answer`
 
-Select **Check** after solving. For details run `verifyexam L25a`. Read the prompt again with `cat ~/L25a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L25a`.
 
 <details><summary>Tip</summary>
 

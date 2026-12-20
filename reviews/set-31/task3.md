@@ -1,10 +1,10 @@
 ## L45a · Wrong identity and stale observations
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 23   /   An unused class points to example.com/wrong. The task authorizes a new Envoy class. Keep existing traffic intact.
+### Gateway 23   /   An unused class points to example.com/wrong. The task authorizes a new Envoy class. Keep existing traffic intact.
 
-**Question**
+### Question
 
 Give the standard Envoy Gateway controllerName for the replacement
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L45a.answer`
 
-Select **Check** after solving. For details run `verifyexam L45a`. Read the prompt again with `cat ~/L45a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L45a`.
 
 <details><summary>Tip</summary>
 

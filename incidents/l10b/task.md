@@ -1,10 +1,10 @@
 ## L10b · Binding failure or mount failure
 
-Repair 16   /   The claim is Bound. The container remains in ContainerCreating with FailedMount.
+### Repair 16   /   The claim is Bound. The container remains in ContainerCreating with FailedMount.
 
 Restore the missing config volume source in shop. Make the reports Pod read prod from /config/mode. Preserve the bound PVC and its mount.
 
-Select **Check** after solving. For details run `verifyexam L10b`. Read the prompt again with `cat ~/L10b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L10b`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## P5 · Patch one container and generate config
 
-Extend the previous production overlay. Set a 200m CPU request for nginx and inject MODE=prod from a generated ConfigMap. Keep other containers and the shared base intact.
+### Extend the previous production overlay. Set a 200m CPU request for nginx and inject MODE=prod from a generated ConfigMap. Keep other containers and the shared base intact.
 
-Work from ~/cka-mock/05. Render to /tmp/prod.yaml. Set MODE from ConfigMap runtime.
+From ~/cka-mock/05 extend overlays/prod. Keep four replicas of nginx:1.28 in prod. Use ConfigMap runtime and save the render to /tmp/prod.yaml.
 
-Select **Check** after solving. For details run `verifyexam P5`. Read the prompt again with `cat ~/P5.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam P5`.
 
 <details><summary>Tip</summary>
 

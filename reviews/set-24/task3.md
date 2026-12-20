@@ -1,10 +1,10 @@
 ## L24a · No network after bootstrap
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Network 01   /   All nodes are NotReady after init. The runtime reports NetworkPluginNotReady. Decide whether to install a plugin.
+### Network 01   /   All nodes are NotReady after init. The runtime reports NetworkPluginNotReady. Decide whether to install a plugin.
 
-**Question**
+### Question
 
 Which standard directory should be checked for primary network configuration before installing another plugin?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L24a.answer`
 
-Select **Check** after solving. For details run `verifyexam L24a`. Read the prompt again with `cat ~/L24a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L24a`.
 
 <details><summary>Tip</summary>
 

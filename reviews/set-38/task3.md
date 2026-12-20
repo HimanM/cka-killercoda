@@ -1,10 +1,10 @@
 ## S7 · Access modes, reclaim policy and data
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Choose a volume for several readers, one node with several writers, or exactly one writer Pod. Then explain how deleting the claim affects data.
+### Choose a volume for several readers, one node with several writers, or exactly one writer Pod. Then explain how deleting the claim affects data.
 
-**Question**
+### Question
 
 Access mode abbreviations for many readers, one node with writers and a single writer Pod
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/S7.answer`
 
-Select **Check** after solving. For details run `verifyexam S7`. Read the prompt again with `cat ~/S7.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam S7`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## L9b · The API points at the wrong database
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 40   /   The control plane moved. The API still calls the previous external etcd address. Preserve all member data.
+### Repair 40   /   The control plane moved. The API still calls the previous external etcd address. Preserve all member data.
 
-**Question**
+### Question
 
 Name the API server argument that controls the datastore URLs
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L9b.answer`
 
-Select **Check** after solving. For details run `verifyexam L9b`. Read the prompt again with `cat ~/L9b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L9b`.
 
 <details><summary>Tip</summary>
 

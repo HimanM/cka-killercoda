@@ -1,10 +1,10 @@
 ## T7 · What a successful restore looks like
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A recovered member answers health checks. How can you distinguish the original state, an empty member and the requested snapshot? Design a test with a known value before and after the backup.
+### A recovered member answers health checks. How can you distinguish the original state, an empty member and the requested snapshot? Design a test with a known value before and after the backup.
 
-**Question**
+### Question
 
 Choose the stronger proof of restored state, endpoint health or a pre-snapshot marker. Reply health or marker
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/T7.answer`
 
-Select **Check** after solving. For details run `verifyexam T7`. Read the prompt again with `cat ~/T7.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T7`.
 
 <details><summary>Tip</summary>
 

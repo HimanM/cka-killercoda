@@ -1,10 +1,10 @@
 ## W9 · Protect availability during a drain
 
-Three healthy shop/web replicas share label app=web. Ensure at least two remain available during voluntary eviction. A maintenance drain then blocks. Diagnose why before forcing anything.
+### Three shop/web replicas share app=web. Ensure at least two remain available during voluntary eviction. Explain when a second eviction would be blocked.
 
-Create PDB web. Inspect the budget without draining this shared worker.
+Create PDB web. Inspect the budget without draining a node.
 
-Select **Check** after solving. For details run `verifyexam W9`. Read the prompt again with `cat ~/W9.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam W9`.
 
 <details><summary>Tip</summary>
 
@@ -48,8 +48,7 @@ kubectl apply -f budget.yaml
 kubectl -n shop get pdb web
 kubectl -n shop describe pdb web
 kubectl -n shop get pods -l app=web -o wide
-kubectl get pods -A --field-selector spec.nodeName=w2
-kubectl drain w2 --ignore-daemonsets
+kubectl -n shop get events --sort-by=.lastTimestamp
 ```{{copy}}
 
 Healthy replicas · Expected behavior after status settles  
@@ -62,7 +61,7 @@ Healthy replicas · Expected behavior after status settles
 
 **Worked recovery**
 
-The first evicted Pod could not schedule elsewhere because the only other node lacked memory. Restore capacity or fix the actual scheduling constraint. Wait for the replacement to become Ready, verify disruptionsAllowed and continue draining. After maintenance verify node health, then uncordon w2.
+For example, a replacement may remain Pending if no worker has enough free memory. Restore capacity or fix the actual scheduling constraint. Wait for the replacement to become Ready, verify disruptionsAllowed and continue draining. No drain is required in this exercise.
 
 A PDB limits voluntary disruptions through eviction. It does not prevent a node failure. --force does not bypass a PDB. Bypassing eviction can violate the requested availability.
 

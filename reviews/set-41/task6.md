@@ -1,10 +1,10 @@
 ## T19 · Diagnose an unhealthy etcd TLS client
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-etcdctl reports an unhealthy cluster. The final error says context deadline exceeded. The API still serves requests. Two clients used different certificate flags. Diagnose the inner errors before deciding whether data recovery is warranted.
+### etcdctl reports an unhealthy cluster. The final error says context deadline exceeded. The API still serves requests. Two clients used different certificate flags. Diagnose the inner errors before deciding whether data recovery is warranted.
 
-**Question**
+### Question
 
 Three etcdctl TLS flags for trusted CA, client certificate and private key
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/T19.answer`
 
-Select **Check** after solving. For details run `verifyexam T19`. Read the prompt again with `cat ~/T19.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T19`.
 
 <details><summary>Tip</summary>
 

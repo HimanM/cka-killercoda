@@ -1,10 +1,10 @@
 ## J10 · A DNS timeout after isolation
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Only clients in tools time out after a new policy. A direct Service IP works. A Pod in shop resolves the same name. Another worker uses a local resolver address. Decide whether to edit CoreDNS.
+### Only clients in tools time out after a new policy. A direct Service IP works. A Pod in shop resolves the same name. Another worker uses a local resolver address. Decide whether to edit CoreDNS.
 
-**Question**
+### Question
 
 Give the two transports to allow for DNS and the port, datagrams first
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/J10.answer`
 
-Select **Check** after solving. For details run `verifyexam J10`. Read the prompt again with `cat ~/J10.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam J10`.
 
 <details><summary>Tip</summary>
 

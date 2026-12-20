@@ -1,10 +1,10 @@
 ## L26b · A broken tunnel or an overlapping subnet
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Network 19   /   Connecting a VPN diverts a Pod subnet. Traffic to that subnet fails, while another remote subnet works.
+### Network 19   /   Connecting a VPN diverts a Pod subnet. Traffic to that subnet fails, while another remote subnet works.
 
-**Question**
+### Question
 
 Which three command words reveal the winning route to the Pod?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L26b.answer`
 
-Select **Check** after solving. For details run `verifyexam L26b`. Read the prompt again with `cat ~/L26b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L26b`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## L41a · Two different namespace permissions
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 15   /   Allow attachment to listener http only from namespaces labeled gateway-access=allowed. The route is in apps.
+### Gateway 15   /   Allow attachment to listener http only from namespaces labeled gateway-access=allowed. The route is in apps.
 
-**Question**
+### Question
 
 Give the allowedRoutes namespaces.from value and label in key=value form
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L41a.answer`
 
-Select **Check** after solving. For details run `verifyexam L41a`. Read the prompt again with `cat ~/L41a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L41a`.
 
 <details><summary>Tip</summary>
 

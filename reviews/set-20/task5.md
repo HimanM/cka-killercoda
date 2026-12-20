@@ -1,10 +1,10 @@
 ## L12a · Unknown targets and an idle queue
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 18   /   The HPA target is unknown even though top shows CPU use. A sidecar was added in the latest deployment.
+### Repair 18   /   The HPA target is unknown even though top shows CPU use. A sidecar was added in the latest deployment.
 
-**Question**
+### Question
 
 Give the sidecar resources subfield required for utilization, in dot notation from requests
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L12a.answer`
 
-Select **Check** after solving. For details run `verifyexam L12a`. Read the prompt again with `cat ~/L12a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L12a`.
 
 <details><summary>Tip</summary>
 

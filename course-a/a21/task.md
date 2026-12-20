@@ -1,10 +1,10 @@
 ## A21 · Replace one missing component identity
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-The scheduler’s client file is gone. API health is good. Keep the signing CA and avoid replacing any working files. Use the matching node configuration and the intended control-plane host.
+### The scheduler’s client file is gone. API health is good. Keep the signing CA and avoid replacing any working files. Use the matching node configuration and the intended control-plane host.
 
-**Question**
+### Question
 
 Two arguments after kubeadm init phase for just the missing client
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/A21.answer`
 
-Select **Check** after solving. For details run `verifyexam A21`. Read the prompt again with `cat ~/A21.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam A21`.
 
 <details><summary>Tip</summary>
 

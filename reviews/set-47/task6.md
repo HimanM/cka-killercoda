@@ -1,10 +1,10 @@
 ## X10a · High availability under partial failure
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A   Three control planes sit behind api.lab. Every third client request fails. Direct checks show cp2 failing readyz. Identify the failing dependency before taking another node down.
+### A   Three control planes sit behind api.lab. Every third client request fails. Direct checks show cp2 failing readyz. Identify the failing dependency before taking another node down.
 
-**Question**
+### Question
 
 Give the failing host and the verbose readiness path to query directly
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X10a.answer`
 
-Select **Check** after solving. For details run `verifyexam X10a`. Read the prompt again with `cat ~/X10a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X10a`.
 
 <details><summary>Tip</summary>
 

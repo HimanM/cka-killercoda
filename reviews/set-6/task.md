@@ -1,10 +1,10 @@
 ## A8 · Upgrade without skipping a minor
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Upgrade the first control plane from 1.36 to the lab’s 1.37 patch on Debian. Keep packages pinned. Explain how the next worker differs.
+### Upgrade the first control plane from 1.36 to the lab’s 1.37 patch on Debian. Keep packages pinned. Explain how the next worker differs.
 
-**Question**
+### Question
 
 Give the kubeadm upgrade subcommands for first control plane and worker, in order
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/A8.answer`
 
-Select **Check** after solving. For details run `verifyexam A8`. Read the prompt again with `cat ~/A8.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam A8`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## S2 · Bind an existing volume and mount it
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-An Available PV named archive has 10Gi, ReadWriteOnce, Filesystem and no storage class. Bind it to shop/history without provisioning a new disk. Mount it at /history in a reader Pod.
+### An Available PV named archive has 10Gi, ReadWriteOnce, Filesystem and no storage class. Bind it to shop/history without provisioning a new disk. Mount it at /history in a reader Pod.
 
-**Question**
+### Question
 
 Which PVC spec key explicitly selects the PV and what is its value here?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/S2.answer`
 
-Select **Check** after solving. For details run `verifyexam S2`. Read the prompt again with `cat ~/S2.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam S2`.
 
 <details><summary>Tip</summary>
 

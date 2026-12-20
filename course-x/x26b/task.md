@@ -1,10 +1,10 @@
 ## X26b · One node, one Pod and one retained disk
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-B   The PV backing data/invoices uses Delete. The administrator wants that existing disk retained before any later claim removal. No removal is requested now.
+### B   The PV backing data/invoices uses Delete. The administrator wants that existing disk retained before any later claim removal. No removal is requested now.
 
-**Question**
+### Question
 
 Give the PV spec field and replacement value
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X26b.answer`
 
-Select **Check** after solving. For details run `verifyexam X26b`. Read the prompt again with `cat ~/X26b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X26b`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## T2 · Repair a crashing API server
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-The API server repeatedly exits on a single kubeadm control plane. Its last log reports a refused connection to 127.0.0.1:2378. Restore access without rebuilding the cluster.
+### The API server repeatedly exits on a single kubeadm control plane. Its last log reports a refused connection to 127.0.0.1:2378. Restore access without rebuilding the cluster.
 
-**Question**
+### Question
 
 Confirmed client listener is 2379. Give the corrected complete API server flag
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/T2.answer`
 
-Select **Check** after solving. For details run `verifyexam T2`. Read the prompt again with `cat ~/T2.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T2`.
 
 <details><summary>Tip</summary>
 

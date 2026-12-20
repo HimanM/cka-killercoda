@@ -1,10 +1,10 @@
 ## T10 · Read the last failure and measure load
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Pod checkout in shop has two containers. Save the last failed app instance’s logs to /tmp/previous.log. Find the highest-CPU Pod in shop and decide whether a memory limit caused the restart.
+### Pod checkout in shop has two containers. Save the last failed app instance’s logs to /tmp/previous.log. Find the highest-CPU Pod in shop and decide whether a memory limit caused the restart.
 
-**Question**
+### Question
 
 Log flag for a prior instance, then sort flag for busiest Pod
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/T10.answer`
 
-Select **Check** after solving. For details run `verifyexam T10`. Read the prompt again with `cat ~/T10.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T10`.
 
 <details><summary>Tip</summary>
 

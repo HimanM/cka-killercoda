@@ -1,10 +1,10 @@
 ## X14a · Localhost or the Pod network?
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A   A health request from the app container to 127.0.0.1:8080 succeeds. A different Pod cannot connect to the server’s Pod IP. A sidecar in the server Pod can use localhost. Find the first check.
+### A   A health request from the app container to 127.0.0.1:8080 succeeds. A different Pod cannot connect to the server’s Pod IP. A sidecar in the server Pod can use localhost. Find the first check.
 
-**Question**
+### Question
 
 Which IPv4 bind address exposes the listener on all interfaces?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X14a.answer`
 
-Select **Check** after solving. For details run `verifyexam X14a`. Read the prompt again with `cat ~/X14a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X14a`.
 
 <details><summary>Tip</summary>
 

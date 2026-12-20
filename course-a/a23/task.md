@@ -1,10 +1,10 @@
 ## A23 · Finish configuration, discovery and add-ons
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-The recovered API now accepts writes. Determine which remaining phases are missing. Work from a root shell with the intended administrative kubeconfig. Restore any required snapshot first so it cannot roll back newly repaired objects.
+### The recovered API now accepts writes. Determine which remaining phases are missing. Work from a root shell with the intended administrative kubeconfig. Restore any required snapshot first so it cannot roll back newly repaired objects.
 
-**Question**
+### Question
 
 Phase for bootstrap discovery tokens and phase group for DNS and proxy
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/A23.answer`
 
-Select **Check** after solving. For details run `verifyexam A23`. Read the prompt again with `cat ~/A23.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam A23`.
 
 <details><summary>Tip</summary>
 

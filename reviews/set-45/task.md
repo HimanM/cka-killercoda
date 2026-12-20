@@ -1,10 +1,10 @@
 ## W21 · Find the CPU added at admission
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A 950m Pod cannot use an idle one-core worker. In another namespace a request for 600m is rejected before a Pod exists. Determine which component changed each resource calculation.
+### A 950m Pod cannot use an idle one-core worker. In another namespace a request for 600m is rejected before a Pod exists. Determine which component changed each resource calculation.
 
-**Question**
+### Question
 
 The admitted Pod has overhead and the rejected one inherited a limit. Name the two configuration kinds in order
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/W21.answer`
 
-Select **Check** after solving. For details run `verifyexam W21`. Read the prompt again with `cat ~/W21.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam W21`.
 
 <details><summary>Tip</summary>
 

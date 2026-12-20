@@ -1,10 +1,10 @@
 ## L33b · The listener and its backend disagree
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Network 17   /   The same route now attaches, but ResolvedRefs is false with RefNotPermitted. It targets a Service in data.
+### Network 17   /   The same route now attaches, but ResolvedRefs is false with RefNotPermitted. It targets a Service in data.
 
-**Question**
+### Question
 
 Which permission object and target namespace are needed?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L33b.answer`
 
-Select **Check** after solving. For details run `verifyexam L33b`. Read the prompt again with `cat ~/L33b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L33b`.
 
 <details><summary>Tip</summary>
 

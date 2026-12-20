@@ -1,10 +1,10 @@
 ## J12 · SERVFAIL, NXDOMAIN or an empty answer?
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A user reports that DNS is broken. The DNS server replies immediately. Work out why the answer differs between a normal Service, a headless Service and a misspelled name.
+### A user reports that DNS is broken. The DNS server replies immediately. Work out why the answer differs between a normal Service, a headless Service and a misspelled name.
 
-**Question**
+### Question
 
 What DNS code indicates a nonexistent name? Which code indicates a server failure?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/J12.answer`
 
-Select **Check** after solving. For details run `verifyexam J12`. Read the prompt again with `cat ~/J12.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam J12`.
 
 <details><summary>Tip</summary>
 

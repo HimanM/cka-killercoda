@@ -1,10 +1,10 @@
 ## T3 · A static Pod never starts
 
-Native two-node lab. Use controlplane and the original kubeadm files in /root/cka-recovery. Restore the API without changing the data or CA. This is a fresh incident. A startup error can leave port 6443 closed.
+### Native two-node lab. Use controlplane and the original kubeadm files in /root/cka-recovery. Restore the API without changing the data or CA. This is a fresh incident. A startup error can leave port 6443 closed.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 
-Select **Check** after solving. For details run `verifyexam T3`. Read the prompt again with `cat ~/T3.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T3`.
 
 <details><summary>Tip</summary>
 

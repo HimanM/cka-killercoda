@@ -1,10 +1,10 @@
 ## A3 · Request a user certificate
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Create a one-day client certificate request for mira. Submit it as mira-lab, inspect the actual request before authorized approval and save the issued certificate. Keep the private key local.
+### Create a one-day client certificate request for mira. Submit it as mira-lab, inspect the actual request before authorized approval and save the issued certificate. Keep the private key local.
 
-**Question**
+### Question
 
 Kubernetes signer for a normal API client, then requested lifetime in seconds
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/A3.answer`
 
-Select **Check** after solving. For details run `verifyexam A3`. Read the prompt again with `cat ~/A3.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam A3`.
 
 <details><summary>Tip</summary>
 

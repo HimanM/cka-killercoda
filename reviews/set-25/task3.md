@@ -1,10 +1,10 @@
 ## L27a · Which Service field changed?
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Network 06   /   The rollout succeeded. The Service selector includes track=old while the current Pod template has track=stable.
+### Network 06   /   The rollout succeeded. The Service selector includes track=old while the current Pod template has track=stable.
 
-**Question**
+### Question
 
 Give the updated selector key=value
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L27a.answer`
 
-Select **Check** after solving. For details run `verifyexam L27a`. Read the prompt again with `cat ~/L27a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L27a`.
 
 <details><summary>Tip</summary>
 

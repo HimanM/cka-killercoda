@@ -1,10 +1,10 @@
 ## A18 · Recover a usable kubeadm configuration
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-The only file labeled backup is a ConfigMap export. Reconstruct a reviewed input without replacing a working control plane. Use root on the correct node and a new protected directory.
+### The only file labeled backup is a ConfigMap export. Reconstruct a reviewed input without replacing a working control plane. Use root on the correct node and a new protected directory.
 
-**Question**
+### Question
 
 Key inside data to extract, followed by the node-specific kubeadm kind to add
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/A18.answer`
 
-Select **Check** after solving. For details run `verifyexam A18`. Read the prompt again with `cat ~/A18.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam A18`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## X17b · A route attaches to the wrong listener
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-B   The route is Accepted but ResolvedRefs is false with RefNotPermitted. It points at Service orders in data. Another team asks you to relax allowedRoutes.
+### B   The route is Accepted but ResolvedRefs is false with RefNotPermitted. It points at Service orders in data. Another team asks you to relax allowedRoutes.
 
-**Question**
+### Question
 
 Permission kind and namespace authorizing the backend
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X17b.answer`
 
-Select **Check** after solving. For details run `verifyexam X17b`. Read the prompt again with `cat ~/X17b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X17b`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## N26 · Install an Ingress controller deliberately
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A new lab has no IngressClass. The assignment specifies Traefik and requests a non-default class. Confirm the chart accepts the intended values before installing. Reuse an existing controller on a managed cluster.
+### A new lab has no IngressClass. The assignment specifies Traefik and requests a non-default class. Confirm the chart accepts the intended values before installing. Reuse an existing controller on a managed cluster.
 
-**Question**
+### Question
 
 Should the class be default? Give true or false followed by the Ingress spec field selecting a class
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/N26.answer`
 
-Select **Check** after solving. For details run `verifyexam N26`. Read the prompt again with `cat ~/N26.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam N26`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## A17 · Find the file a component actually reads
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A teammate edited a kubeconfig and restarted kubelet, yet scheduler authentication still fails. Locate the client file, the process that consumes it and the evidence that proves a reload.
+### A teammate edited a kubeconfig and restarted kubelet, yet scheduler authentication still fails. Locate the client file, the process that consumes it and the evidence that proves a reload.
 
-**Question**
+### Question
 
 Static manifest filename and default client filename for the scheduler
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/A17.answer`
 
-Select **Check** after solving. For details run `verifyexam A17`. Read the prompt again with `cat ~/A17.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam A17`.
 
 <details><summary>Tip</summary>
 

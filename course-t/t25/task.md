@@ -1,10 +1,10 @@
 ## T25 · The API replies while storage is down
 
-Native two-node lab. Work on controlplane. Recover full API readiness. Inspect /root/cka-recovery and preserve the original data, PKI and cka-proof/original. The API can stop answering during a prolonged outage.
+### Native two-node lab. Work on controlplane. Recover full API readiness. Inspect /root/cka-recovery and preserve the original data, PKI and cka-proof/original. The API can stop answering during a prolonged outage.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 
-Select **Check** after solving. For details run `verifyexam T25`. Read the prompt again with `cat ~/T25.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T25`.
 
 <details><summary>Tip</summary>
 

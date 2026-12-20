@@ -1,10 +1,10 @@
 ## X26a · One node, one Pod and one retained disk
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A   Two Pods on the same worker mount a ReadWriteOnce claim. The task needs a single writer Pod cluster-wide. Explain the observation and choose a suitable mode for a new claim.
+### A   Two Pods on the same worker mount a ReadWriteOnce claim. The task needs a single writer Pod cluster-wide. Explain the observation and choose a suitable mode for a new claim.
 
-**Question**
+### Question
 
 Current and desired Kubernetes access modes, in full
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X26a.answer`
 
-Select **Check** after solving. For details run `verifyexam X26a`. Read the prompt again with `cat ~/X26a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X26a`.
 
 <details><summary>Tip</summary>
 

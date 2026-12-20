@@ -1,10 +1,10 @@
 ## A10 · Where kubeadm configuration comes from
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-An instruction says to use --config "$CFG", but there is no such file in the backup. The API is still available. Recover the cluster-wide settings and identify which node-specific values are missing.
+### An instruction says to use --config "$CFG", but there is no such file in the backup. The API is still available. Recover the cluster-wide settings and identify which node-specific values are missing.
 
-**Question**
+### Question
 
 Namespace, ConfigMap name and data key for kubeadm cluster settings
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/A10.answer`
 
-Select **Check** after solving. For details run `verifyexam A10`. Read the prompt again with `cat ~/A10.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam A10`.
 
 <details><summary>Tip</summary>
 

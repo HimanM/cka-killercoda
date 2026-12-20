@@ -1,1 +1,9 @@
-Setup runs in the background. Wait for **Ready** and the first question in the terminal, then open the first step for **Check**. Do not rerun setup. If setup stops, inspect `~/.cka-start/setup.log`.
+## P15 · Keep the replica count during an upgrade
+
+### Install the P13 chart as pilot in ops with two replicas and nginx:1.28. Upgrade only the image to nginx:1.29. The values file will be unavailable during the upgrade. Do not change the replica count.
+
+Use ~/cka-mock/release. Keep the same release through revision 2.
+
+---
+
+Wait for **Ready** before working. Open the first step for **Check** and hints. If setup fails, inspect `~/.cka-start/setup.log`.

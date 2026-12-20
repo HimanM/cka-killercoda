@@ -1,10 +1,10 @@
 ## L36a · An exact path and a beta header
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 05   /   Send exactly /health to api and everything else to web. No rewrite is allowed.
+### Gateway 05   /   Send exactly /health to api and everything else to web. No rewrite is allowed.
 
-**Question**
+### Question
 
 Give the path match type for the health rule and fallback match type for slash
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L36a.answer`
 
-Select **Check** after solving. For details run `verifyexam L36a`. Read the prompt again with `cat ~/L36a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L36a`.
 
 <details><summary>Tip</summary>
 

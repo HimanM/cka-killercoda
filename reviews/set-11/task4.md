@@ -1,10 +1,10 @@
 ## F7 · Type less without hiding the command
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-On the assigned host, find all Running Pods on w2 that have app=web and a tier of frontend or api. Save the names in shop one per line. Preserve the original context.
+### On the assigned host, find all Running Pods on w2 that have app=web and a tier of frontend or api. Save the names in shop one per line. Preserve the original context.
 
-**Question**
+### Question
 
 Two field selector terms in order, node then phase, separated by a comma
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/F7.answer`
 
-Select **Check** after solving. For details run `verifyexam F7`. Read the prompt again with `cat ~/F7.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam F7`.
 
 <details><summary>Tip</summary>
 

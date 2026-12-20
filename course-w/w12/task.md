@@ -1,10 +1,10 @@
 ## W12 · A native sidecar that lets a Job finish
 
-Run a short task that writes a report. Start a log reader first and let the Job complete after the main task exits. Use a native sidecar and a shared emptyDir.
+### Create Job shop/audit-run. The task container must write complete to /out/log and exit successfully. A native sidecar named reader must start first and stream that log without preventing Job completion.
 
-Name the Job audit-run with init container reader and main task. Share reports at /out.
+Use busybox:1.36 for both containers. Mount the shared emptyDir reports at /out. Do not restart the main task on failure.
 
-Select **Check** after solving. For details run `verifyexam W12`. Read the prompt again with `cat ~/W12.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam W12`.
 
 <details><summary>Tip</summary>
 

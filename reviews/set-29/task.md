@@ -1,10 +1,10 @@
 ## L38a · Migrate one path without losing the host
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 09   /   Migrate /app from an existing Ingress to edge. Preserve the old route while proving the replacement.
+### Gateway 09   /   Migrate /app from an existing Ingress to edge. Preserve the old route while proving the replacement.
 
-**Question**
+### Question
 
 Give the replacement route kind and the original path
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L38a.answer`
 
-Select **Check** after solving. For details run `verifyexam L38a`. Read the prompt again with `cat ~/L38a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L38a`.
 
 <details><summary>Tip</summary>
 

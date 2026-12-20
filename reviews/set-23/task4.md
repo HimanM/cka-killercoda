@@ -1,10 +1,10 @@
 ## L20b · Sidecar paths and admission rules
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 42   /   An admission rejection names runAsNonRoot, capabilities and seccomp. No Pod exists to describe.
+### Repair 42   /   An admission rejection names runAsNonRoot, capabilities and seccomp. No Pod exists to describe.
 
-**Question**
+### Question
 
 Give runAsNonRoot, the capabilities drop entry and the runtime default seccomp type
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L20b.answer`
 
-Select **Check** after solving. For details run `verifyexam L20b`. Read the prompt again with `cat ~/L20b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L20b`.
 
 <details><summary>Tip</summary>
 

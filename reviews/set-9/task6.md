@@ -1,10 +1,10 @@
 ## D8 · Taints, tolerations and dedicated nodes
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Reserve w2 for batch work in a disposable lab. Existing general Pods may remain. A new batch Pod must run only on a batch node. Verify the rule without evicting existing Pods.
+### Reserve w2 for batch work in a disposable lab. Existing general Pods may remain. A new batch Pod must run only on a batch node. Verify the rule without evicting existing Pods.
 
-**Question**
+### Question
 
 Give the taint and the additional Pod field for selecting a dedicated node by exact labels
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/D8.answer`
 
-Select **Check** after solving. For details run `verifyexam D8`. Read the prompt again with `cat ~/D8.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam D8`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## S8 · A Bound claim still shows FailedBinding
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-The data team reports a FailedBinding event on db-storage. The claim now says Bound. Determine whether to patch again. Use the isolated binding exercise from the timed-paper folder or read the observations below.
+### The data team reports a FailedBinding event on db-storage. The claim now says Bound. Determine whether to patch again. Use the isolated binding exercise from the timed-paper folder or read the observations below.
 
-**Question**
+### Question
 
 The new UID matches both sides and both objects are Bound. Patch again? Give yes/no then the PV spec field holding the UID in dot notation
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/S8.answer`
 
-Select **Check** after solving. For details run `verifyexam S8`. Read the prompt again with `cat ~/S8.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam S8`.
 
 <details><summary>Tip</summary>
 

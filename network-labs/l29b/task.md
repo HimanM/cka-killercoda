@@ -1,10 +1,10 @@
 ## L29b · A blocked request and a blocked lookup
 
-Network 10   /   The client still reaches a known Pod IP. A newly added default-deny egress policy broke all name lookups.
+### Network 10   /   The client still reaches a known Pod IP. A newly added default-deny egress policy broke all name lookups.
 
 Repair only policy in tools. Preserve isolation. Permit tools/probe (role=client) DNS on UDP/TCP 53 and HTTP to shop/api on TCP 8080. Deny direct HTTP to shop/private. Preserve the existing policies in shop.
 
-Select **Check** after solving. For details run `verifyexam L29b`. Read the prompt again with `cat ~/L29b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L29b`.
 
 <details><summary>Tip</summary>
 

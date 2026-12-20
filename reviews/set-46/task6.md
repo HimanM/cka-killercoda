@@ -1,10 +1,10 @@
 ## X7a · Prepare the right runtime socket
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A   A Debian worker has Docker Engine and a supplied cri-dockerd package. Docker works. The CRI probe fails. Enable the intended adapter and prove that kubelet can use its socket.
+### A   A Debian worker has Docker Engine and a supplied cri-dockerd package. Docker works. The CRI probe fails. Enable the intended adapter and prove that kubelet can use its socket.
 
-**Question**
+### Question
 
 Give the cri-dockerd socket unit name and the crictl command word to check runtime status
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X7a.answer`
 
-Select **Check** after solving. For details run `verifyexam X7a`. Read the prompt again with `cat ~/X7a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X7a`.
 
 <details><summary>Tip</summary>
 

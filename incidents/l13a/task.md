@@ -1,10 +1,10 @@
 ## L13a · Missing agents and stalled initialization
 
-Repair 19   /   A DaemonSet has a lower desired count than expected. One labeled worker has no agent.
+### Repair 19   /   A DaemonSet has a lower desired count than expected. One labeled worker has no agent.
 
 Two nodes have pool=monitor. Make the agent DaemonSet cover both without changing either node. Retain its selector. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
 
-Select **Check** after solving. For details run `verifyexam L13a`. Read the prompt again with `cat ~/L13a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L13a`.
 
 <details><summary>Tip</summary>
 

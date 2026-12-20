@@ -1,10 +1,10 @@
 ## D16 · Two nodes can still mean one domain
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-One index replica runs in east. A second stays Pending although two approved workers are Ready. Preserve a maximum skew of one across at least two zones. Worker three in west has just been approved, and this task authorizes applying its missing label.
+### One index replica runs in east. A second stays Pending although two approved workers are Ready. Preserve a maximum skew of one across at least two zones. Worker three in west has just been approved, and this task authorizes applying its missing label.
 
-**Question**
+### Question
 
 Give the global minimum with only one eligible zone and the newly approved node name
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/D16.answer`
 
-Select **Check** after solving. For details run `verifyexam D16`. Read the prompt again with `cat ~/D16.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam D16`.
 
 <details><summary>Tip</summary>
 

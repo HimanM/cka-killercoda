@@ -1,10 +1,10 @@
 ## X27b · Mount a block device or recover a claim
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-B   A retained 5Gi PV named db-old cannot bind to a replacement claim. The new PVC requests 8Gi. The former claim is gone. The application only requires 5Gi.
+### B   A retained 5Gi PV named db-old cannot bind to a replacement claim. The new PVC requests 8Gi. The former claim is gone. The application only requires 5Gi.
 
-**Question**
+### Question
 
 Give the maximum compatible request and reclaim policy that protects this volume
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X27b.answer`
 
-Select **Check** after solving. For details run `verifyexam X27b`. Read the prompt again with `cat ~/X27b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X27b`.
 
 <details><summary>Tip</summary>
 

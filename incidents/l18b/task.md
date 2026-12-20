@@ -1,10 +1,10 @@
 ## L18b · Argo CD packaging decisions
 
-Repair 29   /   Render the chart with existing CRDs managed separately. A previous render still contains a CustomResourceDefinition.
+### Repair 29   /   Render the chart with existing CRDs managed separately. A previous render still contains a CustomResourceDefinition.
 
 Adapted lab. Render ~/chart as cd in shop to ~/render.yaml. Omit the CRD but retain the Deployment. Inspect both the crds directory and the chart values.
 
-Select **Check** after solving. For details run `verifyexam L18b`. Read the prompt again with `cat ~/L18b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L18b`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## X13a · An API exists but nothing reconciles
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A   kubectl reports no matches for kind Issuer. The chart release exists. Decide whether the API is missing, still registering or being called with the wrong version.
+### A   kubectl reports no matches for kind Issuer. The chart release exists. Decide whether the API is missing, still registering or being called with the wrong version.
 
-**Question**
+### Question
 
 Give the CRD condition and the kubectl command word to discover the served kind
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X13a.answer`
 
-Select **Check** after solving. For details run `verifyexam X13a`. Read the prompt again with `cat ~/X13a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X13a`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## L17b · Discovery and reconciliation fail differently
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 44   /   The Certificate object is stored. The expected Secret never appears.
+### Repair 44   /   The Certificate object is stored. The expected Secret never appears.
 
-**Question**
+### Question
 
 Which cert-manager resource kind normally follows a Certificate when issuance starts?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L17b.answer`
 
-Select **Check** after solving. For details run `verifyexam L17b`. Read the prompt again with `cat ~/L17b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L17b`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## L27b · Which Service field changed?
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Network 07   /   The Service refers to named target http. The new Pods declare only the port name web on 8080.
+### Network 07   /   The Service refers to named target http. The new Pods declare only the port name web on 8080.
 
-**Question**
+### Question
 
 Give the Service field and corrected named target
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L27b.answer`
 
-Select **Check** after solving. For details run `verifyexam L27b`. Read the prompt again with `cat ~/L27b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L27b`.
 
 <details><summary>Tip</summary>
 

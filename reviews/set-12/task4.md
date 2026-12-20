@@ -1,10 +1,10 @@
 ## G3 · Test the proxy without a public IP
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-The class is accepted and both resources exist, yet the load balancer has no address. Prove local routing and record exactly what is still unresolved.
+### The class is accepted and both resources exist, yet the load balancer has no address. Prove local routing and record exactly what is still unresolved.
 
-**Question**
+### Question
 
 Which kubectl operation can reach a proxy Service through the API? Give the verb only
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/G3.answer`
 
-Select **Check** after solving. For details run `verifyexam G3`. Read the prompt again with `cat ~/G3.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam G3`.
 
 <details><summary>Tip</summary>
 

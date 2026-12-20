@@ -1,10 +1,10 @@
 ## A25 · Choose the command for a missing phase
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A recovery checklist names phases but does not specify what to type. Match the confirmed missing output with its command. These are independent alternatives on the intended host. Never run the whole page as a sequence.
+### A recovery checklist names phases but does not specify what to type. Match the confirmed missing output with its command. These are independent alternatives on the intended host. Never run the whole page as a sequence.
 
-**Question**
+### Question
 
 Two arguments after kubeadm init phase to rebuild only the API manifest
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/A25.answer`
 
-Select **Check** after solving. For details run `verifyexam A25`. Read the prompt again with `cat ~/A25.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam A25`.
 
 <details><summary>Tip</summary>
 

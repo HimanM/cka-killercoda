@@ -1,10 +1,10 @@
 ## T11 · An API that answers but cannot serve
 
-Native two-node lab. On controlplane the local storage process fails after a configuration edit. Recover full API readiness. Preserve the original data, PKI and cka-proof/original. A known-good copy is in /root/cka-recovery.
+### Native two-node lab. On controlplane the local storage process fails after a configuration edit. Recover full API readiness. Preserve the original data, PKI and cka-proof/original. A known-good copy is in /root/cka-recovery.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 
-Select **Check** after solving. For details run `verifyexam T11`. Read the prompt again with `cat ~/T11.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T11`.
 
 <details><summary>Tip</summary>
 

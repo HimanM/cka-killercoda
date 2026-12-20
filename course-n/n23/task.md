@@ -1,14 +1,14 @@
 ## N23 · Give an external database a Service name
 
-Expose an existing database through a stable cluster name. No Pod in the cluster owns it. For this example 192.0.2.40 represents a reachable external address. Replace it with the assigned server.
+### In shop, expose an external database at 192.0.2.40 through selectorless Service legacy-db. Use TCP 5432 with port name db.
 
-Create selectorless legacy-db on port 5432 with port name db and EndpointSlice legacy-db-1. Keep the sample address.
+Name the EndpointSlice legacy-db-1, mark the endpoint ready and use lab.example.com as its manager. The address is for configuration only.
 
-Select **Check** after solving. For details run `verifyexam N23`. Read the prompt again with `cat ~/N23.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam N23`.
 
 <details><summary>Tip</summary>
 
-Use a client image with a compatible nc. A selectorless external endpoint cannot be tested by API-server port forwarding to the Service. Test from the intended network.
+Compare the port names and Service ownership label on the EndpointSlice. Inspect the stored address and readiness condition.
 
 </details>
 
@@ -69,10 +69,10 @@ alias k=kubectl
 k apply --dry-run=server -f external-db.yaml
 k apply -f external-db.yaml
 k -n shop get endpointslice -l kubernetes.io/service-name=legacy-db
-k -n shop exec client -- nc -vz legacy-db 5432
+k -n shop get endpointslice legacy-db-1 -o yaml
 ```{{copy}}
 
-Use a client image with a compatible nc. A selectorless external endpoint cannot be tested by API-server port forwarding to the Service. Test from the intended network.
+No database is listening at the documentation address. A selectorless external endpoint cannot be tested by API-server port forwarding to the Service. Test from the intended network.
 
 </details>
 

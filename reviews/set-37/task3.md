@@ -1,10 +1,10 @@
 ## P22 · A patch succeeds without matching anything
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-In kustomize/overlays/miss the production overlay should set a 256Mi memory limit on nginx. Its CPU request must stay at 200m. The build and server dry run both succeed. Find the missing limit without editing the base.
+### In kustomize/overlays/miss the production overlay should set a 256Mi memory limit on nginx. Its CPU request must stay at 200m. The build and server dry run both succeed. Find the missing limit without editing the base.
 
-**Question**
+### Question
 
 Name of the container to match, CPU request and final memory limit
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/P22.answer`
 
-Select **Check** after solving. For details run `verifyexam P22`. Read the prompt again with `cat ~/P22.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam P22`.
 
 <details><summary>Tip</summary>
 

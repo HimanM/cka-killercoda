@@ -1,10 +1,10 @@
 ## L4a · First fix selection, then the socket
 
-Repair 06   /   Service catalog has an IP but its slices contain no addresses. The intended Pods are Ready and carry app=catalog.
+### Repair 06   /   Service catalog has an IP but its slices contain no addresses. The intended Pods are Ready and carry app=catalog.
 
 Repair the existing Service catalog in shop. Preserve port 80. Test from tools/probe.
 
-Select **Check** after solving. For details run `verifyexam L4a`. Read the prompt again with `cat ~/L4a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L4a`.
 
 <details><summary>Tip</summary>
 

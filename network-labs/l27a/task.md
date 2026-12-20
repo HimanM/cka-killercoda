@@ -1,10 +1,10 @@
 ## L27a · Which Service field changed?
 
-Network 06   /   The rollout succeeded. The Service selector includes track=old while the current Pod template has track=stable.
+### Network 06   /   The rollout succeeded. The Service selector includes track=old while the current Pod template has track=stable.
 
 Repair the existing Service catalog in shop. Preserve port 80. Test from tools/probe.
 
-Select **Check** after solving. For details run `verifyexam L27a`. Read the prompt again with `cat ~/L27a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L27a`.
 
 <details><summary>Tip</summary>
 

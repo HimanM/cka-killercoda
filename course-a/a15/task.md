@@ -1,10 +1,10 @@
 ## A15 · Repair discovery after partial bootstrap
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-The API is Ready after a repair. A fresh worker receives Forbidden while reading kube-public/cluster-info. This lab intentionally uses standard kubeadm token discovery. Find the missing step without resetting the worker.
+### The API is Ready after a repair. A fresh worker receives Forbidden while reading kube-public/cluster-info. This lab intentionally uses standard kubeadm token discovery. Find the missing step without resetting the worker.
 
-**Question**
+### Question
 
 Namespace and ConfigMap required for public bootstrap discovery
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/A15.answer`
 
-Select **Check** after solving. For details run `verifyexam A15`. Read the prompt again with `cat ~/A15.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam A15`.
 
 <details><summary>Tip</summary>
 

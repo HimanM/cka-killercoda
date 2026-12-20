@@ -1,10 +1,10 @@
 ## D2 · Node selectors and node labels
 
-Place a new Pod named scanner in shop on a node with disk=ssd and tier=compute. The task explicitly authorizes labelling w2. Do not pin the Pod to a node name.
+### Place Pod shop/scanner only on nodes with disk=ssd and tier=compute. Do not pin the Pod to a node name or modify nodes.
 
-Create scanner with both required labels in its selector. Treat w2 as a hypothetical worker. Leave host labels alone. Pending is acceptable.
+Use both labels in the node selector. Pending is acceptable if no node qualifies.
 
-Select **Check** after solving. For details run `verifyexam D2`. Read the prompt again with `cat ~/D2.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam D2`.
 
 <details><summary>Tip</summary>
 
@@ -26,16 +26,15 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-**Inspect and label**
+**Check eligible nodes**
 
 ```bash
 kubectl get nodes --show-labels
 kubectl get nodes -l disk=ssd,tier=compute
-kubectl label node w2 disk=ssd tier=compute
-kubectl get node w2 -L disk,tier
+kubectl get nodes -L disk,tier
 ```{{copy}}
 
-The label command is for missing labels. If a key already has another value, investigate before overwriting it. Changing a node label affects other workloads. Skip the command if the task asks you to use existing labels.
+If the filtered list is empty, the scheduler has no eligible node. Keep the requested constraints intact.
 
 **scanner.yaml**
 

@@ -1,10 +1,10 @@
 ## X9b · Maintain a cluster without losing evidence
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-B   A saved etcd snapshot is present but the operator cannot establish whether it predates an accidental deletion. Determine what is safe to conclude.
+### B   A saved etcd snapshot is present but the operator cannot establish whether it predates an accidental deletion. Determine what is safe to conclude.
 
-**Question**
+### Question
 
 Can a successful status check alone prove the deleted data exists? Answer yes or no
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X9b.answer`
 
-Select **Check** after solving. For details run `verifyexam X9b`. Read the prompt again with `cat ~/X9b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X9b`.
 
 <details><summary>Tip</summary>
 

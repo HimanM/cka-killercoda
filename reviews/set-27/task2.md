@@ -1,10 +1,10 @@
 ## L32b · Name resolution and proxy bootstrap
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Network 20   /   A new kube-proxy-free cluster has no Service forwarding. Cilium tries the Kubernetes Service IP during startup.
+### Network 20   /   A new kube-proxy-free cluster has no Service forwarding. Cilium tries the Kubernetes Service IP during startup.
 
-**Question**
+### Question
 
 Which two Cilium Helm keys select a direct API endpoint, host first?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L32b.answer`
 
-Select **Check** after solving. For details run `verifyexam L32b`. Read the prompt again with `cat ~/L32b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L32b`.
 
 <details><summary>Tip</summary>
 

@@ -1,8 +1,8 @@
 ## D19 · Balance four replicas across two hosts
 
-In placement, activate four replicas of reader. Use a hard hostname spread with maximum skew 1 and matchLabels app=reader. Preserve the prepared toleration and both node taints. Verify a 2 plus 2 distribution.
+### In placement, activate four replicas of reader. Use a hard hostname spread with maximum skew 1 and matchLabels app=reader. Preserve the prepared toleration and both node taints. Verify a 2 plus 2 distribution.
 
-Select **Check** after solving. For details run `verifyexam D19`. Read the prompt again with `cat ~/D19.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam D19`.
 
 <details><summary>Tip</summary>
 

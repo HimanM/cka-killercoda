@@ -1,10 +1,10 @@
 ## L19a · Drain blocked and high priority waiting
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 27   /   A drain reports a disruption budget violation. Two of three desired replicas are Ready and minAvailable is two.
+### Repair 27   /   A drain reports a disruption budget violation. Two of three desired replicas are Ready and minAvailable is two.
 
-**Question**
+### Question
 
 How many disruptions are allowed and how many Ready replicas allow one eviction?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L19a.answer`
 
-Select **Check** after solving. For details run `verifyexam L19a`. Read the prompt again with `cat ~/L19a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L19a`.
 
 <details><summary>Tip</summary>
 

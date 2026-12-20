@@ -1,10 +1,10 @@
 ## G6 · Redirects and rewrites in working YAML
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Choose a redirect to change the URL seen by the browser. Choose a rewrite when the browser should retain the URL and the upstream application needs a different path.
+### Choose a redirect to change the URL seen by the browser. Choose a rewrite when the browser should retain the URL and the upstream application needs a different path.
 
-**Question**
+### Question
 
 Filter types for client-visible redirection and upstream-only rewriting, in order
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/G6.answer`
 
-Select **Check** after solving. For details run `verifyexam G6`. Read the prompt again with `cat ~/G6.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam G6`.
 
 <details><summary>Tip</summary>
 

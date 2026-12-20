@@ -1,10 +1,10 @@
 ## P3 · Repair a failed Helm revision
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-An upgrade of scout in tools selected a nonexistent image tag. Restore the known good revision 3 and preserve the release. A similarly named release exists in dev.
+### An upgrade of scout in tools selected a nonexistent image tag. Restore the known good revision 3 and preserve the release. A similarly named release exists in dev.
 
-**Question**
+### Question
 
 Give the shortest Helm rollback command with release, revision and namespace flag in that order
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/P3.answer`
 
-Select **Check** after solving. For details run `verifyexam P3`. Read the prompt again with `cat ~/P3.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam P3`.
 
 <details><summary>Tip</summary>
 

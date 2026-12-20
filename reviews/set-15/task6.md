@@ -1,10 +1,10 @@
 ## J27 · Find the active Service implementation
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-All ready backends respond directly but one node misses the Service. Identify the active forwarding mechanism before reading a packet table. Use the affected node for the local checks.
+### All ready backends respond directly but one node misses the Service. Identify the active forwarding mechanism before reading a packet table. Use the affected node for the local checks.
 
-**Question**
+### Question
 
 Which kube-system DaemonSet should be checked first in standard kubeadm, then which common eBPF replacement?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/J27.answer`
 
-Select **Check** after solving. For details run `verifyexam J27`. Read the prompt again with `cat ~/J27.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam J27`.
 
 <details><summary>Tip</summary>
 

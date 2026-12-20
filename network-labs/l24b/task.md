@@ -1,10 +1,10 @@
 ## L24b · No network after bootstrap
 
-Network 02   /   One worker fails CNI ADD with “failed to find plugin bridge”. Other workers are healthy.
+### Network 02   /   One worker fails CNI ADD with “failed to find plugin bridge”. Other workers are healthy.
 
 Recover CNI ADD on exam-worker. A misplaced plugin is under /root on that node. Recover drill/waiting without deleting the cluster. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
 
-Select **Check** after solving. For details run `verifyexam L24b`. Read the prompt again with `cat ~/L24b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L24b`.
 
 <details><summary>Tip</summary>
 

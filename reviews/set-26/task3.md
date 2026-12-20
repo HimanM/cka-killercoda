@@ -1,10 +1,10 @@
 ## L30a · Policy scope and leftover Flannel state
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Network 11   /   An allow rule intended for role=front in team-a admits every Pod in team-a and matching Pods from elsewhere.
+### Network 11   /   An allow rule intended for role=front in team-a admits every Pod in team-a and matching Pods from elsewhere.
 
-**Question**
+### Question
 
 How many peer list entries should contain both the namespace and Pod selectors?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L30a.answer`
 
-Select **Check** after solving. For details run `verifyexam L30a`. Read the prompt again with `cat ~/L30a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L30a`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## F4 · Extract exact answers without a header
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Write only the CRD names in API group cert-manager.io to /tmp/types. Sort them alphabetically, one per line. Exclude the separate acme.cert-manager.io group, even though it ends in the same text.
+### Write only the CRD names in API group cert-manager.io to /tmp/types. Sort them alphabetically, one per line. Exclude the separate acme.cert-manager.io group, even though it ends in the same text.
 
-**Question**
+### Question
 
 Give the exact CRD spec field used for equality filtering and the requested group
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/F4.answer`
 
-Select **Check** after solving. For details run `verifyexam F4`. Read the prompt again with `cat ~/F4.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam F4`.
 
 <details><summary>Tip</summary>
 

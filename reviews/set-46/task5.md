@@ -1,10 +1,10 @@
 ## X6a · Grant access without widening scope
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A   Bind an existing ClusterRole named reports-view to the audit ServiceAccount from tools. Grant access in reports only. Prove that it can read Pods in reports and cannot do so in shop.
+### A   Bind an existing ClusterRole named reports-view to the audit ServiceAccount from tools. Grant access in reports only. Prove that it can read Pods in reports and cannot do so in shop.
 
-**Question**
+### Question
 
 Give the binding kind, binding namespace and subject namespace
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X6a.answer`
 
-Select **Check** after solving. For details run `verifyexam X6a`. Read the prompt again with `cat ~/X6a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X6a`.
 
 <details><summary>Tip</summary>
 

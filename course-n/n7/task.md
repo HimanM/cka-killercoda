@@ -1,14 +1,14 @@
 ## N7 · Route an Ingress by host and path
 
-Expose shop/api on Service port 80 at store.lab/api using the existing public IngressClass. Terminate HTTPS with the existing shop/store-tls Secret. Preserve the path.
+### Route store.lab/api and its child paths to shop/api on Service port 80. Preserve the path. Use class public and TLS Secret store-tls.
 
-Create Ingress store using the stated references. This is an object exercise. The controller and certificate are hypothetical.
+Create Ingress shop/store. Only the routing definition is graded. A controller, class and certificate are not provisioned.
 
-Select **Check** after solving. For details run `verifyexam N7`. Read the prompt again with `cat ~/N7.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam N7`.
 
 <details><summary>Tip</summary>
 
-The TLS Secret lives in the Ingress namespace. --resolve preserves both SNI and the HTTP Host header. A Host header alone cannot select the right TLS certificate.
+Compare /api, /api/orders and /apix. The last path is a different segment. Keep the TLS Secret reference in the Ingress namespace.
 
 </details>
 
@@ -26,12 +26,11 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-**Find the controller before creating a rule**
+**Check the supplied backend**
 
 ```bash
-kubectl get ingressclass
 kubectl -n shop get svc api
-kubectl -n shop get secret store-tls -o custom-columns=TYPE:.type
+kubectl -n shop get endpointslice -l kubernetes.io/service-name=api
 ```{{copy}}
 
 **store.yaml**
@@ -64,11 +63,10 @@ spec:
 ```bash
 kubectl apply -f store.yaml
 kubectl -n shop describe ingress store
-curl --cacert lab-ca.crt --resolve store.lab:443:10.0.0.30 \
-  https://store.lab/api/health
+kubectl -n shop get ingress store -o yaml
 ```{{copy}}
 
-Substitute the actual controller address. Prefix /api matches /api/health and excludes /apix. If the application serves only /health, preserving /api may give an application 404.
+An empty address is expected here. Prefix /api matches /api/health and excludes /apix. If the application serves only /health, preserving /api may give an application 404.
 
 The TLS Secret lives in the Ingress namespace. --resolve preserves both SNI and the HTTP Host header. A Host header alone cannot select the right TLS certificate.
 

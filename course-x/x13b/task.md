@@ -1,10 +1,10 @@
 ## X13b · An API exists but nothing reconciles
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-B   Issuer lab is accepted in shop. Certificate site in data cannot resolve it. The operator and webhook are healthy. Keep the issuer namespaced.
+### B   Issuer lab is accepted in shop. Certificate site in data cannot resolve it. The operator and webhook are healthy. Keep the issuer namespaced.
 
-**Question**
+### Question
 
 Name the issuer kind and the namespace in which to make it available for this Certificate
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X13b.answer`
 
-Select **Check** after solving. For details run `verifyexam X13b`. Read the prompt again with `cat ~/X13b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X13b`.
 
 <details><summary>Tip</summary>
 

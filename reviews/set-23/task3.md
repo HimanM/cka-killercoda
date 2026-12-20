@@ -1,10 +1,10 @@
 ## L20a · Sidecar paths and admission rules
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 34   /   A log reader is running but silent. The writer reports successful writes.
+### Repair 34   /   A log reader is running but silent. The writer reports successful writes.
 
-**Question**
+### Question
 
 Name the shared ephemeral volume type and the container field mapping paths
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L20a.answer`
 
-Select **Check** after solving. For details run `verifyexam L20a`. Read the prompt again with `cat ~/L20a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L20a`.
 
 <details><summary>Tip</summary>
 

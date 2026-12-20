@@ -1,10 +1,10 @@
 ## L1a · Why the new replicas cannot fit
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 01   /   Three copies need 900m each. A worker has 3900m allocatable and 1800m requested by other workloads. The dashboard shows 40% idle CPU. Can all three fit?
+### Repair 01   /   Three copies need 900m each. A worker has 3900m allocatable and 1800m requested by other workloads. The dashboard shows 40% idle CPU. Can all three fit?
 
-**Question**
+### Question
 
 Give remaining CPU and the equal per-replica maximum in millicores with units
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L1a.answer`
 
-Select **Check** after solving. For details run `verifyexam L1a`. Read the prompt again with `cat ~/L1a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L1a`.
 
 <details><summary>Tip</summary>
 

@@ -1,1 +1,9 @@
-Setup runs in the background. Wait for **Ready** and the first question in the terminal, then open the first step for **Check**. Do not rerun setup. If setup stops, inspect `~/.cka-start/setup.log`.
+## W3 · Generate, edit and check an HPA
+
+### In shop, scale web from 2 to 6 replicas at 60% CPU. Set the scale-down stabilization window to 300 seconds. Create the HPA if absent. Repair an existing one if its CPU reading is unknown.
+
+Create HPA web. The initial Deployment has CPU requests. Metrics availability depends on this playground.
+
+---
+
+Wait for **Ready** before working. Open the first step for **Check** and hints. If setup fails, inspect `~/.cka-start/setup.log`.
