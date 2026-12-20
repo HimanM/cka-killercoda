@@ -52,10 +52,12 @@ case $id in
     kubectl -n tools exec probe -- nslookup books.catalog.svc.cluster.local
     ;;
   m16)
+    sleep 12
     kubectl -n shop logs checkout -c app --previous > /tmp/previous.log
     grep -F /missing/settings.ini /tmp/previous.log
     ;;
   T10|L3a)
+    sleep 12
     kubectl -n shop logs deploy/checkout -c app --previous > "$HOME/previous.log"
     cat "$HOME/previous.log"
     grep -qx config-missing "$HOME/previous.log"

@@ -64,21 +64,33 @@ def current(n):
     return next(o for o in status_of(n) if o['metadata']['labels']['app']==n and not o['metadata'].get('deletionTimestamp'))
 SERVICES='L4a L4b L27a L27b J1'.split()
 POLICIES='L6a L29a L29b J10 J15'.split()
+def stage_crash(spec):
+    """Record a real exit, then hold its replacement unready for log inspection.
+
+    If the replacement also exits, kubelet GC may remove the only copy of
+    --previous while the student is working. The marker is local to this Pod.
+    A rollout with a corrected command starts with a clean volume.
+    """
+    app=next(c for c in spec['containers'] if c['name']=='app')
+    fail=app['command'][2]
+    spec['volumes']=[dict(name='attempt',emptyDir={})]
+    app['volumeMounts']=[dict(name='attempt',mountPath='/attempt')]
+    app['command']=['sh','-c','if test -f /attempt/failed; then exec sleep 7200; fi; touch /attempt/failed; '+fail]
+    app['readinessProbe']={'exec':{'command':['sh','-c','test ! -f /attempt/failed']},'periodSeconds':3}
+
 def wait_for_previous(target, expected):
-    """Avoid advertising a crash while kubelet is still switching log files."""
     def stable():
         pod=current('checkout') if target.startswith('deploy/') else get('pod/checkout','shop')
         app=next((c for c in pod['status'].get('containerStatuses',[]) if c['name']=='app'),None)
-        if not app or app.get('restartCount',0)<2:return False
-        if app['state'].get('waiting',{}).get('reason')!='CrashLoopBackOff':return False
-        prior=app.get('lastState',{}).get('terminated',{})
-        if not prior.get('exitCode'):return False
+        if not app or app.get('restartCount',0)<1 or app.get('ready'):return False
+        if 'running' not in app['state']:return False
+        if not app.get('lastState',{}).get('terminated',{}).get('exitCode'):return False
         args=('-n','shop','logs',target,'-c','app','--previous')
         first=k(*args)
         if expected not in first:return False
         time.sleep(1)
         return k(*args)==first
-    until(stable,'previous app log during restart backoff',180)
+    until(stable,'previous app log after restart',150)
 
 def setup(q,s):
     if q == "P6":
@@ -148,7 +160,9 @@ def setup(q,s):
     elif q=='L2b':
         remember(s,pod('job','shop',schedulingGates=[dict(name='queue.example/'+x) for x in ('approved','security')]))
     elif q in ('L3a','T10'):
-        create(deploy('checkout',[container(cmd='echo config-missing >&2; sleep 4; exit 12'),container('sidecar')]))
+        checkout=deploy('checkout',[container(cmd='echo config-missing >&2; sleep 4; exit 12'),container('sidecar')])
+        stage_crash(checkout['spec']['template']['spec'])
+        create(checkout)
         wait_for_previous('deploy/checkout','config-missing')
     elif q=='L3b':
         create(deploy('web',[dict(name='web',image='nginx:cka-lab-no-such-tag')]))

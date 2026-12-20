@@ -84,6 +84,10 @@ def prepare(q,state):
             else:raise RuntimeError('Default account unavailable')
     state.setdefault('original',{})
     for ob in c['setup']:
+        if sid=='m16' and ob['metadata']['name']=='checkout':
+            import workloads,copy
+            ob=copy.deepcopy(ob)
+            workloads.stage_crash(ob['spec'])
         new=json.loads(k('create','-f','-','-o','json',data=json.dumps(ob)))
         if ob['kind'] in ['Service','HorizontalPodAutoscaler','PersistentVolume','Ingress','Pod']:
             state['original'][ob['kind']+'/'+ob['metadata']['name']]=[new['metadata']['uid'],new.get('spec',{}).get('clusterIP')]
