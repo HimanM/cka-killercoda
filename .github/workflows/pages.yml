@@ -68,3 +68,36 @@ jobs:
       - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  publish-course:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-killercoda
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Publish only the scenario files to Killercoda
+        env:
+          GIT_AUTHOR_NAME: HimanM
+          GIT_AUTHOR_EMAIL: 67066047+HimanM@users.noreply.github.com
+          GIT_COMMITTER_NAME: HimanM
+          GIT_COMMITTER_EMAIL: 67066047+HimanM@users.noreply.github.com
+        run: |
+          set -eu
+          git fetch --no-tags --depth=1 origin refs/heads/killercoda
+          previous=$(git rev-parse FETCH_HEAD)
+          tree=$(python3 engine/export_course.py)
+          if [ "$(git rev-parse "$previous^{tree}")" = "$tree" ]; then
+            echo 'Published course already matches this revision.'
+            exit 0
+          fi
+          if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]; then
+            echo 'Skipping a superseded main commit.'
+            exit 0
+          fi
+          revision=$(git commit-tree "$tree" -p "$previous" -m "Publish Killercoda course from $GITHUB_SHA")
+          git push origin "$revision:refs/heads/killercoda"

@@ -42,9 +42,9 @@ verify
 
 **01   Connect the repository**
 
-In Creator Repository add HimanM/cka-killercoda on main. Use the public deploy key provided there for GitHub Deploy keys with read-only access. Configure the GitHub webhook with the provided payload URL, JSON content type and secret. Keep the secret private.
+The himan-cka profile imports the killercoda branch of HimanM/cka-killercoda. GitHub Actions publishes only the scenario files after checks pass on main. The website, PDF and runner stay on main. For your own profile use a read-only deploy key and a push webhook with JSON content. Keep the secret private.
 
-Root structure.json groups exercises by subject. Each scenario index defines Markdown instructions and a verifier for each step. The background task clones the public runner and starts the exercise. Wait for the ready message before solving.
+The root structure.json groups exercises by subject. Each index.json names the task and its verifier. The background script fetches the runner from main and checks the starter files. Wait for Ready and the first question.
 
 **02   Test a complete launch**
 

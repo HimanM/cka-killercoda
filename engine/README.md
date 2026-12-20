@@ -17,6 +17,6 @@ python3 engine/test_guide.py
 python3 web/build.py --output /tmp/cka-site
 ```
 
-Use the actual edition file name and a fresh output directory. Inspect the regenerated site, PDF and course diff before committing. Push to main to run the Pages workflow and trigger the existing Killercoda webhook. The published website uses the same task text, worked answers, examples, documentation links and PDF index. Keep the website output outside the repository.
+Use the actual edition file name and a fresh output directory. Inspect the regenerated site, PDF and course diff before committing. Push to `main` to run the Pages workflow. After validation, its publish-course job exports only the folders listed in `structure.json`. The job skips unchanged exports and appends a commit to `killercoda` when the course changes. The himan-cka creator profile watches that branch. Compare its Git Commit with the tip of `killercoda`, then open a fresh session and test Check. Keep all source edits on `main`. The published website uses the same task text, worked answers, examples, documentation links and PDF index. Keep the website output outside the repository.
 
 For hosted labs, `python3 exam.py install` continues to work from the root. It installs launchers referring to the implementation here. Keep the clone in place for the session.
