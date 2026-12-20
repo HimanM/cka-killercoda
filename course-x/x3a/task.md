@@ -1,10 +1,8 @@
-## X3a · Find the busiest workload accurately
-
 **Written checkpoint.** No resources are provisioned.
 
-### A   Save the highest CPU-consuming Pod in shop as a single bare name in /tmp/hot. A second question asks which of its containers is responsible.
+#### A   Save the highest CPU-consuming Pod in shop as a single bare name in /tmp/hot. A second question asks which of its containers is responsible.
 
-### Question
+#### Question
 
 Two kubectl top flags for sorting by CPU and omitting headers
 

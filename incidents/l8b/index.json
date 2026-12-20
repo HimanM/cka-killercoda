@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L8b · Static files and a silent scheduler",
+        "title": "L8b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

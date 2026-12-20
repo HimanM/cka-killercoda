@@ -1,10 +1,8 @@
-## N18 · Map the address before testing it
-
 **Written checkpoint.** No resources are provisioned.
 
-### A worker has 192.168.1.12. A Pod has 10.244.2.8. A Service has 10.96.12.30. An engineer proposes using the entire 10.0.0.0/8 range as a new Pod pool. Determine why this is unsafe.
+#### A worker has 192.168.1.12. A Pod has 10.244.2.8. A Service has 10.96.12.30. An engineer proposes using the entire 10.0.0.0/8 range as a new Pod pool. Determine why this is unsafe.
 
-### Question
+#### Question
 
 Give the Pod address, then the virtual Service address
 

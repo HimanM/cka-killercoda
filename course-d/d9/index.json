@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "D9 · Topology spread and skew arithmetic",
+        "title": "D9 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "P9 · Install cert-manager from a pinned chart",
+        "title": "P9 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -1,10 +1,8 @@
-## L39a · Repair the parent and terminate TLS
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 11   /   The route names listener web but Gateway edge exposes only http. Preserve the backend.
+#### Gateway 11   /   The route names listener web but Gateway edge exposes only http. Preserve the backend.
 
-### Question
+#### Question
 
 Give the parent field and corrected listener
 

@@ -1,10 +1,8 @@
-## L40a · Redirect the client or rewrite upstream
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 13   /   After HTTPS succeeds, redirect HTTP clients permanently and retain their request path.
+#### Gateway 13   /   After HTTPS succeeds, redirect HTTP clients permanently and retain their request path.
 
-### Question
+#### Question
 
 Give filter type and HTTP permanent redirect status supported by the v1 baseline
 

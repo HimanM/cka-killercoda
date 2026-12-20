@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T17 · Fix the client before touching the API",
+        "title": "T17 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

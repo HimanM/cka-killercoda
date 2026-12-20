@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A27 · A join reaches an obsolete API endpoint",
+        "title": "A27 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

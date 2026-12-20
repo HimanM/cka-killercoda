@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X21a · Update a key without exposing a Secret",
+        "title": "X21a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

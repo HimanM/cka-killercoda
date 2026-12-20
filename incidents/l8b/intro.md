@@ -1,6 +1,4 @@
-## L8b · Static files and a silent scheduler
-
-### Native two-node lab. This lab stages a scheduling outage. Recover Pod waiting in cka-proof without recreating the workload. Inspect /root/cka-recovery.
+#### Native two-node lab. This lab stages a scheduling outage. Recover Pod waiting in cka-proof without recreating the workload. Inspect /root/cka-recovery.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 

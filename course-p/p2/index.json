@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "P2 · Argo CD without duplicate CRDs",
+        "title": "P2 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

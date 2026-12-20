@@ -1,10 +1,8 @@
-## T11 · An API that answers but cannot serve
-
 **Written checkpoint.** No resources are provisioned.
 
-### A client reaches port 6443. kubectl returns InternalError for /readyz. The first two lines say ping and log are OK. Is this an authorization failure, a dead endpoint or an unhealthy dependency?
+#### A client reaches port 6443. kubectl returns InternalError for /readyz. The first two lines say ping and log are OK. Is this an authorization failure, a dead endpoint or an unhealthy dependency?
 
-### Question
+#### Question
 
 Full verbose API readiness path including query string
 

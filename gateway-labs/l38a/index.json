@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L38a · Migrate one path without losing the host",
+        "title": "L38a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

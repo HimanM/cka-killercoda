@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N27 · Build a DNS lab with two Service types",
+        "title": "N27 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

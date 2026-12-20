@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J9 · NodePort works on one address only",
+        "title": "J9 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

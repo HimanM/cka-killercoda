@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "G1 · Three backends you can tell apart",
+        "title": "G1 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

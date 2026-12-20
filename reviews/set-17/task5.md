@@ -1,10 +1,8 @@
-## L3a · A failed start and a failed pull
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 04   /   Pod checkout restarts every few seconds after a command edit. The current log is empty.
+#### Repair 04   /   Pod checkout restarts every few seconds after a command edit. The current log is empty.
 
-### Question
+#### Question
 
 Flag to read the preceding container instance
 

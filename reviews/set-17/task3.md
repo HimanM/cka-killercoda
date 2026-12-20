@@ -1,10 +1,8 @@
-## L2a · Scheduling filters and deliberate holds
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 03   /   Only w2 has disk=ssd. Its taint reads dedicated=batch:NoSchedule. A matching Deployment still cannot schedule.
+#### Repair 03   /   Only w2 has disk=ssd. Its taint reads dedicated=batch:NoSchedule. A matching Deployment still cannot schedule.
 
-### Question
+#### Question
 
 Give the matching taint string and exact toleration operator
 

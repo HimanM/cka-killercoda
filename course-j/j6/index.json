@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J6 · Three different failures in one Service",
+        "title": "J6 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

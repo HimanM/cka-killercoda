@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J11 · Applications cannot resolve names",
+        "title": "J11 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

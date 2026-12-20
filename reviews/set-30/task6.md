@@ -1,10 +1,8 @@
-## L43b · Pending address or absent controller
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 20   /   An existing class has no current acceptance. The authorized task says the controller Deployment was scaled to zero. Restore one replica.
+#### Gateway 20   /   An existing class has no current acceptance. The authorized task says the controller Deployment was scaled to zero. Restore one replica.
 
-### Question
+#### Question
 
 Give the kubectl operation and the minimal positive target replica count
 

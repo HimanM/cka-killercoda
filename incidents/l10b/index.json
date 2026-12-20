@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L10b · Binding failure or mount failure",
+        "title": "L10b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

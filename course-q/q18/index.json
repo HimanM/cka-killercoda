@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "q18 · Release handoff",
+        "title": "q18 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

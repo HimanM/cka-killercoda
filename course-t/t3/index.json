@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T3 · A static Pod never starts",
+        "title": "T3 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

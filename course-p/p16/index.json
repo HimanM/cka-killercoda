@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "P16 · When chart metadata looks stale",
+        "title": "P16 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

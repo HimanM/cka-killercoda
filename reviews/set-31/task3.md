@@ -1,10 +1,8 @@
-## L45a · Wrong identity and stale observations
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 23   /   An unused class points to example.com/wrong. The task authorizes a new Envoy class. Keep existing traffic intact.
+#### Gateway 23   /   An unused class points to example.com/wrong. The task authorizes a new Envoy class. Keep existing traffic intact.
 
-### Question
+#### Question
 
 Give the standard Envoy Gateway controllerName for the replacement
 

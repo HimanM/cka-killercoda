@@ -1,10 +1,8 @@
-## L40b · Redirect the client or rewrite upstream
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 14   /   On the original HTTP baseline, forward /app to / on web. The browser must keep its URL.
+#### Gateway 14   /   On the original HTTP baseline, forward /app to / on web. The browser must keep its URL.
 
-### Question
+#### Question
 
 Give filter type and prefix replacement type
 

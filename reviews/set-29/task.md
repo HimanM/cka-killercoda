@@ -1,10 +1,8 @@
-## L38a · Migrate one path without losing the host
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 09   /   Migrate /app from an existing Ingress to edge. Preserve the old route while proving the replacement.
+#### Gateway 09   /   Migrate /app from an existing Ingress to edge. Preserve the old route while proving the replacement.
 
-### Question
+#### Question
 
 Give the replacement route kind and the original path
 

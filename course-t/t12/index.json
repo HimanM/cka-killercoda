@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T12 · Prove a Kubernetes object came back",
+        "title": "T12 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

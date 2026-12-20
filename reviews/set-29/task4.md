@@ -1,10 +1,8 @@
-## L39b · Repair the parent and terminate TLS
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 12   /   Add HTTPS for app.example.com with the supplied files. Use Secret edge-tls in the Gateway namespace.
+#### Gateway 12   /   Add HTTPS for app.example.com with the supplied files. Use Secret edge-tls in the Gateway namespace.
 
-### Question
+#### Question
 
 Give listener TLS mode and certificate Secret name
 

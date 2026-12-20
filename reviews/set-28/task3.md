@@ -1,10 +1,8 @@
-## L36a · An exact path and a beta header
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 05   /   Send exactly /health to api and everything else to web. No rewrite is allowed.
+#### Gateway 05   /   Send exactly /health to api and everything else to web. No rewrite is allowed.
 
-### Question
+#### Question
 
 Give the path match type for the health rule and fallback match type for slash
 

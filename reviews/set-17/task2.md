@@ -1,10 +1,8 @@
-## L1b · Why the new replicas cannot fit
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 02   /   Three old replicas occupy all three slots. An update permits one extra Pod and zero unavailable. Finish while keeping two healthy replicas.
+#### Repair 02   /   Three old replicas occupy all three slots. An update permits one extra Pod and zero unavailable. Finish while keeping two healthy replicas.
 
-### Question
+#### Question
 
 Give integer maxSurge then maxUnavailable
 

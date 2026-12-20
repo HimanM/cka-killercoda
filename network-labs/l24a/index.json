@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L24a · No network after bootstrap",
+        "title": "L24a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

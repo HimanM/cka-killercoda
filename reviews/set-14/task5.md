@@ -1,10 +1,8 @@
-## J9 · NodePort works on one address only
-
 **Written checkpoint.** No resources are provisioned.
 
-### The external tester reaches w1:30080 but fails on w2. From w1, localhost:30080 also fails. Determine which result matters and how to repair the affected external path.
+#### The external tester reaches w1:30080 but fails on w2. From w1, localhost:30080 also fails. Determine which result matters and how to repair the affected external path.
 
-### Question
+#### Question
 
 Which Service field may restrict external traffic to local endpoints, and which value does so?
 

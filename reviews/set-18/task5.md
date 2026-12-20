@@ -1,10 +1,8 @@
-## L6a · Two ways to lose policy connectivity
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 10   /   Default deny was applied to both namespaces. Adding an API ingress allow did not restore traffic.
+#### Repair 10   /   Default deny was applied to both namespaces. Adding an API ingress allow did not restore traffic.
 
-### Question
+#### Question
 
 Name the missing direction and the side on which it applies, client or server
 

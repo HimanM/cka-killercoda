@@ -1,10 +1,8 @@
-## L27b · Which Service field changed?
-
 **Written checkpoint.** No resources are provisioned.
 
-### Network 07   /   The Service refers to named target http. The new Pods declare only the port name web on 8080.
+#### Network 07   /   The Service refers to named target http. The new Pods declare only the port name web on 8080.
 
-### Question
+#### Question
 
 Give the Service field and corrected named target
 

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J27 · Find the active Service implementation",
+        "title": "J27 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

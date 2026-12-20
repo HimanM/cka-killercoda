@@ -1,10 +1,8 @@
-## A6 · Bootstrap and join with kubeadm
-
 **Written checkpoint.** No resources are provisioned.
 
-### Build a new lab control plane on 10.0.0.11. Use api.lab:6443 as the stable endpoint and the supplied CNI manifest configured for 10.244.0.0/16. Join one worker.
+#### Build a new lab control plane on 10.0.0.11. Use api.lab:6443 as the stable endpoint and the supplied CNI manifest configured for 10.244.0.0/16. Join one worker.
 
-### Question
+#### Question
 
 Name the two long kubeadm init flags for the stable address and Pod network
 

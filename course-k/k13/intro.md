@@ -1,10 +1,8 @@
-## K13 · Publish the automatic scenarios
-
 **Written checkpoint.** No resources are provisioned.
 
-### Publish one scenario per PDF ID with the task on the left and a Check button. Each numbered set presents one step at a time. For terminal-only practice use K1 and K18.
+#### Publish one scenario per PDF ID with the task on the left and a Check button. Each numbered set presents one step at a time. For terminal-only practice use K1 and K18.
 
-### Question
+#### Question
 
 Which field of a scenario step names the script that drives the Check button?
 

@@ -1,10 +1,8 @@
-## X26b · One node, one Pod and one retained disk
-
 **Written checkpoint.** No resources are provisioned.
 
-### B   The PV backing data/invoices uses Delete. The administrator wants that existing disk retained before any later claim removal. No removal is requested now.
+#### B   The PV backing data/invoices uses Delete. The administrator wants that existing disk retained before any later claim removal. No removal is requested now.
 
-### Question
+#### Question
 
 Give the PV spec field and replacement value
 

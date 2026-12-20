@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "G2 · A complete HTTP routing baseline",
+        "title": "G2 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

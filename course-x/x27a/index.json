@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X27a · Mount a block device or recover a claim",
+        "title": "X27a · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

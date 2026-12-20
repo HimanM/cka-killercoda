@@ -1,10 +1,8 @@
-## J15 · Run the incident from start to finish
-
 **Written checkpoint.** No resources are provisioned.
 
-### The checkout client in tools gets a timeout after a policy rollout. The app in shop listens on 8080. Its Service api publishes port 80. Resolve the incident without deleting the isolation policies.
+#### The checkout client in tools gets a timeout after a policy rollout. The app in shop listens on 8080. Its Service api publishes port 80. Resolve the incident without deleting the isolation policies.
 
-### Question
+#### Question
 
 Give the port to check at the backend, and both policy directions, caller first
 

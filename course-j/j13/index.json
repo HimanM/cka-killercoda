@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J13 · Prove whether policy is enforced",
+        "title": "J13 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

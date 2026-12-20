@@ -1,6 +1,4 @@
-## W22 · Ledger peer discovery
-
-### Both ledger replicas in studio must be reachable from client by their individual addresses under peers.studio.svc.cluster.local. Restore both lookups without replacing the StatefulSet, Service or ledger-0.
+#### Both ledger replicas in studio must be reachable from client by their individual addresses under peers.studio.svc.cluster.local. Restore both lookups without replacing the StatefulSet, Service or ledger-0.
 
 Select **Check** or run `verifyexam W22`.
 

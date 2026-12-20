@@ -1,10 +1,8 @@
-## L18b · Argo CD packaging decisions
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 29   /   Render the chart with existing CRDs managed separately. A previous render still contains a CustomResourceDefinition.
+#### Repair 29   /   Render the chart with existing CRDs managed separately. A previous render still contains a CustomResourceDefinition.
 
-### Question
+#### Question
 
 Give the Argo CD value to prevent installing templated CRDs
 

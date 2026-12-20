@@ -1,10 +1,8 @@
-## N11 · Debug a Gateway from its status
-
 **Written checkpoint.** No resources are provisioned.
 
-### The Gateway has an address. Requests return 404 through the proxy, but direct requests to the backend at /health succeed. The public URL must remain /api/health.
+#### The Gateway has an address. Requests return 404 through the proxy, but direct requests to the backend at /health succeed. The public URL must remain /api/health.
 
-### Question
+#### Question
 
 Which HTTP request header selects the virtual host and which route field lists names?
 

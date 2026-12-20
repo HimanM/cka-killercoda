@@ -1,10 +1,8 @@
-## T3 · A static Pod never starts
-
 **Written checkpoint.** No resources are provisioned.
 
-### No API container appears in crictl ps -a. An operator moved files while editing the manifest. Recover the API server using the supplied original kubeadm configuration if needed.
+#### No API container appears in crictl ps -a. An operator moved files while editing the manifest. Recover the API server using the supplied original kubeadm configuration if needed.
 
-### Question
+#### Question
 
 Kubelet config field controlling its watched static manifest directory
 

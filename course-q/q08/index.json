@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "q8 · Application repair",
+        "title": "q8 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

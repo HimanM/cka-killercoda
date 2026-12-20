@@ -1,10 +1,8 @@
-## J29 · DNS works on one node only
-
 **Written checkpoint.** No resources are provisioned.
 
-### Two tools Pods with the same labels select the same policies. Only probe-b on w2 cannot resolve web.shop. The application IP works from both. CoreDNS has Ready replicas. Find the first different hop.
+#### Two tools Pods with the same labels select the same policies. Only probe-b on w2 cannot resolve web.shop. The application IP works from both. CoreDNS has Ready replicas. Find the first different hop.
 
-### Question
+#### Question
 
 The file listing resolvers in a Pod and the conventional DNS Service in kube-system
 

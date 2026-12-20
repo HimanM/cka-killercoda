@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "P8 · Rehearse a Helm upgrade locally",
+        "title": "P8 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "F3 · A practice lab you can rebuild",
+        "title": "F3 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

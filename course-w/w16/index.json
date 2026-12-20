@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W16 · Calculate two different replica budgets",
+        "title": "W16 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

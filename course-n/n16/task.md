@@ -1,10 +1,8 @@
-## N16 · Route one gRPC method
-
 **Written checkpoint.** No resources are provisioned.
 
-### An existing Gateway named public in shop has a compatible listener named grpc. Send only inventory.Stock/Reserve for rpc.lab to stock port 50051. Leave other methods outside this rule.
+#### An existing Gateway named public in shop has a compatible listener named grpc. Send only inventory.Stock/Reserve for rpc.lab to stock port 50051. Leave other methods outside this rule.
 
-### Question
+#### Question
 
 Route kind and exact fully qualified service and method as two separate words after the kind
 

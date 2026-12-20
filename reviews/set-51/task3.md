@@ -1,10 +1,8 @@
-## X27a · Mount a block device or recover a claim
-
 **Written checkpoint.** No resources are provisioned.
 
-### A   A Pod tries to mount a Bound raw Block claim as a filesystem directory. The task requires direct access to the device without formatting. The claim data/raw is already correct.
+#### A   A Pod tries to mount a Bound raw Block claim as a filesystem directory. The task requires direct access to the device without formatting. The claim data/raw is already correct.
 
-### Question
+#### Question
 
 Give the container array key and path key for raw block access
 

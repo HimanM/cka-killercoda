@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A3 · Request a user certificate",
+        "title": "A3 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

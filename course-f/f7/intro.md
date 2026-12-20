@@ -1,10 +1,8 @@
-## F7 · Type less without hiding the command
-
 **Written checkpoint.** No resources are provisioned.
 
-### On the assigned host, find all Running Pods on w2 that have app=web and a tier of frontend or api. Save the names in shop one per line. Preserve the original context.
+#### On the assigned host, find all Running Pods on w2 that have app=web and a tier of frontend or api. Save the names in shop one per line. Preserve the original context.
 
-### Question
+#### Question
 
 Two field selector terms in order, node then phase, separated by a comma
 

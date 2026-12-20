@@ -1,10 +1,8 @@
-## L20b · Sidecar paths and admission rules
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 42   /   An admission rejection names runAsNonRoot, capabilities and seccomp. No Pod exists to describe.
+#### Repair 42   /   An admission rejection names runAsNonRoot, capabilities and seccomp. No Pod exists to describe.
 
-### Question
+#### Question
 
 Give runAsNonRoot, the capabilities drop entry and the runtime default seccomp type
 

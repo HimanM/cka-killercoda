@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "G4 · Design matches before assigning weights",
+        "title": "G4 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T23 · Take a snapshot with explicit flags",
+        "title": "T23 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

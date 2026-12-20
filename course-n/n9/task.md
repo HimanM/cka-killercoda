@@ -1,10 +1,8 @@
-## N9 · Resolve cross-namespace references
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway edge is in edge. HTTPRoute store is in shop. Its backend Service orders is in data. Identify which namespace must authorize each relationship.
+#### Gateway edge is in edge. HTTPRoute store is in shop. Its backend Service orders is in data. Identify which namespace must authorize each relationship.
 
-### Question
+#### Question
 
 Give the namespace that controls attachment, then the namespace hosting the required ReferenceGrant
 

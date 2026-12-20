@@ -1,10 +1,8 @@
-## P23 · Generate a Secret and update the right Pod
-
 **Written checkpoint.** No resources are provisioned.
 
-### From the P4 base, set DB_PASSWORD on nginx in dev. Use a generated Secret and keep its reference current.
+#### From the P4 base, set DB_PASSWORD on nginx in dev. Use a generated Secret and keep its reference current.
 
-### Question
+#### Question
 
 Kustomize generator key followed by the Pod key for referencing one generated Secret key
 

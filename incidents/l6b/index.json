@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L6b · Two ways to lose policy connectivity",
+        "title": "L6b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

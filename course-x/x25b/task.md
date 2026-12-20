@@ -1,10 +1,8 @@
-## X25b · Delayed provisioning and an empty class
-
 **Written checkpoint.** No resources are provisioned.
 
-### B   A new static claim must avoid all dynamic provisioning even though the cluster has a default class. What value goes into the PVC?
+#### B   A new static claim must avoid all dynamic provisioning even though the cluster has a default class. What value goes into the PVC?
 
-### Question
+#### Question
 
 Give the storageClassName value as a double-quoted empty string
 

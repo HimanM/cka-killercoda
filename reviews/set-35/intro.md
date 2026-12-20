@@ -1,10 +1,10 @@
-## N22 · Replace a CNI without guessing what survived
+**N22 · Replace a CNI without guessing what survived**
 
 **Written checkpoint.** No resources are provisioned.
 
-### A lab owner wants to replace Flannel. A separate production team asks whether the same steps apply while preserving workloads. Separate teardown, installation and migration.
+#### A lab owner wants to replace Flannel. A separate production team asks whether the same steps apply while preserving workloads. Separate teardown, installation and migration.
 
-### Question
+#### Question
 
 Which standard node directory contains the old CNI configuration files?
 

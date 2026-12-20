@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W21 · Find the CPU added at admission",
+        "title": "W21 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

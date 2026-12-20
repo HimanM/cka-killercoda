@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J28 · A small response works, a large one stalls",
+        "title": "J28 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

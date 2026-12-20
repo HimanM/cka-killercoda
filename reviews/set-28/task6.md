@@ -1,10 +1,8 @@
-## L37b · Canary weights and the Service port
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 08   /   An existing Service api publishes 8081 and targets container port 80. Traffic through the route fails.
+#### Gateway 08   /   An existing Service api publishes 8081 and targets container port 80. Traffic through the route fails.
 
-### Question
+#### Question
 
 Give the correct backend reference port
 

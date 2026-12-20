@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W18 · Mount settings and select a single Secret key",
+        "title": "W18 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

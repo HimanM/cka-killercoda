@@ -1,10 +1,8 @@
-## X4a · Retrieve the right log stream
-
 **Written checkpoint.** No resources are provisioned.
 
-### A   A Pod named checkout has app and shipper containers. Save only lines containing literal [fatal] from the previous app instance into /tmp/last-fatal.
+#### A   A Pod named checkout has app and shipper containers. Save only lines containing literal [fatal] from the previous app instance into /tmp/last-fatal.
 
-### Question
+#### Question
 
 Give the log flag for the failed instance and the short grep flag for literal matching
 

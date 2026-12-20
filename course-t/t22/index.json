@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T22 · Prove a full Kubernetes restore",
+        "title": "T22 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

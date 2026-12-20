@@ -1,10 +1,8 @@
-## L31a · No outside address and an HTTP error
-
 **Written checkpoint.** No resources are provisioned.
 
-### Network 13   /   A LoadBalancer Service has a working ClusterIP but the external address remains Pending.
+#### Network 13   /   A LoadBalancer Service has a working ClusterIP but the external address remains Pending.
 
-### Question
+#### Question
 
 Which Service status path would contain a provisioned address? Start at status
 

@@ -1,10 +1,8 @@
-## X7a · Prepare the right runtime socket
-
 **Written checkpoint.** No resources are provisioned.
 
-### A   A Debian worker has Docker Engine and a supplied cri-dockerd package. Docker works. The CRI probe fails. Enable the intended adapter and prove that kubelet can use its socket.
+#### A   A Debian worker has Docker Engine and a supplied cri-dockerd package. Docker works. The CRI probe fails. Enable the intended adapter and prove that kubelet can use its socket.
 
-### Question
+#### Question
 
 Give the cri-dockerd socket unit name and the crictl command word to check runtime status
 

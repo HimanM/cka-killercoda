@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J1 · Network triage on one sheet",
+        "title": "J1 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

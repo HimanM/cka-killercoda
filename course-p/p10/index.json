@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "P10 · Prove an operator created a Secret",
+        "title": "P10 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

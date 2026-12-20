@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "G5 · Move TLS termination to the listener",
+        "title": "G5 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

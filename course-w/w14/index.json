@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W14 · Patch the generated HPA locally",
+        "title": "W14 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

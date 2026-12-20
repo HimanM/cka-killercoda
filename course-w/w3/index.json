@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W3 · Generate, edit and check an HPA",
+        "title": "W3 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

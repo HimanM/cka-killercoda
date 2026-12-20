@@ -1,10 +1,8 @@
-## A5 · Prepare Linux and the runtime
-
 **Written checkpoint.** No resources are provisioned.
 
-### Prepare a fresh Debian lab node for a supplied containerd installation. The lab CNI requires IPv4 forwarding and the kubelet uses systemd cgroups. Verify the CRI before joining.
+#### Prepare a fresh Debian lab node for a supplied containerd installation. The lab CNI requires IPv4 forwarding and the kubelet uses systemd cgroups. Verify the CRI before joining.
 
-### Question
+#### Question
 
 IPv4 forwarding sysctl and containerd cgroup option for systemd
 

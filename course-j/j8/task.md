@@ -1,10 +1,8 @@
-## J8 · No kube-proxy DaemonSet
-
 **Written checkpoint.** No resources are provisioned.
 
-### The cluster has no kube-proxy Pods. Services work on w1. A client on w2 cannot reach a ClusterIP even though the target is healthy. Check whether Cilium intentionally handles forwarding.
+#### The cluster has no kube-proxy Pods. Services work on w1. A client on w2 cannot reach a ClusterIP even though the target is healthy. Check whether Cilium intentionally handles forwarding.
 
-### Question
+#### Question
 
 With Cilium proxy replacement, which DaemonSet should you inspect instead?
 

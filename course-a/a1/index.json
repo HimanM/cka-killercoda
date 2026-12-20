@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A1 · Read the certificate chain",
+        "title": "A1 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

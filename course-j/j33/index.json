@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J33 · The inventory client reports an outage",
+        "title": "J33 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -1,10 +1,8 @@
-## X2a · API refusal or storage failure?
-
 **Written checkpoint.** No resources are provisioned.
 
-### A   Local port 6443 refuses connections. The API container exits with an unknown flag. A known-good copy of the same host’s manifest exists in /root/known. Prove which line changed and repair only that line.
+#### A   Local port 6443 refuses connections. The API container exits with an unknown flag. A known-good copy of the same host’s manifest exists in /root/known. Prove which line changed and repair only that line.
 
-### Question
+#### Question
 
 Local runtime command to list all containers and the readiness path after repair
 

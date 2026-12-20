@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "K13 · Publish the automatic scenarios",
+        "title": "K13 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N1 · Trace a request across nodes",
+        "title": "N1 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

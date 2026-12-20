@@ -1,10 +1,8 @@
-## L45b · Wrong identity and stale observations
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 24   /   The route has generation 5 but its Accepted condition describes generation 3. It still says True.
+#### Gateway 24   /   The route has generation 5 but its Accepted condition describes generation 3. It still says True.
 
-### Question
+#### Question
 
 Can this True condition be trusted? Give yes/no and the generation it must report
 

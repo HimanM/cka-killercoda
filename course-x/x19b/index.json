@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X19b · A resolver works only for some clients",
+        "title": "X19b · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

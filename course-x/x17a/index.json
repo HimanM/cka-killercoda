@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X17a · A route attaches to the wrong listener",
+        "title": "X17a · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

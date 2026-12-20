@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W11 · Deployment, DaemonSet or StatefulSet",
+        "title": "W11 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -1,6 +1,4 @@
-## T17 · Fix the client before touching the API
-
-### Native two-node lab. Use ~/lab.conf and the actual trusted API endpoint from /etc/kubernetes/admin.conf. Change only the assigned server. The displayed paper ports are examples.
+#### Native two-node lab. Use ~/lab.conf and the actual trusted API endpoint from /etc/kubernetes/admin.conf. Change only the assigned server. The displayed paper ports are examples.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 

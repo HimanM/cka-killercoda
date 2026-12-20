@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N11 · Debug a Gateway from its status",
+        "title": "N11 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

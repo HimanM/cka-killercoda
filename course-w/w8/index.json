@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W8 · Set priority without forcing preemption",
+        "title": "W8 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

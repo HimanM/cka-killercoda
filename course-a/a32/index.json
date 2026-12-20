@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A32 · Regenerate and install admin access",
+        "title": "A32 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

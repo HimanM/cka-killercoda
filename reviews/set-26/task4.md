@@ -1,10 +1,8 @@
-## L30b · Policy scope and leftover Flannel state
-
 **Written checkpoint.** No resources are provisioned.
 
-### Network 18   /   A planned migration removed the Flannel DaemonSet. New sandbox errors still mention flannel.
+#### Network 18   /   A planned migration removed the Flannel DaemonSet. New sandbox errors still mention flannel.
 
-### Question
+#### Question
 
 Give the standard path containing old CNI config and the previous plugin name
 

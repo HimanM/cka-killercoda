@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A4 · Grant only the access requested",
+        "title": "A4 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

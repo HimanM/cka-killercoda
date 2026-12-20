@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N22 · Replace a CNI without guessing what survived",
+        "title": "N22 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

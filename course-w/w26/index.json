@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W26 · Give a slow application time to start",
+        "title": "W26 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

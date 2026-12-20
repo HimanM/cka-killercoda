@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L4b · First fix selection, then the socket",
+        "title": "L4b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N4 · Diagnose CoreDNS by scope",
+        "title": "N4 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

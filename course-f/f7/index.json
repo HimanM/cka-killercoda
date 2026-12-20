@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "F7 · Type less without hiding the command",
+        "title": "F7 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

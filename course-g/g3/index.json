@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "G3 · Test the proxy without a public IP",
+        "title": "G3 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

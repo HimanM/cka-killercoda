@@ -1,6 +1,4 @@
-## L11a · Access denied and kubelet identity
-
-### Repair 17   /   The audit account can get Pods but receives Forbidden for logs in shop.
+#### Repair 17   /   The audit account can get Pods but receives Forbidden for logs in shop.
 
 In shop repair the audit Role. Permit get on pods/log while retaining Pod read and denying Secret read. Keep the existing binding.
 

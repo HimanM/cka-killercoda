@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X23b · Startup failures and blocked maintenance",
+        "title": "X23b · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

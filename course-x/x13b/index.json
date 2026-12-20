@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X13b · An API exists but nothing reconciles",
+        "title": "X13b · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

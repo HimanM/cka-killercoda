@@ -1,10 +1,8 @@
-## L31b · No outside address and an HTTP error
-
 **Written checkpoint.** No resources are provisioned.
 
-### Network 15   /   The controller returns 404 for one host and 503 for another. Neither reaches the application.
+#### Network 15   /   The controller returns 404 for one host and 503 for another. Neither reaches the application.
 
-### Question
+#### Question
 
 Which status suggests route mismatch then which suggests upstream unavailability?
 

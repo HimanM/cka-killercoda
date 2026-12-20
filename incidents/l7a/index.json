@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L7a · Read the host before changing the node",
+        "title": "L7a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

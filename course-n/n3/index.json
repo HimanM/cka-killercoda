@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N3 · Expose an app on a fixed NodePort",
+        "title": "N3 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

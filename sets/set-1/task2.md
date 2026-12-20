@@ -1,8 +1,6 @@
-## q2 · Placement
-
 **Namespace** `place`
 
-### Give Deployment near required Pod affinity for role=cache in its own namespace, using matchLabels and hostname topology. Do not hard-code a node.
+#### Give Deployment near required Pod affinity for role=cache in its own namespace, using matchLabels and hostname topology. Do not hard-code a node.
 
 Use Deployment Pod templates. Wait for cache to be scheduled before Q1. Do not change nodes.
 

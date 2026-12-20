@@ -1,10 +1,8 @@
-## L8a · Static files and a silent scheduler
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 12   /   The API mirror Pod disappeared. No running API container appears locally. Determine which manifest kubelet watches.
+#### Repair 12   /   The API mirror Pod disappeared. No running API container appears locally. Determine which manifest kubelet watches.
 
-### Question
+#### Question
 
 Name the kubelet configuration field governing the watched directory
 

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W20 · CPU peaks during initialization",
+        "title": "W20 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

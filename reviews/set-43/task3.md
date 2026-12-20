@@ -1,10 +1,8 @@
-## T28 · A Ready node has an old heartbeat
-
 **Written checkpoint.** No resources are provisioned.
 
-### Worker w2 returned after a restart. Someone ran kubectl wait and immediately saw Ready. The kubelet journal still shows connection errors. Decide whether the node has actually resumed reporting and which service to inspect next.
+#### Worker w2 returned after a restart. Someone ran kubectl wait and immediately saw Ready. The kubelet journal still shows connection errors. Decide whether the node has actually resumed reporting and which service to inspect next.
 
-### Question
+#### Question
 
 Name the Lease spec field that must keep advancing after the restart
 

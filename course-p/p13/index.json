@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "P13 · Recreate the complete practice chart",
+        "title": "P13 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

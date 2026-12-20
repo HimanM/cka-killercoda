@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "q5 · Placement",
+        "title": "q5 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

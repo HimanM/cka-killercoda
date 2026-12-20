@@ -1,10 +1,8 @@
-## P21 · Rollback creates another revision
-
 **Written checkpoint.** No resources are provisioned.
 
-### Continue P20. The task explicitly asks for a rollback to the first release, followed by a corrected upgrade to nginx:1.29. Preserve the release, two replicas and original selector. Do not uninstall it.
+#### Continue P20. The task explicitly asks for a rollback to the first release, followed by a corrected upgrade to nginx:1.29. Preserve the release, two replicas and original selector. Do not uninstall it.
 
-### Question
+#### Question
 
 After revisions 1 and 2, which numbers are assigned to the successful rollback and subsequent successful upgrade?
 

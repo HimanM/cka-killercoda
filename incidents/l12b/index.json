@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L12b · Unknown targets and an idle queue",
+        "title": "L12b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -1,10 +1,8 @@
-## L33a · The listener and its backend disagree
-
 **Written checkpoint.** No resources are provisioned.
 
-### Network 16   /   No traffic reaches a route. The parent Gateway exists but the named listener has zero attached routes.
+#### Network 16   /   No traffic reaches a route. The parent Gateway exists but the named listener has zero attached routes.
 
-### Question
+#### Question
 
 Name the parent reference field selecting a listener and listener field authorizing namespaces
 

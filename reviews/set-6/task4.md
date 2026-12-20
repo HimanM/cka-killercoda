@@ -1,10 +1,8 @@
-## A11 · Reconstruct a reviewed kubeadm file
-
 **Written checkpoint.** No resources are provisioned.
 
-### Prepare a two-document configuration for cp1 with local etcd, an API address of 10.0.0.11 and stable endpoint api.lab:6443. Validate it without initializing a new cluster.
+#### Prepare a two-document configuration for cp1 with local etcd, an API address of 10.0.0.11 and stable endpoint api.lab:6443. Validate it without initializing a new cluster.
 
-### Question
+#### Question
 
 Two kubeadm configuration kinds in file order, node first
 

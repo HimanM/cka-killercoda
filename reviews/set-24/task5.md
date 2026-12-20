@@ -1,10 +1,8 @@
-## L25a · IP pools and remote Pod paths
-
 **Written checkpoint.** No resources are provisioned.
 
-### Network 03   /   Agents are Ready. One worker cannot allocate any more addresses, although its Node object still lists a Pod CIDR.
+#### Network 03   /   Agents are Ready. One worker cannot allocate any more addresses, although its Node object still lists a Pod CIDR.
 
-### Question
+#### Question
 
 Give the allocation subsystem acronym and Node spec field containing one assigned network range
 

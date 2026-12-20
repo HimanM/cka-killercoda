@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A14 · Build a disposable CA and client",
+        "title": "A14 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

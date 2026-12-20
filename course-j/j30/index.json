@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J30 · Why an existing Service returns NXDOMAIN",
+        "title": "J30 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

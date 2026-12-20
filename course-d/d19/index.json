@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "D19 · Balance four replicas across two hosts",
+        "title": "D19 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W2 · Deliver configuration without leaks",
+        "title": "W2 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

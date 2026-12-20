@@ -1,6 +1,4 @@
-## L17b · Discovery and reconciliation fail differently
-
-### Repair 44   /   The Certificate object is stored. The expected Secret never appears.
+#### Repair 44   /   The Certificate object is stored. The expected Secret never appears.
 
 cert-manager is installed. Diagnose Certificate shop/site. Correct its issuerRef to the existing self-signed Issuer and verify Secret site-tls.
 

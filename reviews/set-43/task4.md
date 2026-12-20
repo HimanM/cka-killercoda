@@ -1,10 +1,8 @@
-## U3 · Build a direct command from the task
-
 **Written checkpoint.** No resources are provisioned.
 
-### The question asks you to save a Service manifest, change a live Deployment and record its first error. Decide which verbs are safe for each part before entering commands.
+#### The question asks you to save a Service manifest, change a live Deployment and record its first error. Decide which verbs are safe for each part before entering commands.
 
-### Question
+#### Question
 
 Flag for local output only, verb for changing an existing resource in an editor, verb for reading output
 

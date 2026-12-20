@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L5a · Namespace failure or DNS outage",
+        "title": "L5a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

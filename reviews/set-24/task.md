@@ -1,10 +1,8 @@
-## L22a · A certificate for the former address
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 41   /   The API moved to 10.0.0.12. Its leaf certificate covers only 10.0.0.11. Retain the original CA.
+#### Repair 41   /   The API moved to 10.0.0.12. Its leaf certificate covers only 10.0.0.11. Retain the original CA.
 
-### Question
+#### Question
 
 Give the missing IP and the kubeadm apiServer field for extra SANs
 

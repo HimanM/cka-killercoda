@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L1a · Why the new replicas cannot fit",
+        "title": "L1a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

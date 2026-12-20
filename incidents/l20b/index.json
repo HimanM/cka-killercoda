@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L20b · Sidecar paths and admission rules",
+        "title": "L20b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J12 · SERVFAIL, NXDOMAIN or an empty answer?",
+        "title": "J12 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

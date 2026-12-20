@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W5 · Choose the right health probe",
+        "title": "W5 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

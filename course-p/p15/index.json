@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "P15 · Keep the replica count during an upgrade",
+        "title": "P15 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A30 · Issue a Kubernetes client certificate",
+        "title": "A30 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -1,10 +1,8 @@
-## A7 · Add a highly available control plane
-
 **Written checkpoint.** No resources are provisioned.
 
-### A stacked-etcd cluster was initialized with api.lab:6443. Add cp2 and cp3 through the existing TCP load balancer. Determine how many member failures a three-member store tolerates.
+#### A stacked-etcd cluster was initialized with api.lab:6443. Add cp2 and cp3 through the existing TCP load balancer. Determine how many member failures a three-member store tolerates.
 
-### Question
+#### Question
 
 Voters needed for quorum, then simultaneous voter failures tolerated after both joins
 

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T7 · What a successful restore looks like",
+        "title": "T7 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

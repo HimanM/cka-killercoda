@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X7a · Prepare the right runtime socket",
+        "title": "X7a · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

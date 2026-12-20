@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L28a · ClusterIP and NodePort fail separately",
+        "title": "L28a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

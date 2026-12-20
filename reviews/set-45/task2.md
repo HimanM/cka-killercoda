@@ -1,10 +1,8 @@
-## X1a · A worker stops accepting Pods
-
 **Written checkpoint.** No resources are provisioned.
 
-### A   Worker w2 is Ready but shows SchedulingDisabled after completed maintenance. Verify the host can safely return to service and allow new Pods to schedule.
+#### A   Worker w2 is Ready but shows SchedulingDisabled after completed maintenance. Verify the host can safely return to service and allow new Pods to schedule.
 
-### Question
+#### Question
 
 Give the kubectl command that restores schedulability once maintenance is confirmed complete
 

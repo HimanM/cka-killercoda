@@ -1,10 +1,8 @@
-## L28a · ClusterIP and NodePort fail separately
-
 **Written checkpoint.** No resources are provisioned.
 
-### Network 08   /   Every backend accepts direct requests. The Service IP fails from clients on w2 only.
+#### Network 08   /   Every backend accepts direct requests. The Service IP fails from clients on w2 only.
 
-### Question
+#### Question
 
 Which agent should be checked on a kube-proxy-based node, and which node?
 

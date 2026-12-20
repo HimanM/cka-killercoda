@@ -1,10 +1,8 @@
-## G5 · Move TLS termination to the listener
-
 **Written checkpoint.** No resources are provisioned.
 
-### Migrate app.example.com/app from an Ingress. Terminate TLS on edge. Preserve the original Service and the old Ingress while testing. The example files contain the approved leaf chain, private key and trusted CA.
+#### Migrate app.example.com/app from an Ingress. Terminate TLS on edge. Preserve the original Service and the old Ingress while testing. The example files contain the approved leaf chain, private key and trusted CA.
 
-### Question
+#### Question
 
 TLS listener mode and secret reference array key
 

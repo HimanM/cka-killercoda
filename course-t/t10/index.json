@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T10 · Read the last failure and measure load",
+        "title": "T10 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

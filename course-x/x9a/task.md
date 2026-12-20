@@ -1,10 +1,8 @@
-## X9a · Maintain a cluster without losing evidence
-
 **Written checkpoint.** No resources are provisioned.
 
-### A   The first control plane has completed the planned minor upgrade. The second is still on the previous minor. Choose the correct phase on the second host and verify it.
+#### A   The first control plane has completed the planned minor upgrade. The second is still on the previous minor. Choose the correct phase on the second host and verify it.
 
-### Question
+#### Question
 
 Give the three-word kubeadm command to run on the second control plane
 

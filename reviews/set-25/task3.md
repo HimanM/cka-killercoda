@@ -1,10 +1,8 @@
-## L27a · Which Service field changed?
-
 **Written checkpoint.** No resources are provisioned.
 
-### Network 06   /   The rollout succeeded. The Service selector includes track=old while the current Pod template has track=stable.
+#### Network 06   /   The rollout succeeded. The Service selector includes track=old while the current Pod template has track=stable.
 
-### Question
+#### Question
 
 Give the updated selector key=value
 

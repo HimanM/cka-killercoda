@@ -1,10 +1,8 @@
-## T9 · Separate scheduler and controller faults
-
 **Written checkpoint.** No resources are provisioned.
 
-### A Deployment requests three replicas. In case A no ReplicaSet exists. In case B three Pods exist but none has a node. Locate the failed stage and select a repair.
+#### A Deployment requests three replicas. In case A no ReplicaSet exists. In case B three Pods exist but none has a node. Locate the failed stage and select a repair.
 
-### Question
+#### Question
 
 Component to inspect for absent ReplicaSets, then for unassigned Pods with no scheduler events
 

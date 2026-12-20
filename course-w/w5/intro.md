@@ -1,10 +1,8 @@
-## W5 · Choose the right health probe
-
 **Written checkpoint.** No resources are provisioned.
 
-### A service needs up to 90 seconds to start. Stop routing to it when its dependency is down. Restart the process only when its own health endpoint fails repeatedly.
+#### A service needs up to 90 seconds to start. Stop routing to it when its dependency is down. Restart the process only when its own health endpoint fails repeatedly.
 
-### Question
+#### Question
 
 Give the three probe keys in order for slow boot, traffic eligibility and restarting a stuck process
 

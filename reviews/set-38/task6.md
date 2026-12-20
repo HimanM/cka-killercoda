@@ -1,10 +1,8 @@
-## T1 · When kubectl stops working
-
 **Written checkpoint.** No resources are provisioned.
 
-### On cp1, kubectl returns “connection refused” for port 6443. Identify whether the problem is local configuration, the API process or its dependency on etcd. Preserve all data.
+#### On cp1, kubectl returns “connection refused” for port 6443. Identify whether the problem is local configuration, the API process or its dependency on etcd. Preserve all data.
 
-### Question
+#### Question
 
 Local runtime CLI for failed API containers, then API readiness endpoint
 

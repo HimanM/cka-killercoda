@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A12 · Choose the narrowest kubeadm phase",
+        "title": "A12 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -1,10 +1,8 @@
-## X3b · Find the busiest workload accurately
-
 **Written checkpoint.** No resources are provisioned.
 
-### B   A worker shows 20% CPU in top, yet the scheduler rejects a new Pod requesting 900m. Allocatable CPU is 4 cores and existing requests total 3300m. Explain the rejection.
+#### B   A worker shows 20% CPU in top, yet the scheduler rejects a new Pod requesting 900m. Allocatable CPU is 4 cores and existing requests total 3300m. Explain the rejection.
 
-### Question
+#### Question
 
 Give unused requested capacity then the deficit, in millicores with units
 

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T29 · Transfer leadership without losing quorum",
+        "title": "T29 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

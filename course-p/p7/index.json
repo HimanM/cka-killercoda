@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "P7 · Identify the failing extension",
+        "title": "P7 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

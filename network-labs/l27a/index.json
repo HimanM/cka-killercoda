@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L27a · Which Service field changed?",
+        "title": "L27a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

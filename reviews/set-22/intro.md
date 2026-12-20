@@ -1,10 +1,10 @@
-## L16a · Two independent attachment checks
+**L16a · Two independent attachment checks**
 
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 24   /   Route orders exists but does not attach to a shared Gateway. Its namespace is shop and the Gateway lives in edge.
+#### Repair 24   /   Route orders exists but does not attach to a shared Gateway. Its namespace is shop and the Gateway lives in edge.
 
-### Question
+#### Question
 
 Which listener field governs permission to attach from shop?
 

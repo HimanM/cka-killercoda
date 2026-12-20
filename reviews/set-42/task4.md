@@ -1,10 +1,8 @@
-## T23 · Take a snapshot with explicit flags
-
 **Written checkpoint.** No resources are provisioned.
 
-### Save /var/backups/cka/direct.db from the local TLS endpoint. Do not stop the API server. A previous command reported “conflicting environment variable”. Finish with a checksum and an offline restore test in a new directory.
+#### Save /var/backups/cka/direct.db from the local TLS endpoint. Do not stop the API server. A previous command reported “conflicting environment variable”. Finish with a checksum and an offline restore test in a new directory.
 
-### Question
+#### Question
 
 Environment variable conflicting with an explicit etcdctl --endpoints flag
 

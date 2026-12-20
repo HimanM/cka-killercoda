@@ -1,10 +1,10 @@
-## A26 · From CSR approval to a working client
+**A26 · From CSR approval to a working client**
 
 **Written checkpoint.** No resources are provisioned.
 
-### A user’s request shows Approved but the exported file is empty. Repair the handoff without signing a new administrative identity or sharing the CA key. Use the intended CSR name from A3.
+#### A user’s request shows Approved but the exported file is empty. Repair the handoff without signing a new administrative identity or sharing the CA key. Use the intended CSR name from A3.
 
-### Question
+#### Question
 
 Status field containing an issued CSR certificate, using dot notation
 

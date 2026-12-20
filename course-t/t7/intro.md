@@ -1,6 +1,4 @@
-## T7 · What a successful restore looks like
-
-### Native two-node lab. Restore /var/backups/cka/before.db into a new directory with revision bump and compaction. Use the real controlplane peer URL. Keep /var/lib/etcd. Recover the original shop/release with color=blue. Create post-check in shop with ok=yes after recovery.
+#### Native two-node lab. Restore /var/backups/cka/before.db into a new directory with revision bump and compaction. Use the real controlplane peer URL. Keep /var/lib/etcd. Recover the original shop/release with color=blue. Create post-check in shop with ok=yes after recovery.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 

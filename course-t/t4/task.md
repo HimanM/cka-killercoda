@@ -1,6 +1,4 @@
-## T4 · Make a verifiable etcd backup
-
-### Native two-node lab. Work on controlplane. Save before.db under /var/backups/cka with a sha256sum sidecar ending in .sha256. Keep the API and etcd running.
+#### Native two-node lab. Work on controlplane. Save before.db under /var/backups/cka with a sha256sum sidecar ending in .sha256. Keep the API and etcd running.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 

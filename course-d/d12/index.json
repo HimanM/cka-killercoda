@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "D12 · LimitRange, quota and failed admission",
+        "title": "D12 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

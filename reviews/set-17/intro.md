@@ -1,10 +1,10 @@
-## L1a · Why the new replicas cannot fit
+**L1a · Why the new replicas cannot fit**
 
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 01   /   Three copies need 900m each. A worker has 3900m allocatable and 1800m requested by other workloads. The dashboard shows 40% idle CPU. Can all three fit?
+#### Repair 01   /   Three copies need 900m each. A worker has 3900m allocatable and 1800m requested by other workloads. The dashboard shows 40% idle CPU. Can all three fit?
 
-### Question
+#### Question
 
 Give remaining CPU and the equal per-replica maximum in millicores with units
 

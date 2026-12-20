@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L41b · Two different namespace permissions",
+        "title": "L41b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

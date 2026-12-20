@@ -1,10 +1,8 @@
-## T18 · Read one failure at a time
-
 **Written checkpoint.** No resources are provisioned.
 
-### The front door is reachable, but the operator cannot list Pods. Determine which of these reports calls for a storage check, a credential repair or an RBAC change. Keep the same context throughout.
+#### The front door is reachable, but the operator cannot list Pods. Determine which of these reports calls for a storage check, a credential repair or an RBAC change. Keep the same context throughout.
 
-### Question
+#### Question
 
 Give HTTP status numbers for missing authentication and denied authorization, in order
 

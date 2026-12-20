@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "B8 · Replace a broken Helm release",
+        "title": "B8 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

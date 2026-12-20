@@ -1,10 +1,8 @@
-## L10b · Binding failure or mount failure
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 16   /   The claim is Bound. The container remains in ContainerCreating with FailedMount.
+#### Repair 16   /   The claim is Bound. The container remains in ContainerCreating with FailedMount.
 
-### Question
+#### Question
 
 After binding, which node agent coordinates mounting through the storage interface? Give agent and interface acronym
 

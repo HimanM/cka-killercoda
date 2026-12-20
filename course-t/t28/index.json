@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T28 · A Ready node has an old heartbeat",
+        "title": "T28 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -1,10 +1,8 @@
-## L17b · Discovery and reconciliation fail differently
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 44   /   The Certificate object is stored. The expected Secret never appears.
+#### Repair 44   /   The Certificate object is stored. The expected Secret never appears.
 
-### Question
+#### Question
 
 Which cert-manager resource kind normally follows a Certificate when issuance starts?
 

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X8b · Replace a join token or a stale address",
+        "title": "X8b · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

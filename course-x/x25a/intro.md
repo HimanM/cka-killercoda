@@ -1,10 +1,8 @@
-## X25a · Delayed provisioning and an empty class
-
 **Written checkpoint.** No resources are provisioned.
 
-### A   A claim named scratch in dev uses a StorageClass with WaitForFirstConsumer. It remains Pending with no Pods using it. Create a consumer without bypassing the scheduler.
+#### A   A claim named scratch in dev uses a StorageClass with WaitForFirstConsumer. It remains Pending with no Pods using it. Create a consumer without bypassing the scheduler.
 
-### Question
+#### Question
 
 Which exact Pod spec field bypasses scheduling and must be avoided?
 

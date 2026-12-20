@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A6 · Bootstrap and join with kubeadm",
+        "title": "A6 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

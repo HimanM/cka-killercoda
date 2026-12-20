@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "P3 · Repair a failed Helm revision",
+        "title": "P3 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

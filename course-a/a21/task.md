@@ -1,10 +1,8 @@
-## A21 · Replace one missing component identity
-
 **Written checkpoint.** No resources are provisioned.
 
-### The scheduler’s client file is gone. API health is good. Keep the signing CA and avoid replacing any working files. Use the matching node configuration and the intended control-plane host.
+#### The scheduler’s client file is gone. API health is good. Keep the signing CA and avoid replacing any working files. Use the matching node configuration and the intended control-plane host.
 
-### Question
+#### Question
 
 Two arguments after kubeadm init phase for just the missing client
 

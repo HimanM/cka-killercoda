@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "D6 · Hard Pod anti-affinity",
+        "title": "D6 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

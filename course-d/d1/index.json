@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "D1 · Choose the right placement rule",
+        "title": "D1 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

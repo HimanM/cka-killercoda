@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W23 · One replica still serves the old release",
+        "title": "W23 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

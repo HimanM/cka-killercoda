@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L13a · Missing agents and stalled initialization",
+        "title": "L13a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

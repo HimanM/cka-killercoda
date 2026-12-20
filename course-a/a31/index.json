@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A31 · Install a restricted default kubeconfig",
+        "title": "A31 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

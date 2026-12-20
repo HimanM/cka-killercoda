@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T1 · When kubectl stops working",
+        "title": "T1 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

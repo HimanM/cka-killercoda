@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T27 · Only the stopped member’s database survives",
+        "title": "T27 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

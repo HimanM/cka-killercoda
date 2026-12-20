@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J31 · Read the port and target in an SRV record",
+        "title": "J31 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

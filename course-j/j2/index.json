@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "J2 · A Pod has no IP address",
+        "title": "J2 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "D2 · Node selectors and node labels",
+        "title": "D2 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

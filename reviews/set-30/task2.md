@@ -1,10 +1,8 @@
-## L41b · Two different namespace permissions
-
 **Written checkpoint.** No resources are provisioned.
 
-### Gateway 16   /   That route now needs the Service web in cka-gw. The parent accepts it but backend access is denied.
+#### Gateway 16   /   That route now needs the Service web in cka-gw. The parent accepts it but backend access is denied.
 
-### Question
+#### Question
 
 Give the authorization kind, target namespace and source namespace
 

@@ -1,10 +1,8 @@
-## D11 · Debug a Pod that cannot fit
-
 **Written checkpoint.** No resources are provisioned.
 
-### A three-replica application has one Pending Pod. The scheduler reports one untolerated taint, one affinity mismatch and one node with insufficient memory. The cluster has 6Gi of unused memory overall.
+#### A three-replica application has one Pending Pod. The scheduler reports one untolerated taint, one affinity mismatch and one node with insufficient memory. The cluster has 6Gi of unused memory overall.
 
-### Question
+#### Question
 
 Can the scheduler pool memory from different nodes? Give yes/no then the Pod resources field used for fit
 

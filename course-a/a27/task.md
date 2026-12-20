@@ -1,10 +1,8 @@
-## A27 · A join reaches an obsolete API endpoint
-
 **Written checkpoint.** No resources are provisioned.
 
-### After restoring the database, anonymous discovery works. A new worker still receives an old endpoint. Verify what kubeadm publishes before issuing any more join commands. This lab requires standard signed token discovery.
+#### After restoring the database, anonymous discovery works. A new worker still receives an old endpoint. Verify what kubeadm publishes before issuing any more join commands. This lab requires standard signed token discovery.
 
-### Question
+#### Question
 
 Discovery ConfigMap followed by its kubeconfig data key
 

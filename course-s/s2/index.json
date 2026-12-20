@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "S2 · Bind an existing volume and mount it",
+        "title": "S2 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

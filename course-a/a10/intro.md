@@ -1,10 +1,8 @@
-## A10 · Where kubeadm configuration comes from
-
 **Written checkpoint.** No resources are provisioned.
 
-### An instruction says to use --config "$CFG", but there is no such file in the backup. The API is still available. Recover the cluster-wide settings and identify which node-specific values are missing.
+#### An instruction says to use --config "$CFG", but there is no such file in the backup. The API is still available. Recover the cluster-wide settings and identify which node-specific values are missing.
 
-### Question
+#### Question
 
 Namespace, ConfigMap name and data key for kubeadm cluster settings
 

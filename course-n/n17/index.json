@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N17 · Install a Gateway controller in a lab",
+        "title": "N17 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

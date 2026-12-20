@@ -1,10 +1,8 @@
-## T7 · What a successful restore looks like
-
 **Written checkpoint.** No resources are provisioned.
 
-### A recovered member answers health checks. How can you distinguish the original state, an empty member and the requested snapshot? Design a test with a known value before and after the backup.
+#### A recovered member answers health checks. How can you distinguish the original state, an empty member and the requested snapshot? Design a test with a known value before and after the backup.
 
-### Question
+#### Question
 
 Choose the stronger proof of restored state, endpoint health or a pre-snapshot marker. Reply health or marker
 

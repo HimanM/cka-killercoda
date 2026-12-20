@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "X19a · A resolver works only for some clients",
+        "title": "X19a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

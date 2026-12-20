@@ -1,10 +1,8 @@
-## T19 · Diagnose an unhealthy etcd TLS client
-
 **Written checkpoint.** No resources are provisioned.
 
-### etcdctl reports an unhealthy cluster. The final error says context deadline exceeded. The API still serves requests. Two clients used different certificate flags. Diagnose the inner errors before deciding whether data recovery is warranted.
+#### etcdctl reports an unhealthy cluster. The final error says context deadline exceeded. The API still serves requests. Two clients used different certificate flags. Diagnose the inner errors before deciding whether data recovery is warranted.
 
-### Question
+#### Question
 
 Three etcdctl TLS flags for trusted CA, client certificate and private key
 

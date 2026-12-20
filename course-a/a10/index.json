@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A10 · Where kubeadm configuration comes from",
+        "title": "A10 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

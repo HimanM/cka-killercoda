@@ -1,10 +1,8 @@
-## L17a · Discovery and reconciliation fail differently
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 25   /   A newly installed kind reports no matches even though a CRD with that plural exists.
+#### Repair 25   /   A newly installed kind reports no matches even though a CRD with that plural exists.
 
-### Question
+#### Question
 
 Which boolean in each CRD version determines whether clients can call it?
 

@@ -1,10 +1,8 @@
-## L3b · A failed start and a failed pull
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 05   /   An update stalls before a container starts. Decide whether to repair an image tag or registry credentials.
+#### Repair 05   /   An update stalls before a container starts. Decide whether to repair an image tag or registry credentials.
 
-### Question
+#### Question
 
 Which Pod section records registry pull failures before logs exist?
 

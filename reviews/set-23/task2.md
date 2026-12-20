@@ -1,10 +1,8 @@
-## L19b · Drain blocked and high priority waiting
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 35   /   A high-priority Pod remains Pending. All matching workers are tainted and preemption is Never.
+#### Repair 35   /   A high-priority Pod remains Pending. All matching workers are tainted and preemption is Never.
 
-### Question
+#### Question
 
 Which Pod array permits matching taints? Does priority replace it? Give the field then yes/no
 

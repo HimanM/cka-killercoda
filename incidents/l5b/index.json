@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L5b · An outage across namespaces",
+        "title": "L5b · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

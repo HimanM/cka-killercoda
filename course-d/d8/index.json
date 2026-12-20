@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "D8 · Taints, tolerations and dedicated nodes",
+        "title": "D8 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

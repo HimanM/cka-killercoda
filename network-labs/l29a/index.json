@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L29a · A blocked request and a blocked lookup",
+        "title": "L29a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

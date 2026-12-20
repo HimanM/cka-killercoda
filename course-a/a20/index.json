@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A20 · Resume bootstrap through the first API response",
+        "title": "A20 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

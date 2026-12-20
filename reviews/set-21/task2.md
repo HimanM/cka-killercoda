@@ -1,10 +1,8 @@
-## L13b · Missing agents and stalled initialization
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 20   /   Pod init-shop shows Init:0/1 and no application logs. Its initializer waits for db on the wrong port.
+#### Repair 20   /   Pod init-shop shows Init:0/1 and no application logs. Its initializer waits for db on the wrong port.
 
-### Question
+#### Question
 
 Give the two-word kubectl operation for reading the initializer output
 

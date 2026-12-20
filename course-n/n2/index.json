@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N2 · Fix a Service with no traffic",
+        "title": "N2 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

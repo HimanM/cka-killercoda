@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A28 · A worker failed halfway through joining",
+        "title": "A28 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -1,10 +1,8 @@
-## G1 · Three backends you can tell apart
-
 **Written checkpoint.** No resources are provisioned.
 
-### Prove whether a route sent the request to web, api or canary. Three identical nginx welcome pages would conceal a routing error. Prepare this disposable namespace once. Use the lab controller and class in N17.
+#### Prove whether a route sent the request to web, api or canary. Three identical nginx welcome pages would conceal a routing error. Prepare this disposable namespace once. Use the lab controller and class in N17.
 
-### Question
+#### Question
 
 Three response body markers to distinguish backends, in prompt order
 

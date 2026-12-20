@@ -1,10 +1,8 @@
-## L32b · Name resolution and proxy bootstrap
-
 **Written checkpoint.** No resources are provisioned.
 
-### Network 20   /   A new kube-proxy-free cluster has no Service forwarding. Cilium tries the Kubernetes Service IP during startup.
+#### Network 20   /   A new kube-proxy-free cluster has no Service forwarding. Cilium tries the Kubernetes Service IP during startup.
 
-### Question
+#### Question
 
 Which two Cilium Helm keys select a direct API endpoint, host first?
 

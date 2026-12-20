@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N16 · Route one gRPC method",
+        "title": "N16 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

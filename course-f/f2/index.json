@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "F2 · Build and inspect YAML",
+        "title": "F2 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

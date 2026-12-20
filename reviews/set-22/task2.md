@@ -1,10 +1,8 @@
-## L16b · Two independent attachment checks
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 30   /   Attachment is permitted but the route still misses listener secure. The HTTPS listener only serves store.lab.
+#### Repair 30   /   Attachment is permitted but the route still misses listener secure. The HTTPS listener only serves store.lab.
 
-### Question
+#### Question
 
 Give the required sectionName and matching hostname
 

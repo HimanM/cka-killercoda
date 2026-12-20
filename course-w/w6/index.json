@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W6 · Combine placement and admission rules",
+        "title": "W6 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "P23 · Generate a Secret and update the right Pod",
+        "title": "P23 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

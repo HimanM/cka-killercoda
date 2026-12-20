@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A19 · Reconstruct settings when the API is down",
+        "title": "A19 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

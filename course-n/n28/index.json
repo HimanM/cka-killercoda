@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N28 · Give the endpoint an individual name",
+        "title": "N28 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

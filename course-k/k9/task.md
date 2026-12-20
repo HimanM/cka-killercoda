@@ -1,10 +1,8 @@
-## K9 · Reset the right lab and retry
-
 **Written checkpoint.** No resources are provisioned.
 
-### A second attempt starts with AlreadyExists errors. Another attempt shows an empty endpoint list and a third gives a perfect configuration score with failed requests. Recover the practice workflow safely.
+#### A second attempt starts with AlreadyExists errors. Another attempt shows an empty endpoint list and a third gives a perfect configuration score with failed requests. Recover the practice workflow safely.
 
-### Question
+#### Question
 
 Safest way to obtain a pristine attempt, reuse or fresh?
 

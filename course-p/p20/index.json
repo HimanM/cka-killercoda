@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "P20 · The failed release contains the right image",
+        "title": "P20 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

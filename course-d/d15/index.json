@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "D15 · The other Pod can block placement",
+        "title": "D15 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

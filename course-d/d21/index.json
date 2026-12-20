@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "D21 · Observe a scheduler failover",
+        "title": "D21 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

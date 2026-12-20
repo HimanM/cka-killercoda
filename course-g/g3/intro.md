@@ -1,10 +1,8 @@
-## G3 · Test the proxy without a public IP
-
 **Written checkpoint.** No resources are provisioned.
 
-### The class is accepted and both resources exist, yet the load balancer has no address. Prove local routing and record exactly what is still unresolved.
+#### The class is accepted and both resources exist, yet the load balancer has no address. Prove local routing and record exactly what is still unresolved.
 
-### Question
+#### Question
 
 Which kubectl operation can reach a proxy Service through the API? Give the verb only
 

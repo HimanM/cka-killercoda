@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N8 · Build a Gateway and attach a route",
+        "title": "N8 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

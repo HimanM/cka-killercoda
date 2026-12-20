@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W17 · Admission, QoS and a missing replica",
+        "title": "W17 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

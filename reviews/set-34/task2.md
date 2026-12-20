@@ -1,10 +1,8 @@
-## N17 · Install a Gateway controller in a lab
-
 **Written checkpoint.** No resources are provisioned.
 
-### A fresh practice cluster has no Gateway API resources or controller. The exercise explicitly selects Envoy Gateway. Build a class named cka-eg and verify the controller takes ownership.
+#### A fresh practice cluster has no Gateway API resources or controller. The exercise explicitly selects Envoy Gateway. Build a class named cka-eg and verify the controller takes ownership.
 
-### Question
+#### Question
 
 Full controllerName for the default Envoy Gateway controller
 

@@ -1,10 +1,8 @@
-## X13b · An API exists but nothing reconciles
-
 **Written checkpoint.** No resources are provisioned.
 
-### B   Issuer lab is accepted in shop. Certificate site in data cannot resolve it. The operator and webhook are healthy. Keep the issuer namespaced.
+#### B   Issuer lab is accepted in shop. Certificate site in data cannot resolve it. The operator and webhook are healthy. Keep the issuer namespaced.
 
-### Question
+#### Question
 
 Name the issuer kind and the namespace in which to make it available for this Certificate
 

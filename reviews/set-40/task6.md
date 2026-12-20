@@ -1,10 +1,8 @@
-## T13 · Choose repair, replacement or restore
-
 **Written checkpoint.** No resources are provisioned.
 
-### Three etcd members exist. One disk has failed. The other two can commit proposals. A colleague suggests restoring yesterday’s snapshot to all members. What should happen first?
+#### Three etcd members exist. One disk has failed. The other two can commit proposals. A colleague suggests restoring yesterday’s snapshot to all members. What should happen first?
 
-### Question
+#### Question
 
 Can the two live members still commit? Give yes/no and required quorum size
 

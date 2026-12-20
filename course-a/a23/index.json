@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A23 · Finish configuration, discovery and add-ons",
+        "title": "A23 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

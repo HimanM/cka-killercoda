@@ -1,10 +1,8 @@
-## A9 · Log in with the certificate you issued
-
 **Written checkpoint.** No resources are provisioned.
 
-### Use mira.crt and mira.key from A3 with the RoleBinding in A4. Demonstrate actual authentication without impersonation. Leave the administrator’s default context unchanged.
+#### Use mira.crt and mira.key from A3 with the RoleBinding in A4. Demonstrate actual authentication without impersonation. Leave the administrator’s default context unchanged.
 
-### Question
+#### Question
 
 Two kubectl words that reveal the authenticated identity
 

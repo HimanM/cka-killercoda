@@ -1,10 +1,8 @@
-## X1b · A worker stops accepting Pods
-
 **Written checkpoint.** No resources are provisioned.
 
-### B   The node now shows Unknown. The API is healthy. The lease has stopped advancing and the worker’s runtime is healthy. On w2, kubelet is inactive after boot.
+#### B   The node now shows Unknown. The API is healthy. The lease has stopped advancing and the worker’s runtime is healthy. On w2, kubelet is inactive after boot.
 
-### Question
+#### Question
 
 Give the systemctl command to enable kubelet persistently and start it now
 

@@ -1,10 +1,8 @@
-## X8a · Replace a join token or a stale address
-
 **Written checkpoint.** No resources are provisioned.
 
-### A   A prepared worker needs a fresh short-lived join command. The previous token expired. Preserve the current discovery CA verification.
+#### A   A prepared worker needs a fresh short-lived join command. The previous token expired. Preserve the current discovery CA verification.
 
-### Question
+#### Question
 
 Give the kubeadm token create flag to emit a complete join command
 

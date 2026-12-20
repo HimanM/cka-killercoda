@@ -1,10 +1,8 @@
-## L5a · Namespace failure or DNS outage
-
 **Written checkpoint.** No resources are provisioned.
 
-### Repair 08   /   A client in tools resolves api.shop but fails to resolve api. Clients in shop use api successfully.
+#### Repair 08   /   A client in tools resolves api.shop but fails to resolve api. Clients in shop use api successfully.
 
-### Question
+#### Question
 
 Shortest namespace-qualified DNS name for this caller
 

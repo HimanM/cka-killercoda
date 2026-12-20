@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "N6 · Allow DNS and one egress path",
+        "title": "N6 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

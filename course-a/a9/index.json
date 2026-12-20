@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "A9 · Log in with the certificate you issued",
+        "title": "A9 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

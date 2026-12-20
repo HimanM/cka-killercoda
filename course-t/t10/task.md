@@ -1,6 +1,4 @@
-## T10 · Read the last failure and measure load
-
-### In shop the app container of Deployment checkout restarts after a command edit. Capture its previous log before replacing the Pod.
+#### In shop the app container of Deployment checkout restarts after a command edit. Capture its previous log before replacing the Pod.
 
 Save that log to ~/previous.log. Restore both containers to Ready. Keep their names and images.
 

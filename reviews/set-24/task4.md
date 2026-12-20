@@ -1,10 +1,8 @@
-## L24b · No network after bootstrap
-
 **Written checkpoint.** No resources are provisioned.
 
-### Network 02   /   One worker fails CNI ADD with “failed to find plugin bridge”. Other workers are healthy.
+#### Network 02   /   One worker fails CNI ADD with “failed to find plugin bridge”. Other workers are healthy.
 
-### Question
+#### Question
 
 Give the missing plugin binary path in the standard CNI directory
 

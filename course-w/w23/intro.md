@@ -1,6 +1,4 @@
-## W23 · One replica still serves the old release
-
-### In studio, complete the staged ledger rollout. Both existing ordinals must run TRACK=blue. Keep two replicas, the original StatefulSet and automatic rolling updates for all ordinals. Do not directly delete the Pods.
+#### In studio, complete the staged ledger rollout. Both existing ordinals must run TRACK=blue. Keep two replicas, the original StatefulSet and automatic rolling updates for all ordinals. Do not directly delete the Pods.
 
 ---
 

@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "P17 · Build a namespace-specific overlay",
+        "title": "P17 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

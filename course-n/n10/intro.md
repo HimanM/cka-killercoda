@@ -1,10 +1,8 @@
-## N10 · Migrate HTTPS without losing the host
-
 **Written checkpoint.** No resources are provisioned.
 
-### Move the Ingress from N7 to the shop Gateway in N8. Keep the path and certificate. Redirect HTTP clients to HTTPS. Preserve the original Ingress until both requests pass.
+#### Move the Ingress from N7 to the shop Gateway in N8. Keep the path and certificate. Redirect HTTP clients to HTTPS. Preserve the original Ingress until both requests pass.
 
-### Question
+#### Question
 
 TLS termination mode and Gateway API redirect filter
 

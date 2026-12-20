@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T14 · Understand a NOSPACE alarm",
+        "title": "T14 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

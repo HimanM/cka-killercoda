@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "L46a · Find the proxy that serves this Gateway",
+        "title": "L46a · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

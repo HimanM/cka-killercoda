@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T13 · Choose repair, replacement or restore",
+        "title": "T13 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

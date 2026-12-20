@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "T6 · Switch storage and prove recovery",
+        "title": "T6 · Hands-on",
         "text": "task.md",
         "verify": "verify.sh"
       }

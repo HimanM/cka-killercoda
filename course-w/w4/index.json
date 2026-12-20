@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W4 · Size three replicas on one node",
+        "title": "W4 · Written checkpoint",
         "text": "task.md",
         "verify": "verify.sh"
       }

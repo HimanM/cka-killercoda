@@ -1,10 +1,8 @@
-## D1 · Choose the right placement rule
-
 **Written checkpoint.** No resources are provisioned.
 
-### A team asks for four outcomes. Run only on SSD nodes, stay close to cache Pods, keep frontends on different hosts and distribute replicas evenly across zones. Which object does the scheduler inspect in each case?
+#### A team asks for four outcomes. Run only on SSD nodes, stay close to cache Pods, keep frontends on different hosts and distribute replicas evenly across zones. Which object does the scheduler inspect in each case?
 
-### Question
+#### Question
 
 One Pod spec key for exact node labels, two affinity subkeys, then the spread key
 
