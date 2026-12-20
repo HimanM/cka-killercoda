@@ -1,10 +1,10 @@
 ## L33a · The listener and its backend disagree
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Network 16   /   No traffic reaches a route. The parent Gateway exists but the named listener has zero attached routes.
+### Network 16   /   No traffic reaches a route. The parent Gateway exists but the named listener has zero attached routes.
 
-**Question**
+### Question
 
 Name the parent reference field selecting a listener and listener field authorizing namespaces
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L33a.answer`
 
-Select **Check** after solving. For details run `verifyexam L33a`. Read the prompt again with `cat ~/L33a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L33a`.
 
 <details><summary>Tip</summary>
 

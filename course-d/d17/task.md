@@ -1,10 +1,10 @@
 ## D17 · The tainted zone still counts
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Two workers in east and one in west match pool=general. The west worker is reserved for data jobs. A second ledger replica cannot use west and cannot fit in east. Keep the reservation and distribute only across usable zones.
+### Two workers in east and one in west match pool=general. The west worker is reserved for data jobs. A second ledger replica cannot use west and cannot fit in east. Keep the reservation and distribute only across usable zones.
 
-**Question**
+### Question
 
 Give the topology spread field and value that exclude untolerated taints
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/D17.answer`
 
-Select **Check** after solving. For details run `verifyexam D17`. Read the prompt again with `cat ~/D17.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam D17`.
 
 <details><summary>Tip</summary>
 

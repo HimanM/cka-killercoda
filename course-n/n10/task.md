@@ -1,10 +1,10 @@
 ## N10 · Migrate HTTPS without losing the host
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Move the Ingress from N7 to the shop Gateway in N8. Keep the path and certificate. Redirect HTTP clients to HTTPS. Preserve the original Ingress until both requests pass.
+### Move the Ingress from N7 to the shop Gateway in N8. Keep the path and certificate. Redirect HTTP clients to HTTPS. Preserve the original Ingress until both requests pass.
 
-**Question**
+### Question
 
 TLS termination mode and Gateway API redirect filter
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/N10.answer`
 
-Select **Check** after solving. For details run `verifyexam N10`. Read the prompt again with `cat ~/N10.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam N10`.
 
 <details><summary>Tip</summary>
 

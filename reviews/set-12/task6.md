@@ -1,10 +1,10 @@
 ## G5 · Move TLS termination to the listener
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Migrate app.example.com/app from an Ingress. Terminate TLS on edge. Preserve the original Service and the old Ingress while testing. The example files contain the approved leaf chain, private key and trusted CA.
+### Migrate app.example.com/app from an Ingress. Terminate TLS on edge. Preserve the original Service and the old Ingress while testing. The example files contain the approved leaf chain, private key and trusted CA.
 
-**Question**
+### Question
 
 TLS listener mode and secret reference array key
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/G5.answer`
 
-Select **Check** after solving. For details run `verifyexam G5`. Read the prompt again with `cat ~/G5.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam G5`.
 
 <details><summary>Tip</summary>
 

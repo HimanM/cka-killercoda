@@ -1,10 +1,10 @@
 ## P18 · Replace a value after adding a prefix
 
-Finish P17. Render the final Service name into the HOST variable without hard-coding west-web in the patch. Generate COLOR=blue and preserve the existing Service and Deployment selectors.
+### Use the supplied base, west/service.yaml and west/env.yaml in ~/cka-mock/05. Render west-web and its Service in dev. Add team=orders to the Pod template. Keep the base and both selectors unchanged.
 
-Work from ~/cka-mock/05. Complete the west overlay and save /tmp/blue.yaml.
+Generate ConfigMap flags with COLOR=blue. Populate HOST from the final Service name by replacement. Save the render to /tmp/blue.yaml.
 
-Select **Check** after solving. For details run `verifyexam P18`. Read the prompt again with `cat ~/P18.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam P18`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## W8 · Set priority without forcing preemption
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Create a non-preempting PriorityClass for indexers. Its value must be one less than the highest existing non-system class. The current user-defined values are 1000 and 9000. Apply the class to shop/indexer.
+### Create a non-preempting PriorityClass for indexers. Its value must be one less than the highest existing non-system class. The current user-defined values are 1000 and 9000. Apply the class to shop/indexer.
 
-**Question**
+### Question
 
 Required priority value and preemptionPolicy
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/W8.answer`
 
-Select **Check** after solving. For details run `verifyexam W8`. Read the prompt again with `cat ~/W8.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam W8`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## L30b · Policy scope and leftover Flannel state
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Network 18   /   A planned migration removed the Flannel DaemonSet. New sandbox errors still mention flannel.
+### Network 18   /   A planned migration removed the Flannel DaemonSet. New sandbox errors still mention flannel.
 
-**Question**
+### Question
 
 Give the standard path containing old CNI config and the previous plugin name
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L30b.answer`
 
-Select **Check** after solving. For details run `verifyexam L30b`. Read the prompt again with `cat ~/L30b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L30b`.
 
 <details><summary>Tip</summary>
 

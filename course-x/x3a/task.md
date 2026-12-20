@@ -1,10 +1,10 @@
 ## X3a · Find the busiest workload accurately
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A   Save the highest CPU-consuming Pod in shop as a single bare name in /tmp/hot. A second question asks which of its containers is responsible.
+### A   Save the highest CPU-consuming Pod in shop as a single bare name in /tmp/hot. A second question asks which of its containers is responsible.
 
-**Question**
+### Question
 
 Two kubectl top flags for sorting by CPU and omitting headers
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X3a.answer`
 
-Select **Check** after solving. For details run `verifyexam X3a`. Read the prompt again with `cat ~/X3a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X3a`.
 
 <details><summary>Tip</summary>
 

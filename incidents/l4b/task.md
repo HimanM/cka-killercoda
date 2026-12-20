@@ -1,10 +1,10 @@
 ## L4b · First fix selection, then the socket
 
-Repair 07   /   Slice addresses now exist. Requests to Service port 80 fail while a direct connection to Pod port 8080 succeeds.
+### Repair 07   /   Slice addresses now exist. Requests to Service port 80 fail while a direct connection to Pod port 8080 succeeds.
 
 Repair the existing Service catalog in shop. Preserve port 80. Test from tools/probe.
 
-Select **Check** after solving. For details run `verifyexam L4b`. Read the prompt again with `cat ~/L4b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L4b`.
 
 <details><summary>Tip</summary>
 

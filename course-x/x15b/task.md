@@ -1,10 +1,10 @@
 ## X15b · Policy directions and port translation
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-B   The frontend Service exposes 80 and sends to 8080. An ingress policy permits only TCP 80 on the server Pods. Direct access to 8080 fails from an otherwise eligible Pod.
+### B   The frontend Service exposes 80 and sends to 8080. An ingress policy permits only TCP 80 on the server Pods. Direct access to 8080 fails from an otherwise eligible Pod.
 
-**Question**
+### Question
 
 Transport and port to allow at the server Pod
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X15b.answer`
 
-Select **Check** after solving. For details run `verifyexam X15b`. Read the prompt again with `cat ~/X15b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X15b`.
 
 <details><summary>Tip</summary>
 

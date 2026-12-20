@@ -1,10 +1,10 @@
 ## L16a · Two independent attachment checks
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 24   /   Route orders exists but does not attach to a shared Gateway. Its namespace is shop and the Gateway lives in edge.
+### Repair 24   /   Route orders exists but does not attach to a shared Gateway. Its namespace is shop and the Gateway lives in edge.
 
-**Question**
+### Question
 
 Which listener field governs permission to attach from shop?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L16a.answer`
 
-Select **Check** after solving. For details run `verifyexam L16a`. Read the prompt again with `cat ~/L16a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L16a`.
 
 <details><summary>Tip</summary>
 

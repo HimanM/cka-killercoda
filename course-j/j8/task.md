@@ -1,10 +1,10 @@
 ## J8 · No kube-proxy DaemonSet
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-The cluster has no kube-proxy Pods. Services work on w1. A client on w2 cannot reach a ClusterIP even though the target is healthy. Check whether Cilium intentionally handles forwarding.
+### The cluster has no kube-proxy Pods. Services work on w1. A client on w2 cannot reach a ClusterIP even though the target is healthy. Check whether Cilium intentionally handles forwarding.
 
-**Question**
+### Question
 
 With Cilium proxy replacement, which DaemonSet should you inspect instead?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/J8.answer`
 
-Select **Check** after solving. For details run `verifyexam J8`. Read the prompt again with `cat ~/J8.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam J8`.
 
 <details><summary>Tip</summary>
 

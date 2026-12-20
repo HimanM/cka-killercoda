@@ -1,1 +1,9 @@
-Setup runs in the background. Wait for **Ready** and the first question in the terminal, then open the first step for **Check**. Do not rerun setup. If setup stops, inspect `~/.cka-start/setup.log`.
+## D10 · Remove one scheduling gate safely
+
+### Pod held in shop carries two scheduling gates. Remove only lab.example/approved. Preserve lab.example/capacity and explain why the Pod can still show SchedulingGated.
+
+Pod held exists with both gates.
+
+---
+
+Wait for **Ready** before working. Open the first step for **Check** and hints. If setup fails, inspect `~/.cka-start/setup.log`.

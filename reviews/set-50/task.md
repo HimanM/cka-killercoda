@@ -1,10 +1,10 @@
 ## X20a · Stop a bad rollout and pause a good one
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A   The shop/web Deployment switched to a missing tag. Roll it back to the verified second revision. Preserve configuration changes outside the Pod template.
+### A   The shop/web Deployment switched to a missing tag. Roll it back to the verified second revision. Preserve configuration changes outside the Pod template.
 
-**Question**
+### Question
 
 Give the rollout undo flag for the requested revision
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X20a.answer`
 
-Select **Check** after solving. For details run `verifyexam X20a`. Read the prompt again with `cat ~/X20a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X20a`.
 
 <details><summary>Tip</summary>
 

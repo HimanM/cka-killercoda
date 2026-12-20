@@ -1,10 +1,10 @@
 ## X12b · CNI, CRI or CSI on the same node?
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-B   Another Pod has a working sandbox but events report that the CSI driver is missing on w2. Other Pods on w2 communicate normally.
+### B   Another Pod has a working sandbox but events report that the CSI driver is missing on w2. Other Pods on w2 communicate normally.
 
-**Question**
+### Question
 
 Which cluster-scoped kind records registered storage drivers on a particular node?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X12b.answer`
 
-Select **Check** after solving. For details run `verifyexam X12b`. Read the prompt again with `cat ~/X12b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X12b`.
 
 <details><summary>Tip</summary>
 

@@ -66,7 +66,7 @@ def courses():
                 prompt = (ROOT / path / step["text"]).read_text().split("<details>", 1)[0]
                 if row["prompt"] not in prompt or row["title"] not in step["title"]:
                     raise ValueError(f"Regenerate the course before building {path} / {q}")
-                material.append(dict(id=q, data=row, text=prompt.split("\n", 1)[1].strip()))
+                material.append(dict(id=q, data=row, text=re.sub(r"(?m)^### ", "", prompt.split("\n", 1)[1]).strip()))
             lab = dict(path=path, title=index["title"], host=HOSTS[index["backend"]["imageid"]],
                        steps=material, written=written, group=slug)
             if is_set:
@@ -404,7 +404,7 @@ class Site:
                 f'<h1>{esc(title)}</h1><div class="metadata">{label(mode(lab))}'
                 f'<span>{esc(lab["host"])}</span><span>{subtitle}</span>{"" if is_set else save(key)}</div>')
         intro = (ROOT / lab["path"] / "intro.md").read_text()
-        intro = re.sub(r"(?m)^## .*$", "", intro).strip()
+        intro = intro.split("\n---\n", 1)[1].strip()
         body += f'<div class="start">{launch(lab)}<div>{markdown(intro)}</div></div>'
         if is_set:
             if lab["written"]:

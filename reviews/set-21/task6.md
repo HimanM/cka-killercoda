@@ -1,10 +1,10 @@
 ## L15b · Find the failing virtual host
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 31   /   The Gateway serves a valid certificate for one site. A second hostname reports a mismatch.
+### Repair 31   /   The Gateway serves a valid certificate for one site. A second hostname reports a mismatch.
 
-**Question**
+### Question
 
 Name the TLS handshake extension acronym selecting the host, then certificate name extension acronym
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L15b.answer`
 
-Select **Check** after solving. For details run `verifyexam L15b`. Read the prompt again with `cat ~/L15b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L15b`.
 
 <details><summary>Tip</summary>
 

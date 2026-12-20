@@ -1,14 +1,14 @@
 ## X23a · Startup failures and blocked maintenance
 
-A   A new version needs 95 seconds to start. Liveness kills it after 30 seconds. Under spec.template.spec.containers, add a startup probe for /started on 8080 with a nominal two-minute allowance. Preserve the running-state checks.
+### A   Deployment shop/api needs 95 seconds to initialize. Liveness currently interrupts startup. Add an HTTP startup probe for /started on port 8080 with a nominal two-minute allowance.
 
-Repair Deployment api. The grader checks the probe configuration. This nginx stand-in serves the existing root checks only.
+Preserve the existing readiness and liveness checks. Restore both replicas.
 
-Select **Check** after solving. For details run `verifyexam X23a`. Read the prompt again with `cat ~/X23a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X23a`.
 
 <details><summary>Tip</summary>
 
-The eviction budget applies to voluntary disruption. It cannot prevent an involuntary node outage. A scale command creates desired capacity and a readiness check proves usable capacity.
+Compare the probe failure window with the time needed for initialization. A new Pod may be Running long before it is Ready.
 
 </details>
 
@@ -46,11 +46,11 @@ startupProbe:
 
 ```bash
 alias k=kubectl
-k -n shop rollout status deploy/api --timeout=180s
+k -n shop rollout status deploy/api --timeout=300s
 k -n shop get pods -l app=api
 ```{{copy}}
 
-The startup probe gates liveness and readiness until it succeeds. Verify restarts stop increasing. The process must implement the selected path.
+The startup probe gates liveness and readiness until it succeeds. Verify restarts stop increasing. Each new Pod waits 95 seconds before serving HTTP. A rolling update can initialize the replicas in sequence.
 
 </details>
 

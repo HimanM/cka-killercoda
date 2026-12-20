@@ -1,10 +1,10 @@
 ## F8 · Change one field and preserve the rest
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Label the intended worker, record the owner of web and change only a container image. Decide between a named edit and a patch before you type.
+### Label the intended worker, record the owner of web and change only a container image. Decide between a named edit and a patch before you type.
 
-**Question**
+### Question
 
 Which metadata list links the child to its controller, then which kubectl two-word operation changes an image by container name?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/F8.answer`
 
-Select **Check** after solving. For details run `verifyexam F8`. Read the prompt again with `cat ~/F8.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam F8`.
 
 <details><summary>Tip</summary>
 

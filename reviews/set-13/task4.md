@@ -1,10 +1,10 @@
 ## J1 · Network triage on one sheet
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Client probe in tools cannot open web.shop on TCP 80. Decide what to inspect in the first two minutes. Assume the client image has wget and nslookup. Run each test from that client.
+### Client probe in tools cannot open web.shop on TCP 80. Decide what to inspect in the first two minutes. Assume the client image has wget and nslookup. Run each test from that client.
 
-**Question**
+### Question
 
 Backend listens on 8080. Give the two numeric ports to test, direct Pod then Service
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/J1.answer`
 
-Select **Check** after solving. For details run `verifyexam J1`. Read the prompt again with `cat ~/J1.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam J1`.
 
 <details><summary>Tip</summary>
 

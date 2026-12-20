@@ -1,10 +1,10 @@
 ## P14 · Check Helm syntax in twenty seconds
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A command copied from an older lab returns unknown flag: --all. Locate release pilot4 in any namespace, inspect its history and show both user-set values and effective chart values.
+### A command copied from an older lab returns unknown flag: --all. Locate release pilot4 in any namespace, inspect its history and show both user-set values and effective chart values.
 
-**Question**
+### Question
 
 Give the short Helm flag for searching all namespaces and the command word used for revision records
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/P14.answer`
 
-Select **Check** after solving. For details run `verifyexam P14`. Read the prompt again with `cat ~/P14.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam P14`.
 
 <details><summary>Tip</summary>
 

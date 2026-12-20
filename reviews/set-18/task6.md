@@ -1,10 +1,10 @@
 ## L6b · Two ways to lose policy connectivity
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 32   /   The Tigera operator is Ready. New Pods still fail to obtain addresses on w2.
+### Repair 32   /   The Tigera operator is Ready. New Pods still fail to obtain addresses on w2.
 
-**Question**
+### Question
 
 Name the standard Calico node DaemonSet and IP allocation subsystem acronym
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L6b.answer`
 
-Select **Check** after solving. For details run `verifyexam L6b`. Read the prompt again with `cat ~/L6b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L6b`.
 
 <details><summary>Tip</summary>
 

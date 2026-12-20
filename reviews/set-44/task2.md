@@ -1,10 +1,10 @@
 ## W11 · Deployment, DaemonSet or StatefulSet
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A log agent must run on every eligible Linux node. A separate database needs a stable per-replica identity and separate claims. Choose a controller for each and explain the difference from a Deployment.
+### A log agent must run on every eligible Linux node. A separate database needs a stable per-replica identity and separate claims. Choose a controller for each and explain the difference from a Deployment.
 
-**Question**
+### Question
 
 Controller for per-node placement, then controller for stable replicas
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/W11.answer`
 
-Select **Check** after solving. For details run `verifyexam W11`. Read the prompt again with `cat ~/W11.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam W11`.
 
 <details><summary>Tip</summary>
 

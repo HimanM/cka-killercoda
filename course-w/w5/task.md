@@ -1,10 +1,10 @@
 ## W5 · Choose the right health probe
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A service needs up to 90 seconds to start. Stop routing to it when its dependency is down. Restart the process only when its own health endpoint fails repeatedly.
+### A service needs up to 90 seconds to start. Stop routing to it when its dependency is down. Restart the process only when its own health endpoint fails repeatedly.
 
-**Question**
+### Question
 
 Give the three probe keys in order for slow boot, traffic eligibility and restarting a stuck process
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/W5.answer`
 
-Select **Check** after solving. For details run `verifyexam W5`. Read the prompt again with `cat ~/W5.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam W5`.
 
 <details><summary>Tip</summary>
 

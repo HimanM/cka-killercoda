@@ -1,10 +1,10 @@
 ## N14 · Read EndpointSlices and proxy behavior
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Direct Pod requests work. Traffic through one NodePort fails only when sent to a node with no local backend. Determine whether this is expected and retain the client source address if required.
+### Direct Pod requests work. Traffic through one NodePort fails only when sent to a node with no local backend. Determine whether this is expected and retain the client source address if required.
 
-**Question**
+### Question
 
 Give the externalTrafficPolicy value that excludes remote endpoints
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/N14.answer`
 
-Select **Check** after solving. For details run `verifyexam N14`. Read the prompt again with `cat ~/N14.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam N14`.
 
 <details><summary>Tip</summary>
 

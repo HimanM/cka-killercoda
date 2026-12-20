@@ -1,10 +1,10 @@
 ## X12a · CNI, CRI or CSI on the same node?
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A   A new Calico cluster has a healthy operator Deployment. No network agent starts. The supplied bundle contains a CRD file, the operator and a separate custom-resources.yaml. Find the missing stage.
+### A   A new Calico cluster has a healthy operator Deployment. No network agent starts. The supplied bundle contains a CRD file, the operator and a separate custom-resources.yaml. Find the missing stage.
 
-**Question**
+### Question
 
 Name the Tigera custom resource kind and its standard instance name for installation
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X12a.answer`
 
-Select **Check** after solving. For details run `verifyexam X12a`. Read the prompt again with `cat ~/X12a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X12a`.
 
 <details><summary>Tip</summary>
 

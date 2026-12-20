@@ -1,10 +1,10 @@
 ## T28 · A Ready node has an old heartbeat
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Worker w2 returned after a restart. Someone ran kubectl wait and immediately saw Ready. The kubelet journal still shows connection errors. Decide whether the node has actually resumed reporting and which service to inspect next.
+### Worker w2 returned after a restart. Someone ran kubectl wait and immediately saw Ready. The kubelet journal still shows connection errors. Decide whether the node has actually resumed reporting and which service to inspect next.
 
-**Question**
+### Question
 
 Name the Lease spec field that must keep advancing after the restart
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/T28.answer`
 
-Select **Check** after solving. For details run `verifyexam T28`. Read the prompt again with `cat ~/T28.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T28`.
 
 <details><summary>Tip</summary>
 

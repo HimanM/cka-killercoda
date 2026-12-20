@@ -1,10 +1,10 @@
 ## L22a · A certificate for the former address
 
-Repair 41   /   The API moved to 10.0.0.12. Its leaf certificate covers only 10.0.0.11. Retain the original CA.
+### Repair 41   /   The API moved to 10.0.0.12. Its leaf certificate covers only 10.0.0.11. Retain the original CA.
 
 Adapted lab. Use the training CA in ~/pki to issue server.crt for 10.0.0.12 with the existing server.key. Do not modify cluster PKI.
 
-Select **Check** after solving. For details run `verifyexam L22a`. Read the prompt again with `cat ~/L22a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L22a`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## L37b · Canary weights and the Service port
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 08   /   An existing Service api publishes 8081 and targets container port 80. Traffic through the route fails.
+### Gateway 08   /   An existing Service api publishes 8081 and targets container port 80. Traffic through the route fails.
 
-**Question**
+### Question
 
 Give the correct backend reference port
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L37b.answer`
 
-Select **Check** after solving. For details run `verifyexam L37b`. Read the prompt again with `cat ~/L37b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L37b`.
 
 <details><summary>Tip</summary>
 

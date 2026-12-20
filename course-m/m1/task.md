@@ -1,10 +1,10 @@
 ## m1 · Timed case 01
 
-Native two-node lab. Use controlplane and the original kubeadm files in /root/cka-recovery. Restore the API without changing the data or CA. This is a fresh incident. A startup error can leave port 6443 closed.
+### Native two-node lab. Use controlplane and the original kubeadm files in /root/cka-recovery. Restore the API without changing the data or CA. This is a fresh incident. A startup error can leave port 6443 closed.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 
-Select **Check** after solving. For details run `verifyexam m1`. Read the prompt again with `cat ~/m1.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam m1`.
 
 <details><summary>Tip</summary>
 

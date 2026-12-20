@@ -1,10 +1,10 @@
 ## L45b · Wrong identity and stale observations
 
-Gateway 24   /   The route has generation 5 but its Accepted condition describes generation 3. It still says True.
+### Gateway 24   /   The route has generation 5 but its Accepted condition describes generation 3. It still says True.
 
 Restore the original Envoy Gateway controller to one replica. Verify current-generation conditions and traffic on the new route. This lab reproduces a stalled controller by scaling it down. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
 
-Select **Check** after solving. For details run `verifyexam L45b`. Read the prompt again with `cat ~/L45b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L45b`.
 
 <details><summary>Tip</summary>
 

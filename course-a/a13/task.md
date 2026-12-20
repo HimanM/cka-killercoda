@@ -1,10 +1,10 @@
 ## A13 · Back up the host and its trust chain
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A single kubeadm lab has a current etcd snapshot. Its host disk is failing. Preserve the local files needed to use the snapshot on a replacement host. The node uses containerd and stacked etcd.
+### A single kubeadm lab has a current etcd snapshot. Its host disk is failing. Preserve the local files needed to use the snapshot on a replacement host. The node uses containerd and stacked etcd.
 
-**Question**
+### Question
 
 Default kubeadm directory containing local signing keys and certificates
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/A13.answer`
 
-Select **Check** after solving. For details run `verifyexam A13`. Read the prompt again with `cat ~/A13.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam A13`.
 
 <details><summary>Tip</summary>
 

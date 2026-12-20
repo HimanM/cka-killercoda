@@ -1,10 +1,10 @@
 ## X5b · The request works on only one path
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-B   A developer proves that port-forward works but a real client cannot reach the same app. Determine what that test skipped.
+### B   A developer proves that port-forward works but a real client cannot reach the same app. Determine what that test skipped.
 
-**Question**
+### Question
 
 Does successful port-forward prove that Service IP forwarding and policy both work? Answer yes or no
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X5b.answer`
 
-Select **Check** after solving. For details run `verifyexam X5b`. Read the prompt again with `cat ~/X5b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X5b`.
 
 <details><summary>Tip</summary>
 

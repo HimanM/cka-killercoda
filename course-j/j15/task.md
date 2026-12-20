@@ -1,10 +1,10 @@
 ## J15 · Run the incident from start to finish
 
-The checkout client in tools gets a timeout after a policy rollout. The app in shop listens on 8080. Its Service api publishes port 80. Resolve the incident without deleting the isolation policies.
+### The checkout client in tools gets a timeout after a policy rollout. The app in shop listens on 8080. Its Service api publishes port 80. Resolve the incident without deleting the isolation policies.
 
 Repair only policy in tools. Preserve isolation. Permit tools/probe (role=client) DNS on UDP/TCP 53 and HTTP to shop/api on TCP 8080. Deny direct HTTP to shop/private. Preserve the existing policies in shop.
 
-Select **Check** after solving. For details run `verifyexam J15`. Read the prompt again with `cat ~/J15.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam J15`.
 
 <details><summary>Tip</summary>
 

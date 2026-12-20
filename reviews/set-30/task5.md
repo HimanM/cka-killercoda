@@ -1,10 +1,10 @@
 ## L43a · Pending address or absent controller
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 19   /   An Envoy proxy Service exists with no external IP. Show a local request without installing a load balancer.
+### Gateway 19   /   An Envoy proxy Service exists with no external IP. Show a local request without installing a load balancer.
 
-**Question**
+### Question
 
 Give the kubectl subcommand for a temporary local tunnel
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L43a.answer`
 
-Select **Check** after solving. For details run `verifyexam L43a`. Read the prompt again with `cat ~/L43a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L43a`.
 
 <details><summary>Tip</summary>
 

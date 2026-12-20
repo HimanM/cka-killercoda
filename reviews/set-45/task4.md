@@ -1,10 +1,10 @@
 ## X2a · API refusal or storage failure?
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A   Local port 6443 refuses connections. The API container exits with an unknown flag. A known-good copy of the same host’s manifest exists in /root/known. Prove which line changed and repair only that line.
+### A   Local port 6443 refuses connections. The API container exits with an unknown flag. A known-good copy of the same host’s manifest exists in /root/known. Prove which line changed and repair only that line.
 
-**Question**
+### Question
 
 Local runtime command to list all containers and the readiness path after repair
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X2a.answer`
 
-Select **Check** after solving. For details run `verifyexam X2a`. Read the prompt again with `cat ~/X2a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X2a`.
 
 <details><summary>Tip</summary>
 

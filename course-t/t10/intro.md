@@ -1,1 +1,9 @@
-Setup runs in the background. Wait for **Ready** and the first question in the terminal, then open the first step for **Check**. Do not rerun setup. If setup stops, inspect `~/.cka-start/setup.log`.
+## T10 · Read the last failure and measure load
+
+### In shop the app container of Deployment checkout restarts after a command edit. Capture its previous log before replacing the Pod.
+
+Save that log to ~/previous.log. Restore both containers to Ready. Keep their names and images.
+
+---
+
+Wait for **Ready** before working. Open the first step for **Check** and hints. If setup fails, inspect `~/.cka-start/setup.log`.

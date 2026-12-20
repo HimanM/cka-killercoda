@@ -1,10 +1,10 @@
 ## L1b · Why the new replicas cannot fit
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 02   /   Three old replicas occupy all three slots. An update permits one extra Pod and zero unavailable. Finish while keeping two healthy replicas.
+### Repair 02   /   Three old replicas occupy all three slots. An update permits one extra Pod and zero unavailable. Finish while keeping two healthy replicas.
 
-**Question**
+### Question
 
 Give integer maxSurge then maxUnavailable
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L1b.answer`
 
-Select **Check** after solving. For details run `verifyexam L1b`. Read the prompt again with `cat ~/L1b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L1b`.
 
 <details><summary>Tip</summary>
 

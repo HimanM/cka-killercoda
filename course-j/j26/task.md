@@ -1,10 +1,10 @@
 ## J26 · Read a Corefile without replacing it
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A change to upstream DNS broke only names outside the cluster. Preserve internal records and diagnose the forwarding path. This excerpt is an example, never a drop-in replacement for your cluster.
+### A change to upstream DNS broke only names outside the cluster. Preserve internal records and diagnose the forwarding path. This excerpt is an example, never a drop-in replacement for your cluster.
 
-**Question**
+### Question
 
 Corefile plugin for internal discovery followed by the upstream forwarding plugin
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/J26.answer`
 
-Select **Check** after solving. For details run `verifyexam J26`. Read the prompt again with `cat ~/J26.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam J26`.
 
 <details><summary>Tip</summary>
 

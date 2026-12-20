@@ -1,10 +1,10 @@
 ## T18 · Read one failure at a time
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-The front door is reachable, but the operator cannot list Pods. Determine which of these reports calls for a storage check, a credential repair or an RBAC change. Keep the same context throughout.
+### The front door is reachable, but the operator cannot list Pods. Determine which of these reports calls for a storage check, a credential repair or an RBAC change. Keep the same context throughout.
 
-**Question**
+### Question
 
 Give HTTP status numbers for missing authentication and denied authorization, in order
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/T18.answer`
 
-Select **Check** after solving. For details run `verifyexam T18`. Read the prompt again with `cat ~/T18.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T18`.
 
 <details><summary>Tip</summary>
 

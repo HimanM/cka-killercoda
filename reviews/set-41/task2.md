@@ -1,10 +1,10 @@
 ## T15 · A broken kubelet client rotation
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Worker w2 has a valid clock, reachable API and correct CA. Its kubelet client certificate has expired and the link to the current PEM is stale. Restore this existing identity using the trusted kubeadm control plane.
+### Worker w2 has a valid clock, reachable API and correct CA. Its kubelet client certificate has expired and the link to the current PEM is stale. Restore this existing identity using the trusted kubeadm control plane.
 
-**Question**
+### Question
 
 Current kubelet client symlink basename and the resource abbreviation for pending certificate requests
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/T15.answer`
 
-Select **Check** after solving. For details run `verifyexam T15`. Read the prompt again with `cat ~/T15.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T15`.
 
 <details><summary>Tip</summary>
 

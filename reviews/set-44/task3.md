@@ -1,10 +1,10 @@
 ## W15 · Scale to zero from a queue metric
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-At idle, a worker should consume no replicas. At least one signal must remain measurable when there are no Pods. Use the existing queue-worker Deployment in shop and an adapter exposing queue_messages_ready.
+### At idle, a worker should consume no replicas. At least one signal must remain measurable when there are no Pods. Use the existing queue-worker Deployment in shop and an adapter exposing queue_messages_ready.
 
-**Question**
+### Question
 
 Choose External for a metric outside Kubernetes. Give the metric name and minimum replica count
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/W15.answer`
 
-Select **Check** after solving. For details run `verifyexam W15`. Read the prompt again with `cat ~/W15.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam W15`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## N22 · Replace a CNI without guessing what survived
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A lab owner wants to replace Flannel. A separate production team asks whether the same steps apply while preserving workloads. Separate teardown, installation and migration.
+### A lab owner wants to replace Flannel. A separate production team asks whether the same steps apply while preserving workloads. Separate teardown, installation and migration.
 
-**Question**
+### Question
 
 Which standard node directory contains the old CNI configuration files?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/N22.answer`
 
-Select **Check** after solving. For details run `verifyexam N22`. Read the prompt again with `cat ~/N22.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam N22`.
 
 <details><summary>Tip</summary>
 

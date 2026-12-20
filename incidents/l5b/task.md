@@ -1,10 +1,10 @@
 ## L5b · An outage across namespaces
 
-From drill/probe, restore access by name to kubernetes.default.svc.cluster.local. Keep the original client and Service. Investigate before making changes.
+### From drill/probe, restore access by name to kubernetes.default.svc.cluster.local. Keep the original client and Service. Investigate before making changes.
 
 Restore the original lookup path. Verify the result from drill/probe. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
 
-Select **Check** after solving. For details run `verifyexam L5b`. Read the prompt again with `cat ~/L5b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L5b`.
 
 <details><summary>Tip</summary>
 

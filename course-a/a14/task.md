@@ -1,10 +1,10 @@
 ## A14 · Build a disposable CA and client
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-In an isolated directory, sign a one-day client certificate for jane in group developers. Verify both purpose and issuer. Do not use an existing cluster signing key or configure a real API to trust this exercise.
+### In an isolated directory, sign a one-day client certificate for jane in group developers. Verify both purpose and issuer. Do not use an existing cluster signing key or configure a real API to trust this exercise.
 
-**Question**
+### Question
 
 OpenSSL verify purpose for client authentication and flag for the issuer file
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/A14.answer`
 
-Select **Check** after solving. For details run `verifyexam A14`. Read the prompt again with `cat ~/A14.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam A14`.
 
 <details><summary>Tip</summary>
 

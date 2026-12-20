@@ -1,10 +1,10 @@
 ## L2a · Scheduling filters and deliberate holds
 
-Repair 03   /   Only w2 has disk=ssd. Its taint reads dedicated=batch:NoSchedule. A matching Deployment still cannot schedule.
+### Repair 03   /   Only w2 has disk=ssd. Its taint reads dedicated=batch:NoSchedule. A matching Deployment still cannot schedule.
 
 exam-worker represents w2. Get the batch Deployment in drill running there. Keep disk=ssd, dedicated=batch:NoSchedule and the existing scheduling requirements. Add only a precise toleration. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
 
-Select **Check** after solving. For details run `verifyexam L2a`. Read the prompt again with `cat ~/L2a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L2a`.
 
 <details><summary>Tip</summary>
 

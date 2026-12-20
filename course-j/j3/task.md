@@ -1,10 +1,10 @@
 ## J3 · Flannel fails between nodes
 
-Requests to a local Pod work. The same server on w2 works from w2 but times out from w1. A second test succeeds for small responses and stalls for large ones. Investigate the two symptoms separately.
+### Requests to a local Pod work. The same server on w2 works from w2 but times out from w1. A second test succeeds for small responses and stalls for large ones. Investigate the two symptoms separately.
 
 Inside exam-control-plane repair the accidental route to the worker backend Pod. Leave Flannel and both original Pods intact. Test from drill/local to the worker Pod IP on 80. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
 
-Select **Check** after solving. For details run `verifyexam J3`. Read the prompt again with `cat ~/J3.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam J3`.
 
 <details><summary>Tip</summary>
 

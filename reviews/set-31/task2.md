@@ -1,10 +1,10 @@
 ## L44b · Find the controller outside kube-system
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 22   /   Gateway resources appear in discovery. Class status stays Pending and no proxy appears.
+### Gateway 22   /   Gateway resources appear in discovery. Class status stays Pending and no proxy appears.
 
-**Question**
+### Question
 
 Which GatewayClass spec field must match the running implementation?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L44b.answer`
 
-Select **Check** after solving. For details run `verifyexam L44b`. Read the prompt again with `cat ~/L44b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L44b`.
 
 <details><summary>Tip</summary>
 

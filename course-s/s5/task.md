@@ -1,10 +1,10 @@
 ## S5 · Build a local PV with node affinity
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Supply the archive volume used in S2 on worker w2. A 10Gi disk is already mounted at /mnt/archive. Preserve data after claim deletion. Do not create a dynamic storage class.
+### Supply the archive volume used in S2 on worker w2. A 10Gi disk is already mounted at /mnt/archive. Preserve data after claim deletion. Do not create a dynamic storage class.
 
-**Question**
+### Question
 
 Local PV path, mandatory topology field under spec and required reclaim policy
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/S5.answer`
 
-Select **Check** after solving. For details run `verifyexam S5`. Read the prompt again with `cat ~/S5.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam S5`.
 
 <details><summary>Tip</summary>
 

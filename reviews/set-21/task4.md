@@ -1,10 +1,10 @@
 ## L14b · Stale values after a rollout
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 22   /   The ConfigMap contains MODE=prod but the process still prints dev.
+### Repair 22   /   The ConfigMap contains MODE=prod but the process still prints dev.
 
-**Question**
+### Question
 
 Which two-word kubectl operation refreshes env-based configuration in Deployment Pods?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L14b.answer`
 
-Select **Check** after solving. For details run `verifyexam L14b`. Read the prompt again with `cat ~/L14b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L14b`.
 
 <details><summary>Tip</summary>
 

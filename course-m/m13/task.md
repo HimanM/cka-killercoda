@@ -1,10 +1,10 @@
 ## m13 · Timed case 13
 
-Create shop/logger with a writer and a reader that share a log through an emptyDir. Stream the writer’s lines through reader’s standard output and confirm the file survives a single container restart.
+### Create Pod shop/logger with two regular containers, writer and reader, both using busybox:1.36. On each start, writer must append a line containing tick to /var/log/app.log. Stream the file to reader’s standard output.
 
-Use the name logs for your shared volume and mount it at /var/log and /logs respectively. Namespace shop is ready. Use BusyBox 1.36. No logger should exist.
+Mount one emptyDir named logs at /var/log in writer and /logs in reader. Confirm previous lines survive a writer restart within this Pod.
 
-Select **Check** after solving. For details run `verifyexam m13`. Read the prompt again with `cat ~/m13.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam m13`.
 
 <details><summary>Tip</summary>
 

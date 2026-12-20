@@ -77,7 +77,7 @@ def prepare(q,state):
         obj=json.loads(k('create','ns',n,'-o','json'))
         state['ns'][n]=obj['metadata']['uid']
         if n=='restricted7':k('label','ns',n,'pod-security.kubernetes.io/enforce=restricted')
-        if any(ob['kind'] in ['Pod','Deployment','DaemonSet'] for ob in c['setup']):
+        if any(ob['kind'] in ['Pod','Deployment','DaemonSet','Job','CronJob','StatefulSet'] for ob in c['setup']+c.get('want',[])):
             for i in range(45):
                 if get('sa/default',n,True):break
                 time.sleep(1)
@@ -87,6 +87,15 @@ def prepare(q,state):
         new=json.loads(k('create','-f','-','-o','json',data=json.dumps(ob)))
         if ob['kind'] in ['Service','HorizontalPodAutoscaler','PersistentVolume','Ingress','Pod']:
             state['original'][ob['kind']+'/'+ob['metadata']['name']]=[new['metadata']['uid'],new.get('spec',{}).get('clusterIP')]
+    if sid in ('F3','N27','N28','J13','D5','N5','N6','N7','X5a'):
+        for n in {ob['metadata']['namespace'] for ob in c['setup'] if ob['kind']=='Pod'}:
+            call('kubectl','-n',n,'wait','pod','--all','--for=condition=Ready','--timeout=150s',seconds=165)
+    if sid in ('F3','W9','N3'):
+        call('kubectl','-n','shop','rollout','status','deploy/web','--timeout=150s',seconds=165)
+    if sid=='X23a':
+        import workloads
+        workloads.until(lambda:any(st['restartCount'] for pod in get('pods','shop')['items']
+            for st in pod['status'].get('containerStatuses',[])), 'interrupted initialization')
     if sid in ('B8','P1','P8','P13','P15','P16','X11a'):
         d=ROOT/'release';d.mkdir()
         if sid!='P13':
@@ -152,6 +161,35 @@ def subset(actual,want):
         return True
     return actual==want
 
+def live_workload(sid, obj):
+    """Validate the contract and observed output, independent of shell spelling."""
+    import copy
+    want=copy.deepcopy(BANK[sid]['want'][0])
+    job=sid=='W12'
+    spec=want['spec']['template']['spec'] if job else want['spec']
+    for ct in spec.get('initContainers',[])+spec['containers']:
+        ct.pop('command',None)
+    if not subset(obj,want):
+        return False
+    if job:
+        if not any(c['type']=='Complete' and c['status']=='True' for c in obj.get('status',{}).get('conditions',[])):
+            return False
+        return 'complete' in k('-n','shop','logs','job/audit-run','-c','reader').splitlines()
+    if not any(c['type']=='Ready' and c['status']=='True' for c in obj.get('status',{}).get('conditions',[])):
+        return False
+    if sid=='W18':
+        return (not obj['spec']['containers'][0].get('envFrom') and
+                k('-n','shop','exec','settings','--','cat','/etc/app/mode')=='prod')
+    if obj['spec'].get('initContainers') or obj['spec'].get('restartPolicy','Always')!='Always':
+        return False
+    for ct in obj['spec']['containers']:
+        mount=ct['volumeMounts'][0]
+        if mount.get('subPath') or mount.get('subPathExpr') or (ct['name']=='writer' and mount.get('readOnly')):
+            return False
+    lines=k('-n','shop','exec','logger','-c','reader','--','tail','-n','5','/logs/app.log').splitlines()
+    log=k('-n','shop','logs','logger','-c','reader','--tail=5').splitlines()
+    return bool(lines) and lines[-1]=='tick' and 'tick' in log
+
 def check(q,state):
     import advanced
     if q in advanced.IDS:return advanced.check(q,state)
@@ -203,6 +241,7 @@ def check(q,state):
                 for ct in spec['containers']:
                     ct['volumeMounts']=[v for v in ct.get('volumeMounts',[]) if not v['name'].startswith('kube-api-access-')]
                 spec['tolerations']=[v for v in spec.get('tolerations',[]) if v.get('key') not in ('node.kubernetes.io/not-ready','node.kubernetes.io/unreachable')]
+            if sid in ('W7','W12','W18'):return live_workload(sid,o)
             if not subset(o,w):return False
             if w['kind']=='NetworkPolicy':
                 spec=o['spec']
@@ -212,7 +251,6 @@ def check(q,state):
         if sid=='m6':return con('web')['resources']['requests']['cpu']=='200m'
         if sid=='W10':return bool(obj('job/test-report')['spec']['template']['spec']['containers'])
         if sid=='W19':return obj('ns/restricted7',None)['metadata']['labels']['pod-security.kubernetes.io/enforce']=='restricted' and '3600' in o['spec']['containers'][0]['command']
-        if sid=='W18':return not o['spec']['containers'][0].get('envFrom')
         return True
     if sid in ('A4','A29','X6b'):
         user={'A4':'mira','A29':'system:serviceaccount:ui:reader','X6b':'lina'}[sid]
@@ -282,6 +320,10 @@ def check(q,state):
     if sid=='X20b':return not obj('deploy/web')['spec'].get('paused') and con('web')['image']=='nginx:1.28' and ref(con('web'),'MODE')['value']=='blue'
     if sid=='X23a':
         a=con('api');pr=a['startupProbe']
+        original=c['setup'][0]['spec']['template']['spec']['containers'][0]
+        if not subset(a,original):return False
+        import workloads
+        if not workloads.rolled('api',count=2):return False
         return pr['httpGet']['path']=='/started' and pr['httpGet']['port']==8080 and pr['periodSeconds']*pr['failureThreshold']==120 and 'livenessProbe' in a and 'readinessProbe' in a
     if sid=='m15':return ref(obj('deploy/probe-client','tools')['spec']['template']['spec']['containers'][0],'HEALTH_URL')['value']=='http://api.shop/health'
     if sid=='m16':

@@ -1,10 +1,10 @@
 ## L21a · Keep the correct disk and class
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 37   /   A replacement PVC has the original name but remains Pending against a Released, Retain volume.
+### Repair 37   /   A replacement PVC has the original name but remains Pending against a Released, Retain volume.
 
-**Question**
+### Question
 
 Name the stale PV spec reference field and identity key within it
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L21a.answer`
 
-Select **Check** after solving. For details run `verifyexam L21a`. Read the prompt again with `cat ~/L21a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L21a`.
 
 <details><summary>Tip</summary>
 

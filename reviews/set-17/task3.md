@@ -1,10 +1,10 @@
 ## L2a · Scheduling filters and deliberate holds
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 03   /   Only w2 has disk=ssd. Its taint reads dedicated=batch:NoSchedule. A matching Deployment still cannot schedule.
+### Repair 03   /   Only w2 has disk=ssd. Its taint reads dedicated=batch:NoSchedule. A matching Deployment still cannot schedule.
 
-**Question**
+### Question
 
 Give the matching taint string and exact toleration operator
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L2a.answer`
 
-Select **Check** after solving. For details run `verifyexam L2a`. Read the prompt again with `cat ~/L2a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L2a`.
 
 <details><summary>Tip</summary>
 

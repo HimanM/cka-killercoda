@@ -1,10 +1,10 @@
 ## L35a · Create the listener and attach the route
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 03   /   Create Gateway edge with exactly one HTTP listener, http on port 80 for app.example.com.
+### Gateway 03   /   Create Gateway edge with exactly one HTTP listener, http on port 80 for app.example.com.
 
-**Question**
+### Question
 
 Give listener name, protocol, port and hostname
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L35a.answer`
 
-Select **Check** after solving. For details run `verifyexam L35a`. Read the prompt again with `cat ~/L35a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L35a`.
 
 <details><summary>Tip</summary>
 

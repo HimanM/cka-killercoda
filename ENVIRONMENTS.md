@@ -32,7 +32,7 @@ Use a fresh session for each ID. In written sets the original decision version i
 | [L1b](incidents/l1b/task.md) | Two-node kubeadm | In shop, finish the web rollout with three updated replicas. Keep the three-slot quota. Allow zero surge and at most one unavailable. |
 | [L2a](incidents/l2a/task.md) | Isolated kind | exam-worker represents w2. Get the batch Deployment in drill running there. Keep disk=ssd, dedicated=batch:NoSchedule and the existing scheduling requirements. Add only a precise toleration. |
 | [L2b](incidents/l2b/task.md) | Two-node kubeadm | Remove only queue.example/approved on shop/job. Preserve queue.example/security and the Pod UID. The remaining gate deliberately keeps this Pod unscheduled. |
-| [L3a](incidents/l3a/task.md) | Two-node kubeadm | Inspect previous app logs for shop/checkout. Save those logs to ~/previous.log and fix the Deployment so both containers are Ready. Keep the app and sidecar names. |
+| [L3a](incidents/l3a/task.md) | Two-node kubeadm | Save that log to ~/previous.log. Restore both containers to Ready. Keep their names and images. |
 | [L3b](incidents/l3b/task.md) | Two-node kubeadm | Recover shop/web with nginx:1.27 without adding credentials. |
 | [L4a](incidents/l4a/task.md) | Two-node kubeadm | Repair the existing Service catalog in shop. Preserve port 80. Test from tools/probe. |
 | [L4b](incidents/l4b/task.md) | Two-node kubeadm | Repair the existing Service catalog in shop. Preserve port 80. Test from tools/probe. |
@@ -137,7 +137,7 @@ Use a fresh session for each ID. In written sets the original decision version i
 | [T7](course-t/t7/task.md) | Two-node kubeadm | Restore /var/backups/cka/before.db into a new directory with revision bump and compaction. Use the real controlplane peer URL. Keep /var/lib/etcd. Recover the original shop/release with color=blue. Create post-check in shop with ok=yes after recovery. |
 | [T8](course-t/t8/task.md) | Two-node kubeadm | Worker w2 is node01. Use ssh node01. Restore the original worker, a renewing lease and cka-proof/waiting. Keep the worker registration and data intact. |
 | [T9](course-t/t9/task.md) | Two-node kubeadm | The Deployment has no ReplicaSet. Recover Deployment lost with three replicas in cka-proof without recreating the workload. Inspect /root/cka-recovery. |
-| [T10](course-t/t10/task.md) | Two-node kubeadm | Inspect previous app logs for shop/checkout. Save those logs to ~/previous.log and fix the Deployment so both containers are Ready. Keep the app and sidecar names. |
+| [T10](course-t/t10/task.md) | Two-node kubeadm | Save that log to ~/previous.log. Restore both containers to Ready. Keep their names and images. |
 | [T11](course-t/t11/task.md) | Two-node kubeadm | On controlplane the local storage process fails after a configuration edit. Recover full API readiness. Preserve the original data, PKI and cka-proof/original. A known-good copy is in /root/cka-recovery. |
 | [T12](course-t/t12/task.md) | Two-node kubeadm | Restore /var/backups/cka/before.db into a new directory with revision bump and compaction. Use the real controlplane peer URL. Keep /var/lib/etcd. Recover the original shop/release with color=blue. Create post-check in shop with ok=yes after recovery. |
 | [T13](course-t/t13/task.md) | Two-node kubeadm | A separate three-member training store listens at 127.0.0.1 on ports 16379, 16389 and 16399. Member lab2 is down. Prove quorum by writing evidence=committed and save quorum.db in /root/cka-recovery. Preserve all members. |

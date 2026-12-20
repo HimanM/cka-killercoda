@@ -1,10 +1,10 @@
 ## J15 · Run the incident from start to finish
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-The checkout client in tools gets a timeout after a policy rollout. The app in shop listens on 8080. Its Service api publishes port 80. Resolve the incident without deleting the isolation policies.
+### The checkout client in tools gets a timeout after a policy rollout. The app in shop listens on 8080. Its Service api publishes port 80. Resolve the incident without deleting the isolation policies.
 
-**Question**
+### Question
 
 Give the port to check at the backend, and both policy directions, caller first
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/J15.answer`
 
-Select **Check** after solving. For details run `verifyexam J15`. Read the prompt again with `cat ~/J15.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam J15`.
 
 <details><summary>Tip</summary>
 

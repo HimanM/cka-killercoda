@@ -1,10 +1,10 @@
 ## T9 · Separate scheduler and controller faults
 
-Native two-node lab. The Deployment has no ReplicaSet. Recover Deployment lost with three replicas in cka-proof without recreating the workload. Inspect /root/cka-recovery.
+### Native two-node lab. The Deployment has no ReplicaSet. Recover Deployment lost with three replicas in cka-proof without recreating the workload. Inspect /root/cka-recovery.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 
-Select **Check** after solving. For details run `verifyexam T9`. Read the prompt again with `cat ~/T9.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T9`.
 
 <details><summary>Tip</summary>
 

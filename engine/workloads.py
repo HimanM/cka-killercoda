@@ -188,6 +188,12 @@ def setup(q,s):
         until(lambda:rolled('primary',count=2),'two healthy replicas')
     elif q=='L20a':
         create(deploy('logs',[container('writer','while true; do echo invoice >>/log/file; sleep 3; done',volumeMounts=[dict(name='shared',mountPath='/log')]),container('reader','touch /log/file; tail -f /log/file',volumeMounts=[dict(name='other',mountPath='/log')])],volumes=[dict(name=n,emptyDir={}) for n in ('shared','other')]))
+        writer=container('writer','while true; do echo invoice >>/log/file; sleep 3; done',volumeMounts=[dict(name='shared',mountPath='/log')])
+        reader=container('reader','touch /log/file; tail -f /log/file',volumeMounts=[dict(name='other',mountPath='/log')])
+        create(deploy('logs',[writer,reader],volumes=[dict(name=n,emptyDir={}) for n in ('shared','other')]))
+        s['commands']={c['name']:c['command'] for c in (writer,reader)}
+        until(lambda:rolled('logs') and 'invoice' in k('-n','shop','exec','deploy/logs','-c','writer','--','tail','-1','/log/file'),'writer output')
+        require(not k('-n','shop','logs','deploy/logs','-c','reader','--tail=5'),'Reader should start silent')
     elif q=='L20b':
         k('label','ns','shop','pod-security.kubernetes.io/enforce=restricted')
         file('rejected.yaml',pod('safe','shop'))
@@ -242,7 +248,10 @@ def check(q,s):
         o=obj('pod/job')
         return same(o,s) and o['spec']['schedulingGates']==[dict(name='queue.example/security')]
     if q in ('L3a','T10'):
-        return rolled('checkout') and len(spec('checkout')['containers'])==2 and 'config-missing' in (HOME/'previous.log').read_text()
+        cs=spec('checkout')['containers']
+        return (rolled('checkout') and {c['name'] for c in cs}=={'app','sidecar'}
+                and all(c['image']==BUSY for c in cs)
+                and (HOME/'previous.log').read_text().strip()=='config-missing')
     if q=='L3b':return rolled('web') and spec('web')['containers'][0]['image']=='nginx:1.27'
     if q in ('L10a','L10b'):
         o=obj('pvc/reports')
@@ -268,7 +277,9 @@ def check(q,s):
         return same(o,s) and o['spec']['minAvailable']==2 and o['status']['disruptionsAllowed']>=1 and rolled('spare') and rolled('primary',count=2)
     if q=='L20a':
         cs=spec('logs')['containers']
-        return rolled('logs') and len({c['volumeMounts'][0]['name'] for c in cs})==1 and 'invoice' in k('-n','shop','logs','deploy/logs','-c','reader','--tail=5')
+        return (rolled('logs') and {c['name']:c['command'] for c in cs}==s['commands']
+                and len({next(m['name'] for m in c['volumeMounts'] if m['mountPath']=='/log') for c in cs})==1
+                and 'invoice' in k('-n','shop','logs','deploy/logs','-c','reader','--tail=5').splitlines())
     if q=='L20b':return ready('safe') and get('ns/shop')['metadata']['labels']['pod-security.kubernetes.io/enforce']=='restricted' and k('-n','shop','exec','safe','--','id','-u')=='1000'
     if q=='L21a':
         pv=get('pv/exam-reports');claim=obj('pvc/reports')

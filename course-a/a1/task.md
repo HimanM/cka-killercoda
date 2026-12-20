@@ -1,10 +1,10 @@
 ## A1 · Read the certificate chain
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-The administrator receives an x509 error after a control-plane IP change. Determine whether a renewal, a new serving certificate or a kubeconfig correction will fix it.
+### The administrator receives an x509 error after a control-plane IP change. Determine whether a renewal, a new serving certificate or a kubeconfig correction will fix it.
 
-**Question**
+### Question
 
 OpenSSL extension name to check for the new IP
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/A1.answer`
 
-Select **Check** after solving. For details run `verifyexam A1`. Read the prompt again with `cat ~/A1.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam A1`.
 
 <details><summary>Tip</summary>
 

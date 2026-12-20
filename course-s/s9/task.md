@@ -1,10 +1,10 @@
 ## S9 · A free local volume on the wrong node
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-The 1Gi claim seat/chair stays Pending while rack-two remains Available. The class delays binding. Preserve the local data and identify which consumer can use it.
+### The 1Gi claim seat/chair stays Pending while rack-two remains Available. The class delays binding. Preserve the local data and identify which consumer can use it.
 
-**Question**
+### Question
 
 The volume is on host two. Give its binding mode and eligible hostname
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/S9.answer`
 
-Select **Check** after solving. For details run `verifyexam S9`. Read the prompt again with `cat ~/S9.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam S9`.
 
 <details><summary>Tip</summary>
 

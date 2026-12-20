@@ -1,10 +1,10 @@
 ## T23 · Take a snapshot with explicit flags
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Save /var/backups/cka/direct.db from the local TLS endpoint. Do not stop the API server. A previous command reported “conflicting environment variable”. Finish with a checksum and an offline restore test in a new directory.
+### Save /var/backups/cka/direct.db from the local TLS endpoint. Do not stop the API server. A previous command reported “conflicting environment variable”. Finish with a checksum and an offline restore test in a new directory.
 
-**Question**
+### Question
 
 Environment variable conflicting with an explicit etcdctl --endpoints flag
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/T23.answer`
 
-Select **Check** after solving. For details run `verifyexam T23`. Read the prompt again with `cat ~/T23.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T23`.
 
 <details><summary>Tip</summary>
 

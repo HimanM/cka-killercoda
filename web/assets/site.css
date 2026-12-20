@@ -4,6 +4,7 @@
 :root {
   --ink:#172846; --text:#314563; --muted:#526580; --blue:#1457cb; --nav:#1649a6;
   --line:#dfe6f0; --bg:#f7f9fc; --active:#e5eeff; --header:68px;
+  --gutter:clamp(24px,1.8vw,36px);
   --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
   font:16px/1.6 Open,Arial,sans-serif; color:var(--text); scroll-padding-top:calc(var(--header) + 12px)
 }
@@ -22,9 +23,8 @@ a,button {touch-action:manipulation}
   stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
 a .icon:last-child:not(:only-child) {margin-left:3px}
 header {position:sticky;top:0;background:var(--nav);color:#fff;z-index:15;box-shadow:0 1px 4px #0b22461f}
-header>div,.layout {max-width:1580px;margin:auto}
 header>div,header nav,header a,.brand {display:flex;align-items:center}
-header>div {height:var(--header);padding:0 clamp(24px,3.2vw,52px);font-size:15px;font-weight:600}
+header>div {height:var(--header);padding:0 var(--gutter);font-size:15px;font-weight:600}
 header nav {height:100%;gap:30px}
 header a {color:white;height:100%;white-space:nowrap}
 header a:hover {text-decoration:none}
@@ -36,7 +36,7 @@ header nav a[aria-current],header nav a:hover {color:white;border-bottom-color:w
 .guide .icon:last-child {font-size:13px;margin-left:-4px!important}
 .repo {font-size:19px;margin-left:24px}
 .menu {display:none}
-.layout {display:grid;grid-template-columns:clamp(275px,23vw,326px) minmax(0,1fr)}
+.layout {display:grid;grid-template-columns:clamp(270px,20vw,300px) minmax(0,1fr)}
 #side {position:sticky;top:var(--header);height:calc(100dvh - var(--header));overflow-y:auto;
   background:var(--bg);border-right:1px solid var(--line);font-size:14px;padding:28px 17px 36px;scrollbar-width:thin}
 #side h2 {margin:0 13px 10px;text-transform:uppercase;font-size:11.5px;letter-spacing:1.65px;color:#63738c}
@@ -48,7 +48,7 @@ header nav a[aria-current],header nav a:hover {color:white;border-bottom-color:w
 #side a[aria-current] {background:var(--active);color:#134db5;font-weight:600!important}
 #side a span {margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 #side a[aria-current] span {color:inherit}
-main {padding:40px clamp(30px,5vw,86px) 30px;width:100%;max-width:1200px;margin:0 auto;min-width:0}
+main {padding:40px var(--gutter) 30px;min-width:0}
 h1,h2,h3,strong {color:var(--ink)}
 h1 {font-size:clamp(32px,3vw,44px);letter-spacing:-1.5px;line-height:1.23}
 h2 {font-size:24px;line-height:1.35;letter-spacing:-.6px}
@@ -96,9 +96,9 @@ kbd {font:14px var(--mono);color:var(--muted);padding:3px 7px;border-radius:4px;
 .sets .row {grid-template-columns:minmax(0,1fr) 124px 98px}
 .sets .key {min-width:68px}
 footer {font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;margin-top:50px}
-article {max-width:870px;overflow-wrap:anywhere}
+article {overflow-wrap:anywhere}
 article h1 {font-size:clamp(29px,2.6vw,39px)}
-article p {margin:13px 0;line-height:1.75}
+article p {margin:13px 0;line-height:1.75;max-width:100ch}
 article h2 {margin:32px 0 12px}
 article h3 {margin:26px 0 12px}
 .crumb {gap:8px;color:var(--muted);margin-bottom:16px;flex-wrap:wrap;font-size:14px}
@@ -107,7 +107,7 @@ article h3 {margin:26px 0 12px}
 .metadata .save {margin-left:auto}
 .start {display:flex;align-items:center;gap:24px;padding:20px 22px;background:#f2f6ff;
   border-left:4px solid #326de6;border-radius:0 7px 7px 0;margin:24px 0}
-.start p {font-size:14px;margin:0}
+.start p {font-size:14px;margin:0;max-width:120ch}
 .start p+p {margin-top:8px}
 .primary {padding:11px 17px;background:var(--blue);color:#fff}
 .primary:hover {text-decoration:none;background:#113f9b}
@@ -141,8 +141,19 @@ pre code {font:14px/1.7 var(--mono);padding:0;color:inherit;background:none}
 pre b {color:#8fd6ff;font-weight:400}
 .pager {margin-top:34px;justify-content:space-between;font-size:14px;font-weight:600}
 .pager a[href]:last-child:has(.icon:last-child) {margin-left:auto}
+@media (min-width:1500px) {
+  article {font-size:17px}
+  pre code {font-size:15px}
+}
+/* Keep actions near their exercise on wide displays. Reading order follows the DOM. */
+@media (min-width:1820px) {
+  .rows {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
+  .row {grid-template-columns:minmax(0,1fr) 100px 90px 36px;gap:12px}
+  .sets .row {grid-template-columns:minmax(0,1fr) 100px 90px}
+  .row .question {gap:14px}
+}
 @media (max-width:1140px) {
-  main {padding:32px}
+  main {padding-block:32px}
   .row {grid-template-columns:minmax(0,1fr) 98px 90px 36px;gap:10px}
   .sets .row {grid-template-columns:minmax(0,1fr) 98px 90px}
   .row .question {gap:12px}
@@ -156,7 +167,7 @@ pre b {color:#8fd6ff;font-weight:400}
   .layout {display:block}
   #side {position:fixed;left:0;width:min(310px,92vw);z-index:10;box-shadow:0 12px 35px #13294d30;display:none}
   body.open #side {display:block}
-  main {max-width:885px}
+  main {padding-inline:32px}
 }
 @media (max-width:680px) {
   header>div {padding:0 12px}

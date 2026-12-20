@@ -1,10 +1,10 @@
 ## T13 · Choose repair, replacement or restore
 
-Native two-node lab. A separate three-member training store listens at 127.0.0.1 on ports 16379, 16389 and 16399. Member lab2 is down. Prove quorum by writing evidence=committed and save quorum.db in /root/cka-recovery. Preserve all members.
+### Native two-node lab. A separate three-member training store listens at 127.0.0.1 on ports 16379, 16389 and 16399. Member lab2 is down. Prove quorum by writing evidence=committed and save quorum.db in /root/cka-recovery. Preserve all members.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 
-Select **Check** after solving. For details run `verifyexam T13`. Read the prompt again with `cat ~/T13.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T13`.
 
 <details><summary>Tip</summary>
 

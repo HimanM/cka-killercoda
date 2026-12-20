@@ -1,8 +1,8 @@
 ## W26 · Give a slow application time to start
 
-The studio/edge process needs 12 seconds to initialize. Allow roughly 40 seconds for startup using /health on port 8080, a 4 second interval and 1 second timeout. Preserve the fast steady-state checks and the container command.
+### The studio/edge process needs 12 seconds to initialize. Allow roughly 40 seconds for startup using /health on port 8080, a 4 second interval and 1 second timeout. Preserve the fast steady-state checks and the container command.
 
-Select **Check** after solving. For details run `verifyexam W26`. Read the prompt again with `cat ~/W26.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam W26`.
 
 <details><summary>Tip</summary>
 

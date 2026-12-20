@@ -1,10 +1,10 @@
 ## T18 · Read one failure at a time
 
-Native two-node lab. The operator ServiceAccount in cka-proof can get individual Pods. Adjust only Role read to allow get and list on Pods in this namespace.
+### Native two-node lab. The operator ServiceAccount in cka-proof can get individual Pods. Adjust only Role read to allow get and list on Pods in this namespace.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 
-Select **Check** after solving. For details run `verifyexam T18`. Read the prompt again with `cat ~/T18.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T18`.
 
 <details><summary>Tip</summary>
 

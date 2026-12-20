@@ -1,10 +1,10 @@
 ## X4a · Retrieve the right log stream
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A   A Pod named checkout has app and shipper containers. Save only lines containing literal [fatal] from the previous app instance into /tmp/last-fatal.
+### A   A Pod named checkout has app and shipper containers. Save only lines containing literal [fatal] from the previous app instance into /tmp/last-fatal.
 
-**Question**
+### Question
 
 Give the log flag for the failed instance and the short grep flag for literal matching
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X4a.answer`
 
-Select **Check** after solving. For details run `verifyexam X4a`. Read the prompt again with `cat ~/X4a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X4a`.
 
 <details><summary>Tip</summary>
 

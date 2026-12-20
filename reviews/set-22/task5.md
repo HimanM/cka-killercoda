@@ -1,10 +1,10 @@
 ## L18a · Argo CD packaging decisions
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 26   /   Release cd is deployed but the requested number of server replicas is missing. The team used an unrecognized values key.
+### Repair 26   /   Release cd is deployed but the requested number of server replicas is missing. The team used an unrecognized values key.
 
-**Question**
+### Question
 
 Which three-word Helm command shows the deployed manifests?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L18a.answer`
 
-Select **Check** after solving. For details run `verifyexam L18a`. Read the prompt again with `cat ~/L18a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L18a`.
 
 <details><summary>Tip</summary>
 

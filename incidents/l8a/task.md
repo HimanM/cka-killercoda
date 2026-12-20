@@ -1,10 +1,10 @@
 ## L8a · Static files and a silent scheduler
 
-Native two-node lab. Use controlplane and the original kubeadm files in /root/cka-recovery. Restore the API without changing the data or CA. This is a fresh incident. A startup error can leave port 6443 closed.
+### Native two-node lab. Use controlplane and the original kubeadm files in /root/cka-recovery. Restore the API without changing the data or CA. This is a fresh incident. A startup error can leave port 6443 closed.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 
-Select **Check** after solving. For details run `verifyexam L8a`. Read the prompt again with `cat ~/L8a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L8a`.
 
 <details><summary>Tip</summary>
 

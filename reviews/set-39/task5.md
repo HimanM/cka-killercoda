@@ -1,10 +1,10 @@
 ## T6 · Switch storage and prove recovery
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Continue T5. The static Pod mounts host /var/lib/etcd at /var/lib/etcd inside the container. Start from the restored database, then verify a ConfigMap that existed at snapshot time.
+### Continue T5. The static Pod mounts host /var/lib/etcd at /var/lib/etcd inside the container. Start from the restored database, then verify a ConfigMap that existed at snapshot time.
 
-**Question**
+### Question
 
 Which volume field points to the restored directory on the host? Use dot notation starting with hostPath
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/T6.answer`
 
-Select **Check** after solving. For details run `verifyexam T6`. Read the prompt again with `cat ~/T6.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T6`.
 
 <details><summary>Tip</summary>
 

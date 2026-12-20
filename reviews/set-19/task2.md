@@ -1,10 +1,10 @@
 ## L7b · Read the host before changing the node
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 33   /   Kubelet logs a CRI connection failure. crictl without a specified endpoint also fails.
+### Repair 33   /   Kubelet logs a CRI connection failure. crictl without a specified endpoint also fails.
 
-**Question**
+### Question
 
 Give the crictl flag for choosing a socket and command for reporting runtime information
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L7b.answer`
 
-Select **Check** after solving. For details run `verifyexam L7b`. Read the prompt again with `cat ~/L7b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L7b`.
 
 <details><summary>Tip</summary>
 

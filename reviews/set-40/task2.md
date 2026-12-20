@@ -1,10 +1,10 @@
 ## T9 · Separate scheduler and controller faults
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A Deployment requests three replicas. In case A no ReplicaSet exists. In case B three Pods exist but none has a node. Locate the failed stage and select a repair.
+### A Deployment requests three replicas. In case A no ReplicaSet exists. In case B three Pods exist but none has a node. Locate the failed stage and select a repair.
 
-**Question**
+### Question
 
 Component to inspect for absent ReplicaSets, then for unassigned Pods with no scheduler events
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/T9.answer`
 
-Select **Check** after solving. For details run `verifyexam T9`. Read the prompt again with `cat ~/T9.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T9`.
 
 <details><summary>Tip</summary>
 

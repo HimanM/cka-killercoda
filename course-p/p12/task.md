@@ -1,10 +1,10 @@
 ## P12 · Install a node component with Kustomize
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-The platform team supplies the W11 node-agent DaemonSet. Deploy it in ops with a lab-specific environment variable and a CPU request of 25m. Use Kustomize without editing the supplied component.
+### The platform team supplies the W11 node-agent DaemonSet. Deploy it in ops with a lab-specific environment variable and a CPU request of 25m. Use Kustomize without editing the supplied component.
 
-**Question**
+### Question
 
 Which kubectl apply flag reads a Kustomization directory? Give its short form
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/P12.answer`
 
-Select **Check** after solving. For details run `verifyexam P12`. Read the prompt again with `cat ~/P12.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam P12`.
 
 <details><summary>Tip</summary>
 

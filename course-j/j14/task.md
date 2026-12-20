@@ -1,10 +1,10 @@
 ## J14 · Read the results of a policy test
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-The J13 baseline succeeded for both clients. Score each possible result and explain why a second policy can silently widen access.
+### The J13 baseline succeeded for both clients. Score each possible result and explain why a second policy can silently widen access.
 
-**Question**
+### Question
 
 The only allow selects good. Give expected results for good then bad using allow or deny
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/J14.answer`
 
-Select **Check** after solving. For details run `verifyexam J14`. Read the prompt again with `cat ~/J14.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam J14`.
 
 <details><summary>Tip</summary>
 

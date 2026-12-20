@@ -1,7 +1,7 @@
 """Offline consistency and written-check tests. Never contact a Kubernetes cluster."""
 import json,re,subprocess,tempfile
 from pathlib import Path
-import labs,practice
+import labs,practice,exam
 from collections import Counter
 ENGINE=Path(__file__).resolve().parent
 ROOT=ENGINE.parent
@@ -23,6 +23,22 @@ if __name__=='__main__':
             f.write_text(c['answers'][0])
             assert labs.check(q,{}),q
     answers=read(ENGINE/'answers/help.json')
+    raw=read(ENGINE/'questions.json')
+    for q,row in raw.items():
+        if row['mode']!='practical':continue
+        objects=row.get('setup',[])+row.get('want',[])
+        for ns,client in re.findall(r'-n (\S+) exec (\S+)',answers[q]['solution']):
+            if '/' not in client:
+                assert any(o['kind']=='Pod' and o['metadata']['name']==client and
+                           o['metadata']['namespace']==ns for o in objects),(q,ns,client)
+        for obj in row.get('want',[]):
+            spec=obj.get('spec',{})
+            spec=spec.get('template',{}).get('spec',spec)
+            text=row['prompt']+' '+row.get('note','')
+            for ct in spec.get('containers',[])+spec.get('initContainers',[]):
+                assert ct['image'] in text and ct['name'] in text,(q,ct['name'])
+                for mount in ct.get('volumeMounts',[]):
+                    assert mount['name'] in text and mount['mountPath'] in text,(q,mount)
     for q in ('N5','N28','J13'):
         clients={(o['metadata']['namespace'],o['metadata']['name']):o['spec']['containers'][0]['image'] for o in labs.BANK[q]['setup'] if o['kind']=='Pod'}
         commands=re.findall(r'-n (\S+) exec (\S+) -- (\S+)',answers[q]['solution'])
@@ -51,8 +67,19 @@ if __name__=='__main__':
         assert o['backend']['imageid'] in {'kubernetes-kubeadm-2nodes','ubuntu-4GB','kubernetes-kubeadm-1node-4GB'},p
         if len(o['details']['steps'])>1:assert o['backend']['imageid']=='kubernetes-kubeadm-2nodes',p
         for f in o['details']['intro'].values():assert (p/f).exists()
-        for item in o['details']['steps']:
+        preview=(p/'intro.md').read_text().split('\n---\n',1)[0].strip()
+        for step,item in enumerate(o['details']['steps']):
             q=item['title'].split()[0];task=(p/item['text']).read_text()
+            panel=task.split('Select **Check**',1)[0].strip()
+            if not step:assert preview==panel,(p,q)
+            row=raw[q] if p.parent.name=='reviews' else labs.BANK[q]
+            assert '### '+row['prompt'] in panel and row.get('note','') in panel,q
+            if row['mode']=='decision':
+                assert row['challenge'] in panel and q+'.answer' in panel,q
+            elif row['mode']=='mock':
+                idx=int(q[1:])
+                assert exam.NS[exam.group(idx)] in panel and row['prompt'] in exam.question(idx),q
+            assert '<details>' not in panel
             if len(o['details']['steps'])==1:
                 singles.append(q)
                 expected={'cluster':'kubernetes-kubeadm-2nodes','kind':'ubuntu-4GB','gateway':'kubernetes-kubeadm-1node-4GB','decision':'kubernetes-kubeadm-2nodes'}.get(labs.BANK[q]['mode'],'kubernetes-kubeadm-2nodes')

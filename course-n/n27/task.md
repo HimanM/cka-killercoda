@@ -1,10 +1,10 @@
 ## N27 · Build a DNS lab with two Service types
 
-In a fresh catalog namespace, give one backend two names. Use books for a stable virtual IP and peers for direct endpoint discovery. Both should select app=books. Create the Services first so you can compare DNS before and after the Pod starts.
+### In catalog, create Services books for a stable virtual IP and peers for direct endpoint discovery. Both select app=books. Compare their DNS records before any backend is present.
 
-Expose both Services with named port http 80 targeting web. The server comes in N28.
+Expose port http on 80 targeting web. The lab supplies tools/probe. N28 is a separate session with a backend task.
 
-Select **Check** after solving. For details run `verifyexam N27`. Read the prompt again with `cat ~/N27.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam N27`.
 
 <details><summary>Tip</summary>
 
@@ -28,7 +28,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 ```bash
 alias k=kubectl
-k create ns catalog
+k -n tools wait pod/probe --for=condition=Ready --timeout=90s
 vi names.yaml
 ```{{copy}}
 
@@ -72,7 +72,7 @@ k -n tools exec probe -- nslookup books.catalog
 k -n tools exec probe -- nslookup peers.catalog
 ```{{copy}}
 
-Use an existing BusyBox client in tools. Under the default CoreDNS Kubernetes plugin, books can have an address even with no backends. A headless peers has no virtual IP to publish. J30 explains the alternate behavior when the plugin hides empty Services.
+Use the supplied BusyBox client in tools. Under the default CoreDNS Kubernetes plugin, books can have an address even with no backends. A headless peers has no virtual IP to publish. J30 explains the alternate behavior when the plugin hides empty Services.
 
 The Service port name http is the DNS SRV label. The targetPort name web must match the container port. They perform different jobs and need not be identical.
 

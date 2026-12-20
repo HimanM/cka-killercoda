@@ -11,7 +11,7 @@
 
 Pick a Kubernetes task, try it in a disposable cluster and check your work. Each exercise includes a hint, a worked solution, relevant documentation and YAML you can compare with your own output.
 
-**First lab?** [Repair a broken Service in J6](https://killercoda.com/himan-cka/course/course-j/j6). Setup runs in the background. Wait for **Ready** and the first question in the terminal, then press **Start** to open the left panel. After your repair, press **Check**. Open **Tip** for a clue or **Solution and commands** to see why the fix works.
+**First lab?** [Repair a broken Service in J6](https://killercoda.com/himan-cka/course/course-j/j6). Setup runs in the background. Read the question in the left panel while you wait for **Ready**, then press **Start**. After your repair, press **Check**. Open **Tip** for a clue or **Solution and commands** to see why the fix works.
 
 ## Choose a practice session
 
@@ -20,7 +20,7 @@ Pick a Kubernetes task, try it in a disposable cluster and check your work. Each
 | Practice one skill | [Search 403 exercises](https://cka.himanm.com/) by ID, topic or keyword. |
 | Work through several tasks | [Choose from 60 sets](https://cka.himanm.com/sets/). Sets 1–4 and 53–60 use live tasks. Sets 5–52 are written reviews. |
 | Rehearse under time pressure | [Start the timed paper](https://cka.himanm.com/guide.pdf#page=578) and use the [16-case scoring guide](engine/answers/timed/M3.md) after your attempt. |
-| Study offline | [Download edition 17](docs/CKA-Field-Guide-v17.pdf). Use the chapter index and the **OPEN**, **LAB** and **DOCS** links in the 621-page PDF. |
+| Study offline | [Download edition 18](docs/CKA-Field-Guide-v18.pdf). Use the chapter index and the **OPEN**, **LAB** and **DOCS** links in the 621-page PDF. |
 
 ## Try a lab by topic
 

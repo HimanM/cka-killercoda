@@ -1,12 +1,12 @@
 ## m11 · Timed case 11
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Route shop/store targets data/orders. Its attachment succeeds but status reports RefNotPermitted. Authorize HTTPRoutes from shop to reference only that Service in data.
+### Route shop/store targets data/orders. Its attachment succeeds but status reports RefNotPermitted. Authorize HTTPRoutes from shop to reference only that Service in data.
 
 Use the supplied scenario evidence. No Gateway controller is required.
 
-**Question**
+### Question
 
 Give the permission kind, its namespace and the permitted target name
 
@@ -14,7 +14,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/m11.answer`
 
-Select **Check** after solving. For details run `verifyexam m11`. Read the prompt again with `cat ~/m11.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam m11`.
 
 <details><summary>Tip</summary>
 

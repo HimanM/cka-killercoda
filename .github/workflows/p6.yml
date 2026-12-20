@@ -1,4 +1,4 @@
-name: P6 operator lab
+name: Two-node lab checks
 
 on:
   workflow_dispatch:
@@ -15,6 +15,11 @@ permissions:
 
 jobs:
   exercise:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lab: [P6, X23a, W7, L20a, W12, W18, m13, T10, L3a, F3, N27]
     runs-on: ubuntu-latest
     timeout-minutes: 14
     steps:
@@ -31,7 +36,14 @@ jobs:
           "$RUNNER_TEMP/kind" create cluster --name p6 --wait 180s \
             --kubeconfig "$RUNNER_TEMP/p6.conf" --config "$RUNNER_TEMP/cluster.yaml" \
             --image kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+      - name: Test the exercise launcher, starting condition and Check button
+        if: matrix.lab != 'P6'
+        env:
+          EXERCISE: ${{ matrix.lab }}
+        run: |
+          sudo env PATH="$PATH" KUBECONFIG="$RUNNER_TEMP/p6.conf" HOME="$RUNNER_TEMP/student" GITHUB_ACTIONS=true bash engine/test_cluster.sh "$EXERCISE"
       - name: Run the launcher, solve P6 and test the hosted Check handler
+        if: matrix.lab == 'P6'
         run: |
           sudo env PATH="$PATH" KUBECONFIG="$RUNNER_TEMP/p6.conf" HOME="$RUNNER_TEMP/student" bash -eu -o pipefail <<'LAB'
           mkdir -p "$HOME"

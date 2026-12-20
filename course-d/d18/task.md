@@ -1,8 +1,8 @@
 ## D18 · Co-locate the reader and its cache
 
-Deployment reader in placement cannot start. Require placement on the same host as a Pod labeled role=cache in this namespace. Use matchLabels. Keep its replica count and the original cache. Do not hard-code a host or change any node.
+### Deployment reader in placement cannot start. Require placement on the same host as a Pod labeled role=cache in this namespace. Use matchLabels. Keep its replica count and the original cache. Do not hard-code a host or change any node.
 
-Select **Check** after solving. For details run `verifyexam D18`. Read the prompt again with `cat ~/D18.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam D18`.
 
 <details><summary>Tip</summary>
 

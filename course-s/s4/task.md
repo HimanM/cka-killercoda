@@ -1,10 +1,10 @@
 ## S4 · Expand a claim and diagnose Pending
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Grow shop/orders from 5Gi to 8Gi without replacing it. A second claim stays Pending. Explain what each status means and when a consumer is needed.
+### Grow shop/orders from 5Gi to 8Gi without replacing it. A second claim stays Pending. Explain what each status means and when a consumer is needed.
 
-**Question**
+### Question
 
 Target capacity and binding mode requiring a scheduled consumer
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/S4.answer`
 
-Select **Check** after solving. For details run `verifyexam S4`. Read the prompt again with `cat ~/S4.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam S4`.
 
 <details><summary>Tip</summary>
 

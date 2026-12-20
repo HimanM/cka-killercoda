@@ -1,10 +1,10 @@
 ## N24 · Select the right exposure mechanism
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Choose between name indirection, endpoint discovery and externally managed traffic. These three independent examples assume the shop namespace. Select just the resource the task calls for.
+### Choose between name indirection, endpoint discovery and externally managed traffic. These three independent examples assume the shop namespace. Select just the resource the task calls for.
 
-**Question**
+### Question
 
 Service type for a DNS alias, clusterIP value for direct endpoint discovery, then managed external Service type
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/N24.answer`
 
-Select **Check** after solving. For details run `verifyexam N24`. Read the prompt again with `cat ~/N24.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam N24`.
 
 <details><summary>Tip</summary>
 

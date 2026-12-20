@@ -1,10 +1,10 @@
 ## L14a · Stale values after a rollout
 
-Repair 21   /   A worker was terminated after its memory limit dropped. Decide whether the event was a container OOM or node eviction.
+### Repair 21   /   A worker was terminated after its memory limit dropped. Decide whether the event was a container OOM or node eviction.
 
 In shop diagnose Deployment worker. Give it a 64Mi memory limit and keep the command, image and memory request unchanged. Verify a healthy replacement.
 
-Select **Check** after solving. For details run `verifyexam L14a`. Read the prompt again with `cat ~/L14a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L14a`.
 
 <details><summary>Tip</summary>
 

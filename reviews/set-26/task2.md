@@ -1,10 +1,10 @@
 ## L29b · A blocked request and a blocked lookup
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Network 10   /   The client still reaches a known Pod IP. A newly added default-deny egress policy broke all name lookups.
+### Network 10   /   The client still reaches a known Pod IP. A newly added default-deny egress policy broke all name lookups.
 
-**Question**
+### Question
 
 Give protocol names and destination port needed for normal DNS, UDP first
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L29b.answer`
 
-Select **Check** after solving. For details run `verifyexam L29b`. Read the prompt again with `cat ~/L29b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L29b`.
 
 <details><summary>Tip</summary>
 

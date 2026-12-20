@@ -1,10 +1,10 @@
 ## P23 · Generate a Secret and update the right Pod
 
-From the P4 base, set DB_PASSWORD on nginx in dev. Use a generated Secret and keep its reference current.
+### From the P4 base, set DB_PASSWORD on nginx in dev. Use a generated Secret and keep its reference current.
 
 Use ~/cka-mock/05. Build vault for dev. Generate login from password with dummy content lab-only and no newline. Prefix names with demo- and retain the hash. Check renders the overlay without applying it.
 
-Select **Check** after solving. For details run `verifyexam P23`. Read the prompt again with `cat ~/P23.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam P23`.
 
 <details><summary>Tip</summary>
 

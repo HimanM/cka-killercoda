@@ -1,10 +1,10 @@
 ## T4 · Make a verifiable etcd backup
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-On cp1, save a live snapshot at /var/backups/cka/before.db. Record a checksum and inspect the revision. The cluster has one local etcd member and uses kubeadm certificates.
+### On cp1, save a live snapshot at /var/backups/cka/before.db. Record a checksum and inspect the revision. The cluster has one local etcd member and uses kubeadm certificates.
 
-**Question**
+### Question
 
 Give the two three-word commands for online capture and offline status in etcd 3.6
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/T4.answer`
 
-Select **Check** after solving. For details run `verifyexam T4`. Read the prompt again with `cat ~/T4.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T4`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## J9 · NodePort works on one address only
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-The external tester reaches w1:30080 but fails on w2. From w1, localhost:30080 also fails. Determine which result matters and how to repair the affected external path.
+### The external tester reaches w1:30080 but fails on w2. From w1, localhost:30080 also fails. Determine which result matters and how to repair the affected external path.
 
-**Question**
+### Question
 
 Which Service field may restrict external traffic to local endpoints, and which value does so?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/J9.answer`
 
-Select **Check** after solving. For details run `verifyexam J9`. Read the prompt again with `cat ~/J9.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam J9`.
 
 <details><summary>Tip</summary>
 

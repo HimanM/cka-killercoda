@@ -1,10 +1,10 @@
 ## L38b · Migrate one path without losing the host
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 10   /   A route reports healthy status. Sending a request directly to the IP returns 404.
+### Gateway 10   /   A route reports healthy status. Sending a request directly to the IP returns 404.
 
-**Question**
+### Question
 
 Give the missing HTTP header name and its baseline host
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L38b.answer`
 
-Select **Check** after solving. For details run `verifyexam L38b`. Read the prompt again with `cat ~/L38b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L38b`.
 
 <details><summary>Tip</summary>
 

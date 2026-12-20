@@ -1,10 +1,10 @@
 ## L45b · Wrong identity and stale observations
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 24   /   The route has generation 5 but its Accepted condition describes generation 3. It still says True.
+### Gateway 24   /   The route has generation 5 but its Accepted condition describes generation 3. It still says True.
 
-**Question**
+### Question
 
 Can this True condition be trusted? Give yes/no and the generation it must report
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L45b.answer`
 
-Select **Check** after solving. For details run `verifyexam L45b`. Read the prompt again with `cat ~/L45b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L45b`.
 
 <details><summary>Tip</summary>
 

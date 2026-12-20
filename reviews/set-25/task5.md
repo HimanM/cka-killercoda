@@ -1,10 +1,10 @@
 ## L28a · ClusterIP and NodePort fail separately
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Network 08   /   Every backend accepts direct requests. The Service IP fails from clients on w2 only.
+### Network 08   /   Every backend accepts direct requests. The Service IP fails from clients on w2 only.
 
-**Question**
+### Question
 
 Which agent should be checked on a kube-proxy-based node, and which node?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L28a.answer`
 
-Select **Check** after solving. For details run `verifyexam L28a`. Read the prompt again with `cat ~/L28a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L28a`.
 
 <details><summary>Tip</summary>
 

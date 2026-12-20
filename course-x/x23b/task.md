@@ -1,10 +1,10 @@
 ## X23b · Startup failures and blocked maintenance
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-B   A voluntary drain is blocked. Two replicas are healthy and the applicable budget requires two available. The task permits scaling to three temporarily.
+### B   A voluntary drain is blocked. Two replicas are healthy and the applicable budget requires two available. The task permits scaling to three temporarily.
 
-**Question**
+### Question
 
 Current allowed voluntary disruptions and temporary target replica count
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X23b.answer`
 
-Select **Check** after solving. For details run `verifyexam X23b`. Read the prompt again with `cat ~/X23b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X23b`.
 
 <details><summary>Tip</summary>
 

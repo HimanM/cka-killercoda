@@ -1,10 +1,10 @@
 ## L13b · Missing agents and stalled initialization
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 20   /   Pod init-shop shows Init:0/1 and no application logs. Its initializer waits for db on the wrong port.
+### Repair 20   /   Pod init-shop shows Init:0/1 and no application logs. Its initializer waits for db on the wrong port.
 
-**Question**
+### Question
 
 Give the two-word kubectl operation for reading the initializer output
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L13b.answer`
 
-Select **Check** after solving. For details run `verifyexam L13b`. Read the prompt again with `cat ~/L13b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L13b`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## m4 · Timed case 04
 
-Render chart argo/argo-cd version 10.20.12 for release fleet in ops. Save /tmp/fleet.yaml. No CRDs may appear. Leave the release list unchanged.
+### Render chart argo/argo-cd version 10.20.12 for release fleet in ops. Save /tmp/fleet.yaml. No CRDs may appear. Leave the release list unchanged.
 
 Use the supplied ~/cka-mock/argo-cd-10.20.12.tgz in place of the repository reference. Check compares the complete resource inventory and the release list in ops. Do not install anything.
 
-Select **Check** after solving. For details run `verifyexam m4`. Read the prompt again with `cat ~/m4.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam m4`.
 
 <details><summary>Tip</summary>
 

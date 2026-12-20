@@ -1,10 +1,10 @@
 ## L20b · Sidecar paths and admission rules
 
-Repair 42   /   An admission rejection names runAsNonRoot, capabilities and seccomp. No Pod exists to describe.
+### Repair 42   /   An admission rejection names runAsNonRoot, capabilities and seccomp. No Pod exists to describe.
 
 Make ~/rejected.yaml comply with restricted admission. Create shop/safe and keep the namespace policy. Use non-root UID 1000.
 
-Select **Check** after solving. For details run `verifyexam L20b`. Read the prompt again with `cat ~/L20b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L20b`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## A5 · Prepare Linux and the runtime
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Prepare a fresh Debian lab node for a supplied containerd installation. The lab CNI requires IPv4 forwarding and the kubelet uses systemd cgroups. Verify the CRI before joining.
+### Prepare a fresh Debian lab node for a supplied containerd installation. The lab CNI requires IPv4 forwarding and the kubelet uses systemd cgroups. Verify the CRI before joining.
 
-**Question**
+### Question
 
 IPv4 forwarding sysctl and containerd cgroup option for systemd
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/A5.answer`
 
-Select **Check** after solving. For details run `verifyexam A5`. Read the prompt again with `cat ~/A5.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam A5`.
 
 <details><summary>Tip</summary>
 

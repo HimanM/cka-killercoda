@@ -1,10 +1,10 @@
 ## L28b · ClusterIP and NodePort fail separately
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Network 12   /   The same Service works in-cluster. External clients fail on a published NodePort.
+### Network 12   /   The same Service works in-cluster. External clients fail on a published NodePort.
 
-**Question**
+### Question
 
 Give the Service spec field governing node-local external traffic
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L28b.answer`
 
-Select **Check** after solving. For details run `verifyexam L28b`. Read the prompt again with `cat ~/L28b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L28b`.
 
 <details><summary>Tip</summary>
 

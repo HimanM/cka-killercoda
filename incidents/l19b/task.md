@@ -1,10 +1,10 @@
 ## L19b · Drain blocked and high priority waiting
 
-Repair 35   /   A high-priority Pod remains Pending. All matching workers are tainted and preemption is Never.
+### Repair 35   /   A high-priority Pod remains Pending. All matching workers are tainted and preemption is Never.
 
 exam-worker represents w2. Get the batch Deployment in drill running there. Keep disk=ssd, dedicated=batch:NoSchedule and the existing scheduling requirements. Add only a precise toleration. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
 
-Select **Check** after solving. For details run `verifyexam L19b`. Read the prompt again with `cat ~/L19b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L19b`.
 
 <details><summary>Tip</summary>
 

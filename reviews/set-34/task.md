@@ -1,10 +1,10 @@
 ## N16 · Route one gRPC method
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-An existing Gateway named public in shop has a compatible listener named grpc. Send only inventory.Stock/Reserve for rpc.lab to stock port 50051. Leave other methods outside this rule.
+### An existing Gateway named public in shop has a compatible listener named grpc. Send only inventory.Stock/Reserve for rpc.lab to stock port 50051. Leave other methods outside this rule.
 
-**Question**
+### Question
 
 Route kind and exact fully qualified service and method as two separate words after the kind
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/N16.answer`
 
-Select **Check** after solving. For details run `verifyexam N16`. Read the prompt again with `cat ~/N16.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam N16`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## X9a · Maintain a cluster without losing evidence
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A   The first control plane has completed the planned minor upgrade. The second is still on the previous minor. Choose the correct phase on the second host and verify it.
+### A   The first control plane has completed the planned minor upgrade. The second is still on the previous minor. Choose the correct phase on the second host and verify it.
 
-**Question**
+### Question
 
 Give the three-word kubeadm command to run on the second control plane
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X9a.answer`
 
-Select **Check** after solving. For details run `verifyexam X9a`. Read the prompt again with `cat ~/X9a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X9a`.
 
 <details><summary>Tip</summary>
 

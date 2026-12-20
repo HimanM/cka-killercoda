@@ -1,10 +1,10 @@
 ## L39a · Repair the parent and terminate TLS
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 11   /   The route names listener web but Gateway edge exposes only http. Preserve the backend.
+### Gateway 11   /   The route names listener web but Gateway edge exposes only http. Preserve the backend.
 
-**Question**
+### Question
 
 Give the parent field and corrected listener
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L39a.answer`
 
-Select **Check** after solving. For details run `verifyexam L39a`. Read the prompt again with `cat ~/L39a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L39a`.
 
 <details><summary>Tip</summary>
 

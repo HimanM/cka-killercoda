@@ -1,10 +1,10 @@
 ## X7b · Prepare the right runtime socket
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-B   A new host also has containerd. kubeadm reports multiple CRI endpoints. The task explicitly requires containerd. Select it without uninstalling the other runtime.
+### B   A new host also has containerd. kubeadm reports multiple CRI endpoints. The task explicitly requires containerd. Select it without uninstalling the other runtime.
 
-**Question**
+### Question
 
 Give the kubeadm endpoint selection flag and the absolute containerd socket URI
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X7b.answer`
 
-Select **Check** after solving. For details run `verifyexam X7b`. Read the prompt again with `cat ~/X7b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X7b`.
 
 <details><summary>Tip</summary>
 

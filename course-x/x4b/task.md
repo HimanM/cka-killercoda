@@ -1,10 +1,10 @@
 ## X4b · Retrieve the right log stream
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-B   Across all Pods with app=checkout, find which replica’s shipper reported a retry during the past ten minutes. Include source names and timestamps.
+### B   Across all Pods with app=checkout, find which replica’s shipper reported a retry during the past ten minutes. Include source names and timestamps.
 
-**Question**
+### Question
 
 Give the three kubectl logs flags for source labels, timestamps and the requested interval
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X4b.answer`
 
-Select **Check** after solving. For details run `verifyexam X4b`. Read the prompt again with `cat ~/X4b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X4b`.
 
 <details><summary>Tip</summary>
 

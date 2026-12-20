@@ -1,8 +1,8 @@
 ## J33 · The inventory client reports an outage
 
-Orders stopped working by name from client in lookup. Restore orders.lookup.svc.cluster.local and kubernetes.default.svc.cluster.local, then prove the orders HTTP response is ok. Keep the client and Services. Work only in lookup. Leave kube-system alone.
+### Orders stopped working by name from client in lookup. Restore orders.lookup.svc.cluster.local and kubernetes.default.svc.cluster.local, then prove the orders HTTP response is ok. Keep the client and Services. Work only in lookup. Leave kube-system alone.
 
-Select **Check** after solving. For details run `verifyexam J33`. Read the prompt again with `cat ~/J33.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam J33`.
 
 <details><summary>Tip</summary>
 

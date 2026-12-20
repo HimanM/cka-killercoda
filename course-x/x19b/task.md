@@ -1,10 +1,10 @@
 ## X19b · A resolver works only for some clients
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-B   The application completes small DNS requests. Larger answers fail. UDP 53 is allowed and TCP 53 is denied. Prove the missing path before changing the rule.
+### B   The application completes small DNS requests. Larger answers fail. UDP 53 is allowed and TCP 53 is denied. Prove the missing path before changing the rule.
 
-**Question**
+### Question
 
 Missing DNS transport and port
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X19b.answer`
 
-Select **Check** after solving. For details run `verifyexam X19b`. Read the prompt again with `cat ~/X19b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X19b`.
 
 <details><summary>Tip</summary>
 

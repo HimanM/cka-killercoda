@@ -1,10 +1,10 @@
 ## F10 · Draft five resources under time pressure
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-In shop, web already exists and serves HTTP on 8080. Prepare five files without changing the cluster. Create a Service named front, a web HPA, a ConfigMap, a one-off Job and a standalone client Pod. Use a new directory to avoid overwriting prior answers.
+### In shop, web already exists and serves HTTP on 8080. Prepare five files without changing the cluster. Create a Service named front, a web HPA, a ConfigMap, a one-off Job and a standalone client Pod. Use a new directory to avoid overwriting prior answers.
 
-**Question**
+### Question
 
 Give the five Kubernetes kinds in the order requested, using full names
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/F10.answer`
 
-Select **Check** after solving. For details run `verifyexam F10`. Read the prompt again with `cat ~/F10.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam F10`.
 
 <details><summary>Tip</summary>
 

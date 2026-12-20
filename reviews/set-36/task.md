@@ -1,10 +1,10 @@
 ## P9 · Install cert-manager from a pinned chart
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Install cert-manager v1.22.0 on a fresh lab cluster with its CRDs. Render the release first and determine which values control CRD installation. Use the cert-manager namespace.
+### Install cert-manager v1.22.0 on a fresh lab cluster with its CRDs. Render the release first and determine which values control CRD installation. Use the cert-manager namespace.
 
-**Question**
+### Question
 
 Give the cert-manager values override to enable CRD installation
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/P9.answer`
 
-Select **Check** after solving. For details run `verifyexam P9`. Read the prompt again with `cat ~/P9.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam P9`.
 
 <details><summary>Tip</summary>
 

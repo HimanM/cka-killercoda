@@ -1,10 +1,10 @@
 ## L17b · Discovery and reconciliation fail differently
 
-Repair 44   /   The Certificate object is stored. The expected Secret never appears.
+### Repair 44   /   The Certificate object is stored. The expected Secret never appears.
 
 cert-manager is installed. Diagnose Certificate shop/site. Correct its issuerRef to the existing self-signed Issuer and verify Secret site-tls.
 
-Select **Check** after solving. For details run `verifyexam L17b`. Read the prompt again with `cat ~/L17b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L17b`.
 
 <details><summary>Tip</summary>
 

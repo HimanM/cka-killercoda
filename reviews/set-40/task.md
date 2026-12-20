@@ -1,10 +1,10 @@
 ## T8 · Isolate a NotReady worker
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Node w2 stopped reporting after a reboot. Other nodes are Ready. Determine whether the problem is a stopped kubelet, a dead runtime or networking. Recover w2 without resetting it.
+### Node w2 stopped reporting after a reboot. Other nodes are Ready. Determine whether the problem is a stopped kubelet, a dead runtime or networking. Recover w2 without resetting it.
 
-**Question**
+### Question
 
 Namespace of the node heartbeat and advancing field within Lease spec
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/T8.answer`
 
-Select **Check** after solving. For details run `verifyexam T8`. Read the prompt again with `cat ~/T8.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T8`.
 
 <details><summary>Tip</summary>
 

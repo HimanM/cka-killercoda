@@ -1,10 +1,10 @@
 ## L40b · Redirect the client or rewrite upstream
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 14   /   On the original HTTP baseline, forward /app to / on web. The browser must keep its URL.
+### Gateway 14   /   On the original HTTP baseline, forward /app to / on web. The browser must keep its URL.
 
-**Question**
+### Question
 
 Give filter type and prefix replacement type
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L40b.answer`
 
-Select **Check** after solving. For details run `verifyexam L40b`. Read the prompt again with `cat ~/L40b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L40b`.
 
 <details><summary>Tip</summary>
 

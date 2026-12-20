@@ -1,10 +1,10 @@
 ## X8b · Replace a join token or a stale address
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-B   The token is valid. Discovery tries an old load-balancer address. Find whether the stale value is in the command, published data or local client configuration.
+### B   The token is valid. Discovery tries an old load-balancer address. Find whether the stale value is in the command, published data or local client configuration.
 
-**Question**
+### Question
 
 Name the public discovery namespace and its ConfigMap
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X8b.answer`
 
-Select **Check** after solving. For details run `verifyexam X8b`. Read the prompt again with `cat ~/X8b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X8b`.
 
 <details><summary>Tip</summary>
 

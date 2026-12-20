@@ -1,10 +1,10 @@
 ## L18b · Argo CD packaging decisions
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 29   /   Render the chart with existing CRDs managed separately. A previous render still contains a CustomResourceDefinition.
+### Repair 29   /   Render the chart with existing CRDs managed separately. A previous render still contains a CustomResourceDefinition.
 
-**Question**
+### Question
 
 Give the Argo CD value to prevent installing templated CRDs
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L18b.answer`
 
-Select **Check** after solving. For details run `verifyexam L18b`. Read the prompt again with `cat ~/L18b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L18b`.
 
 <details><summary>Tip</summary>
 

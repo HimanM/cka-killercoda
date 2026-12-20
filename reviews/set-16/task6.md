@@ -1,10 +1,10 @@
 ## K13 · Publish the automatic scenarios
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Publish one scenario per PDF ID with the task on the left and a Check button. Each numbered set presents one step at a time. For terminal-only practice use K1 and K18.
+### Publish one scenario per PDF ID with the task on the left and a Check button. Each numbered set presents one step at a time. For terminal-only practice use K1 and K18.
 
-**Question**
+### Question
 
 Which field of a scenario step names the script that drives the Check button?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/K13.answer`
 
-Select **Check** after solving. For details run `verifyexam K13`. Read the prompt again with `cat ~/K13.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam K13`.
 
 <details><summary>Tip</summary>
 

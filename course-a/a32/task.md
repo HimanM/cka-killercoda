@@ -1,8 +1,8 @@
 ## A32 · Regenerate and install admin access
 
-In this disposable lab only, generate a fresh admin.conf in /root/issued using ~/cluster.yaml. Install it as learner’s default kubectl configuration. Keep the system admin.conf and the existing CA intact. Prove administrative access from learner’s login shell.
+### In this disposable lab only, generate a fresh admin.conf in /root/issued using ~/cluster.yaml. Install it as learner’s default kubectl configuration. Keep the system admin.conf and the existing CA intact. Prove administrative access from learner’s login shell.
 
-Select **Check** after solving. For details run `verifyexam A32`. Read the prompt again with `cat ~/A32.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam A32`.
 
 <details><summary>Tip</summary>
 

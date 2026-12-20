@@ -1,8 +1,8 @@
 ## A31 · Install a restricted default kubeconfig
 
-Use the signed reporter credential and endpoint under /root/access. Give the Linux user learner a self-contained default kubeconfig. Use context reports and namespace reports. Verify Pod list works and Secret list is denied. Leave root’s access intact.
+### Use the signed reporter credential and endpoint under /root/access. Give the Linux user learner a self-contained default kubeconfig. Use context reports and namespace reports. Verify Pod list works and Secret list is denied. Leave root’s access intact.
 
-Select **Check** after solving. For details run `verifyexam A31`. Read the prompt again with `cat ~/A31.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam A31`.
 
 <details><summary>Tip</summary>
 

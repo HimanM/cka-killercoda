@@ -1,10 +1,10 @@
 ## P21 · Rollback creates another revision
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Continue P20. The task explicitly asks for a rollback to the first release, followed by a corrected upgrade to nginx:1.29. Preserve the release, two replicas and original selector. Do not uninstall it.
+### Continue P20. The task explicitly asks for a rollback to the first release, followed by a corrected upgrade to nginx:1.29. Preserve the release, two replicas and original selector. Do not uninstall it.
 
-**Question**
+### Question
 
 After revisions 1 and 2, which numbers are assigned to the successful rollback and subsequent successful upgrade?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/P21.answer`
 
-Select **Check** after solving. For details run `verifyexam P21`. Read the prompt again with `cat ~/P21.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam P21`.
 
 <details><summary>Tip</summary>
 

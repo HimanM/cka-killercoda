@@ -1,10 +1,10 @@
 ## G7 · Authorize a shared Gateway narrowly
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A Route in apps needs to use the http listener on cka-gw/edge and the Service cka-gw/web. Only namespaces with gateway-access=allowed may attach. Confirm the served ReferenceGrant version before using this example.
+### A Route in apps needs to use the http listener on cka-gw/edge and the Service cka-gw/web. Only namespaces with gateway-access=allowed may attach. Confirm the served ReferenceGrant version before using this example.
 
-**Question**
+### Question
 
 Name the listener field enabling cross-namespace routes and the kind authorizing backend access
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/G7.answer`
 
-Select **Check** after solving. For details run `verifyexam G7`. Read the prompt again with `cat ~/G7.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam G7`.
 
 <details><summary>Tip</summary>
 

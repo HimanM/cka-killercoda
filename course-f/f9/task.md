@@ -1,12 +1,12 @@
 ## F9 · A second two-hour rehearsal
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Run this circuit on prepared disposable Debian lab hosts. Each row opens the relevant worked lesson. Prepare the inputs before starting. The minutes are study targets.
+### Run this circuit on prepared disposable Debian lab hosts. Each row opens the relevant worked lesson. Prepare the inputs before starting. The minutes are study targets.
 
 Circuit order: F4, W16, W7, P2, P18, G5, J13, S3, A4, T2 and T12. Tasks finish at minute 110 of 120.
 
-**Question**
+### Question
 
 Name the first drill, final drill and minutes reserved for review in the main circuit
 
@@ -14,7 +14,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/F9.answer`
 
-Select **Check** after solving. For details run `verifyexam F9`. Read the prompt again with `cat ~/F9.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam F9`.
 
 <details><summary>Tip</summary>
 

@@ -1,12 +1,12 @@
 ## G8 · Read a controller observation in context
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-The API accepted the route file. No request reaches the backend. Interpret the following abbreviated status and identify the next command before editing anything.
+### The API accepted the route file. No request reaches the backend. Interpret the following abbreviated status and identify the next command before editing anything.
 
 The intended parent reports Accepted=True and ResolvedRefs=False, reason BackendNotFound for Service web.
 
-**Question**
+### Question
 
 Accepted=True and ResolvedRefs=False with BackendNotFound for web. Which backend kind and name should be checked?
 
@@ -14,7 +14,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/G8.answer`
 
-Select **Check** after solving. For details run `verifyexam G8`. Read the prompt again with `cat ~/G8.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam G8`.
 
 <details><summary>Tip</summary>
 

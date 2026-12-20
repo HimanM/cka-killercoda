@@ -1,8 +1,8 @@
 ## W25 · A healthy server keeps restarting
 
-Stabilize Deployment edge in studio. Use TCP 8080 to detect a dead process every 9 seconds with timeout 2 and failure threshold 4. Keep its original traffic check, image and command.
+### Stabilize Deployment edge in studio. Use TCP 8080 to detect a dead process every 9 seconds with timeout 2 and failure threshold 4. Keep its original traffic check, image and command.
 
-Select **Check** after solving. For details run `verifyexam W25`. Read the prompt again with `cat ~/W25.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam W25`.
 
 <details><summary>Tip</summary>
 

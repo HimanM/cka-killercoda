@@ -1,10 +1,10 @@
 ## P10 · Prove an operator created a Secret
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-With P9 running, issue a demonstration self-signed certificate for store.lab in shop. Create a namespaced Issuer and a Certificate. Verify the resulting Secret without exposing its private key.
+### With P9 running, issue a demonstration self-signed certificate for store.lab in shop. Create a namespaced Issuer and a Certificate. Verify the resulting Secret without exposing its private key.
 
-**Question**
+### Question
 
 Two namespaced kinds to create in order, followed by the resulting credential kind
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/P10.answer`
 
-Select **Check** after solving. For details run `verifyexam P10`. Read the prompt again with `cat ~/P10.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam P10`.
 
 <details><summary>Tip</summary>
 

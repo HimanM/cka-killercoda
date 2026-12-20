@@ -1,10 +1,10 @@
 ## L42b · Missing references and empty backends
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 18   /   The name is now correct but web selects app=wrong. No healthy backend receives the request.
+### Gateway 18   /   The name is now correct but web selects app=wrong. No healthy backend receives the request.
 
-**Question**
+### Question
 
 The backend Pods have app=web. Give the repaired selector in key=value form
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L42b.answer`
 
-Select **Check** after solving. For details run `verifyexam L42b`. Read the prompt again with `cat ~/L42b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L42b`.
 
 <details><summary>Tip</summary>
 

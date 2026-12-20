@@ -1,10 +1,10 @@
 ## L29a · A blocked request and a blocked lookup
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Network 09   /   After isolation, clients can resolve api.shop but connections time out. The backend listens on 8080.
+### Network 09   /   After isolation, clients can resolve api.shop but connections time out. The backend listens on 8080.
 
-**Question**
+### Question
 
 Give the two policy directions in connection order, then the server port
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L29a.answer`
 
-Select **Check** after solving. For details run `verifyexam L29a`. Read the prompt again with `cat ~/L29a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L29a`.
 
 <details><summary>Tip</summary>
 

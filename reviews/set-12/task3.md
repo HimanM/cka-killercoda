@@ -1,10 +1,10 @@
 ## G2 · A complete HTTP routing baseline
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Use class cka-eg to listen on port 80. Accept the host app.example.com and forward to web:80. Save these two resources together. The line with three dashes separates YAML documents.
+### Use class cka-eg to listen on port 80. Accept the host app.example.com and forward to web:80. Save these two resources together. The line with three dashes separates YAML documents.
 
-**Question**
+### Question
 
 Listener protocol and route kind
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/G2.answer`
 
-Select **Check** after solving. For details run `verifyexam G2`. Read the prompt again with `cat ~/G2.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam G2`.
 
 <details><summary>Tip</summary>
 

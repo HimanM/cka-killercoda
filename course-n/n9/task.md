@@ -1,10 +1,10 @@
 ## N9 · Resolve cross-namespace references
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway edge is in edge. HTTPRoute store is in shop. Its backend Service orders is in data. Identify which namespace must authorize each relationship.
+### Gateway edge is in edge. HTTPRoute store is in shop. Its backend Service orders is in data. Identify which namespace must authorize each relationship.
 
-**Question**
+### Question
 
 Give the namespace that controls attachment, then the namespace hosting the required ReferenceGrant
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/N9.answer`
 
-Select **Check** after solving. For details run `verifyexam N9`. Read the prompt again with `cat ~/N9.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam N9`.
 
 <details><summary>Tip</summary>
 

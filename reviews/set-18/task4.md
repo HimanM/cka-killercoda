@@ -1,10 +1,10 @@
 ## L5b · An outage across namespaces
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Clients cannot resolve kubernetes.default.svc.cluster.local. A direct connection to the API address succeeds. Use the observations below to plan your investigation.
+### Clients cannot resolve kubernetes.default.svc.cluster.local. A direct connection to the API address succeeds. Use the observations below to plan your investigation.
 
-**Question**
+### Question
 
 The configured nameserver has no usable backends. Which Deployment and namespace normally supply these endpoints on kubeadm?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L5b.answer`
 
-Select **Check** after solving. For details run `verifyexam L5b`. Read the prompt again with `cat ~/L5b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L5b`.
 
 <details><summary>Tip</summary>
 

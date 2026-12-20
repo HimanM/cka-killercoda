@@ -1,10 +1,10 @@
 ## W18 · Mount settings and select a single Secret key
 
-Supply a directory of public settings and expose only one Secret key to a consumer. The existing shop/app-config ConfigMap contains a key called mode. The existing db-secret holds DB_PASSWORD. Keep the credential out of logs.
+### Supply a directory of public settings and expose only one Secret key to a consumer. The existing shop/app-config ConfigMap contains a key called mode. The existing db-secret holds DB_PASSWORD. Keep the credential out of logs.
 
-Use Pod settings with container app. Mount config read-only at /etc/app. Map only DB_PASSWORD.
+Run Pod shop/settings with container app using busybox:1.36. Keep it running. Mount volume config read-only at /etc/app. Expose only DB_PASSWORD as an environment variable of the same name.
 
-Select **Check** after solving. For details run `verifyexam W18`. Read the prompt again with `cat ~/W18.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam W18`.
 
 <details><summary>Tip</summary>
 
@@ -59,6 +59,7 @@ spec:
 alias k=kubectl
 k apply --dry-run=server -f settings.yaml
 k apply -f settings.yaml
+k -n shop wait pod/settings --for=condition=Ready --timeout=90s
 k -n shop describe pod settings
 k -n shop exec settings -- cat /etc/app/mode
 ```{{copy}}

@@ -1,10 +1,10 @@
 ## X3b · Find the busiest workload accurately
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-B   A worker shows 20% CPU in top, yet the scheduler rejects a new Pod requesting 900m. Allocatable CPU is 4 cores and existing requests total 3300m. Explain the rejection.
+### B   A worker shows 20% CPU in top, yet the scheduler rejects a new Pod requesting 900m. Allocatable CPU is 4 cores and existing requests total 3300m. Explain the rejection.
 
-**Question**
+### Question
 
 Give unused requested capacity then the deficit, in millicores with units
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X3b.answer`
 
-Select **Check** after solving. For details run `verifyexam X3b`. Read the prompt again with `cat ~/X3b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X3b`.
 
 <details><summary>Tip</summary>
 

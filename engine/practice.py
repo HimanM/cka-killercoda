@@ -32,7 +32,7 @@ node('T4 m2 T23','Inside exam-control-plane, use the local etcd client and kubea
 node('T5 T6 T12','The local member is exam-control-plane. Inspect the actual peer URL in its manifest. Restore /var/backups/cka/before.db inside that node to a NEW directory. Point the static Pod hostPath there. Retain /var/lib/etcd and recover shop/release color=blue. Use revision bump and mark-compacted for the Kubernetes watch cache.')
 local('L1b','In shop, finish the web rollout with three updated replicas. Keep the three-slot quota. Allow zero surge and at most one unavailable.')
 local('L2b','Remove only queue.example/approved on shop/job. Preserve queue.example/security and the Pod UID.')
-local('L3a T10','Inspect previous app logs for shop/checkout. Save those logs to ~/previous.log and fix the Deployment so both containers are Ready. Keep the app and sidecar names.')
+local('L3a T10','Save that log to ~/previous.log. Restore both containers to Ready. Keep their names and images.')
 local('L3b','Recover shop/web with nginx:1.27 without adding credentials.')
 local('L4a L4b L27a L27b J1','Repair the original shop Service only. Use web for J1 and catalog otherwise. Preserve Service port 80. The client is tools/probe. For L27b use the backend’s current named port.')
 local('L5a','In tools, fix Deployment probe-client HEALTH_URL to http://api.shop/ and confirm its logs show ok. Keep clients in their own namespaces.')

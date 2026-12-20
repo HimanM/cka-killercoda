@@ -1,10 +1,10 @@
 ## L35b · Create the listener and attach the route
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 04   /   Route all matching requests through http to web on Service port 80.
+### Gateway 04   /   Route all matching requests through http to web on Service port 80.
 
-**Question**
+### Question
 
 Give route kind, backend name and Service port
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L35b.answer`
 
-Select **Check** after solving. For details run `verifyexam L35b`. Read the prompt again with `cat ~/L35b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L35b`.
 
 <details><summary>Tip</summary>
 

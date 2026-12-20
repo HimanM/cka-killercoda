@@ -1,5 +1,5 @@
 {
-  "title": "W7 · Recover a shared-log sidecar",
+  "title": "W7 · Share a log between two containers",
   "description": "Practical exercise · W7",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
@@ -12,7 +12,7 @@
     },
     "steps": [
       {
-        "title": "W7 · Recover a shared-log sidecar",
+        "title": "W7 · Share a log between two containers",
         "text": "task.md",
         "verify": "verify.sh"
       }

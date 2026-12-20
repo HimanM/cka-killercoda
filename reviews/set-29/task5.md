@@ -1,10 +1,10 @@
 ## L40a · Redirect the client or rewrite upstream
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 13   /   After HTTPS succeeds, redirect HTTP clients permanently and retain their request path.
+### Gateway 13   /   After HTTPS succeeds, redirect HTTP clients permanently and retain their request path.
 
-**Question**
+### Question
 
 Give filter type and HTTP permanent redirect status supported by the v1 baseline
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L40a.answer`
 
-Select **Check** after solving. For details run `verifyexam L40a`. Read the prompt again with `cat ~/L40a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L40a`.
 
 <details><summary>Tip</summary>
 

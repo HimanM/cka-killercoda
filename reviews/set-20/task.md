@@ -1,10 +1,10 @@
 ## L10a · Binding failure or mount failure
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 15   /   Claim reports is Pending. Its class delays binding and a consumer names a node directly.
+### Repair 15   /   Claim reports is Pending. Its class delays binding and a consumer names a node directly.
 
-**Question**
+### Question
 
 Give the bypassing field then the exact-match scheduling alternative
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L10a.answer`
 
-Select **Check** after solving. For details run `verifyexam L10a`. Read the prompt again with `cat ~/L10a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L10a`.
 
 <details><summary>Tip</summary>
 

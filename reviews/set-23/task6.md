@@ -1,10 +1,10 @@
 ## L21b · Keep the correct disk and class
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 38   /   Two classes are marked default. Future claims must use fast. A bound claim must keep its existing storage.
+### Repair 38   /   Two classes are marked default. Future claims must use fast. A bound claim must keep its existing storage.
 
-**Question**
+### Question
 
 Which StorageClass annotation controls default selection?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L21b.answer`
 
-Select **Check** after solving. For details run `verifyexam L21b`. Read the prompt again with `cat ~/L21b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L21b`.
 
 <details><summary>Tip</summary>
 

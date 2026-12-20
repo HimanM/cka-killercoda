@@ -1,10 +1,10 @@
 ## L24b · No network after bootstrap
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Network 02   /   One worker fails CNI ADD with “failed to find plugin bridge”. Other workers are healthy.
+### Network 02   /   One worker fails CNI ADD with “failed to find plugin bridge”. Other workers are healthy.
 
-**Question**
+### Question
 
 Give the missing plugin binary path in the standard CNI directory
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L24b.answer`
 
-Select **Check** after solving. For details run `verifyexam L24b`. Read the prompt again with `cat ~/L24b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L24b`.
 
 <details><summary>Tip</summary>
 

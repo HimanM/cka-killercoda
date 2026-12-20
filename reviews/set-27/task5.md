@@ -1,10 +1,10 @@
 ## L34a · Find the implementation and register its class
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 01   /   Identify the Gateway kinds and controllers available on the current cluster. Leave it unchanged.
+### Gateway 01   /   Identify the Gateway kinds and controllers available on the current cluster. Leave it unchanged.
 
-**Question**
+### Question
 
 Which kubectl command word lists API resources and which kind records the controller name?
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L34a.answer`
 
-Select **Check** after solving. For details run `verifyexam L34a`. Read the prompt again with `cat ~/L34a.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L34a`.
 
 <details><summary>Tip</summary>
 

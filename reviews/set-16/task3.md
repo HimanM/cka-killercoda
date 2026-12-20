@@ -1,10 +1,10 @@
 ## J30 · Why an existing Service returns NXDOMAIN
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A developer sees books in the API but receives NXDOMAIN for its exact name. Another cluster returns a virtual IP for the same setup. Determine whether the first cluster has lost its DNS records or deliberately hides empty Services.
+### A developer sees books in the API but receives NXDOMAIN for its exact name. Another cluster returns a virtual IP for the same setup. Determine whether the first cluster has lost its DNS records or deliberately hides empty Services.
 
-**Question**
+### Question
 
 CoreDNS kubernetes plugin option returning NXDOMAIN for Services with no ready endpoints
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/J30.answer`
 
-Select **Check** after solving. For details run `verifyexam J30`. Read the prompt again with `cat ~/J30.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam J30`.
 
 <details><summary>Tip</summary>
 

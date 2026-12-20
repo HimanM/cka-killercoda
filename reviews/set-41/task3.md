@@ -1,10 +1,10 @@
 ## T16 · When a Deployment has zero ready Pods
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-An application owner sees 0/2 Ready and blames image pull. Decide whether the evidence supports that conclusion. Find the furthest successful stage in reconciliation.
+### An application owner sees 0/2 Ready and blames image pull. Decide whether the evidence supports that conclusion. Find the furthest successful stage in reconciliation.
 
-**Question**
+### Question
 
 First child kind below a Deployment, then event reason when it cannot create Pods
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/T16.answer`
 
-Select **Check** after solving. For details run `verifyexam T16`. Read the prompt again with `cat ~/T16.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T16`.
 
 <details><summary>Tip</summary>
 

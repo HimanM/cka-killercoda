@@ -1,10 +1,10 @@
 ## S1 · Choose a default StorageClass
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-The lab provides a CSI driver named disk.lab.example. Create class fast with delayed binding, expansion and Retain. Make it the only default. Existing class slow is currently the default.
+### The lab provides a CSI driver named disk.lab.example. Create class fast with delayed binding, expansion and Retain. Make it the only default. Existing class slow is currently the default.
 
-**Question**
+### Question
 
 Binding mode, expansion boolean and reclaim policy for fast
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/S1.answer`
 
-Select **Check** after solving. For details run `verifyexam S1`. Read the prompt again with `cat ~/S1.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam S1`.
 
 <details><summary>Tip</summary>
 

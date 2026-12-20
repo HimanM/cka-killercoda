@@ -1,10 +1,10 @@
 ## D1 · Choose the right placement rule
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-A team asks for four outcomes. Run only on SSD nodes, stay close to cache Pods, keep frontends on different hosts and distribute replicas evenly across zones. Which object does the scheduler inspect in each case?
+### A team asks for four outcomes. Run only on SSD nodes, stay close to cache Pods, keep frontends on different hosts and distribute replicas evenly across zones. Which object does the scheduler inspect in each case?
 
-**Question**
+### Question
 
 One Pod spec key for exact node labels, two affinity subkeys, then the spread key
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/D1.answer`
 
-Select **Check** after solving. For details run `verifyexam D1`. Read the prompt again with `cat ~/D1.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam D1`.
 
 <details><summary>Tip</summary>
 

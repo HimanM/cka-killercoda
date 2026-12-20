@@ -1,10 +1,10 @@
 ## D9 · Topology spread and skew arithmetic
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Place five frontend replicas across two eligible zones with a maximum skew of one. Prevent placement that would exceed the limit. Existing matching counts are east=2 and west=1.
+### Place five frontend replicas across two eligible zones with a maximum skew of one. Prevent placement that would exceed the limit. Existing matching counts are east=2 and west=1.
 
-**Question**
+### Question
 
 Under strict skew one, which zone can accept the next Pod? Give zone and final counts after five, east first
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/D9.answer`
 
-Select **Check** after solving. For details run `verifyexam D9`. Read the prompt again with `cat ~/D9.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam D9`.
 
 <details><summary>Tip</summary>
 

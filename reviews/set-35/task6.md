@@ -1,10 +1,10 @@
 ## P7 · Identify the failing extension
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Three Pods fail during startup. One reports a CRI socket error, another reports a sandbox network error, and the last reports FailedMount. Assign each incident to the appropriate component.
+### Three Pods fail during startup. One reports a CRI socket error, another reports a sandbox network error, and the last reports FailedMount. Assign each incident to the appropriate component.
 
-**Question**
+### Question
 
 Give the interface acronyms in the order of the three failures
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/P7.answer`
 
-Select **Check** after solving. For details run `verifyexam P7`. Read the prompt again with `cat ~/P7.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam P7`.
 
 <details><summary>Tip</summary>
 

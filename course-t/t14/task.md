@@ -1,10 +1,10 @@
 ## T14 · Understand a NOSPACE alarm
 
-Native two-node lab. A dedicated etcd member on 127.0.0.1:16379 has a real quota alarm. Only scratch is disposable. Keep marker, recover writes and put write-test=ok. Stay off the Kubernetes datastore.
+### Native two-node lab. A dedicated etcd member on 127.0.0.1:16379 has a real quota alarm. Only scratch is disposable. Keep marker, recover writes and put write-test=ok. Stay off the Kubernetes datastore.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 
-Select **Check** after solving. For details run `verifyexam T14`. Read the prompt again with `cat ~/T14.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T14`.
 
 <details><summary>Tip</summary>
 

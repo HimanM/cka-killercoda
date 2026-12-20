@@ -297,7 +297,7 @@ Choose **Open** for the native lab with automatic setup. To read the question he
 | [W4](course-w/w4/task.md) | [Open](https://killercoda.com/himan-cka/course/course-w/w4) | Size three replicas on one node | decision | `startexam W4` | `verifyexam W4` |
 | [W5](course-w/w5/task.md) | [Open](https://killercoda.com/himan-cka/course/course-w/w5) | Choose the right health probe | decision | `startexam W5` | `verifyexam W5` |
 | [W6](course-w/w6/task.md) | [Open](https://killercoda.com/himan-cka/course/course-w/w6) | Combine placement and admission rules | practical | `startexam W6` | `verifyexam W6` |
-| [W7](course-w/w7/task.md) | [Open](https://killercoda.com/himan-cka/course/course-w/w7) | Recover a shared-log sidecar | practical | `startexam W7` | `verifyexam W7` |
+| [W7](course-w/w7/task.md) | [Open](https://killercoda.com/himan-cka/course/course-w/w7) | Share a log between two containers | practical | `startexam W7` | `verifyexam W7` |
 | [W8](course-w/w8/task.md) | [Open](https://killercoda.com/himan-cka/course/course-w/w8) | Set priority without forcing preemption | decision | `startexam W8` | `verifyexam W8` |
 | [W9](course-w/w9/task.md) | [Open](https://killercoda.com/himan-cka/course/course-w/w9) | Protect availability during a drain | practical | `startexam W9` | `verifyexam W9` |
 | [W10](course-w/w10/task.md) | [Open](https://killercoda.com/himan-cka/course/course-w/w10) | Run a scheduled job once on demand | practical | `startexam W10` | `verifyexam W10` |

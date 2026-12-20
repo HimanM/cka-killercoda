@@ -1,10 +1,10 @@
 ## T13 · Choose repair, replacement or restore
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Three etcd members exist. One disk has failed. The other two can commit proposals. A colleague suggests restoring yesterday’s snapshot to all members. What should happen first?
+### Three etcd members exist. One disk has failed. The other two can commit proposals. A colleague suggests restoring yesterday’s snapshot to all members. What should happen first?
 
-**Question**
+### Question
 
 Can the two live members still commit? Give yes/no and required quorum size
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/T13.answer`
 
-Select **Check** after solving. For details run `verifyexam T13`. Read the prompt again with `cat ~/T13.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T13`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## L41b · Two different namespace permissions
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Gateway 16   /   That route now needs the Service web in cka-gw. The parent accepts it but backend access is denied.
+### Gateway 16   /   That route now needs the Service web in cka-gw. The parent accepts it but backend access is denied.
 
-**Question**
+### Question
 
 Give the authorization kind, target namespace and source namespace
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L41b.answer`
 
-Select **Check** after solving. For details run `verifyexam L41b`. Read the prompt again with `cat ~/L41b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L41b`.
 
 <details><summary>Tip</summary>
 

@@ -1,10 +1,10 @@
 ## L10b · Binding failure or mount failure
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Repair 16   /   The claim is Bound. The container remains in ContainerCreating with FailedMount.
+### Repair 16   /   The claim is Bound. The container remains in ContainerCreating with FailedMount.
 
-**Question**
+### Question
 
 After binding, which node agent coordinates mounting through the storage interface? Give agent and interface acronym
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/L10b.answer`
 
-Select **Check** after solving. For details run `verifyexam L10b`. Read the prompt again with `cat ~/L10b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam L10b`.
 
 <details><summary>Tip</summary>
 

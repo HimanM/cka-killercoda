@@ -1,10 +1,10 @@
 ## X21b · Update a key without exposing a Secret
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-B   Create a new Secret named invoice using the exact contents of /opt/lab/token as the key api-token. Prove the key exists without displaying the secret.
+### B   Create a new Secret named invoice using the exact contents of /opt/lab/token as the key api-token. Prove the key exists without displaying the secret.
 
-**Question**
+### Question
 
 Give the kubectl create secret file flag, including the explicit key and path
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/X21b.answer`
 
-Select **Check** after solving. For details run `verifyexam X21b`. Read the prompt again with `cat ~/X21b.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam X21b`.
 
 <details><summary>Tip</summary>
 

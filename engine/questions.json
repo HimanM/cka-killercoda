@@ -315,7 +315,7 @@
     "prompt": "Keep the shared base unchanged. Render a production variant of F2 with four replicas, namespace prod and image nginx:1.28. Save the complete rendered manifest to /tmp/prod.yaml.",
     "mode": "practical",
     "spaces": [],
-    "note": "Work from ~/cka-mock/05. The base has been prepared.",
+    "note": "Use the supplied base in ~/cka-mock/05. Build the overlay in overlays/prod.",
     "setup": []
   },
   "P5": {
@@ -324,7 +324,7 @@
     "prompt": "Extend the previous production overlay. Set a 200m CPU request for nginx and inject MODE=prod from a generated ConfigMap. Keep other containers and the shared base intact.",
     "mode": "practical",
     "spaces": [],
-    "note": "Work from ~/cka-mock/05. Render to /tmp/prod.yaml. Set MODE from ConfigMap runtime.",
+    "note": "From ~/cka-mock/05 extend overlays/prod. Keep four replicas of nginx:1.28 in prod. Use ConfigMap runtime and save the render to /tmp/prod.yaml.",
     "setup": [],
     "files": {
       "overlays/prod/kustomization.yaml": "apiVersion: kustomize.config.k8s.io/v1beta1\nkind: Kustomization\nnamespace: prod\nresources:\n  - ../../base\nreplicas:\n  - name: web\n    count: 4\nimages:\n  - name: nginx\n    newTag: \"1.28\"\n"
@@ -1062,12 +1062,12 @@
   "N7": {
     "title": "Route an Ingress by host and path",
     "lesson": "N7",
-    "prompt": "Expose shop/api on Service port 80 at store.lab/api using the existing public IngressClass. Terminate HTTPS with the existing shop/store-tls Secret. Preserve the path.",
+    "prompt": "Route store.lab/api and its child paths to shop/api on Service port 80. Preserve the path. Use class public and TLS Secret store-tls.",
     "mode": "practical",
     "spaces": [
       "shop"
     ],
-    "note": "Create Ingress store using the stated references. This is an object exercise. The controller and certificate are hypothetical.",
+    "note": "Create Ingress shop/store. Only the routing definition is graded. A controller, class and certificate are not provisioned.",
     "setup": [
       {
         "apiVersion": "v1",
@@ -1474,7 +1474,7 @@
     "spaces": [
       "shop"
     ],
-    "note": "Create batch using required affinity for disk=ssd, worker requests 100m and 64Mi, limits 500m and 256Mi. Pending is acceptable.",
+    "note": "Create Pod shop/batch. Use container worker with nginx:1.27, requests of 100m and 64Mi, limits of 500m and 256Mi. Use required node affinity. Pending is acceptable.",
     "setup": [],
     "want": [
       {
@@ -1533,14 +1533,14 @@
     ]
   },
   "W7": {
-    "title": "Recover a shared-log sidecar",
+    "title": "Share a log between two containers",
     "lesson": "W7",
-    "prompt": "Create a Pod in shop with a writer and a reader. On each writer start append one tick to /var/log/app.log. Have reader stream the shared file. Preserve data across container restarts within the Pod.",
+    "prompt": "Create Pod shop/logger with two regular containers, writer and reader, both using busybox:1.36. On each start, writer must append a line containing tick to /var/log/app.log. Stream the file to reader’s standard output.",
     "mode": "practical",
     "spaces": [
       "shop"
     ],
-    "note": "Name the Pod logger. Mount one emptyDir at /var/log for writer and /logs for reader.",
+    "note": "Mount one emptyDir named logs at /var/log in writer and /logs in reader. Confirm previous lines survive a writer restart within this Pod.",
     "setup": [],
     "want": [
       {
@@ -1677,12 +1677,12 @@
   "F3": {
     "title": "A practice lab you can rebuild",
     "lesson": "F3",
-    "prompt": "On a fresh practice cluster, create a two-replica app, introduce two faults in the Service and repair them. Use a new shop namespace.",
+    "prompt": "In shop, clients cannot reach web through Service front. Restore HTTP on TCP 80 without replacing the Service.",
     "mode": "practical",
     "spaces": [
       "shop"
     ],
-    "note": "The two faults are already in Service front. Restore access to web on TCP 80 without replacing front.",
+    "note": "Deployment web and Pod probe are already running. Keep both intact.",
     "setup": [
       {
         "apiVersion": "apps/v1",
@@ -1888,12 +1888,12 @@
   "W9": {
     "title": "Protect availability during a drain",
     "lesson": "W9",
-    "prompt": "Three healthy shop/web replicas share label app=web. Ensure at least two remain available during voluntary eviction. A maintenance drain then blocks. Diagnose why before forcing anything.",
+    "prompt": "Three shop/web replicas share app=web. Ensure at least two remain available during voluntary eviction. Explain when a second eviction would be blocked.",
     "mode": "practical",
     "spaces": [
       "shop"
     ],
-    "note": "Create PDB web. Inspect the budget without draining this shared worker.",
+    "note": "Create PDB web. Inspect the budget without draining a node.",
     "setup": [
       {
         "apiVersion": "apps/v1",
@@ -2000,12 +2000,12 @@
   "D2": {
     "title": "Node selectors and node labels",
     "lesson": "D2",
-    "prompt": "Place a new Pod named scanner in shop on a node with disk=ssd and tier=compute. The task explicitly authorizes labelling w2. Do not pin the Pod to a node name.",
+    "prompt": "Place Pod shop/scanner only on nodes with disk=ssd and tier=compute. Do not pin the Pod to a node name or modify nodes.",
     "mode": "practical",
     "spaces": [
       "shop"
     ],
-    "note": "Create scanner with both required labels in its selector. Treat w2 as a hypothetical worker. Leave host labels alone. Pending is acceptable.",
+    "note": "Use both labels in the node selector. Pending is acceptable if no node qualifies.",
     "setup": [],
     "want": [
       {
@@ -2027,7 +2027,7 @@
   "D3": {
     "title": "Required node affinity and OR logic",
     "lesson": "D3",
-    "prompt": "Run shop/encoder on a node that has disk SSD or NVMe and at least eight accelerator units, or on any node in pool=overflow. A key named lab.example/units contains the integer count as a string.",
+    "prompt": "Run shop/encoder on a node that has disk label ssd or nvme and at least eight accelerator units, or on any node in pool=overflow. A key named lab.example/units contains the integer count as a string.",
     "mode": "practical",
     "spaces": [
       "shop"
@@ -2218,7 +2218,7 @@
     "spaces": [
       "shop"
     ],
-    "note": "Edit Deployment front. Replace its hard rule with a preferred one on app=front using hostname.",
+    "note": "Namespace shop. Edit Deployment front. Replace its hard rule with a preferred one on app=front using hostname.",
     "setup": [
       {
         "apiVersion": "apps/v1",
@@ -2412,12 +2412,12 @@
   "W12": {
     "title": "A native sidecar that lets a Job finish",
     "lesson": "W12",
-    "prompt": "Run a short task that writes a report. Start a log reader first and let the Job complete after the main task exits. Use a native sidecar and a shared emptyDir.",
+    "prompt": "Create Job shop/audit-run. The task container must write complete to /out/log and exit successfully. A native sidecar named reader must start first and stream that log without preventing Job completion.",
     "mode": "practical",
     "spaces": [
       "shop"
     ],
-    "note": "Name the Job audit-run with init container reader and main task. Share reports at /out.",
+    "note": "Use busybox:1.36 for both containers. Mount the shared emptyDir reports at /out. Do not restart the main task on failure.",
     "setup": [],
     "want": [
       {
@@ -2481,12 +2481,12 @@
   "S6": {
     "title": "One claim for each stable replica",
     "lesson": "S6",
-    "prompt": "Create a two-replica StatefulSet named ledger in data. Give each replica a dedicated 2Gi volume in class fast and a stable network identity. Use nginx as a disposable stand-in.",
+    "prompt": "Create a two-replica StatefulSet data/ledger and its headless Service ledger. Use app=ledger for both selectors. Expose port 80 as http.",
     "mode": "practical",
     "spaces": [
       "data"
     ],
-    "note": "Use ledger for both StatefulSet and headless Service. Claim template files must request RWO. No real provisioning required.",
+    "note": "Run nginx:1.27 in container server. Each replica needs a separate 2Gi ReadWriteOnce claim from template files, class fast, mounted at /data. Only the definitions are graded.",
     "setup": [],
     "want": [
       {
@@ -2970,7 +2970,7 @@
     "spaces": [
       "shop"
     ],
-    "note": "Repair api in place. Check each numeric EndpointSlice port against the named container port.",
+    "note": "Namespace shop. Repair api in place. Check each numeric EndpointSlice port against the named container port.",
     "setup": [
       {
         "apiVersion": "v1",
@@ -3488,12 +3488,12 @@
   "X18a": {
     "title": "Fix an Ingress class and a path",
     "lesson": "X18",
-    "prompt": "A   Two Ingress controllers are installed. A new object was admitted with no class and has no address. The task requires the public class. Preserve the existing host and backend.",
+    "prompt": "A   Ingress shop/store has been admitted but is missing its intended public class. Keep the existing host, path and backend.",
     "mode": "practical",
     "spaces": [
       "shop"
     ],
-    "note": "Repair Ingress store in place for store.lab/api.",
+    "note": "Repair the Ingress in place. Only the routing definition is graded.",
     "setup": [
       {
         "apiVersion": "v1",
@@ -3626,12 +3626,12 @@
   "X18b": {
     "title": "Fix an Ingress class and a path",
     "lesson": "X18",
-    "prompt": "B   Requests for /api succeed. Requests for /api/orders hit the default backend because the path uses Exact. Match child segments but leave /apix outside the rule.",
+    "prompt": "B   Ingress shop/store matches /api but misses /api/orders. Match child segments while keeping /apix outside the rule.",
     "mode": "practical",
     "spaces": [
       "shop"
     ],
-    "note": "Repair Ingress store in place for store.lab/api.",
+    "note": "Preserve the class, host and backend. Only the routing definition is graded.",
     "setup": [
       {
         "apiVersion": "v1",
@@ -3770,7 +3770,7 @@
     "spaces": [
       "ops"
     ],
-    "note": "Update the agent DaemonSet template. Its selector intentionally has no matching nodes.",
+    "note": "Namespace ops. Update the agent DaemonSet template. Its selector intentionally has no matching nodes.",
     "setup": [
       {
         "apiVersion": "apps/v1",
@@ -3851,7 +3851,7 @@
     "spaces": [
       "shop"
     ],
-    "note": "Edit Deployment web and resume the rollout.",
+    "note": "Namespace shop. Edit Deployment web and resume the rollout.",
     "setup": [
       {
         "apiVersion": "apps/v1",
@@ -4017,7 +4017,7 @@
     "spaces": [
       "shop"
     ],
-    "note": "The existing autoscaler has a memory target of 70% and two stabilization windows. Preserve them.",
+    "note": "Namespace shop. The existing autoscaler has a memory target of 70% and two stabilization windows. Preserve them.",
     "setup": [
       {
         "apiVersion": "apps/v1",
@@ -4107,12 +4107,12 @@
   "X23a": {
     "title": "Startup failures and blocked maintenance",
     "lesson": "X23",
-    "prompt": "A   A new version needs 95 seconds to start. Liveness kills it after 30 seconds. Under spec.template.spec.containers, add a startup probe for /started on 8080 with a nominal two-minute allowance. Preserve the running-state checks.",
+    "prompt": "A   Deployment shop/api needs 95 seconds to initialize. Liveness currently interrupts startup. Add an HTTP startup probe for /started on port 8080 with a nominal two-minute allowance.",
     "mode": "practical",
     "spaces": [
       "shop"
     ],
-    "note": "Repair Deployment api. The grader checks the probe configuration. This nginx stand-in serves the existing root checks only.",
+    "note": "Preserve the existing readiness and liveness checks. Restore both replicas.",
     "setup": [
       {
         "apiVersion": "apps/v1",
@@ -4137,26 +4137,31 @@
             "spec": {
               "containers": [
                 {
-                  "name": "nginx",
-                  "image": "nginx:1.27",
+                  "name": "api",
+                  "image": "busybox:1.36",
                   "ports": [
                     {
-                      "containerPort": 80
+                      "containerPort": 8080
                     }
                   ],
                   "readinessProbe": {
                     "httpGet": {
                       "path": "/",
-                      "port": 80
+                      "port": 8080
                     }
                   },
                   "livenessProbe": {
                     "httpGet": {
                       "path": "/",
-                      "port": 80
+                      "port": 8080
                     },
                     "periodSeconds": 10
-                  }
+                  },
+                  "command": [
+                    "sh",
+                    "-c",
+                    "sleep 95 && mkdir -p /www && echo ok >/www/index.html && echo ready >/www/started && exec httpd -f -p 8080 -h /www"
+                  ]
                 }
               ]
             }
@@ -4412,7 +4417,7 @@
     "spaces": [
       "ops"
     ],
-    "note": "The pilot release is prepared at revision 2. Inspect it from this host.",
+    "note": "Namespace ops. The pilot release is prepared at revision 2. Inspect it from this host.",
     "setup": []
   },
   "P17": {
@@ -4427,10 +4432,10 @@
   "P18": {
     "title": "Replace a value after adding a prefix",
     "lesson": "P18",
-    "prompt": "Finish P17. Render the final Service name into the HOST variable without hard-coding west-web in the patch. Generate COLOR=blue and preserve the existing Service and Deployment selectors.",
+    "prompt": "Use the supplied base, west/service.yaml and west/env.yaml in ~/cka-mock/05. Render west-web and its Service in dev. Add team=orders to the Pod template. Keep the base and both selectors unchanged.",
     "mode": "practical",
     "spaces": [],
-    "note": "Work from ~/cka-mock/05. Complete the west overlay and save /tmp/blue.yaml.",
+    "note": "Generate ConfigMap flags with COLOR=blue. Populate HOST from the final Service name by replacement. Save the render to /tmp/blue.yaml.",
     "setup": [],
     "files": {
       "west/service.yaml": "apiVersion: v1\nkind: Service\nmetadata:\n  name: web\n  namespace: shop\nspec:\n  selector:\n    app: web\n  ports:\n    - port: 80\n      targetPort: 80\n",
@@ -4744,12 +4749,12 @@
   "N23": {
     "title": "Give an external database a Service name",
     "lesson": "N23",
-    "prompt": "Expose an existing database through a stable cluster name. No Pod in the cluster owns it. For this example 192.0.2.40 represents a reachable external address. Replace it with the assigned server.",
+    "prompt": "In shop, expose an external database at 192.0.2.40 through selectorless Service legacy-db. Use TCP 5432 with port name db.",
     "mode": "practical",
     "spaces": [
       "shop"
     ],
-    "note": "Create selectorless legacy-db on port 5432 with port name db and EndpointSlice legacy-db-1. Keep the sample address.",
+    "note": "Name the EndpointSlice legacy-db-1, mark the endpoint ready and use lab.example.com as its manager. The address is for configuration only.",
     "setup": [],
     "want": [
       {
@@ -4905,7 +4910,7 @@
     "spaces": [
       "shop"
     ],
-    "note": "Use Pod settings with container app. Mount config read-only at /etc/app. Map only DB_PASSWORD.",
+    "note": "Run Pod shop/settings with container app using busybox:1.36. Keep it running. Mount volume config read-only at /etc/app. Expose only DB_PASSWORD as an environment variable of the same name.",
     "setup": [
       {
         "apiVersion": "v1",
@@ -5233,13 +5238,35 @@
   "N27": {
     "title": "Build a DNS lab with two Service types",
     "lesson": "N27",
-    "prompt": "In a fresh catalog namespace, give one backend two names. Use books for a stable virtual IP and peers for direct endpoint discovery. Both should select app=books. Create the Services first so you can compare DNS before and after the Pod starts.",
+    "prompt": "In catalog, create Services books for a stable virtual IP and peers for direct endpoint discovery. Both select app=books. Compare their DNS records before any backend is present.",
     "mode": "practical",
     "spaces": [
-      "catalog"
+      "catalog",
+      "tools"
     ],
-    "note": "Expose both Services with named port http 80 targeting web. The server comes in N28.",
-    "setup": [],
+    "note": "Expose port http on 80 targeting web. The lab supplies tools/probe. N28 is a separate session with a backend task.",
+    "setup": [
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "namespace": "tools",
+          "name": "probe"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "test",
+              "image": "busybox:1.36",
+              "command": [
+                "sleep",
+                "7200"
+              ]
+            }
+          ]
+        }
+      }
+    ],
     "want": [
       {
         "apiVersion": "v1",
@@ -5287,12 +5314,12 @@
   "N28": {
     "title": "Give the endpoint an individual name",
     "lesson": "N28",
-    "prompt": "Continue N27. A client needs shelf.peers.catalog.svc.cluster.local to resolve to a Pod IP. The application should also be available via books.catalog. Keep the same backend and leave both Services unchanged.",
+    "prompt": "A client needs shelf.peers.catalog.svc.cluster.local to resolve to a Pod IP. The application should also be available via books.catalog. Keep the same backend and leave both Services unchanged.",
     "mode": "practical",
     "spaces": [
       "catalog"
     ],
-    "note": "Create Pod shelf with named port web on 80. Both Services and a BusyBox probe in catalog are supplied.",
+    "note": "Create Pod catalog/shelf with container nginx using nginx:1.27 and port web on 80. Both Services and a BusyBox probe are supplied in catalog.",
     "setup": [
       {
         "apiVersion": "v1",
@@ -6168,7 +6195,7 @@
     "spaces": [
       "policytrial"
     ],
-    "note": "Server and both clients are ready to inspect. Add only-good for app=server allowing only role=good in this namespace over TCP 80.",
+    "note": "Namespace policytrial. Server and both clients are ready to inspect. Add only-good for app=server allowing only role=good in this namespace over TCP 80.",
     "setup": [
       {
         "apiVersion": "v1",
@@ -7929,8 +7956,8 @@
   "m13": {
     "title": "Timed case 13",
     "lesson": "M2",
-    "prompt": "Create shop/logger with a writer and a reader that share a log through an emptyDir. Stream the writer’s lines through reader’s standard output and confirm the file survives a single container restart.",
-    "note": "Use the name logs for your shared volume and mount it at /var/log and /logs respectively. Namespace shop is ready. Use BusyBox 1.36. No logger should exist.",
+    "prompt": "Create Pod shop/logger with two regular containers, writer and reader, both using busybox:1.36. On each start, writer must append a line containing tick to /var/log/app.log. Stream the file to reader’s standard output.",
+    "note": "Mount one emptyDir named logs at /var/log in writer and /logs in reader. Confirm previous lines survive a writer restart within this Pod.",
     "mode": "practical",
     "spaces": [
       "shop"

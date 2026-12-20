@@ -1,10 +1,10 @@
 ## N8 · Build a Gateway and attach a route
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-Send HTTP requests for store.lab/api to shop/api port 80 using the accepted GatewayClass public. Place both resources in shop. The cluster already runs the corresponding controller.
+### Send HTTP requests for store.lab/api to shop/api port 80 using the accepted GatewayClass public. Place both resources in shop. The cluster already runs the corresponding controller.
 
-**Question**
+### Question
 
 Gateway class, HTTPRoute hostname and Service port
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/N8.answer`
 
-Select **Check** after solving. For details run `verifyexam N8`. Read the prompt again with `cat ~/N8.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam N8`.
 
 <details><summary>Tip</summary>
 

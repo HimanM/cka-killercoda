@@ -1,10 +1,10 @@
 ## B6 · Recover an absent scheduler
 
-Existing Pods still serve requests. A new Pod has no assigned node and receives no scheduling decision. Restore the scheduler without assigning the Pod by hand.
+### Existing Pods still serve requests. A new Pod has no assigned node and receives no scheduling decision. Restore the scheduler without assigning the Pod by hand.
 
 Recover scheduling from the displaced manifest in /root on exam-control-plane. Allow drill/waiting to schedule normally. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
 
-Select **Check** after solving. For details run `verifyexam B6`. Read the prompt again with `cat ~/B6.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam B6`.
 
 <details><summary>Tip</summary>
 

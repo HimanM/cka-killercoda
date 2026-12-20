@@ -1,10 +1,10 @@
 ## T3 · A static Pod never starts
 
-**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+**Written checkpoint.** No resources are provisioned.
 
-No API container appears in crictl ps -a. An operator moved files while editing the manifest. Recover the API server using the supplied original kubeadm configuration if needed.
+### No API container appears in crictl ps -a. An operator moved files while editing the manifest. Recover the API server using the supplied original kubeadm configuration if needed.
 
-**Question**
+### Question
 
 Kubelet config field controlling its watched static manifest directory
 
@@ -12,7 +12,7 @@ Write only the requested values, separated by spaces, with the exact capitalizat
 
 `vi ~/T3.answer`
 
-Select **Check** after solving. For details run `verifyexam T3`. Read the prompt again with `cat ~/T3.txt`. Verify runtime behavior separately.
+Select **Check** or run `verifyexam T3`.
 
 <details><summary>Tip</summary>
 
