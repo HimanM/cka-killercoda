@@ -92,6 +92,9 @@ def prepare(q,state):
             call('kubectl','-n',n,'wait','pod','--all','--for=condition=Ready','--timeout=150s',seconds=165)
     if sid in ('F3','W9','N3'):
         call('kubectl','-n','shop','rollout','status','deploy/web','--timeout=150s',seconds=165)
+    if sid=='m16':
+        import workloads
+        workloads.wait_for_previous('checkout','/missing/settings.ini')
     if sid=='X23a':
         import workloads
         workloads.until(lambda:any(st['restartCount'] for pod in get('pods','shop')['items']

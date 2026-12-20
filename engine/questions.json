@@ -8221,8 +8221,9 @@
               "name": "app",
               "image": "busybox:1.36",
               "command": [
-                "cat",
-                "/missing/settings.ini"
+                "sh",
+                "-c",
+                "cat /missing/settings.ini; sleep 4; exit 1"
               ]
             }
           ]

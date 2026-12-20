@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        lab: [P6, X23a, W7, L20a, W12, W18, m13, T10, L3a, F3, N27]
+        lab: [X23a, T10, L3a, m16, P6, W7, L20a, W12, W18, m13, F3, N27]
     runs-on: ubuntu-latest
     timeout-minutes: 14
     steps:
@@ -84,4 +84,7 @@ jobs:
           sudo tail -40 "$RUNNER_TEMP/student/.cka-start/setup.log" || true
           kubectl get pods -A -o wide || true
           kubectl -n tools logs deploy/librarian --tail=40 || true
+          kubectl -n shop get pods -o wide || true
+          kubectl -n shop logs deploy/checkout -c app --previous || true
+          kubectl -n shop logs checkout -c app --previous || true
           kubectl get events -A --sort-by=.metadata.creationTimestamp | tail -40 || true

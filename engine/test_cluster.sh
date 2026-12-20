@@ -6,7 +6,7 @@ test "$(kubectl config current-context)" = kind-p6
 test "$(kubectl get nodes -o name | wc -l)" -eq 2
 id=$1
 case $id in
-  W7|W12|W18|m13|N27|X23a|F3|T10|L3a|L20a) ;;
+  W7|W12|W18|m13|m16|N27|X23a|F3|T10|L3a|L20a) ;;
   *) exit 2 ;;
 esac
 lab=$(awk -v id="[$id]" 'index($2,id"(")==1 {print $2}' CATALOG.md | cut -d '(' -f2 | sed 's|/task.md).*||')
@@ -51,8 +51,13 @@ case $id in
     example | kubectl apply -f -
     kubectl -n tools exec probe -- nslookup books.catalog.svc.cluster.local
     ;;
+  m16)
+    kubectl -n shop logs checkout -c app --previous > /tmp/previous.log
+    grep -F /missing/settings.ini /tmp/previous.log
+    ;;
   T10|L3a)
     kubectl -n shop logs deploy/checkout -c app --previous > "$HOME/previous.log"
+    cat "$HOME/previous.log"
     grep -qx config-missing "$HOME/previous.log"
     kubectl -n shop patch deploy checkout --type=json -p '[{"op":"replace","path":"/spec/template/spec/containers/0/command","value":["sleep","7200"]}]'
     kubectl -n shop rollout status deploy/checkout --timeout=150s
