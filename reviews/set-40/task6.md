@@ -1,8 +1,10 @@
 ## T13 · Choose repair, replacement or restore
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Three etcd members exist. One disk has failed. The other two can commit proposals. A colleague suggests restoring yesterday’s snapshot to all members. What should happen first?
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Can the two live members still commit? Give yes/no and required quorum size
 

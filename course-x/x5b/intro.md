@@ -2,4 +2,4 @@
 
 ## X5b · The request works on only one path
 
-Setup starts automatically. Wait for **Ready** in the terminal, then open the first step. Do not reinstall or rerun setup. If setup stops, inspect `~/.cka-start/setup.log`.
+Setup runs in the background. Wait for **Ready** and the first question in the terminal, then open the first step for **Check**. Do not rerun setup. If setup stops, inspect `~/.cka-start/setup.log`.

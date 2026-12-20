@@ -1,8 +1,10 @@
 ## T28 · A Ready node has an old heartbeat
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Worker w2 returned after a restart. Someone ran kubectl wait and immediately saw Ready. The kubelet journal still shows connection errors. Decide whether the node has actually resumed reporting and which service to inspect next.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Name the Lease spec field that must keep advancing after the restart
 

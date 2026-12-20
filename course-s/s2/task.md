@@ -1,8 +1,10 @@
 ## S2 · Bind an existing volume and mount it
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 An Available PV named archive has 10Gi, ReadWriteOnce, Filesystem and no storage class. Bind it to shop/history without provisioning a new disk. Mount it at /history in a reader Pod.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Which PVC spec key explicitly selects the PV and what is its value here?
 

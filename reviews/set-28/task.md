@@ -1,8 +1,10 @@
 ## L35a · Create the listener and attach the route
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Gateway 03   /   Create Gateway edge with exactly one HTTP listener, http on port 80 for app.example.com.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give listener name, protocol, port and hostname
 

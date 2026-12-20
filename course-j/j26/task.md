@@ -1,8 +1,10 @@
 ## J26 · Read a Corefile without replacing it
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A change to upstream DNS broke only names outside the cluster. Preserve internal records and diagnose the forwarding path. This excerpt is an example, never a drop-in replacement for your cluster.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Corefile plugin for internal discovery followed by the upstream forwarding plugin
 

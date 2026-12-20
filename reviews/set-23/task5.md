@@ -1,8 +1,10 @@
 ## L21a · Keep the correct disk and class
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Repair 37   /   A replacement PVC has the original name but remains Pending against a Released, Retain volume.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Name the stale PV spec reference field and identity key within it
 

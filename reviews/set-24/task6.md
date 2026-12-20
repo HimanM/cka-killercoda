@@ -1,8 +1,10 @@
 ## L25b · IP pools and remote Pod paths
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Network 04   /   Two Pods on w1 communicate. The same client times out only against a backend on w2.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the Linux command prefix for looking up the remote Pod IP route
 

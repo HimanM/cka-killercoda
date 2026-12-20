@@ -1,8 +1,10 @@
 ## L11b · Access denied and kubelet identity
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Repair 28   /   The worker reports Unauthorized after certificate rotation. Request access works for an administrator.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the current kubelet client PEM symlink basename
 

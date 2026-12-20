@@ -1,8 +1,10 @@
 ## X12b · CNI, CRI or CSI on the same node?
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 B   Another Pod has a working sandbox but events report that the CSI driver is missing on w2. Other Pods on w2 communicate normally.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Which cluster-scoped kind records registered storage drivers on a particular node?
 

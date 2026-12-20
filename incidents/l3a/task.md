@@ -1,6 +1,6 @@
 ## L3a · A failed start and a failed pull
 
-Repair 04   /   Pod checkout restarts every few seconds after a command edit. The current log is empty.
+In shop the app container of Deployment checkout restarts after a command edit. Capture its previous log before replacing the Pod.
 
 Inspect previous app logs for shop/checkout. Save those logs to ~/previous.log and fix the Deployment so both containers are Ready. Keep the app and sidecar names.
 

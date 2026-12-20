@@ -1,8 +1,10 @@
 ## X24b · Place replicas without violating admission
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 B   In dev a ReplicaSet reports a restricted Pod Security violation. The application runs as UID 1000 and needs no extra capabilities. What changes belong in the template?
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the seccomp profile, dropped capability set and allowPrivilegeEscalation value
 

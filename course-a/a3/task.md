@@ -1,8 +1,10 @@
 ## A3 · Request a user certificate
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Create a one-day client certificate request for mira. Submit it as mira-lab, inspect the actual request before authorized approval and save the issued certificate. Keep the private key local.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Kubernetes signer for a normal API client, then requested lifetime in seconds
 

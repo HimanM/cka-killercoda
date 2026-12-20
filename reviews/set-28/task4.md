@@ -1,8 +1,10 @@
 ## L36b · An exact path and a beta header
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Gateway 06   /   Start again from G2. Only requests with X-Version set to beta should reach canary.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the HTTPRoute match list key, header name and value
 

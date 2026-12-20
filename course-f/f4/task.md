@@ -1,8 +1,10 @@
 ## F4 · Extract exact answers without a header
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Write only the CRD names in API group cert-manager.io to /tmp/types. Sort them alphabetically, one per line. Exclude the separate acme.cert-manager.io group, even though it ends in the same text.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the exact CRD spec field used for equality filtering and the requested group
 

@@ -1,8 +1,10 @@
 ## L29a · A blocked request and a blocked lookup
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Network 09   /   After isolation, clients can resolve api.shop but connections time out. The backend listens on 8080.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the two policy directions in connection order, then the server port
 

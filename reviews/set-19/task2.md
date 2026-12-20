@@ -1,8 +1,10 @@
 ## L7b · Read the host before changing the node
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Repair 33   /   Kubelet logs a CRI connection failure. crictl without a specified endpoint also fails.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the crictl flag for choosing a socket and command for reporting runtime information
 

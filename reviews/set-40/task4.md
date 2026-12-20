@@ -1,8 +1,10 @@
 ## T11 · An API that answers but cannot serve
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A client reaches port 6443. kubectl returns InternalError for /readyz. The first two lines say ping and log are OK. Is this an authorization failure, a dead endpoint or an unhealthy dependency?
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Full verbose API readiness path including query string
 

@@ -1,8 +1,10 @@
 ## T5 · Restore into a fresh directory
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 In an isolated single-member lab, recover the snapshot from T4 after confirmed data loss. Keep the original data directory. The member is cp1 and its peer URL is https://10.0.0.11:2380.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the etcdutl restore flags that advance revision and invalidate stale watches
 

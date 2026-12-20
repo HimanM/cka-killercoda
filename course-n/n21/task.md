@@ -1,8 +1,10 @@
 ## N21 · Cilium before the first Service works
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Build a new lab explicitly designed to replace kube-proxy. The API advertises 10.0.0.11:6443 and a verified Cilium chart is available. Preserve a different, healthy proxy-based cluster unchanged.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Cilium Helm settings for the direct API host and port, key=value form, host first
 

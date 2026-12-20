@@ -1,8 +1,10 @@
 ## L17a · Discovery and reconciliation fail differently
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Repair 25   /   A newly installed kind reports no matches even though a CRD with that plural exists.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Which boolean in each CRD version determines whether clients can call it?
 

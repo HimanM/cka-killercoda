@@ -1,8 +1,10 @@
 ## T10 · Read the last failure and measure load
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Pod checkout in shop has two containers. Save the last failed app instance’s logs to /tmp/previous.log. Find the highest-CPU Pod in shop and decide whether a memory limit caused the restart.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Log flag for a prior instance, then sort flag for busiest Pod
 

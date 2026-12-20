@@ -1,8 +1,10 @@
 ## X19b · A resolver works only for some clients
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 B   The application completes small DNS requests. Larger answers fail. UDP 53 is allowed and TCP 53 is denied. Prove the missing path before changing the rule.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Missing DNS transport and port
 

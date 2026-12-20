@@ -1,8 +1,10 @@
 ## S5 · Build a local PV with node affinity
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Supply the archive volume used in S2 on worker w2. A 10Gi disk is already mounted at /mnt/archive. Preserve data after claim deletion. Do not create a dynamic storage class.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Local PV path, mandatory topology field under spec and required reclaim policy
 

@@ -11,7 +11,7 @@
 
 Pick a Kubernetes task, try it in a disposable cluster and check your work. Each exercise includes a hint, a worked solution, relevant documentation and YAML you can compare with your own output.
 
-**First lab?** [Repair a broken Service in J6](https://killercoda.com/himan-cka/course/course-j/j6). Wait for **Ready**, press **Start** and read the question on the left. After your repair, press **Check**. Open **Tip** for a clue or **Solution and commands** to see why the fix works.
+**First lab?** [Repair a broken Service in J6](https://killercoda.com/himan-cka/course/course-j/j6). Setup runs in the background. Wait for **Ready** and the first question in the terminal, then press **Start** to open the left panel. After your repair, press **Check**. Open **Tip** for a clue or **Solution and commands** to see why the fix works.
 
 ## Choose a practice session
 
@@ -19,8 +19,8 @@ Pick a Kubernetes task, try it in a disposable cluster and check your work. Each
 | --- | --- |
 | Practice one skill | [Search 403 exercises](https://cka.himanm.com/) by ID, topic or keyword. |
 | Work through several tasks | [Choose from 60 sets](https://cka.himanm.com/sets/). Sets 1–4 and 53–60 use live tasks. Sets 5–52 are written reviews. |
-| Rehearse under time pressure | [Start the timed paper](https://cka.himanm.com/guide.pdf#page=577) and use the [16-case scoring guide](engine/answers/timed/M3.md) after your attempt. |
-| Study offline | [Download edition 16](docs/CKA-Field-Guide-v16.pdf). Use the chapter index and the **OPEN**, **LAB** and **DOCS** links in the 620-page PDF. |
+| Rehearse under time pressure | [Start the timed paper](https://cka.himanm.com/guide.pdf#page=578) and use the [16-case scoring guide](engine/answers/timed/M3.md) after your attempt. |
+| Study offline | [Download edition 17](docs/CKA-Field-Guide-v17.pdf). Use the chapter index and the **OPEN**, **LAB** and **DOCS** links in the 621-page PDF. |
 
 ## Try a lab by topic
 
@@ -31,6 +31,7 @@ Pick a Kubernetes task, try it in a disposable cluster and check your work. Each
 | Networking | [L4a · Diagnose an empty EndpointSlice](https://cka.himanm.com/exercises/L4a/) | [Open L4a](https://killercoda.com/himan-cka/course/incidents/l4a) |
 | Kustomize | [P19 · Fix an immutable selector without replacing the Deployment](https://cka.himanm.com/exercises/P19/) | [Open P19](https://killercoda.com/himan-cka/course/course-p/p19) |
 | Helm | [P21 · Roll back a failed release](https://cka.himanm.com/exercises/P21/) | [Open P21](https://killercoda.com/himan-cka/course/course-p/p21) |
+| Operators | [P6 · Install a Book controller and verify reconciliation](https://cka.himanm.com/exercises/P6/) | [Open P6](https://killercoda.com/himan-cka/course/course-p/p6) |
 | Control plane | [T25 · Diagnose an API server that cannot reach storage](https://cka.himanm.com/exercises/T25/) | [Open T25](https://killercoda.com/himan-cka/course/course-t/t25) |
 | Recovery | [T5 · Restore an etcd snapshot into a fresh directory](https://cka.himanm.com/exercises/T5/) | [Open T5](https://killercoda.com/himan-cka/course/course-t/t5) |
 

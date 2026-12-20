@@ -1,8 +1,10 @@
 ## L44b · Find the controller outside kube-system
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Gateway 22   /   Gateway resources appear in discovery. Class status stays Pending and no proxy appears.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Which GatewayClass spec field must match the running implementation?
 

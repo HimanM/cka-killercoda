@@ -1,8 +1,10 @@
 ## D16 · Two nodes can still mean one domain
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 One index replica runs in east. A second stays Pending although two approved workers are Ready. Preserve a maximum skew of one across at least two zones. Worker three in west has just been approved, and this task authorizes applying its missing label.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the global minimum with only one eligible zone and the newly approved node name
 

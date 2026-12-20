@@ -1,8 +1,10 @@
 ## X27b · Mount a block device or recover a claim
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 B   A retained 5Gi PV named db-old cannot bind to a replacement claim. The new PVC requests 8Gi. The former claim is gone. The application only requires 5Gi.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the maximum compatible request and reclaim policy that protects this volume
 

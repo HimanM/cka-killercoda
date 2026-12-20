@@ -1,8 +1,10 @@
 ## F7 · Type less without hiding the command
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 On the assigned host, find all Running Pods on w2 that have app=web and a tier of frontend or api. Save the names in shop one per line. Preserve the original context.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Two field selector terms in order, node then phase, separated by a comma
 

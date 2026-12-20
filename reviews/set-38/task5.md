@@ -1,8 +1,10 @@
 ## S9 · A free local volume on the wrong node
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 The 1Gi claim seat/chair stays Pending while rack-two remains Available. The class delays binding. Preserve the local data and identify which consumer can use it.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 The volume is on host two. Give its binding mode and eligible hostname
 

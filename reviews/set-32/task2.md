@@ -1,8 +1,10 @@
 ## L47b · Distinguish two port failures
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Gateway 28   /   Port forwarding through the proxy works. The public address still times out.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Which path remains unverified, internal or external?
 

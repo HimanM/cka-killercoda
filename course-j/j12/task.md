@@ -1,8 +1,10 @@
 ## J12 · SERVFAIL, NXDOMAIN or an empty answer?
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A user reports that DNS is broken. The DNS server replies immediately. Work out why the answer differs between a normal Service, a headless Service and a misspelled name.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 What DNS code indicates a nonexistent name? Which code indicates a server failure?
 

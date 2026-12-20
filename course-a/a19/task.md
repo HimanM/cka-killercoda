@@ -1,8 +1,10 @@
 ## A19 · Reconstruct settings when the API is down
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 No ConfigMap is reachable. Decide which values are sufficiently established to restore a missing manifest and which need more evidence. Keep surviving state untouched.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Name the API server flags for the Service CIDR and datastore endpoints
 

@@ -1,8 +1,10 @@
 ## P10 · Prove an operator created a Secret
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 With P9 running, issue a demonstration self-signed certificate for store.lab in shop. Create a namespaced Issuer and a Certificate. Verify the resulting Secret without exposing its private key.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Two namespaced kinds to create in order, followed by the resulting credential kind
 

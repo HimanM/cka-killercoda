@@ -1,8 +1,10 @@
 ## N14 · Read EndpointSlices and proxy behavior
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Direct Pod requests work. Traffic through one NodePort fails only when sent to a node with no local backend. Determine whether this is expected and retain the client source address if required.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the externalTrafficPolicy value that excludes remote endpoints
 

@@ -1,9 +1,9 @@
 {
-  "edition": 16,
-  "pdf": "docs/CKA-Field-Guide-v16.pdf",
-  "pages": 620,
-  "pdf_sha256": "ba68abb8ca586f17a406320a412400744688fba172c2d7e78bd7567a447a6655",
-  "source_sha256": "e98cbcf019b5d7e86f93ab24268f364004ca637955eb7f62ea4f47cfd0535dd1",
+  "edition": 17,
+  "pdf": "docs/CKA-Field-Guide-v17.pdf",
+  "pages": 621,
+  "pdf_sha256": "29077a8de067acee5ccf797aff417ff77438cdafbe26d798457152ad96116293",
+  "source_sha256": "25c247435d49fcddbb057ab53056f70f8a239bf11922f3ab015e3160059020ef",
   "questions": {
     "F1": {
       "page": 29,
@@ -100,7 +100,7 @@
       ]
     },
     "T10": {
-      "page": 430,
+      "page": 431,
       "samples": [
         {
           "title": "Find the failed container before reading previous logs",
@@ -224,7 +224,7 @@
       ]
     },
     "N1": {
-      "page": 217,
+      "page": 218,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -233,15 +233,15 @@
       ]
     },
     "N2": {
-      "page": 226,
-      "samples": []
-    },
-    "N3": {
       "page": 227,
       "samples": []
     },
+    "N3": {
+      "page": 228,
+      "samples": []
+    },
     "N4": {
-      "page": 234,
+      "page": 235,
       "samples": [
         {
           "title": "Check Pod DNS policy and the peer subdomain",
@@ -250,35 +250,35 @@
       ]
     },
     "N5": {
-      "page": 236,
-      "samples": []
-    },
-    "N6": {
       "page": 237,
       "samples": []
     },
+    "N6": {
+      "page": 238,
+      "samples": []
+    },
     "N7": {
-      "page": 246,
+      "page": 247,
       "samples": []
     },
     "N8": {
-      "page": 253,
+      "page": 254,
       "samples": []
     },
     "N9": {
-      "page": 289,
+      "page": 290,
       "samples": []
     },
     "N10": {
-      "page": 277,
+      "page": 278,
       "samples": []
     },
     "N11": {
-      "page": 301,
+      "page": 302,
       "samples": []
     },
     "W1": {
-      "page": 403,
+      "page": 404,
       "samples": [
         {
           "title": "Compare desired, updated and available replicas",
@@ -287,15 +287,15 @@
       ]
     },
     "W2": {
-      "page": 407,
+      "page": 408,
       "samples": []
     },
     "W3": {
-      "page": 413,
+      "page": 414,
       "samples": []
     },
     "W4": {
-      "page": 421,
+      "page": 422,
       "samples": [
         {
           "title": "Compare requests and limits in the same container",
@@ -304,35 +304,35 @@
       ]
     },
     "W5": {
-      "page": 437,
+      "page": 438,
       "samples": []
     },
     "W6": {
-      "page": 481,
-      "samples": []
-    },
-    "W7": {
-      "page": 447,
-      "samples": []
-    },
-    "W8": {
       "page": 482,
       "samples": []
     },
+    "W7": {
+      "page": 448,
+      "samples": []
+    },
+    "W8": {
+      "page": 483,
+      "samples": []
+    },
     "S1": {
-      "page": 501,
+      "page": 502,
       "samples": []
     },
     "S2": {
-      "page": 503,
-      "samples": []
-    },
-    "S3": {
       "page": 504,
       "samples": []
     },
+    "S3": {
+      "page": 505,
+      "samples": []
+    },
     "S4": {
-      "page": 510,
+      "page": 511,
       "samples": [
         {
           "title": "Check the bound claim before touching the volume",
@@ -404,7 +404,7 @@
       ]
     },
     "T16": {
-      "page": 404,
+      "page": 405,
       "samples": [
         {
           "title": "Find the failed container before reading previous logs",
@@ -431,7 +431,7 @@
       ]
     },
     "P9": {
-      "page": 207,
+      "page": 208,
       "samples": [
         {
           "title": "Check the served version and CRD establishment",
@@ -440,7 +440,7 @@
       ]
     },
     "P10": {
-      "page": 208,
+      "page": 209,
       "samples": []
     },
     "P11": {
@@ -448,19 +448,19 @@
       "samples": []
     },
     "W9": {
-      "page": 438,
+      "page": 439,
       "samples": []
     },
     "W10": {
-      "page": 442,
+      "page": 443,
       "samples": []
     },
     "S5": {
-      "page": 515,
+      "page": 516,
       "samples": []
     },
     "D1": {
-      "page": 468,
+      "page": 469,
       "samples": [
         {
           "title": "Match every required node label",
@@ -469,43 +469,43 @@
       ]
     },
     "D2": {
-      "page": 469,
-      "samples": []
-    },
-    "D3": {
       "page": 470,
       "samples": []
     },
-    "D4": {
+    "D3": {
       "page": 471,
       "samples": []
     },
-    "D5": {
+    "D4": {
       "page": 472,
       "samples": []
     },
-    "D6": {
+    "D5": {
       "page": 473,
       "samples": []
     },
-    "D7": {
-      "page": 476,
+    "D6": {
+      "page": 474,
       "samples": []
     },
-    "D8": {
+    "D7": {
       "page": 477,
       "samples": []
     },
-    "D9": {
-      "page": 483,
+    "D8": {
+      "page": 478,
       "samples": []
     },
-    "D10": {
+    "D9": {
       "page": 484,
       "samples": []
     },
+    "D10": {
+      "page": 485,
+      "samples": []
+    },
     "D11": {
-      "page": 488,
+      "page": 489,
       "samples": [
         {
           "title": "Compare requests and limits in the same container",
@@ -514,7 +514,7 @@
       ]
     },
     "K9": {
-      "page": 544,
+      "page": 545,
       "samples": [
         {
           "title": "Check the active context and its user",
@@ -523,19 +523,19 @@
       ]
     },
     "D12": {
-      "page": 489,
+      "page": 490,
       "samples": []
     },
     "W11": {
-      "page": 443,
+      "page": 444,
       "samples": []
     },
     "W12": {
-      "page": 451,
+      "page": 452,
       "samples": []
     },
     "S6": {
-      "page": 517,
+      "page": 518,
       "samples": []
     },
     "A10": {
@@ -561,7 +561,7 @@
       ]
     },
     "N12": {
-      "page": 218,
+      "page": 219,
       "samples": [
         {
           "title": "Follow the Service port to the target port",
@@ -570,11 +570,11 @@
       ]
     },
     "N13": {
-      "page": 222,
+      "page": 223,
       "samples": []
     },
     "N14": {
-      "page": 228,
+      "page": 229,
       "samples": [
         {
           "title": "Follow the Service port to the target port",
@@ -583,7 +583,7 @@
       ]
     },
     "N15": {
-      "page": 269,
+      "page": 270,
       "samples": []
     },
     "P12": {
@@ -609,7 +609,7 @@
       ]
     },
     "W13": {
-      "page": 414,
+      "page": 415,
       "samples": [
         {
           "title": "Read the CPU target as a percentage of requests",
@@ -618,7 +618,7 @@
       ]
     },
     "W14": {
-      "page": 418,
+      "page": 419,
       "samples": [
         {
           "title": "Read the CPU target as a percentage of requests",
@@ -627,11 +627,11 @@
       ]
     },
     "N16": {
-      "page": 300,
+      "page": 301,
       "samples": []
     },
     "K13": {
-      "page": 548,
+      "page": 549,
       "samples": [
         {
           "title": "Check the active context and its user",
@@ -676,7 +676,7 @@
       ]
     },
     "N17": {
-      "page": 252,
+      "page": 253,
       "samples": []
     },
     "X1a": {
@@ -716,7 +716,7 @@
       ]
     },
     "X3a": {
-      "page": 435,
+      "page": 436,
       "samples": [
         {
           "title": "Compare requests and limits in the same container",
@@ -725,7 +725,7 @@
       ]
     },
     "X3b": {
-      "page": 435,
+      "page": 436,
       "samples": [
         {
           "title": "Compare requests and limits in the same container",
@@ -734,7 +734,7 @@
       ]
     },
     "X4a": {
-      "page": 436,
+      "page": 437,
       "samples": [
         {
           "title": "Find the failed container before reading previous logs",
@@ -743,7 +743,7 @@
       ]
     },
     "X4b": {
-      "page": 436,
+      "page": 437,
       "samples": [
         {
           "title": "Find the failed container before reading previous logs",
@@ -752,7 +752,7 @@
       ]
     },
     "X5a": {
-      "page": 389,
+      "page": 390,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -761,7 +761,7 @@
       ]
     },
     "X5b": {
-      "page": 389,
+      "page": 390,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -891,7 +891,7 @@
       ]
     },
     "X13a": {
-      "page": 209,
+      "page": 210,
       "samples": [
         {
           "title": "Check the served version and CRD establishment",
@@ -900,7 +900,7 @@
       ]
     },
     "X13b": {
-      "page": 209,
+      "page": 210,
       "samples": [
         {
           "title": "Check the served version and CRD establishment",
@@ -909,7 +909,7 @@
       ]
     },
     "X14a": {
-      "page": 225,
+      "page": 226,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -918,7 +918,7 @@
       ]
     },
     "X14b": {
-      "page": 225,
+      "page": 226,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -927,11 +927,11 @@
       ]
     },
     "X15a": {
-      "page": 239,
+      "page": 240,
       "samples": []
     },
     "X15b": {
-      "page": 239,
+      "page": 240,
       "samples": [
         {
           "title": "Follow the Service port to the target port",
@@ -940,7 +940,7 @@
       ]
     },
     "X16a": {
-      "page": 233,
+      "page": 234,
       "samples": [
         {
           "title": "Follow the Service port to the target port",
@@ -949,7 +949,7 @@
       ]
     },
     "X16b": {
-      "page": 233,
+      "page": 234,
       "samples": [
         {
           "title": "Follow the Service port to the target port",
@@ -958,7 +958,7 @@
       ]
     },
     "X17a": {
-      "page": 315,
+      "page": 316,
       "samples": [
         {
           "title": "Follow the parent listener and backend Service port",
@@ -967,7 +967,7 @@
       ]
     },
     "X17b": {
-      "page": 315,
+      "page": 316,
       "samples": [
         {
           "title": "Follow the parent listener and backend Service port",
@@ -976,7 +976,7 @@
       ]
     },
     "X18a": {
-      "page": 251,
+      "page": 252,
       "samples": [
         {
           "title": "Trace the Ingress path to a Service port",
@@ -985,7 +985,7 @@
       ]
     },
     "X18b": {
-      "page": 251,
+      "page": 252,
       "samples": [
         {
           "title": "Trace the Ingress path to a Service port",
@@ -994,7 +994,7 @@
       ]
     },
     "X19a": {
-      "page": 390,
+      "page": 391,
       "samples": [
         {
           "title": "Check Pod DNS policy and the peer subdomain",
@@ -1003,7 +1003,7 @@
       ]
     },
     "X19b": {
-      "page": 390,
+      "page": 391,
       "samples": [
         {
           "title": "Read the destination selector and allowed source together",
@@ -1016,7 +1016,7 @@
       "samples": []
     },
     "X20a": {
-      "page": 406,
+      "page": 407,
       "samples": [
         {
           "title": "Compare desired, updated and available replicas",
@@ -1025,7 +1025,7 @@
       ]
     },
     "X20b": {
-      "page": 406,
+      "page": 407,
       "samples": [
         {
           "title": "Compare desired, updated and available replicas",
@@ -1034,7 +1034,7 @@
       ]
     },
     "X21a": {
-      "page": 412,
+      "page": 413,
       "samples": [
         {
           "title": "Trace an environment variable to its ConfigMap key",
@@ -1043,7 +1043,7 @@
       ]
     },
     "X21b": {
-      "page": 412,
+      "page": 413,
       "samples": [
         {
           "title": "Reference a key without exposing its contents",
@@ -1052,7 +1052,7 @@
       ]
     },
     "X22a": {
-      "page": 420,
+      "page": 421,
       "samples": [
         {
           "title": "Read the CPU target as a percentage of requests",
@@ -1061,7 +1061,7 @@
       ]
     },
     "X22b": {
-      "page": 420,
+      "page": 421,
       "samples": [
         {
           "title": "Read the CPU target as a percentage of requests",
@@ -1070,11 +1070,11 @@
       ]
     },
     "X23a": {
-      "page": 452,
+      "page": 453,
       "samples": []
     },
     "X23b": {
-      "page": 452,
+      "page": 453,
       "samples": [
         {
           "title": "Check how many disruptions are currently allowed",
@@ -1083,11 +1083,11 @@
       ]
     },
     "X24a": {
-      "page": 490,
+      "page": 491,
       "samples": []
     },
     "X24b": {
-      "page": 490,
+      "page": 491,
       "samples": [
         {
           "title": "Compare namespace usage against quota",
@@ -1096,19 +1096,19 @@
       ]
     },
     "X25a": {
-      "page": 514,
+      "page": 515,
       "samples": []
     },
     "X25b": {
-      "page": 514,
+      "page": 515,
       "samples": []
     },
     "X26a": {
-      "page": 516,
+      "page": 517,
       "samples": []
     },
     "X26b": {
-      "page": 516,
+      "page": 517,
       "samples": [
         {
           "title": "Check the bound claim before touching the volume",
@@ -1117,11 +1117,11 @@
       ]
     },
     "X27a": {
-      "page": 518,
+      "page": 519,
       "samples": []
     },
     "X27b": {
-      "page": 518,
+      "page": 519,
       "samples": [
         {
           "title": "Check the bound claim before touching the volume",
@@ -1193,11 +1193,11 @@
       ]
     },
     "D13": {
-      "page": 474,
+      "page": 475,
       "samples": []
     },
     "D14": {
-      "page": 478,
+      "page": 479,
       "samples": []
     },
     "P14": {
@@ -1249,7 +1249,7 @@
       ]
     },
     "G1": {
-      "page": 254,
+      "page": 255,
       "samples": [
         {
           "title": "Follow the parent listener and backend Service port",
@@ -1258,11 +1258,11 @@
       ]
     },
     "G2": {
-      "page": 258,
+      "page": 259,
       "samples": []
     },
     "G3": {
-      "page": 262,
+      "page": 263,
       "samples": [
         {
           "title": "Follow the parent listener and backend Service port",
@@ -1271,23 +1271,23 @@
       ]
     },
     "G4": {
-      "page": 270,
+      "page": 271,
       "samples": []
     },
     "G5": {
-      "page": 278,
+      "page": 279,
       "samples": []
     },
     "G6": {
-      "page": 285,
+      "page": 286,
       "samples": []
     },
     "G7": {
-      "page": 296,
+      "page": 297,
       "samples": []
     },
     "G8": {
-      "page": 302,
+      "page": 303,
       "samples": []
     },
     "F7": {
@@ -1318,11 +1318,11 @@
       ]
     },
     "W15": {
-      "page": 419,
+      "page": 420,
       "samples": []
     },
     "W16": {
-      "page": 427,
+      "page": 428,
       "samples": [
         {
           "title": "Compare requests and limits in the same container",
@@ -1331,11 +1331,11 @@
       ]
     },
     "W17": {
-      "page": 428,
+      "page": 429,
       "samples": []
     },
     "S7": {
-      "page": 502,
+      "page": 503,
       "samples": [
         {
           "title": "Check the bound claim before touching the volume",
@@ -1416,15 +1416,6 @@
       ]
     },
     "N18": {
-      "page": 219,
-      "samples": [
-        {
-          "title": "Compare the EndpointSlice backend port and readiness",
-          "yaml": "ports:\n  - port: 8080\n    protocol: TCP\nendpoints:\n  - addresses: [\"10.244.2.8\"]\n    conditions:\n      ready: true"
-        }
-      ]
-    },
-    "N19": {
       "page": 220,
       "samples": [
         {
@@ -1433,8 +1424,17 @@
         }
       ]
     },
-    "N20": {
+    "N19": {
       "page": 221,
+      "samples": [
+        {
+          "title": "Compare the EndpointSlice backend port and readiness",
+          "yaml": "ports:\n  - port: 8080\n    protocol: TCP\nendpoints:\n  - addresses: [\"10.244.2.8\"]\n    conditions:\n      ready: true"
+        }
+      ]
+    },
+    "N20": {
+      "page": 222,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -1443,11 +1443,11 @@
       ]
     },
     "N21": {
-      "page": 223,
+      "page": 224,
       "samples": []
     },
     "N22": {
-      "page": 224,
+      "page": 225,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -1456,23 +1456,23 @@
       ]
     },
     "N23": {
-      "page": 229,
-      "samples": []
-    },
-    "N24": {
       "page": 230,
       "samples": []
     },
+    "N24": {
+      "page": 231,
+      "samples": []
+    },
     "N25": {
-      "page": 238,
+      "page": 239,
       "samples": []
     },
     "N26": {
-      "page": 250,
+      "page": 251,
       "samples": []
     },
     "J26": {
-      "page": 235,
+      "page": 236,
       "samples": [
         {
           "title": "Inspect the Corefile inside the CoreDNS ConfigMap",
@@ -1481,7 +1481,7 @@
       ]
     },
     "W18": {
-      "page": 411,
+      "page": 412,
       "samples": []
     },
     "A25": {
@@ -1512,7 +1512,7 @@
       ]
     },
     "J27": {
-      "page": 354,
+      "page": 355,
       "samples": [
         {
           "title": "Identify the proxy mode if kube-proxy is installed",
@@ -1583,11 +1583,11 @@
       "samples": []
     },
     "W19": {
-      "page": 429,
+      "page": 430,
       "samples": []
     },
     "J28": {
-      "page": 335,
+      "page": 336,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -1596,7 +1596,7 @@
       ]
     },
     "J29": {
-      "page": 377,
+      "page": 378,
       "samples": [
         {
           "title": "Check Pod DNS policy and the peer subdomain",
@@ -1627,23 +1627,14 @@
       "samples": []
     },
     "N27": {
-      "page": 231,
-      "samples": []
-    },
-    "N28": {
       "page": 232,
       "samples": []
     },
-    "J30": {
-      "page": 375,
-      "samples": [
-        {
-          "title": "Check Pod DNS policy and the peer subdomain",
-          "yaml": "spec:\n  dnsPolicy: ClusterFirst\n  hostname: db-0\n  subdomain: peers"
-        }
-      ]
+    "N28": {
+      "page": 233,
+      "samples": []
     },
-    "J31": {
+    "J30": {
       "page": 376,
       "samples": [
         {
@@ -1652,8 +1643,17 @@
         }
       ]
     },
+    "J31": {
+      "page": 377,
+      "samples": [
+        {
+          "title": "Check Pod DNS policy and the peer subdomain",
+          "yaml": "spec:\n  dnsPolicy: ClusterFirst\n  hostname: db-0\n  subdomain: peers"
+        }
+      ]
+    },
     "S8": {
-      "page": 508,
+      "page": 509,
       "samples": [
         {
           "title": "Check the bound claim before touching the volume",
@@ -1671,7 +1671,7 @@
       ]
     },
     "J32": {
-      "page": 382,
+      "page": 383,
       "samples": [
         {
           "title": "Read the destination selector and allowed source together",
@@ -1680,31 +1680,31 @@
       ]
     },
     "D15": {
-      "page": 475,
+      "page": 476,
       "samples": []
     },
     "D16": {
-      "page": 479,
-      "samples": []
-    },
-    "D17": {
       "page": 480,
       "samples": []
     },
-    "W20": {
-      "page": 425,
+    "D17": {
+      "page": 481,
       "samples": []
     },
-    "W21": {
+    "W20": {
       "page": 426,
       "samples": []
     },
+    "W21": {
+      "page": 427,
+      "samples": []
+    },
     "S9": {
-      "page": 509,
+      "page": 510,
       "samples": []
     },
     "B1": {
-      "page": 552,
+      "page": 553,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -1713,7 +1713,7 @@
       ]
     },
     "B2": {
-      "page": 554,
+      "page": 555,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -1722,7 +1722,7 @@
       ]
     },
     "B3": {
-      "page": 556,
+      "page": 557,
       "samples": [
         {
           "title": "Check Pod DNS policy and the peer subdomain",
@@ -1731,7 +1731,7 @@
       ]
     },
     "B4": {
-      "page": 558,
+      "page": 559,
       "samples": [
         {
           "title": "Find the kubelet’s watched directory",
@@ -1740,7 +1740,7 @@
       ]
     },
     "B5": {
-      "page": 560,
+      "page": 561,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -1749,7 +1749,7 @@
       ]
     },
     "B6": {
-      "page": 562,
+      "page": 563,
       "samples": [
         {
           "title": "Read the holder and heartbeat in a Lease",
@@ -1758,7 +1758,7 @@
       ]
     },
     "B7": {
-      "page": 564,
+      "page": 565,
       "samples": [
         {
           "title": "Read the destination selector and allowed source together",
@@ -1767,7 +1767,7 @@
       ]
     },
     "B8": {
-      "page": 565,
+      "page": 566,
       "samples": [
         {
           "title": "Compare the rendered Deployment with release history",
@@ -1776,7 +1776,7 @@
       ]
     },
     "J1": {
-      "page": 323,
+      "page": 324,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -1785,7 +1785,7 @@
       ]
     },
     "J6": {
-      "page": 342,
+      "page": 343,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -1794,11 +1794,11 @@
       ]
     },
     "J10": {
-      "page": 361,
+      "page": 362,
       "samples": []
     },
     "J2": {
-      "page": 325,
+      "page": 326,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -1807,7 +1807,7 @@
       ]
     },
     "J3": {
-      "page": 330,
+      "page": 331,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -1816,7 +1816,7 @@
       ]
     },
     "J4": {
-      "page": 337,
+      "page": 338,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -1825,7 +1825,7 @@
       ]
     },
     "J5": {
-      "page": 341,
+      "page": 342,
       "samples": [
         {
           "title": "Read the destination selector and allowed source together",
@@ -1834,7 +1834,7 @@
       ]
     },
     "J7": {
-      "page": 349,
+      "page": 350,
       "samples": [
         {
           "title": "Identify the proxy mode if kube-proxy is installed",
@@ -1843,7 +1843,7 @@
       ]
     },
     "J8": {
-      "page": 355,
+      "page": 356,
       "samples": [
         {
           "title": "Identify the proxy mode if kube-proxy is installed",
@@ -1852,7 +1852,7 @@
       ]
     },
     "J9": {
-      "page": 356,
+      "page": 357,
       "samples": [
         {
           "title": "Follow the Service port to the target port",
@@ -1861,7 +1861,7 @@
       ]
     },
     "J11": {
-      "page": 366,
+      "page": 367,
       "samples": [
         {
           "title": "Inspect the Corefile inside the CoreDNS ConfigMap",
@@ -1870,7 +1870,7 @@
       ]
     },
     "J12": {
-      "page": 371,
+      "page": 372,
       "samples": [
         {
           "title": "Check Pod DNS policy and the peer subdomain",
@@ -1879,19 +1879,19 @@
       ]
     },
     "J13": {
-      "page": 378,
+      "page": 379,
       "samples": []
     },
     "J14": {
-      "page": 383,
+      "page": 384,
       "samples": []
     },
     "J15": {
-      "page": 387,
+      "page": 388,
       "samples": []
     },
     "L1a": {
-      "page": 422,
+      "page": 423,
       "samples": [
         {
           "title": "Compare requests and limits in the same container",
@@ -1900,7 +1900,7 @@
       ]
     },
     "L1b": {
-      "page": 422,
+      "page": 423,
       "samples": [
         {
           "title": "Compare desired, updated and available replicas",
@@ -1909,11 +1909,11 @@
       ]
     },
     "L2a": {
-      "page": 485,
+      "page": 486,
       "samples": []
     },
     "L2b": {
-      "page": 485,
+      "page": 486,
       "samples": [
         {
           "title": "Identify a gate blocking scheduling",
@@ -1922,7 +1922,7 @@
       ]
     },
     "L3a": {
-      "page": 432,
+      "page": 433,
       "samples": [
         {
           "title": "Find the failed container before reading previous logs",
@@ -1931,7 +1931,7 @@
       ]
     },
     "L3b": {
-      "page": 432,
+      "page": 433,
       "samples": [
         {
           "title": "Find the failed container before reading previous logs",
@@ -1940,7 +1940,7 @@
       ]
     },
     "L4a": {
-      "page": 343,
+      "page": 344,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -1949,7 +1949,7 @@
       ]
     },
     "L4b": {
-      "page": 343,
+      "page": 344,
       "samples": [
         {
           "title": "Follow the Service port to the target port",
@@ -1958,7 +1958,7 @@
       ]
     },
     "L5a": {
-      "page": 372,
+      "page": 373,
       "samples": [
         {
           "title": "Check Pod DNS policy and the peer subdomain",
@@ -1967,7 +1967,7 @@
       ]
     },
     "L5b": {
-      "page": 372,
+      "page": 373,
       "samples": [
         {
           "title": "Check Pod DNS policy and the peer subdomain",
@@ -1976,11 +1976,11 @@
       ]
     },
     "L6a": {
-      "page": 384,
+      "page": 385,
       "samples": []
     },
     "L6b": {
-      "page": 384,
+      "page": 385,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -2043,7 +2043,7 @@
       ]
     },
     "L10a": {
-      "page": 511,
+      "page": 512,
       "samples": [
         {
           "title": "Inspect the StorageClass binding and expansion settings",
@@ -2052,7 +2052,7 @@
       ]
     },
     "L10b": {
-      "page": 511,
+      "page": 512,
       "samples": [
         {
           "title": "Check the bound claim before touching the volume",
@@ -2079,7 +2079,7 @@
       ]
     },
     "L12a": {
-      "page": 415,
+      "page": 416,
       "samples": [
         {
           "title": "Read the CPU target as a percentage of requests",
@@ -2088,15 +2088,15 @@
       ]
     },
     "L12b": {
-      "page": 415,
+      "page": 416,
       "samples": []
     },
     "L13a": {
-      "page": 444,
+      "page": 445,
       "samples": []
     },
     "L13b": {
-      "page": 444,
+      "page": 445,
       "samples": [
         {
           "title": "Find the failed container before reading previous logs",
@@ -2105,7 +2105,7 @@
       ]
     },
     "L14a": {
-      "page": 408,
+      "page": 409,
       "samples": [
         {
           "title": "Compare requests and limits in the same container",
@@ -2114,7 +2114,7 @@
       ]
     },
     "L14b": {
-      "page": 408,
+      "page": 409,
       "samples": [
         {
           "title": "Trace an environment variable to its ConfigMap key",
@@ -2123,7 +2123,7 @@
       ]
     },
     "L15a": {
-      "page": 247,
+      "page": 248,
       "samples": [
         {
           "title": "Trace the Ingress path to a Service port",
@@ -2132,7 +2132,7 @@
       ]
     },
     "L15b": {
-      "page": 247,
+      "page": 248,
       "samples": [
         {
           "title": "Follow the parent listener and backend Service port",
@@ -2141,15 +2141,15 @@
       ]
     },
     "L16a": {
-      "page": 290,
+      "page": 291,
       "samples": []
     },
     "L16b": {
-      "page": 290,
+      "page": 291,
       "samples": []
     },
     "L17a": {
-      "page": 204,
+      "page": 205,
       "samples": [
         {
           "title": "Check the served version and CRD establishment",
@@ -2158,7 +2158,7 @@
       ]
     },
     "L17b": {
-      "page": 204,
+      "page": 205,
       "samples": [
         {
           "title": "Check the served version and CRD establishment",
@@ -2185,7 +2185,7 @@
       ]
     },
     "L19a": {
-      "page": 439,
+      "page": 440,
       "samples": [
         {
           "title": "Check how many disruptions are currently allowed",
@@ -2194,11 +2194,11 @@
       ]
     },
     "L19b": {
-      "page": 439,
+      "page": 440,
       "samples": []
     },
     "L20a": {
-      "page": 448,
+      "page": 449,
       "samples": [
         {
           "title": "Recognize the restart policy of a native sidecar",
@@ -2207,11 +2207,11 @@
       ]
     },
     "L20b": {
-      "page": 448,
+      "page": 449,
       "samples": []
     },
     "L21a": {
-      "page": 505,
+      "page": 506,
       "samples": [
         {
           "title": "Check the bound claim before touching the volume",
@@ -2220,7 +2220,7 @@
       ]
     },
     "L21b": {
-      "page": 505,
+      "page": 506,
       "samples": [
         {
           "title": "Inspect the StorageClass binding and expansion settings",
@@ -2242,7 +2242,7 @@
       "samples": []
     },
     "L24a": {
-      "page": 327,
+      "page": 328,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -2251,7 +2251,7 @@
       ]
     },
     "L24b": {
-      "page": 327,
+      "page": 328,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -2260,7 +2260,7 @@
       ]
     },
     "L25a": {
-      "page": 338,
+      "page": 339,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -2269,7 +2269,7 @@
       ]
     },
     "L25b": {
-      "page": 338,
+      "page": 339,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -2278,7 +2278,7 @@
       ]
     },
     "L26a": {
-      "page": 332,
+      "page": 333,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -2287,7 +2287,7 @@
       ]
     },
     "L26b": {
-      "page": 332,
+      "page": 333,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -2296,7 +2296,7 @@
       ]
     },
     "L27a": {
-      "page": 346,
+      "page": 347,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -2305,7 +2305,7 @@
       ]
     },
     "L27b": {
-      "page": 346,
+      "page": 347,
       "samples": [
         {
           "title": "Follow the Service port to the target port",
@@ -2314,7 +2314,7 @@
       ]
     },
     "L28a": {
-      "page": 351,
+      "page": 352,
       "samples": [
         {
           "title": "Identify the proxy mode if kube-proxy is installed",
@@ -2323,7 +2323,7 @@
       ]
     },
     "L28b": {
-      "page": 351,
+      "page": 352,
       "samples": [
         {
           "title": "Identify the proxy mode if kube-proxy is installed",
@@ -2332,19 +2332,19 @@
       ]
     },
     "L29a": {
-      "page": 363,
+      "page": 364,
       "samples": []
     },
     "L29b": {
-      "page": 363,
+      "page": 364,
       "samples": []
     },
     "L30a": {
-      "page": 379,
+      "page": 380,
       "samples": []
     },
     "L30b": {
-      "page": 379,
+      "page": 380,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -2353,7 +2353,7 @@
       ]
     },
     "L31a": {
-      "page": 358,
+      "page": 359,
       "samples": [
         {
           "title": "Follow the Service port to the target port",
@@ -2362,7 +2362,7 @@
       ]
     },
     "L31b": {
-      "page": 358,
+      "page": 359,
       "samples": [
         {
           "title": "Trace the Ingress path to a Service port",
@@ -2371,7 +2371,7 @@
       ]
     },
     "L32a": {
-      "page": 368,
+      "page": 369,
       "samples": [
         {
           "title": "Inspect the Corefile inside the CoreDNS ConfigMap",
@@ -2380,7 +2380,7 @@
       ]
     },
     "L32b": {
-      "page": 368,
+      "page": 369,
       "samples": [
         {
           "title": "Follow the Service port to the target port",
@@ -2389,15 +2389,15 @@
       ]
     },
     "L33a": {
-      "page": 293,
+      "page": 294,
       "samples": []
     },
     "L33b": {
-      "page": 293,
+      "page": 294,
       "samples": []
     },
     "L34a": {
-      "page": 255,
+      "page": 256,
       "samples": [
         {
           "title": "Check controller ownership and observed generation",
@@ -2406,39 +2406,39 @@
       ]
     },
     "L34b": {
-      "page": 255,
+      "page": 256,
       "samples": []
     },
     "L35a": {
-      "page": 259,
+      "page": 260,
       "samples": []
     },
     "L35b": {
-      "page": 259,
+      "page": 260,
       "samples": []
     },
     "L36a": {
-      "page": 271,
+      "page": 272,
       "samples": []
     },
     "L36b": {
-      "page": 271,
+      "page": 272,
       "samples": []
     },
     "L37a": {
-      "page": 274,
+      "page": 275,
       "samples": []
     },
     "L37b": {
-      "page": 274,
+      "page": 275,
       "samples": []
     },
     "L38a": {
-      "page": 279,
+      "page": 280,
       "samples": []
     },
     "L38b": {
-      "page": 279,
+      "page": 280,
       "samples": [
         {
           "title": "Follow the parent listener and backend Service port",
@@ -2447,35 +2447,35 @@
       ]
     },
     "L39a": {
-      "page": 282,
+      "page": 283,
       "samples": []
     },
     "L39b": {
-      "page": 282,
+      "page": 283,
       "samples": []
     },
     "L40a": {
-      "page": 286,
+      "page": 287,
       "samples": []
     },
     "L40b": {
-      "page": 286,
+      "page": 287,
       "samples": []
     },
     "L41a": {
-      "page": 297,
+      "page": 298,
       "samples": []
     },
     "L41b": {
-      "page": 297,
+      "page": 298,
       "samples": []
     },
     "L42a": {
-      "page": 303,
+      "page": 304,
       "samples": []
     },
     "L42b": {
-      "page": 303,
+      "page": 304,
       "samples": [
         {
           "title": "Follow the parent listener and backend Service port",
@@ -2484,7 +2484,7 @@
       ]
     },
     "L43a": {
-      "page": 263,
+      "page": 264,
       "samples": [
         {
           "title": "Follow the parent listener and backend Service port",
@@ -2493,7 +2493,7 @@
       ]
     },
     "L43b": {
-      "page": 263,
+      "page": 264,
       "samples": [
         {
           "title": "Check controller ownership and observed generation",
@@ -2502,7 +2502,7 @@
       ]
     },
     "L44a": {
-      "page": 306,
+      "page": 307,
       "samples": [
         {
           "title": "Check controller ownership and observed generation",
@@ -2511,7 +2511,7 @@
       ]
     },
     "L44b": {
-      "page": 306,
+      "page": 307,
       "samples": [
         {
           "title": "Check controller ownership and observed generation",
@@ -2520,11 +2520,11 @@
       ]
     },
     "L45a": {
-      "page": 309,
+      "page": 310,
       "samples": []
     },
     "L45b": {
-      "page": 309,
+      "page": 310,
       "samples": [
         {
           "title": "Check controller ownership and observed generation",
@@ -2533,7 +2533,7 @@
       ]
     },
     "L46a": {
-      "page": 266,
+      "page": 267,
       "samples": [
         {
           "title": "Follow the parent listener and backend Service port",
@@ -2542,7 +2542,7 @@
       ]
     },
     "L46b": {
-      "page": 266,
+      "page": 267,
       "samples": [
         {
           "title": "Check controller ownership and observed generation",
@@ -2551,11 +2551,11 @@
       ]
     },
     "L47a": {
-      "page": 312,
+      "page": 313,
       "samples": []
     },
     "L47b": {
-      "page": 312,
+      "page": 313,
       "samples": [
         {
           "title": "Follow the parent listener and backend Service port",
@@ -2564,27 +2564,27 @@
       ]
     },
     "q1": {
-      "page": 537,
+      "page": 538,
       "samples": []
     },
     "q2": {
-      "page": 537,
+      "page": 538,
       "samples": []
     },
     "q3": {
-      "page": 537,
+      "page": 538,
       "samples": []
     },
     "q4": {
-      "page": 537,
+      "page": 538,
       "samples": []
     },
     "q5": {
-      "page": 537,
+      "page": 538,
       "samples": []
     },
     "q6": {
-      "page": 538,
+      "page": 539,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -2593,7 +2593,7 @@
       ]
     },
     "q7": {
-      "page": 538,
+      "page": 539,
       "samples": [
         {
           "title": "Trace an environment variable to its ConfigMap key",
@@ -2602,7 +2602,7 @@
       ]
     },
     "q8": {
-      "page": 538,
+      "page": 539,
       "samples": [
         {
           "title": "Check the API group and exact verbs in a Role",
@@ -2611,11 +2611,11 @@
       ]
     },
     "q9": {
-      "page": 538,
+      "page": 539,
       "samples": []
     },
     "q10": {
-      "page": 538,
+      "page": 539,
       "samples": [
         {
           "title": "Compare requests and limits in the same container",
@@ -2624,7 +2624,7 @@
       ]
     },
     "q11": {
-      "page": 545,
+      "page": 546,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -2633,7 +2633,7 @@
       ]
     },
     "q12": {
-      "page": 545,
+      "page": 546,
       "samples": [
         {
           "title": "Follow the Service port to the target port",
@@ -2642,19 +2642,19 @@
       ]
     },
     "q13": {
-      "page": 545,
+      "page": 546,
       "samples": []
     },
     "q14": {
-      "page": 545,
+      "page": 546,
       "samples": []
     },
     "q15": {
-      "page": 545,
+      "page": 546,
       "samples": []
     },
     "q16": {
-      "page": 549,
+      "page": 550,
       "samples": [
         {
           "title": "Compare the rendered Deployment with release history",
@@ -2663,7 +2663,7 @@
       ]
     },
     "q17": {
-      "page": 549,
+      "page": 550,
       "samples": [
         {
           "title": "Compare the rendered Deployment with release history",
@@ -2672,19 +2672,19 @@
       ]
     },
     "q18": {
-      "page": 549,
+      "page": 550,
       "samples": []
     },
     "q19": {
-      "page": 549,
+      "page": 550,
       "samples": []
     },
     "q20": {
-      "page": 549,
+      "page": 550,
       "samples": []
     },
     "m1": {
-      "page": 577,
+      "page": 578,
       "samples": [
         {
           "title": "Match the API client endpoint and etcd trust files",
@@ -2693,7 +2693,7 @@
       ]
     },
     "m2": {
-      "page": 577,
+      "page": 578,
       "samples": [
         {
           "title": "Distinguish the client listener from the peer listener",
@@ -2702,11 +2702,11 @@
       ]
     },
     "m3": {
-      "page": 577,
+      "page": 578,
       "samples": []
     },
     "m4": {
-      "page": 577,
+      "page": 578,
       "samples": [
         {
           "title": "Check the served version and CRD establishment",
@@ -2715,23 +2715,23 @@
       ]
     },
     "m5": {
-      "page": 577,
+      "page": 578,
       "samples": []
     },
     "m6": {
-      "page": 577,
+      "page": 578,
       "samples": []
     },
     "m7": {
-      "page": 577,
+      "page": 578,
       "samples": []
     },
     "m8": {
-      "page": 577,
+      "page": 578,
       "samples": []
     },
     "m9": {
-      "page": 580,
+      "page": 581,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -2740,15 +2740,15 @@
       ]
     },
     "m10": {
-      "page": 580,
+      "page": 581,
       "samples": []
     },
     "m11": {
-      "page": 580,
+      "page": 581,
       "samples": []
     },
     "m12": {
-      "page": 580,
+      "page": 581,
       "samples": [
         {
           "title": "Compare the kubelet runtime socket and cgroup driver",
@@ -2757,11 +2757,11 @@
       ]
     },
     "m13": {
-      "page": 580,
+      "page": 581,
       "samples": []
     },
     "m14": {
-      "page": 580,
+      "page": 581,
       "samples": [
         {
           "title": "Inspect the StorageClass binding and expansion settings",
@@ -2770,7 +2770,7 @@
       ]
     },
     "m15": {
-      "page": 580,
+      "page": 581,
       "samples": [
         {
           "title": "Check Pod DNS policy and the peer subdomain",
@@ -2779,7 +2779,7 @@
       ]
     },
     "m16": {
-      "page": 580,
+      "page": 581,
       "samples": [
         {
           "title": "Find the failed container before reading previous logs",
@@ -2788,15 +2788,6 @@
       ]
     },
     "W22": {
-      "page": 453,
-      "samples": [
-        {
-          "title": "Identify the StatefulSet peer Service and rollout boundary",
-          "yaml": "spec:\n  serviceName: peers\n  replicas: 3\n  updateStrategy:\n    type: RollingUpdate\n    rollingUpdate:\n      partition: 2"
-        }
-      ]
-    },
-    "W23": {
       "page": 454,
       "samples": [
         {
@@ -2805,16 +2796,25 @@
         }
       ]
     },
-    "W24": {
+    "W23": {
       "page": 455,
-      "samples": []
+      "samples": [
+        {
+          "title": "Identify the StatefulSet peer Service and rollout boundary",
+          "yaml": "spec:\n  serviceName: peers\n  replicas: 3\n  updateStrategy:\n    type: RollingUpdate\n    rollingUpdate:\n      partition: 2"
+        }
+      ]
     },
-    "W25": {
+    "W24": {
       "page": 456,
       "samples": []
     },
-    "W26": {
+    "W25": {
       "page": 457,
+      "samples": []
+    },
+    "W26": {
+      "page": 458,
       "samples": []
     },
     "A30": {
@@ -2840,19 +2840,19 @@
       ]
     },
     "D18": {
-      "page": 491,
-      "samples": []
-    },
-    "D19": {
       "page": 492,
       "samples": []
     },
-    "D20": {
+    "D19": {
       "page": 493,
       "samples": []
     },
+    "D20": {
+      "page": 494,
+      "samples": []
+    },
     "D21": {
-      "page": 495,
+      "page": 496,
       "samples": [
         {
           "title": "Read the holder and heartbeat in a Lease",
@@ -2861,7 +2861,7 @@
       ]
     },
     "J33": {
-      "page": 391,
+      "page": 392,
       "samples": [
         {
           "title": "Inspect the Corefile inside the CoreDNS ConfigMap",
@@ -2870,7 +2870,7 @@
       ]
     },
     "J34": {
-      "page": 393,
+      "page": 394,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",

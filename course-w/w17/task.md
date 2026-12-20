@@ -1,8 +1,10 @@
 ## W17 · Admission, QoS and a missing replica
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A Deployment edit succeeds but the ReplicaSet reports FailedCreate. Determine whether quota, defaults or a security policy rejected its Pod. There is no application log yet.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Which controller reports the rejection and what event reason should you inspect?
 

@@ -1,8 +1,10 @@
 ## L17b · Discovery and reconciliation fail differently
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Repair 44   /   The Certificate object is stored. The expected Secret never appears.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Which cert-manager resource kind normally follows a Certificate when issuance starts?
 

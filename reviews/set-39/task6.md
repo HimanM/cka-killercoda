@@ -1,8 +1,10 @@
 ## T7 · What a successful restore looks like
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A recovered member answers health checks. How can you distinguish the original state, an empty member and the requested snapshot? Design a test with a known value before and after the backup.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Choose the stronger proof of restored state, endpoint health or a pre-snapshot marker. Reply health or marker
 

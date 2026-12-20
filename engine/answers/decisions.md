@@ -330,10 +330,6 @@ Service type for a DNS alias, clusterIP value for direct endpoint discovery, the
 Should the class be default? Give true or false followed by the Ingress spec field selecting a class
 `false ingressClassName`
 
-## P6 · Install an operator and prove it works
-Condition required for a CRD to finish registration, then the controller workload kind used by this lab
-`Established Deployment`
-
 ## P7 · Identify the failing extension
 Give the interface acronyms in the order of the three failures
 `CRI CNI CSI`

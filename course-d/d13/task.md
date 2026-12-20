@@ -1,8 +1,10 @@
 ## D13 · Why replica three stays Pending
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Three lab nodes have distinct hostnames. Nodes one and two have disk=ssd. Node three is still labelled disk=hdd after a confirmed SSD upgrade. Three Pods use the rules below. Correct only a stale node label and preserve hard separation.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Which node and label assignment correct the stale hardware inventory?
 

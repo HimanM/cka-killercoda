@@ -1,8 +1,10 @@
 ## N4 · Diagnose CoreDNS by scope
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 From tools/probe, a BusyBox Pod, api fails to resolve. The backend is in shop. Determine whether to change the caller, DNS policy or CoreDNS.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Shortest namespace-qualified name that works from tools with the standard search path
 

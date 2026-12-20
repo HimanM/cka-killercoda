@@ -1,8 +1,10 @@
 ## P9 · Install cert-manager from a pinned chart
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Install cert-manager v1.22.0 on a fresh lab cluster with its CRDs. Render the release first and determine which values control CRD installation. Use the cert-manager namespace.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the cert-manager values override to enable CRD installation
 

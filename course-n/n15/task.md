@@ -1,8 +1,10 @@
 ## N15 · Send canary traffic by header and weight
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 For store.lab, route requests carrying X-Track equal to preview to canary. Send all other requests to stable and canary in a 9 to 1 ratio. Both Services expose port 80 in shop.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give stable and canary weights for non-preview requests, reduced to the smallest integers
 

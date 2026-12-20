@@ -1,8 +1,10 @@
 ## X17a · A route attaches to the wrong listener
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A   Gateway edge in shop has HTTP listener public and HTTPS listener secure. HTTPRoute store attaches to public. Move only that route to secure without creating a new Gateway.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Parent reference field and listener name to use
 

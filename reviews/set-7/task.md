@@ -1,8 +1,10 @@
 ## A14 · Build a disposable CA and client
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 In an isolated directory, sign a one-day client certificate for jane in group developers. Verify both purpose and issuer. Do not use an existing cluster signing key or configure a real API to trust this exercise.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 OpenSSL verify purpose for client authentication and flag for the issuer file
 

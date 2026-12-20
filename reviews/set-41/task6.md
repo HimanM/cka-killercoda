@@ -1,8 +1,10 @@
 ## T19 · Diagnose an unhealthy etcd TLS client
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 etcdctl reports an unhealthy cluster. The final error says context deadline exceeded. The API still serves requests. Two clients used different certificate flags. Diagnose the inner errors before deciding whether data recovery is warranted.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Three etcdctl TLS flags for trusted CA, client certificate and private key
 

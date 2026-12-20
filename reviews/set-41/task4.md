@@ -1,8 +1,10 @@
 ## T17 · Fix the client before touching the API
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 On a control-plane host, your assigned file lab.conf points to 127.0.0.1:18449 and fails. A trusted admin connection on this same host reaches 127.0.0.1:18443. Correct the stale endpoint only in lab.conf. Preserve its context, CA and user.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Which kubectl global flag isolates the repair to the assigned client file?
 

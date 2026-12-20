@@ -1,6 +1,6 @@
 {
   "title": "P6 · Install an operator and prove it works",
-  "description": "Written checkpoint · P6",
+  "description": "Cluster exercise · P6",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

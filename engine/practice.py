@@ -85,6 +85,7 @@ def enrich(bank):
     for q in ('P2','m4'):
         bank[q]['note']='Use the supplied ~/cka-mock/argo-cd-10.20.12.tgz in place of the repository reference. Check compares the complete resource inventory and the release list in ops. Do not install anything.'
     bank['P17']['note']='Work from ~/cka-mock/05. Build west with COLOR=blue, envFrom and a replacement from the Service name to HOST. Check the complete render. The full overlay is in the solution.'
+    bank['P6']['prompt']='Install the Book operator from the local files on controlplane. Establish the namespaced books.lab.example CRD, deploy the controller, then create the atlas Book in shop.'
     for q,(mode,task) in CASES.items():
         item=bank[q]
         item['mode']=mode
@@ -105,7 +106,10 @@ def enrich(bank):
         if q=='L2b':item['note']+=' The remaining gate deliberately keeps this Pod unscheduled.'
         if mode==K and q in ('L7b','m12'):item['note']+=' This variant stops containerd. Inspect service enablement before modifying any endpoint.'
         if mode==K and q in ('L11b','L9b','L7a'):item['note']+=' The injected condition uses a local configuration or service failure. Trust the live evidence over the paper symptom.'
-        if q=='T10':item['note']+=' Only the restart and log capture are graded. Use ~/previous.log for this variant.'
+        if q in ('T10','L3a'):
+            item['prompt']='In shop the app container of Deployment checkout restarts after a command edit. Capture its previous log before replacing the Pod.'
+        if q=='P20':item['prompt']='In ~/cka-mock/release, agent is the working chart. The bad copy changes both the selector and the template label to app=changed.'
+        if q=='P22':item['prompt']=item['prompt'].replace('kustomize/overlays/miss','~/cka-mock/05/overlays/miss')
         if q in ('L6b','L32b','L15a','L31b','L26a','J28','L1a','L12b','L22a','L18b','L23a','L31a'):item['note']='Adapted lab. '+item['note']
 
 node('L11b','The worker has a bad kubelet client configuration. Restore the original kubelet.conf from /root on exam-worker. Keep the existing node identity and verify the worker lease.')
@@ -137,3 +141,5 @@ local('P23','Use ~/cka-mock/05. Build vault for dev. Generate login from passwor
 NATIVE=json.loads((HERE/'recovery.json').read_text())
 for _q,_task in NATIVE.items():
     CASES[_q]=(S,'Native two-node lab. '+_task)
+
+local('P6', 'Use the supplied /opt/books/crds.yaml, /opt/books/controller Helm chart and /opt/books/sample.yaml. The tools and shop namespaces already exist. Install the release as librarian in tools. Leave the sample at one replica and verify the Book owns the ready shop/atlas Deployment.')

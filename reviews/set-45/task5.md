@@ -1,8 +1,10 @@
 ## X2b · API refusal or storage failure?
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 B   The API now listens. The only failing readiness check names etcd. The storage process is healthy and a recent edit changed --etcd-servers to the peer port 2380.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the default etcd client and peer port numbers in order
 

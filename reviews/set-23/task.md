@@ -1,8 +1,10 @@
 ## L19a · Drain blocked and high priority waiting
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Repair 27   /   A drain reports a disruption budget violation. Two of three desired replicas are Ready and minAvailable is two.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 How many disruptions are allowed and how many Ready replicas allow one eviction?
 

@@ -1,8 +1,10 @@
 ## A11 · Reconstruct a reviewed kubeadm file
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Prepare a two-document configuration for cp1 with local etcd, an API address of 10.0.0.11 and stable endpoint api.lab:6443. Validate it without initializing a new cluster.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Two kubeadm configuration kinds in file order, node first
 

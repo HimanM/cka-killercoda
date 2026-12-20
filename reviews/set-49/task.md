@@ -1,8 +1,10 @@
 ## X14a · Localhost or the Pod network?
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A   A health request from the app container to 127.0.0.1:8080 succeeds. A different Pod cannot connect to the server’s Pod IP. A sidecar in the server Pod can use localhost. Find the first check.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Which IPv4 bind address exposes the listener on all interfaces?
 

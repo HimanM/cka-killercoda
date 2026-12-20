@@ -1,8 +1,10 @@
 ## T21 · A healthy member serves the wrong state
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A single-member restore was meant to recover the May invoice batch. All health checks pass. The API still reports June. You have the verified May snapshot and a separate saved manifest. Find the wrong disk without discarding either directory.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Expected invoice batch, then directory flag in the etcd command to trace through the mount
 

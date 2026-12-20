@@ -1,8 +1,10 @@
 ## L5b · An outage across namespaces
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Clients cannot resolve kubernetes.default.svc.cluster.local. A direct connection to the API address succeeds. Use the observations below to plan your investigation.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 The configured nameserver has no usable backends. Which Deployment and namespace normally supply these endpoints on kubeadm?
 

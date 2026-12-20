@@ -1,8 +1,10 @@
 ## L12b · Unknown targets and an idle queue
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Repair 39   /   A queue worker must wake from zero. A CPU-only HPA with minimum zero fails validation.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Two metric types permitting scale to zero with the feature enabled, alphabetical order
 

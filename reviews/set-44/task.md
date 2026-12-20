@@ -1,8 +1,10 @@
 ## W8 · Set priority without forcing preemption
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Create a non-preempting PriorityClass for indexers. Its value must be one less than the highest existing non-system class. The current user-defined values are 1000 and 9000. Apply the class to shop/indexer.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Required priority value and preemptionPolicy
 

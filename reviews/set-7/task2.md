@@ -1,8 +1,10 @@
 ## A15 · Repair discovery after partial bootstrap
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 The API is Ready after a repair. A fresh worker receives Forbidden while reading kube-public/cluster-info. This lab intentionally uses standard kubeadm token discovery. Find the missing step without resetting the worker.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Namespace and ConfigMap required for public bootstrap discovery
 

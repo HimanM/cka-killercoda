@@ -1,8 +1,10 @@
 ## N22 · Replace a CNI without guessing what survived
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A lab owner wants to replace Flannel. A separate production team asks whether the same steps apply while preserving workloads. Separate teardown, installation and migration.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Which standard node directory contains the old CNI configuration files?
 

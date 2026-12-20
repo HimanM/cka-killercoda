@@ -1,8 +1,10 @@
 ## A17 · Find the file a component actually reads
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A teammate edited a kubeconfig and restarted kubelet, yet scheduler authentication still fails. Locate the client file, the process that consumes it and the evidence that proves a reload.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Static manifest filename and default client filename for the scheduler
 

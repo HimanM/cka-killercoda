@@ -1,8 +1,10 @@
 ## X13a · An API exists but nothing reconciles
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A   kubectl reports no matches for kind Issuer. The chart release exists. Decide whether the API is missing, still registering or being called with the wrong version.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the CRD condition and the kubectl command word to discover the served kind
 

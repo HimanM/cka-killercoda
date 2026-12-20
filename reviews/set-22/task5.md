@@ -1,8 +1,10 @@
 ## L18a · Argo CD packaging decisions
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Repair 26   /   Release cd is deployed but the requested number of server replicas is missing. The team used an unrecognized values key.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Which three-word Helm command shows the deployed manifests?
 

@@ -1,8 +1,10 @@
 ## X17b · A route attaches to the wrong listener
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 B   The route is Accepted but ResolvedRefs is false with RefNotPermitted. It points at Service orders in data. Another team asks you to relax allowedRoutes.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Permission kind and namespace authorizing the backend
 

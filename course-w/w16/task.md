@@ -1,10 +1,12 @@
 ## W16 · Calculate two different replica budgets
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A request says “reserve 10% of what remains after other workloads.” The node already runs replicas of the Deployment being resized. Decide which requests to subtract and how much the application container can receive.
 
 Use 3900m and 7600Mi allocatable. Existing requests of 2400m and 4000Mi already include 900m and 1200Mi of this app.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 3900m and 7600Mi total. Other apps request 1500m and 2800Mi. Three replicas each need a 20m and 40Mi sidecar. Give main-container budgets with units
 

@@ -1,8 +1,10 @@
 ## J5 · Flannel and NetworkPolicy enforcement
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A deny policy was accepted. An unauthorized client still gets HTTP 200. You see Flannel on each node. Decide whether the fault is a selector, another policy or missing enforcement.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Does standalone Flannel enforce standard NetworkPolicy? Reply yes or no
 

@@ -1,8 +1,10 @@
 ## A25 · Choose the command for a missing phase
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A recovery checklist names phases but does not specify what to type. Match the confirmed missing output with its command. These are independent alternatives on the intended host. Never run the whole page as a sequence.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Two arguments after kubeadm init phase to rebuild only the API manifest
 

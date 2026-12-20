@@ -1,8 +1,10 @@
 ## X23b · Startup failures and blocked maintenance
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 B   A voluntary drain is blocked. Two replicas are healthy and the applicable budget requires two available. The task permits scaling to three temporarily.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Current allowed voluntary disruptions and temporary target replica count
 

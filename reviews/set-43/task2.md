@@ -1,8 +1,10 @@
 ## T27 · Only the stopped member’s database survives
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 The only available backup is a documented offline copy of member/snap/db from a stopped single-member lab. The operator has authorized a recovery rehearsal. The usual restore says the snapshot is missing its hash. Decide whether this file is usable.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Restore flag required for an authorized raw backend copy with no appended integrity hash
 

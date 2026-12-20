@@ -1,8 +1,10 @@
 ## T23 · Take a snapshot with explicit flags
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Save /var/backups/cka/direct.db from the local TLS endpoint. Do not stop the API server. A previous command reported “conflicting environment variable”. Finish with a checksum and an offline restore test in a new directory.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Environment variable conflicting with an explicit etcdctl --endpoints flag
 

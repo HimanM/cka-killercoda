@@ -1,8 +1,10 @@
 ## L5a · Namespace failure or DNS outage
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Repair 08   /   A client in tools resolves api.shop but fails to resolve api. Clients in shop use api successfully.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Shortest namespace-qualified DNS name for this caller
 

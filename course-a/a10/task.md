@@ -1,8 +1,10 @@
 ## A10 · Where kubeadm configuration comes from
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 An instruction says to use --config "$CFG", but there is no such file in the backup. The API is still available. Recover the cluster-wide settings and identify which node-specific values are missing.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Namespace, ConfigMap name and data key for kubeadm cluster settings
 

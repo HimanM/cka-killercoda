@@ -1,8 +1,10 @@
 ## S4 · Expand a claim and diagnose Pending
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Grow shop/orders from 5Gi to 8Gi without replacing it. A second claim stays Pending. Explain what each status means and when a consumer is needed.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Target capacity and binding mode requiring a scheduled consumer
 

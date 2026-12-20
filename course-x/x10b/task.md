@@ -1,8 +1,10 @@
 ## X10b · High availability under partial failure
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 B   A three-voter etcd cluster also has one learner. One voter is unavailable. Is it safe to restart another healthy voter?
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Is another voter restart safe? Give yes/no and the required number of available voters
 

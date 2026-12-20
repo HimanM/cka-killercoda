@@ -1,8 +1,10 @@
 ## L9b · The API points at the wrong database
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Repair 40   /   The control plane moved. The API still calls the previous external etcd address. Preserve all member data.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Name the API server argument that controls the datastore URLs
 

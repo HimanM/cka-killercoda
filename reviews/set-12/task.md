@@ -1,8 +1,10 @@
 ## F10 · Draft five resources under time pressure
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 In shop, web already exists and serves HTTP on 8080. Prepare five files without changing the cluster. Create a Service named front, a web HPA, a ConfigMap, a one-off Job and a standalone client Pod. Use a new directory to avoid overwriting prior answers.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the five Kubernetes kinds in the order requested, using full names
 

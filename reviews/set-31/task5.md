@@ -1,8 +1,10 @@
 ## L46a · Find the proxy that serves this Gateway
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Gateway 25   /   Two namespaces have Gateways named edge. Identify only the Envoy frontend for cka-gw.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the owning Gateway namespace and name in that order
 

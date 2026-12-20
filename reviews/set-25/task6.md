@@ -1,8 +1,10 @@
 ## L28b · ClusterIP and NodePort fail separately
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Network 12   /   The same Service works in-cluster. External clients fail on a published NodePort.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the Service spec field governing node-local external traffic
 

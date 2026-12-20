@@ -1,8 +1,10 @@
 ## X9b · Maintain a cluster without losing evidence
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 B   A saved etcd snapshot is present but the operator cannot establish whether it predates an accidental deletion. Determine what is safe to conclude.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Can a successful status check alone prove the deleted data exists? Answer yes or no
 

@@ -1,8 +1,10 @@
 ## L38b · Migrate one path without losing the host
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Gateway 10   /   A route reports healthy status. Sending a request directly to the IP returns 404.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the missing HTTP header name and its baseline host
 

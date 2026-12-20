@@ -1,8 +1,10 @@
 ## S1 · Choose a default StorageClass
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 The lab provides a CSI driver named disk.lab.example. Create class fast with delayed binding, expansion and Retain. Make it the only default. Existing class slow is currently the default.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Binding mode, expansion boolean and reclaim policy for fast
 

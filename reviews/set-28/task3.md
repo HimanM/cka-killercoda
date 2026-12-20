@@ -1,8 +1,10 @@
 ## L36a · An exact path and a beta header
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Gateway 05   /   Send exactly /health to api and everything else to web. No rewrite is allowed.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the path match type for the health rule and fallback match type for slash
 

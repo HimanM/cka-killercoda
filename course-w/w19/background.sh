@@ -20,5 +20,9 @@ for n in $(seq 1 60); do
     sleep 2
 done
 startexam W19 --yes
+# Print the first task only. Leave launcher, hint and grading commands in the text file.
+test -s "$HOME/W19.txt"
+sed -e '/^Fresh playground after install:/,$d' -e '/^Fresh playground after installation:/d' -e '/^Full set instead:/d' -e '/^Read: cat /d' -e '/^Verify: verifyexam /d' "$HOME/W19.txt" > "$HOME/.cka-start/question"
+test -s "$HOME/.cka-start/question"
 touch "$HOME/.cka-start/ready"
 trap - EXIT

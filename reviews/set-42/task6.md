@@ -1,8 +1,10 @@
 ## T25 · The API replies while storage is down
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A version request succeeds on cp1. Another administrator reports a failing API health check. Decide whether to edit the client configuration, restart the API server or investigate its storage connection. You have administrator access.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Which dependency should be investigated if /version works but readyz reports etcd failed?
 

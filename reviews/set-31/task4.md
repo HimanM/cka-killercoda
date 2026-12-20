@@ -1,8 +1,10 @@
 ## L45b · Wrong identity and stale observations
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Gateway 24   /   The route has generation 5 but its Accepted condition describes generation 3. It still says True.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Can this True condition be trusted? Give yes/no and the generation it must report
 

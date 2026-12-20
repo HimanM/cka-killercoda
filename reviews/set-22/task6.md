@@ -1,8 +1,10 @@
 ## L18b · Argo CD packaging decisions
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Repair 29   /   Render the chart with existing CRDs managed separately. A previous render still contains a CustomResourceDefinition.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the Argo CD value to prevent installing templated CRDs
 

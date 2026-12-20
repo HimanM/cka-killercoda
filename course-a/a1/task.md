@@ -1,8 +1,10 @@
 ## A1 · Read the certificate chain
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 The administrator receives an x509 error after a control-plane IP change. Determine whether a renewal, a new serving certificate or a kubeconfig correction will fix it.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 OpenSSL extension name to check for the new IP
 

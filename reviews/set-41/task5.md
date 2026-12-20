@@ -1,8 +1,10 @@
 ## T18 · Read one failure at a time
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 The front door is reachable, but the operator cannot list Pods. Determine which of these reports calls for a storage check, a credential repair or an RBAC change. Keep the same context throughout.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give HTTP status numbers for missing authentication and denied authorization, in order
 

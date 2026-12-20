@@ -1,8 +1,10 @@
 ## P7 · Identify the failing extension
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Three Pods fail during startup. One reports a CRI socket error, another reports a sandbox network error, and the last reports FailedMount. Assign each incident to the appropriate component.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the interface acronyms in the order of the three failures
 

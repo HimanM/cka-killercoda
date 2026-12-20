@@ -1,8 +1,10 @@
 ## J14 · Read the results of a policy test
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 The J13 baseline succeeded for both clients. Score each possible result and explain why a second policy can silently widen access.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 The only allow selects good. Give expected results for good then bad using allow or deny
 

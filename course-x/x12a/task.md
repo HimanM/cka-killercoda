@@ -1,8 +1,10 @@
 ## X12a · CNI, CRI or CSI on the same node?
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A   A new Calico cluster has a healthy operator Deployment. No network agent starts. The supplied bundle contains a CRD file, the operator and a separate custom-resources.yaml. Find the missing stage.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Name the Tigera custom resource kind and its standard instance name for installation
 

@@ -26,6 +26,7 @@ jobs:
       - name: Test practice content
         run: |
           python3 engine/test_course.py
+          python3 engine/test_startup.py
           python3 engine/test_advanced.py
           python3 engine/test_recovery.py
           python3 engine/test_guide.py

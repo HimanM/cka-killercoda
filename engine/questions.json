@@ -333,7 +333,7 @@
   "P6": {
     "title": "Install an operator and prove it works",
     "lesson": "P6",
-    "prompt": "An offline lab supplies /opt/books/crds.yaml, a controller chart and a sample custom resource. Install the operator in tools. Confirm that the namespaced Book resource in shop is reconciled.",
+    "prompt": "Written case for set 35. A namespaced Book CRD and a controller running as a Deployment are planned. Identify how to confirm API registration and which workload runs the controller. No operator files are provided in this review.",
     "mode": "decision",
     "challenge": "Condition required for a CRD to finish registration, then the controller workload kind used by this lab",
     "answers": [
@@ -1310,7 +1310,7 @@
     "spaces": [
       "shop"
     ],
-    "note": "Use ~/token instead of /opt/lab/token. Create settings and api-key. Check the initial prod state before rotating.",
+    "note": "Setup provides ~/token. Create settings and api-key. Check the initial prod state before rotating.",
     "setup": [
       {
         "apiVersion": "apps/v1",

@@ -1,8 +1,10 @@
 ## L27a · Which Service field changed?
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Network 06   /   The rollout succeeded. The Service selector includes track=old while the current Pod template has track=stable.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the updated selector key=value
 

@@ -1,8 +1,10 @@
 ## T24 · Sign off a recovery in dependency order
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 The API now answers. A colleague asks whether the restore is complete. Collect evidence for the node, database contents, controllers, network and persistent application state. Do not declare success solely from a green health endpoint.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the readiness endpoint and the DNS Service name to verify after recovery
 

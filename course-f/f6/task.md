@@ -1,8 +1,10 @@
 ## F6 · Six shortcuts worth rehearsing
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Create drafts for six independent tasks. Use a public IngressClass, NodePort 30080, an app=web selector, a non-preempting priority of 8999, a namespace quota and an hourly UTC date command.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Non-preempting policy value, priority and five-field hourly cron expression
 

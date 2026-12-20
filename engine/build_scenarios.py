@@ -42,10 +42,13 @@ def generate(selection,qs,folder,title,group):
     for i,q in enumerate(qs):
         c=bank[q];suffix=str(i+1) if i else ''
         task='task'+suffix+'.md';verify='verify'+suffix+'.sh'
-        intro='## '+q+' · '+c['title']+'\n\n'+c['prompt']+'\n\n'
+        intro='## '+q+' · '+c['title']+'\n\n'
+        if mode=='decision':
+            intro+='**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.\n\n'
+        intro+=c['prompt']+'\n\n'
         if c.get('note'):intro+=c['note']+'\n\n'
         if mode=='decision':
-            intro+='**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.\n\n'+c['challenge']+'\n\nWrite only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.\n\n`vi ~/'+q+'.answer`\n\n'
+            intro+='**Question**\n\n'+c['challenge']+'\n\nWrite only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.\n\n`vi ~/'+q+'.answer`\n\n'
         elif mode=='fault':
             intro+='Use only this nested cluster. In every terminal run `source ~/fault/env` and confirm `kubectl config current-context` returns `kind-exam` before working.\n\n'
         elif q in ['q16','q17','q18','q19','q20']:intro+='`cd ~/cka-mock/release`\n\n'
@@ -63,7 +66,7 @@ def generate(selection,qs,folder,title,group):
     backend='ubuntu-4GB' if mode=='kind' else 'kubernetes-kubeadm-1node-4GB' if mode=='gateway' else 'kubernetes-kubeadm-2nodes'
     dump(d/'index.json',dict(title=title,description=('Written checkpoint · ' if mode=='decision' else 'Native two-node lab · ' if selection in practice.NATIVE else mode.capitalize()+' exercise · ')+', '.join(qs),backend=dict(imageid=backend),details=dict(intro=dict(text='intro.md',background='background.sh',foreground='foreground.sh'),steps=steps)))
     warning=('**Disposable two-node cluster.** Setup interrupts a control-plane dependency. The API outage is intentional. Stay in this terminal. Ready means the incident has been confirmed.\n\n' if selection in ['T25','T11'] else '**Native two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.\n\n' if selection in practice.NATIVE else '**Written review on Kubernetes.** This step grades a short answer. It does not inject the incident.\n\n' if mode=='decision' else '')
-    write(d/'intro.md',warning+'## '+title+'\n\nSetup starts automatically. Wait for **Ready** in the terminal, then open the first step. Do not reinstall or rerun setup. '+('The lab creates a disposable kind cluster. Allow several minutes for image pulls. ' if mode=='kind' else '')+'If setup stops, inspect `~/.cka-start/setup.log`.')
+    write(d/'intro.md',warning+'## '+title+'\n\nSetup runs in the background. Wait for **Ready** and the first question in the terminal, then open the first step for **Check**. Do not rerun setup. '+('The lab creates a disposable kind cluster. Allow several minutes for image pulls. ' if mode=='kind' else '')+'If setup stops, inspect `~/.cka-start/setup.log`.')
     write(d/'background.sh','''#!/bin/bash
 set -eu
 umask 077
@@ -86,31 +89,23 @@ python3 exam.py install
     sleep 2
 done
 ''' if mode in ['mock','practical','cluster','gateway','decision'] else '')+'startexam '+selection+''' --yes
+# Print the first task only. Leave launcher, hint and grading commands in the text file.
+test -s "$HOME/'''+qs[0]+'''.txt"
+sed -e '/^Fresh playground after install:/,$d' -e '/^Fresh playground after installation:/d' -e '/^Full set instead:/d' -e '/^Read: cat /d' -e '/^Verify: verifyexam /d' "$HOME/'''+qs[0]+'''.txt" > "$HOME/.cka-start/question"
+test -s "$HOME/.cka-start/question"
 touch "$HOME/.cka-start/ready"
 trap - EXIT
 ''')
-    foreground='''#!/bin/bash
-export PATH="$HOME/.local/bin:$PATH"
-echo 'Preparing this attempt...'
-for n in $(seq 1 600); do
-    if test -f "$HOME/.cka-start/ready" || test -f "$HOME/.cka-start/failed"; then break; fi
-    sleep 2
-done
-if test -f "$HOME/.cka-start/ready"; then
-    if test -f "$HOME/fault/env"; then
-        source "$HOME/fault/env"
-        echo 'Use source ~/fault/env in any new terminal. Check for kind-exam.'
-        kubectl config current-context
-    fi
-    echo 'Ready. Open the first step to see the question and Check button.'
-    cat "$HOME/'''+qs[0]+'''.txt"
-else
-    tail -15 "$HOME/.cka-start/setup.log"
-fi
-'''
-    if mode!='kind':
-        foreground=foreground[:foreground.index('    if test -f "$HOME/fault/env"')]+foreground[foreground.index("    echo 'Ready."):]
-    write(d/'foreground.sh',foreground)
+    # Killercoda types every foreground line in the learner's shell. Clear its
+    # echo immediately, then clear the waiting message when the task is ready.
+    env = ''
+    if mode=='kind':
+        env = '. ~/fault/env && '
+    write(d/'foreground.sh', 'clear; echo "Preparing the lab…"; '
+          'for i in {1..600}; do [[ -f ~/.cka-start/ready || -f ~/.cka-start/failed ]] && break; sleep 2; done; '
+          'unset i; clear; if [[ -f ~/.cka-start/ready ]]; then '+env+
+          'echo "Ready" && cat ~/.cka-start/question; '
+          'else echo "Setup did not finish. See ~/.cka-start/setup.log"; fi')
 for n in range(1,61):
     qs=['q'+str(j) for j in range(n*5-4,n*5+1)] if n<=4 else sets[str(n)]
     group='sets' if n<=4 or n>=53 else 'reviews'

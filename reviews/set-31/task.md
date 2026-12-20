@@ -1,8 +1,10 @@
 ## L44a · Find the controller outside kube-system
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Gateway 21   /   There is no Gateway controller in kube-system. Locate it without modifying the cluster.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the short kubectl flag for listing objects across all namespaces
 

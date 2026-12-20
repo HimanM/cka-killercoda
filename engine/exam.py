@@ -240,7 +240,9 @@ def start(sel,yes):
         if g in (1,2):
             s=get('svc/'+('front' if g==1 else 'entry'),ns)
             state['services'][ns]=[s['metadata']['uid'],s['spec']['clusterIP']]
+    import inputs
     for i in qs:
+        inputs.validate('q%d'%i, 'mock', HOME, len(qs) == 1)
         save(HOME/('q%d.txt'%i),question(i))
     save(HOME/'cka-questions.txt','\n'.join(question(i) for i in qs))
     save(ROOT/'attempt.json',json.dumps(state,indent=2))

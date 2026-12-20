@@ -1,8 +1,10 @@
 ## L31b · No outside address and an HTTP error
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Network 15   /   The controller returns 404 for one host and 503 for another. Neither reaches the application.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Which status suggests route mismatch then which suggests upstream unavailability?
 

@@ -1,8 +1,10 @@
 ## L30a · Policy scope and leftover Flannel state
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Network 11   /   An allow rule intended for role=front in team-a admits every Pod in team-a and matching Pods from elsewhere.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 How many peer list entries should contain both the namespace and Pod selectors?
 

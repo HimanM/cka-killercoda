@@ -1,8 +1,10 @@
 ## T2 · Repair a crashing API server
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 The API server repeatedly exits on a single kubeadm control plane. Its last log reports a refused connection to 127.0.0.1:2378. Restore access without rebuilding the cluster.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Confirmed client listener is 2379. Give the corrected complete API server flag
 

@@ -1,8 +1,10 @@
 ## T12 · Prove a Kubernetes object came back
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A previous snapshot contains shop/release with color blue. The current value is green. Restore the earlier state in an isolated lab and show that new writes work. Do not count a healthy socket as success.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Expected recovered color and the kubectl verb for changing one field to test a write
 

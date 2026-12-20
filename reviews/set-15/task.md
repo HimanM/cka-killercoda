@@ -1,8 +1,10 @@
 ## J11 · Applications cannot resolve names
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Clients cannot resolve kubernetes.default.svc.cluster.local. A direct connection to the API address succeeds. Use the observations below to plan your investigation.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 The server sends an unanswered request back to itself. Name the plugin that detects this and the stanza controlling upstream destinations.
 

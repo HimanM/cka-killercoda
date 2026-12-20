@@ -1,8 +1,10 @@
 ## L3a · A failed start and a failed pull
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Repair 04   /   Pod checkout restarts every few seconds after a command edit. The current log is empty.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Flag to read the preceding container instance
 

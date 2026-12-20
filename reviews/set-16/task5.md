@@ -1,8 +1,10 @@
 ## K9 · Reset the right lab and retry
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A second attempt starts with AlreadyExists errors. Another attempt shows an empty endpoint list and a third gives a perfect configuration score with failed requests. Recover the practice workflow safely.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Safest way to obtain a pristine attempt, reuse or fresh?
 

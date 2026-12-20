@@ -1,8 +1,10 @@
 ## L11a · Access denied and kubelet identity
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Repair 17   /   The audit account can get Pods but receives Forbidden for logs in shop.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the RBAC subresource and required read verb
 

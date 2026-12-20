@@ -1,8 +1,10 @@
 ## G1 · Three backends you can tell apart
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Prove whether a route sent the request to web, api or canary. Three identical nginx welcome pages would conceal a routing error. Prepare this disposable namespace once. Use the lab controller and class in N17.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Three response body markers to distinguish backends, in prompt order
 

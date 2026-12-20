@@ -1,8 +1,10 @@
 ## N16 · Route one gRPC method
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 An existing Gateway named public in shop has a compatible listener named grpc. Send only inventory.Stock/Reserve for rpc.lab to stock port 50051. Leave other methods outside this rule.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Route kind and exact fully qualified service and method as two separate words after the kind
 

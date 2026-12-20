@@ -16,5 +16,9 @@ git clone --depth 1 --branch main https://github.com/HimanM/cka-killercoda.git "
 cd "$HOME/cka-killercoda"
 python3 exam.py install
 startexam J11 --yes
+# Print the first task only. Leave launcher, hint and grading commands in the text file.
+test -s "$HOME/J11.txt"
+sed -e '/^Fresh playground after install:/,$d' -e '/^Fresh playground after installation:/d' -e '/^Full set instead:/d' -e '/^Read: cat /d' -e '/^Verify: verifyexam /d' "$HOME/J11.txt" > "$HOME/.cka-start/question"
+test -s "$HOME/.cka-start/question"
 touch "$HOME/.cka-start/ready"
 trap - EXIT

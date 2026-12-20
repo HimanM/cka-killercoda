@@ -3,6 +3,7 @@ import json,os,subprocess,sys,time,re,base64
 from pathlib import Path
 import exam as e
 import practice
+import inputs
 from exam import k,get,save,call,HOME,ROOT,TMP
 HERE=Path(__file__).resolve().parent
 BANK=json.loads((HERE/'questions.json').read_text())
@@ -13,7 +14,8 @@ def prompt(key):
     c=BANK[key]
     out=[key+'   /   '+c['title'],c['prompt'],c.get('note','')]
     if c['mode']=='decision':
-        out+=['Written exercise only. Do not change the host or the cluster. Plan the solution, then submit this checkpoint.',
+        out.insert(1, 'Written checkpoint. Scenario files and resources are not provisioned. Do not change the cluster.')
+        out+=[
               c['challenge'],f'Write only the requested words in order, separated by spaces. Use vi ~/{key}.answer']
     elif c['mode']=='fault':
         out+=['Use only the dedicated kind cluster. Run source ~/fault/env in this terminal before working.']
@@ -129,6 +131,7 @@ def start(sel,yes):
     ROOT.mkdir(mode=0o700)
     for q in qs:
         prepare(q,state)
+        inputs.validate(q, BANK[q]["mode"], HOME, len(qs) == 1)
         save(HOME/(q+'.txt'),prompt(q))
     save(HOME/'cka-questions.txt','\n'.join(prompt(q) for q in qs))
     save(STATE,json.dumps(state))

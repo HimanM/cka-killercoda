@@ -1,8 +1,10 @@
 ## L33a · The listener and its backend disagree
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Network 16   /   No traffic reaches a route. The parent Gateway exists but the named listener has zero attached routes.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Name the parent reference field selecting a listener and listener field authorizing namespaces
 

@@ -1,8 +1,10 @@
 ## D4 · Preferred affinity and operators
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Keep a Deployment on Linux nodes. Prefer zone east with weight 80 and SSD nodes with weight 20. Never make either preference mandatory.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Name the required node label for Linux and the preferred node affinity field
 

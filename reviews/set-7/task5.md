@@ -1,8 +1,10 @@
 ## A18 · Recover a usable kubeadm configuration
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 The only file labeled backup is a ConfigMap export. Reconstruct a reviewed input without replacing a working control plane. Use root on the correct node and a new protected directory.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Key inside data to extract, followed by the node-specific kubeadm kind to add
 

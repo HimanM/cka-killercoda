@@ -2,7 +2,7 @@
 
 Set MODE=prod from a ConfigMap and API_TOKEN from a file-backed Secret in container app of shop/checkout. Rotate the configuration later without printing the token.
 
-Use ~/token instead of /opt/lab/token. Create settings and api-key. Check the initial prod state before rotating.
+Setup provides ~/token. Create settings and api-key. Check the initial prod state before rotating.
 
 Select **Check** after solving. For details run `verifyexam W2`. Read the prompt again with `cat ~/W2.txt`. Verify runtime behavior separately.
 
@@ -28,12 +28,12 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Create narrowly scoped inputs**
 
-Assume /opt/lab/token contains the exact bytes required, without an unwanted trailing newline. Restrict file access and use the named input key. Avoid embedding credentials in shell history.
+Setup creates ~/token with the exact bytes and no trailing newline. Restrict file access and use the named input key. Avoid embedding credentials in shell history.
 
 ```bash
 kubectl -n shop create configmap settings --from-literal=MODE=prod
 kubectl -n shop create secret generic api-key \
-  --from-file=API_TOKEN=/opt/lab/token
+  --from-file=API_TOKEN=$HOME/token
 kubectl -n shop set env deploy/checkout -c app --from=configmap/settings
 kubectl -n shop set env deploy/checkout -c app --from=secret/api-key
 kubectl -n shop rollout status deploy/checkout

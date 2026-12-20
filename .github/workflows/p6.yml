@@ -1,0 +1,75 @@
+name: P6 operator lab
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/p6.yml'
+      - 'course-p/p6/**'
+      - 'engine/**'
+      - 'exam.py'
+
+permissions:
+  contents: read
+
+jobs:
+  exercise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Create a fresh two-node Kubernetes cluster
+        run: |
+          set -eu
+          curl -fsSL --retry 3 https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64 -o "$RUNNER_TEMP/kind"
+          echo "aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d  $RUNNER_TEMP/kind" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/kind"
+          printf '%s\n' 'kind: Cluster' 'apiVersion: kind.x-k8s.io/v1alpha4' 'nodes:' '- role: control-plane' '- role: worker' > "$RUNNER_TEMP/cluster.yaml"
+          "$RUNNER_TEMP/kind" create cluster --name p6 --wait 180s \
+            --kubeconfig "$RUNNER_TEMP/p6.conf" --config "$RUNNER_TEMP/cluster.yaml" \
+            --image kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+      - name: Run the launcher, solve P6 and test the hosted Check handler
+        run: |
+          sudo env PATH="$PATH" KUBECONFIG="$RUNNER_TEMP/p6.conf" HOME="$RUNNER_TEMP/student" bash -eu -o pipefail <<'LAB'
+          mkdir -p "$HOME"
+          test "$(kubectl config current-context)" = kind-p6
+          kubectl wait nodes --all --for=condition=Ready --timeout=120s
+          kubectl get nodes
+          # Exercise the actual background script with the checked-out commit.
+          sed 's|^git clone .*|cp -R . "$HOME/cka-killercoda"|' course-p/p6/background.sh | bash
+          test -s "$HOME/.cka-start/question"
+          test -f "$HOME/.cka-start/ready"
+          TERM=xterm bash course-p/p6/foreground.sh
+          ls -l /opt/books
+          test -s /opt/books/crds.yaml
+          test -s /opt/books/controller/Chart.yaml
+          test -s /opt/books/sample.yaml
+          if bash course-p/p6/verify.sh; then exit 1; fi
+          kubectl apply -f /opt/books/crds.yaml
+          kubectl wait --for=condition=Established crd/books.lab.example --timeout=60s
+          helm install librarian /opt/books/controller -n tools
+          kubectl -n tools rollout status deploy/librarian --timeout=120s
+          if bash course-p/p6/verify.sh; then exit 1; fi
+          kubectl -n shop apply -f /opt/books/sample.yaml
+          kubectl -n shop wait --for=condition=Ready book/atlas --timeout=120s
+          bash course-p/p6/verify.sh
+          kubectl -n shop patch book atlas --type=merge -p '{"spec":{"replicas":2}}'
+          kubectl -n shop wait --for=jsonpath='{.status.availableReplicas}'=2 deploy/atlas --timeout=120s
+          if bash course-p/p6/verify.sh; then exit 1; fi
+          kubectl -n shop apply -f /opt/books/sample.yaml
+          kubectl -n shop wait --for=jsonpath='{.status.observedGeneration}'=3 book/atlas --timeout=120s
+          kubectl -n shop wait --for=condition=Ready book/atlas --timeout=120s
+          bash course-p/p6/verify.sh
+          kubectl -n tools logs deploy/librarian --tail=15
+          LAB
+      - name: Show diagnostics on failure
+        if: failure()
+        run: |
+          export KUBECONFIG="$RUNNER_TEMP/p6.conf"
+          sudo tail -40 "$RUNNER_TEMP/student/.cka-start/setup.log" || true
+          kubectl get pods -A -o wide || true
+          kubectl -n tools logs deploy/librarian --tail=40 || true
+          kubectl get events -A --sort-by=.metadata.creationTimestamp | tail -40 || true

@@ -1,8 +1,10 @@
 ## N24 · Select the right exposure mechanism
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Choose between name indirection, endpoint discovery and externally managed traffic. These three independent examples assume the shop namespace. Select just the resource the task calls for.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Service type for a DNS alias, clusterIP value for direct endpoint discovery, then managed external Service type
 

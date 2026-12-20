@@ -1,8 +1,10 @@
 ## X8b · Replace a join token or a stale address
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 B   The token is valid. Discovery tries an old load-balancer address. Find whether the stale value is in the command, published data or local client configuration.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Name the public discovery namespace and its ConfigMap
 

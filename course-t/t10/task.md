@@ -1,8 +1,8 @@
 ## T10 · Read the last failure and measure load
 
-Pod checkout in shop has two containers. Save the last failed app instance’s logs to /tmp/previous.log. Find the highest-CPU Pod in shop and decide whether a memory limit caused the restart.
+In shop the app container of Deployment checkout restarts after a command edit. Capture its previous log before replacing the Pod.
 
-Inspect previous app logs for shop/checkout. Save those logs to ~/previous.log and fix the Deployment so both containers are Ready. Keep the app and sidecar names. Only the restart and log capture are graded. Use ~/previous.log for this variant.
+Inspect previous app logs for shop/checkout. Save those logs to ~/previous.log and fix the Deployment so both containers are Ready. Keep the app and sidecar names.
 
 Select **Check** after solving. For details run `verifyexam T10`. Read the prompt again with `cat ~/T10.txt`. Verify runtime behavior separately.
 

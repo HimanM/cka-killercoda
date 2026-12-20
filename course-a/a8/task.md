@@ -1,8 +1,10 @@
 ## A8 · Upgrade without skipping a minor
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Upgrade the first control plane from 1.36 to the lab’s 1.37 patch on Debian. Keep packages pinned. Explain how the next worker differs.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the kubeadm upgrade subcommands for first control plane and worker, in order
 

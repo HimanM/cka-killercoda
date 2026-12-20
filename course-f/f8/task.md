@@ -1,8 +1,10 @@
 ## F8 · Change one field and preserve the rest
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Label the intended worker, record the owner of web and change only a container image. Decide between a named edit and a patch before you type.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Which metadata list links the child to its controller, then which kubectl two-word operation changes an image by container name?
 

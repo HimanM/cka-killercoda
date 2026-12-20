@@ -1,8 +1,10 @@
 ## L35b · Create the listener and attach the route
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Gateway 04   /   Route all matching requests through http to web on Service port 80.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give route kind, backend name and Service port
 

@@ -1,8 +1,10 @@
 ## N26 · Install an Ingress controller deliberately
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A new lab has no IngressClass. The assignment specifies Traefik and requests a non-default class. Confirm the chart accepts the intended values before installing. Reuse an existing controller on a managed cluster.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Should the class be default? Give true or false followed by the Ingress spec field selecting a class
 

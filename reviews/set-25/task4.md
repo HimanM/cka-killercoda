@@ -1,8 +1,10 @@
 ## L27b · Which Service field changed?
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Network 07   /   The Service refers to named target http. The new Pods declare only the port name web on 8080.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the Service field and corrected named target
 

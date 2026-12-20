@@ -1,8 +1,10 @@
 ## G4 · Design matches before assigning weights
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Test three independent changes to G2. Replace only spec.rules for each attempt. Keep the same Route, hostname and parent. Before testing each change, read the latest parent conditions.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Path match type for /health only, then the field for proportional backend distribution
 

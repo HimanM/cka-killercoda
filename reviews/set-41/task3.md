@@ -1,8 +1,10 @@
 ## T16 · When a Deployment has zero ready Pods
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 An application owner sees 0/2 Ready and blames image pull. Decide whether the evidence supports that conclusion. Find the furthest successful stage in reconciliation.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 First child kind below a Deployment, then event reason when it cannot create Pods
 

@@ -1,8 +1,10 @@
 ## L37a · Canary weights and the Service port
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Gateway 07   /   Send about one fifth of traffic to canary and the rest to web. Leave replica counts unchanged.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give minimum integer weights for web then canary
 

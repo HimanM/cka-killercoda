@@ -1,0 +1,95 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: librarian
+  namespace: {{ .Release.Namespace }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: librarian
+  namespace: {{ .Values.watchNamespace }}
+rules:
+  - apiGroups: ["lab.example"]
+    resources: ["books"]
+    resourceNames: ["atlas"]
+    verbs: ["get"]
+  - apiGroups: ["lab.example"]
+    resources: ["books/status"]
+    resourceNames: ["atlas"]
+    verbs: ["patch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["create"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["atlas"]
+    verbs: ["get", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: librarian
+  namespace: {{ .Values.watchNamespace }}
+subjects:
+  - kind: ServiceAccount
+    name: librarian
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: librarian
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: librarian
+  namespace: {{ .Release.Namespace }}
+data:
+  reconcile.py: |
+{{ .Files.Get "reconcile.py" | indent 4 }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: librarian
+  namespace: {{ .Release.Namespace }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: librarian
+  template:
+    metadata:
+      labels:
+        app: librarian
+    spec:
+      serviceAccountName: librarian
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: controller
+          image: {{ .Values.image | quote }}
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-Bu", "/app/reconcile.py"]
+          env:
+            - name: WATCH_NAMESPACE
+              value: {{ .Values.watchNamespace | quote }}
+            - name: CHILD_IMAGE
+              value: {{ .Values.image | quote }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: code
+              mountPath: /app
+              readOnly: true
+      volumes:
+        - name: code
+          configMap:
+            name: librarian

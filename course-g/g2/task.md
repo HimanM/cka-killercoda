@@ -1,8 +1,10 @@
 ## G2 · A complete HTTP routing baseline
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Use class cka-eg to listen on port 80. Accept the host app.example.com and forward to web:80. Save these two resources together. The line with three dashes separates YAML documents.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Listener protocol and route kind
 

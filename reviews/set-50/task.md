@@ -1,8 +1,10 @@
 ## X20a · Stop a bad rollout and pause a good one
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A   The shop/web Deployment switched to a missing tag. Roll it back to the verified second revision. Preserve configuration changes outside the Pod template.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the rollout undo flag for the requested revision
 

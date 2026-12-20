@@ -65,6 +65,9 @@ def current(n):
 SERVICES='L4a L4b L27a L27b J1'.split()
 POLICIES='L6a L29a L29b J10 J15'.split()
 def setup(q,s):
+    if q == "P6":
+        import books
+        return books.setup(s)
     if q in ("T25","T11"):
         import native_control
         return native_control.setup(q,s)
@@ -200,6 +203,9 @@ def setup(q,s):
     else:raise RuntimeError('No workload recipe '+q)
 
 def check(q,s):
+    if q == "P6":
+        import books
+        return books.check(s)
     if q in ("T25","T11"):
         import native_control
         return native_control.check(q,s)

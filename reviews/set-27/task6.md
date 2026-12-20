@@ -1,8 +1,10 @@
 ## L34b · Find the implementation and register its class
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Gateway 02   /   Envoy Gateway is already installed. Define cka-eg only if the lab needs a new class.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the default Envoy Gateway controllerName for the new class
 

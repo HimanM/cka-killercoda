@@ -1,8 +1,10 @@
 ## L20a · Sidecar paths and admission rules
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Repair 34   /   A log reader is running but silent. The writer reports successful writes.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Name the shared ephemeral volume type and the container field mapping paths
 

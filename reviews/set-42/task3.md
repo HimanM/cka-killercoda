@@ -1,8 +1,10 @@
 ## T22 · Prove a full Kubernetes restore
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Your lab has one local member, an authenticated etcd client, a fresh checkout namespace and authorization for a recovery rehearsal. Show that a snapshot restores an earlier object and that the recovered API accepts a new write.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Name the object identity field to record before snapshot and after restore. Use dot notation
 

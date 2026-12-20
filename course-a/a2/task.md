@@ -1,8 +1,10 @@
 ## A2 · Renew or recover a missing leaf
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 On a kubeadm lab node, the serving certificate expired. In a second exercise, the pair is missing but the original CA and saved cluster configuration are intact. Repair only the affected files.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 kubeadm certs subcommand for an expired intact pair, then init phase group for a missing pair
 

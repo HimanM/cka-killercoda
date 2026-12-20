@@ -1,8 +1,10 @@
 ## L40b · Redirect the client or rewrite upstream
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Gateway 14   /   On the original HTTP baseline, forward /app to / on web. The browser must keep its URL.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give filter type and prefix replacement type
 

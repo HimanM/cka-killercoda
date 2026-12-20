@@ -1,8 +1,10 @@
 ## X1b · A worker stops accepting Pods
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 B   The node now shows Unknown. The API is healthy. The lease has stopped advancing and the worker’s runtime is healthy. On w2, kubelet is inactive after boot.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the systemctl command to enable kubelet persistently and start it now
 

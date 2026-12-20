@@ -1,8 +1,10 @@
 ## L9a · The API points at the wrong database
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Repair 13   /   The API container reports a TLS handshake error while local etcd is healthy.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the API server flags for etcd CA and client certificate, in order
 

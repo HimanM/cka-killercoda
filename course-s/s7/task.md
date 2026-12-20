@@ -1,8 +1,10 @@
 ## S7 · Access modes, reclaim policy and data
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Choose a volume for several readers, one node with several writers, or exactly one writer Pod. Then explain how deleting the claim affects data.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Access mode abbreviations for many readers, one node with writers and a single writer Pod
 

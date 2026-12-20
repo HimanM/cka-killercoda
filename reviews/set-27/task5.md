@@ -1,8 +1,10 @@
 ## L34a · Find the implementation and register its class
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Gateway 01   /   Identify the Gateway kinds and controllers available on the current cluster. Leave it unchanged.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Which kubectl command word lists API resources and which kind records the controller name?
 

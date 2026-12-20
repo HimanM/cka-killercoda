@@ -1,8 +1,10 @@
 ## X21b · Update a key without exposing a Secret
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 B   Create a new Secret named invoice using the exact contents of /opt/lab/token as the key api-token. Prove the key exists without displaying the secret.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the kubectl create secret file flag, including the explicit key and path
 

@@ -1,0 +1,7 @@
+apiVersion: lab.example/v1
+kind: Book
+metadata:
+  name: atlas
+  namespace: shop
+spec:
+  replicas: 1

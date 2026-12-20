@@ -1,8 +1,10 @@
 ## X5b · The request works on only one path
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 B   A developer proves that port-forward works but a real client cannot reach the same app. Determine what that test skipped.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Does successful port-forward prove that Service IP forwarding and policy both work? Answer yes or no
 

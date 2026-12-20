@@ -1,20 +1,14 @@
 ## P6 · Install an operator and prove it works
 
-An offline lab supplies /opt/books/crds.yaml, a controller chart and a sample custom resource. Install the operator in tools. Confirm that the namespaced Book resource in shop is reconciled.
+Install the Book operator from the local files on controlplane. Establish the namespaced books.lab.example CRD, deploy the controller, then create the atlas Book in shop.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
-
-Condition required for a CRD to finish registration, then the controller workload kind used by this lab
-
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/P6.answer`
+Use the supplied /opt/books/crds.yaml, /opt/books/controller Helm chart and /opt/books/sample.yaml. The tools and shop namespaces already exist. Install the release as librarian in tools. Leave the sample at one replica and verify the Book owns the ready shop/atlas Deployment.
 
 Select **Check** after solving. For details run `verifyexam P6`. Read the prompt again with `cat ~/P6.txt`. Verify runtime behavior separately.
 
 <details><summary>Tip</summary>
 
-Confirm the group, plural, scope and served version on the actual cluster. Deleting a CRD can delete all of its instances. It is a dangerous response to a controller problem.
+Registration makes the API available. Reconciliation requires a running controller. Compare the Book UID with the controller owner reference on its child.
 
 </details>
 
@@ -22,59 +16,46 @@ Confirm the group, plural, scope and served version on the actual cluster. Delet
 
 **How to read the evidence**
 
-Separate registration from reconciliation. A stored resource still needs a healthy controller. Read its conditions, then inspect the referenced issuer or generated object before changing the specification.
+The Established condition confirms API registration. The Book becomes Ready only after the controller creates its child Deployment and the replica becomes available. Check the child owner UID and the observed generation to exclude stale results.
 
 **Find it from kubernetes.io**
 
 Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **operator pattern**. Choose [Operator pattern](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/), then use Ctrl+F for `controller`.
 
+[helm install](https://helm.sh/docs/helm/helm_install/) · [Custom resources](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/)
+
 Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
 
 **Worked solution**
 
-Save this line in `~/P6.answer`
-
-```plain
-Established Deployment
-```{{copy}}
-
-**Identify the moving parts**
-
-The CRD registers a schema and REST endpoint. A Book is an instance stored by the API. The controller watches those instances and creates or updates other resources. A successful create alone proves only that the API accepted the object.
+Inspect the supplied files and register the API first. The chart contains the controller and its permissions. It does not install the CRD.
 
 ```bash
+ls /opt/books
 kubectl apply -f /opt/books/crds.yaml
-kubectl wait --for=condition=Established crd/books.lab.example \
-  --timeout=60s
+kubectl wait --for=condition=Established crd/books.lab.example --timeout=60s
 kubectl api-resources --api-group=lab.example
 kubectl explain book.spec --api-version=lab.example/v1
-helm show values /opt/books/controller
-helm install librarian /opt/books/controller -n tools --create-namespace
-kubectl -n tools rollout status deploy/librarian
-kubectl -n shop apply -f /opt/books/sample.yaml
 ```{{copy}}
 
-This illustrative chart contains no CRDs and creates Deployment librarian. Its sample named atlas owns a Deployment of the same name. The controller reports a Ready condition.
+Install the local chart in tools. Its service account has a RoleBinding in shop. Wait for the controller before creating the Book.
 
-**Prove reconciliation**
+```bash
+helm show values /opt/books/controller
+helm install librarian /opt/books/controller -n tools
+kubectl -n tools rollout status deploy/librarian --timeout=120s
+kubectl -n shop apply -f /opt/books/sample.yaml
+kubectl -n shop wait --for=condition=Ready book/atlas --timeout=120s
+```{{copy}}
+
+Check the child and compare the two UIDs. They must match. Confirm one available replica and a current observedGeneration. If Ready times out, look for a missing RoleBinding, a forbidden operation or a failed image pull.
 
 ```bash
 kubectl -n shop get book atlas -o yaml
-kubectl -n shop describe book atlas
-kubectl -n shop get deployment atlas -o yaml
-kubectl -n tools logs deploy/librarian --tail=50
+kubectl -n shop get deploy atlas -o yaml
+kubectl -n tools logs deploy/librarian --tail=30
+kubectl -n shop get events --sort-by=.metadata.creationTimestamp
 ```{{copy}}
-
-Compare the child ownerReference UID with the Book UID, inspect ready replicas and compare observedGeneration with metadata.generation when supplied. If there is no child, check the watch namespace and controller RBAC.
-
-**Real resource discovery exercise**
-
-```bash
-kubectl get crd -o name | grep '\.cert-manager\.io$' | sort
-kubectl explain certificate.spec.issuerRef --api-version=cert-manager.io/v1
-```{{copy}}
-
-Confirm the group, plural, scope and served version on the actual cluster. Deleting a CRD can delete all of its instances. It is a dangerous response to a controller problem.
 
 **Check the served version and CRD establishment**
 

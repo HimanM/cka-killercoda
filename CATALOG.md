@@ -234,7 +234,7 @@ Choose **Open** for the native lab with automatic setup. To read the question he
 | [P3](course-p/p3/task.md) | [Open](https://killercoda.com/himan-cka/course/course-p/p3) | Repair a failed Helm revision | cluster | `startexam P3` | `verifyexam P3` |
 | [P4](course-p/p4/task.md) | [Open](https://killercoda.com/himan-cka/course/course-p/p4) | Build a Kustomize overlay | practical | `startexam P4` | `verifyexam P4` |
 | [P5](course-p/p5/task.md) | [Open](https://killercoda.com/himan-cka/course/course-p/p5) | Patch one container and generate config | practical | `startexam P5` | `verifyexam P5` |
-| [P6](course-p/p6/task.md) | [Open](https://killercoda.com/himan-cka/course/course-p/p6) | Install an operator and prove it works | decision | `startexam P6` | `verifyexam P6` |
+| [P6](course-p/p6/task.md) | [Open](https://killercoda.com/himan-cka/course/course-p/p6) | Install an operator and prove it works | cluster | `startexam P6` | `verifyexam P6` |
 | [P7](course-p/p7/task.md) | [Open](https://killercoda.com/himan-cka/course/course-p/p7) | Identify the failing extension | decision | `startexam P7` | `verifyexam P7` |
 | [P8](course-p/p8/task.md) | [Open](https://killercoda.com/himan-cka/course/course-p/p8) | Rehearse a Helm upgrade locally | practical | `startexam P8` | `verifyexam P8` |
 | [P9](course-p/p9/task.md) | [Open](https://killercoda.com/himan-cka/course/course-p/p9) | Install cert-manager from a pinned chart | decision | `startexam P9` | `verifyexam P9` |

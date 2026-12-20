@@ -1,8 +1,10 @@
 ## A24 · Recovery when the original trust is lost
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 You have a data snapshot. The control-plane disk is gone. Decide what can be restored before generating certificates or starting a replacement host.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Can the snapshot alone recover the original CA private key? Give yes/no and the standard key filename
 

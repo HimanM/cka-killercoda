@@ -1,8 +1,10 @@
 ## X4b · Retrieve the right log stream
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 B   Across all Pods with app=checkout, find which replica’s shipper reported a retry during the past ten minutes. Include source names and timestamps.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the three kubectl logs flags for source labels, timestamps and the requested interval
 

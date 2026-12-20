@@ -1,8 +1,10 @@
 ## L21b · Keep the correct disk and class
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Repair 38   /   Two classes are marked default. Future claims must use fast. A bound claim must keep its existing storage.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Which StorageClass annotation controls default selection?
 

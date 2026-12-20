@@ -1,8 +1,10 @@
 ## X6a · Grant access without widening scope
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 A   Bind an existing ClusterRole named reports-view to the audit ServiceAccount from tools. Grant access in reports only. Prove that it can read Pods in reports and cannot do so in shop.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the binding kind, binding namespace and subject namespace
 

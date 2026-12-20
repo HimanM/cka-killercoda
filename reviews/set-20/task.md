@@ -1,8 +1,10 @@
 ## L10a · Binding failure or mount failure
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Repair 15   /   Claim reports is Pending. Its class delays binding and a consumer names a node directly.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the bypassing field then the exact-match scheduling alternative
 

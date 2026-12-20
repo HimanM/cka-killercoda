@@ -1,8 +1,10 @@
 ## L14a · Stale values after a rollout
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Repair 21   /   A worker was terminated after its memory limit dropped. Decide whether the event was a container OOM or node eviction.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Name the container termination reason for an OOM then the Pod-level eviction reason
 

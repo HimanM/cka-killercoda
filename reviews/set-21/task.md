@@ -1,8 +1,10 @@
 ## L13a · Missing agents and stalled initialization
 
+**Written checkpoint.** Treat the scenario as a description. Files and resources mentioned below are not provisioned in this session. Submit only the requested answer.
+
 Repair 19   /   A DaemonSet has a lower desired count than expected. One labeled worker has no agent.
 
-**Written exercise.** Plan the repair without changing this host. Answer the checkpoint below.
+**Question**
 
 Give the DaemonSet status field for desired coverage
 

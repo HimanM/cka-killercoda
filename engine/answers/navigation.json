@@ -1922,7 +1922,17 @@
     "title": "Operator pattern",
     "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/operator/",
     "find": "controller",
-    "why": "Separate registration from reconciliation. A stored resource still needs a healthy controller. Read its conditions, then inspect the referenced issuer or generated object before changing the specification."
+    "why": "The Established condition confirms API registration. The Book becomes Ready only after the controller creates its child Deployment and the replica becomes available. Check the child owner UID and the observed generation to exclude stale results.",
+    "references": [
+      {
+        "title": "helm install",
+        "url": "https://helm.sh/docs/helm/helm_install/"
+      },
+      {
+        "title": "Custom resources",
+        "url": "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/"
+      }
+    ]
   },
   "P10": {
     "query": "operator pattern",
