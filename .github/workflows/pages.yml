@@ -40,6 +40,8 @@ jobs:
         env:
           SITE_URL: ${{ vars.CKA_SITE_URL || steps.pages.outputs.base_url || 'https://cka.himanm.com/' }}
         run: |
+          # Pages may return HTTP while the custom domain certificate is pending.
+          SITE_URL="${SITE_URL/#http:\/\//https:\/\/}"
           node --check web/assets/site.js
           python3 web/build.py --output "$RUNNER_TEMP/site" --base-url "$SITE_URL"
       - name: Package GitHub Pages artifact

@@ -6,7 +6,7 @@
 
 Choose a question on the profile, wait for **Ready** and press **Start**. Setup runs automatically. Use **Check** to test your work, **Tip** for a clue and **Solution and commands** to see what to inspect and why. The solution includes the search phrase, result title and Ctrl+F term to use from [Kubernetes documentation](https://kubernetes.io/docs/).
 
-[Browse the practice website](https://himanm.github.io/cka-killercoda/) · [All 403 questions](CATALOG.md) · [60 mock sets](SETS.md) · [Site deployment](web/README.md)
+[Browse the practice website](https://cka.himanm.com/) · [All 403 questions](CATALOG.md) · [60 mock sets](SETS.md) · [Site deployment](web/README.md)
 
 The site and guide are for preparation. In the exam VM use [Kubernetes documentation](https://kubernetes.io/docs/), the [Kubernetes blog](https://kubernetes.io/blog/), [Helm documentation](https://helm.sh/docs/) and [Gateway API documentation](https://gateway-api.sigs.k8s.io/). Skip external search results. Use additional documentation when supplied in the task’s Quick Reference. Check the [Linux Foundation rules](https://docs.linuxfoundation.org/tc-docs/certification/certification-resources-allowed) before exam day.
 
