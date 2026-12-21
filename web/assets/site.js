@@ -167,3 +167,106 @@ document.addEventListener("click", async event => {
     setTimeout(() => { status.textContent = "Copy"; }, 2200);
   }
 });
+
+// Use stable course identifiers so new editions and reordered stages retain progress.
+const milestones = all("[data-done]");
+if (milestones.length) {
+  const key = "cka-practice-roadmap-v1";
+  const roadmap = one("#roadmap");
+  const remaining = one("#remaining");
+  const resume = one("#resume");
+  const reset = one("#reset-map");
+  let done = new Set();
+  let persistent = true;
+  function storageWarning() {
+    persistent = false;
+    const notice = one("[data-store-notice]");
+    notice.hidden = false;
+    notice.textContent = "Progress is temporary. This browser could not save it.";
+  }
+  function readProgress() {
+    if (!persistent) return;
+    try {
+      const values = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(values)) done = new Set(values.filter(v => typeof v === "string"));
+    } catch { storageWarning(); }
+  }
+  function displayProgress() {
+    for (const box of milestones) {
+      box.checked = done.has(box.dataset.done);
+      if (roadmap) box.closest("li").hidden = remaining.checked && box.checked;
+    }
+    if (!roadmap) return;
+    const next = milestones.find(box => !box.checked);
+    const count = milestones.filter(box => box.checked).length;
+    one("#map-count").textContent = count + " of " + milestones.length + " complete";
+    one("progress", roadmap).value = count;
+    reset.disabled = !count;
+    for (const stage of all(".stage", roadmap)) {
+      const total = all("li", stage).length;
+      const complete = all("input:checked", stage).length;
+      one(".stage-score", stage).textContent = complete + " / " + total;
+      stage.classList.toggle("finished", total === complete);
+      stage.hidden = remaining.checked && total === complete;
+    }
+    resume.href = next ? "#step-" + next.dataset.done : "#readiness";
+    resume.textContent = next ? (count ? "Continue with " : "Start with ") +
+      next.dataset.done.replace("set-", "Set ") : "Review readiness";
+  }
+  function writeProgress() {
+    try { localStorage.setItem(key, JSON.stringify([...done])); }
+    catch { storageWarning(); }
+    displayProgress();
+  }
+  function refreshProgress() {
+    readProgress();
+    displayProgress();
+  }
+  function reveal(hash) {
+    const target = document.getElementById(hash.slice(1));
+    if (!target || !target.closest(".stage")) return;
+    if (target.hidden) {
+      remaining.checked = false;
+      displayProgress();
+    }
+    target.closest(".stage").open = true;
+    one("input", target)?.focus({preventScroll:true});
+    target.scrollIntoView({block:"center"});
+  }
+  refreshProgress();
+  for (const box of milestones) {
+    box.addEventListener("change", () => {
+      const checked = box.checked;
+      readProgress();
+      if (checked) done.add(box.dataset.done);
+      else done.delete(box.dataset.done);
+      writeProgress();
+      if (remaining?.checked && checked) {
+        const next = milestones.find(input => !input.checked && input.closest(".stage").open);
+        (next || resume).focus();
+      }
+    });
+  }
+  window.addEventListener("pageshow", refreshProgress);
+  window.addEventListener("storage", e => {
+    if (e.key === null || e.key === key) refreshProgress();
+  });
+  if (roadmap) {
+    remaining.addEventListener("change", displayProgress);
+    reset.addEventListener("click", () => {
+      if (!confirm("Clear roadmap progress in this browser? Your saved exercises will stay.")) return;
+      done.clear();
+      remaining.checked = false;
+      writeProgress();
+      one(".stage").open = true;
+      resume.focus();
+    });
+    resume.addEventListener("click", () => reveal(resume.hash));
+    window.addEventListener("hashchange", () => reveal(location.hash));
+    if (location.hash) reveal(location.hash);
+    else if (done.size) {
+      const next = milestones.find(box => !box.checked)?.closest(".stage");
+      for (const stage of all(".stage")) stage.open = next === stage;
+    }
+  }
+}

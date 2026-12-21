@@ -222,3 +222,58 @@ pre b {color:#8fd6ff;font-weight:400}
   .brand img {width:26px;height:26px}
   header>div {padding:0 8px}
 }
+
+/* Hands-on roadmap */
+.to-map {display:inline-block;margin-top:10px;font-weight:600}
+.map-intro,#readiness p {margin-top:12px;max-width:95ch;line-height:1.75}
+.map-progress,.map-controls,.map-step,.mark-done,.map-controls label,.map-task {
+  display:flex;align-items:center;gap:14px}
+.map-progress {margin-top:24px;padding:20px 24px;background:#f0f5ff;border-radius:8px;gap:32px}
+.map-progress>div {flex:1}
+.map-progress progress {display:block;margin-top:10px;width:100%;accent-color:#1166cf;height:12px;
+  appearance:none;background:#d7e3fa;border:none;border-radius:10px;overflow:hidden}
+.map-progress progress::-webkit-progress-bar {background:#d7e3fa}
+.map-progress progress::-webkit-progress-value {background:#1166cf;border-radius:10px}
+.map-progress progress::-moz-progress-bar {background:#1166cf}
+.map-controls,.map-step {flex-wrap:wrap;font-size:14px;gap:8px 22px;margin:12px 0}
+.map-controls small {margin-right:auto;color:var(--muted);font-size:13px}
+.map-controls button {color:var(--blue);min-height:36px}
+.map-controls button:disabled {color:var(--muted);cursor:default}
+.mark-done,.map-controls label {gap:8px;cursor:pointer;min-height:40px}
+.mark-done input,.map-controls input {margin:0;width:18px;height:18px;cursor:pointer;accent-color:#087160}
+.stage summary {font-size:18px;gap:18px}
+.stage summary small {display:block;color:var(--muted);font-size:13px;font-weight:400;margin-bottom:2px}
+.stage summary .icon:last-child {margin-left:0}
+.ordinal,.stage-score {font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--blue)}
+.ordinal {display:grid;place-items:center;border-radius:50%;background:var(--active);font-size:15px;width:38px;height:38px;flex:none}
+.stage-score {margin-left:auto;font-size:14px}
+.finished .ordinal,.finished .stage-score {color:#086455}
+.finished .ordinal,.stage li:has(:checked) {background:#ecf9f5}
+.stage>p,.map-reading {margin:5px 20px 18px;max-width:100ch}
+.stage ol {margin:0;padding:0;list-style:none}
+.stage li {display:grid;grid-template-columns:auto minmax(0,1fr) 102px;gap:18px;align-items:center;padding:10px 20px;border-top:1px solid var(--line)}
+.stage li:target {box-shadow:inset 4px 0 var(--blue)}
+.stage li .mark-done {font-size:13px;color:var(--muted)}
+.map-task {font-weight:600;line-height:1.5}
+.map-reading {margin-top:12px;font-size:14px;line-height:2}
+.map-step {border-block:1px solid var(--line);padding:12px 0;margin-top:28px}
+.map-step a+a {margin-left:auto}
+#readiness {margin-top:30px}
+@media(max-width:1100px) {
+  .brand {margin-right:26px}
+  header nav {gap:16px}
+}
+@media(max-width:680px) {
+  .stage summary {font-size:16px;gap:10px;padding:14px 12px}
+  .stage summary small {font-size:12px}
+  .stage-score {font-size:13px}
+  .ordinal {width:29px;height:29px;font-size:13px}
+  .stage>p,.map-reading {margin-inline:14px;font-size:14px}
+  .map-progress {display:block;padding:16px}
+  .map-progress .primary {margin-top:14px}
+  .stage li {grid-template-columns:1fr auto;padding:12px 14px;gap:6px}
+  .map-task {grid-area:1/1/2/-1;font-size:15px;gap:10px}
+  .stage li .go {display:flex;padding:0 12px}
+  .map-controls,.map-step {justify-content:space-between}
+  .map-step a+a {margin-left:0}
+}

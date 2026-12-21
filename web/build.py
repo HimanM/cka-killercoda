@@ -16,6 +16,10 @@ ROOT = HERE.parent
 ENGINE = ROOT / "engine"
 sys.path.insert(0, str(ENGINE))
 import practice  # noqa: E402
+if __package__:
+    from .roadmap import STAGES
+else:
+    from roadmap import STAGES
 
 BASE_URL = "https://cka.himanm.com/"
 REPO = "https://github.com/HimanM/cka-killercoda"
@@ -198,6 +202,12 @@ def hero(title, caption):
       <img src="@ROOT@assets/cluster.svg" width="304" height="140" alt=""></div>"""
 
 
+
+def completion(key):
+    return (f'<label class="mark-done"><input type="checkbox" data-done="{key}" '
+            f'aria-label="Mark {key} done"><span>Done</span></label>')
+
+
 class Site:
     def __init__(self, output, base_url=BASE_URL):
         if not re.fullmatch(r"https://[a-zA-Z0-9.-]+(?:/[\w.-]+)*/?", base_url):
@@ -205,6 +215,9 @@ class Site:
         self.base = base_url.rstrip("/") + "/"
         self.output = output
         self.groups, self.exercises, self.sets = courses()
+        self.route = [key for _, _, _, keys, _ in STAGES for key in keys.split()]
+        if len(set(self.route)) != len(self.route):
+            raise ValueError("Repeated roadmap milestone")
         self.counts = Counter(lab["group"] for lab in self.exercises.values())
         self.guide = read(ENGINE / "answers/guide.json")
         self.notes = read(ENGINE / "answers/navigation.json")
@@ -225,6 +238,10 @@ class Site:
             title = "Certified Kubernetes Administrator labs and mock exams"
             description = (f"Study for the CKA with {len(self.exercises)} exercises and {len(self.sets)} mock exams. "
                            "Launch Killercoda labs and review solutions, YAML, tips and Kubernetes documentation.")
+        elif path == "roadmap/":
+            typ = "CollectionPage"
+            description = ("Work through the five CKA domains with hands-on Kubernetes labs, two timed runs, "
+                           "worked solutions and a checklist saved in this browser.")
         elif path == "sets/":
             typ = "CollectionPage"
             description = (f"Choose from {len(self.sets)} CKA mock exams with hands-on cluster tasks or written "
@@ -296,6 +313,7 @@ class Site:
         links = [
             '<h2>Practice</h2>',
             link("", "All exercises", "grid", len(self.exercises), "all"),
+            link("roadmap/", "Roadmap", "terminal"),
             link("sets/", "Mock exams", "layers", len(self.sets)),
             link("?topic=saved", "Saved", "bookmark", "0", "saved"),
             link("docs/", "Exam resources", "book"),
@@ -306,8 +324,8 @@ class Site:
         return '<nav id="side" aria-label="Practice and topics">' + "".join(links) + "</nav>"
 
     def page(self, path, title, content, group=None):
-        section = path.split("/")[0] + "/" if path.startswith(("sets/", "docs/")) else ""
-        menu = [("", "Exercises"), ("sets/", "Mock exams"), ("docs/", "Exam resources")]
+        section = path.split("/")[0] + "/" if path.startswith(("sets/", "docs/", "roadmap/")) else ""
+        menu = [("", "Exercises"), ("roadmap/", "Roadmap"), ("sets/", "Mock exams"), ("docs/", "Exam resources")]
         nav = "".join('<a href="@ROOT@' + link + '"' + (' aria-current="page"' if section == link else "")
                       + '>' + name + '</a>' for link, name in menu)
         prefix = "../" * path.count("/") or "./"
@@ -351,6 +369,7 @@ class Site:
             subtitle = data["prompt"] if q[0] in ("m", "q") else group
             rows.append(row(q, lab, data["title"], subtitle, terms, False))
         body = hero("Exercise library", "Practice Kubernetes administration with Killercoda labs, documentation and step-by-step solutions.")
+        body = body.replace("</p>", '</p><a class="to-map" href="@ROOT@roadmap/">Follow the hands-on roadmap ' + icon("right") + '</a>')
         self.page("", "Exercise library", body + listing(rows), "all")
 
         rows = []
@@ -416,6 +435,17 @@ class Site:
             task = f'{q} · {esc(step["data"]["title"])}' if is_set else "Task"
             body += (f'<section id="{q}"><h2>{task}</h2>' + markdown(step["text"])
                      + self.answer(step, lab["written"]) + "</section>")
+        checkpoint = f"set-{key}" if is_set else key
+        if checkpoint in self.route:
+            i = self.route.index(checkpoint)
+            follow = ""
+            if i + 1 < len(self.route):
+                dest = self.route[i+1]
+                subpath = "sets/" + dest[4:] if dest.startswith("set-") else "exercises/" + dest
+                follow = f'<a href="@ROOT@{subpath}/">Next on roadmap · {dest.replace("set-", "Set ")}{icon("right")}</a>'
+            body += (f'<div class="map-step">{completion(checkpoint)}'
+                     f'<a href="@ROOT@roadmap/#step-{checkpoint}">Roadmap · {i+1} of {len(self.route)}</a>{follow}'
+                     '<small data-store-notice hidden>Progress could not be saved in this browser.</small></div>')
         ids = list(self.sets if is_set else self.exercises)
         i = ids.index(key)
         body += '<nav aria-label="Exercise navigation" class="pager">'
@@ -425,6 +455,62 @@ class Site:
             body += f'<a href="../{ids[i+1]}/">Next · {ids[i+1]}{icon("right")}</a>'
         body += "</nav></article>"
         self.page(f"{path}{key}/", f"{key_text} · {title}", body, None if is_set else lab["group"])
+
+    def roadmap(self):
+        stages = []
+        for number, (name, domain, goal, keys, reading) in enumerate(STAGES, 1):
+            rows = []
+            timed = set()
+            for key in keys.split():
+                if key.startswith("set-"):
+                    n = int(key[4:])
+                    lab = self.sets[n]
+                    task_ids = [step["id"] for step in lab["steps"]]
+                    if lab["written"] or timed.intersection(task_ids):
+                        raise ValueError(f"Invalid timed set {n}")
+                    timed.update(task_ids)
+                    path, code = f"sets/{n}", f"Set {n}"
+                    title = " · ".join(task_ids)
+                    if n <= 4:
+                        title = lab["title"].split(" · ")[-1] + " · " + title
+                else:
+                    lab = self.exercises[key]
+                    path, code = f"exercises/{key}", key
+                    title = lab["steps"][0]["data"]["title"]
+                if mode(lab) != "Hands-on":
+                    raise ValueError(f"Written roadmap item {key}")
+                rows.append(f"""<li id="step-{key}">{completion(key)}
+                  <a class="map-task" href="@ROOT@{path}/"><span class="key">{code}</span>{esc(title)}</a>
+                  {launch(lab, "Launch", "go")}</li>""")
+            extra = ""
+            if reading:
+                links = [f'<a href="@ROOT@exercises/{q}/">{q} · {esc(self.exercises[q]["steps"][0]["data"]["title"])}</a>'
+                         for q in reading.split()]
+                extra = '<div class="map-reading"><strong>Written review</strong> ' + " / ".join(links) + "</div>"
+            stages.append(f"""<details class="stage" id="stage-{number}"{" open" if number == 1 else ""}>
+              <summary><span class="ordinal">{number:02}</span>
+              <span><small>{esc(domain)}</small>{esc(name)}</span>
+              <span class="stage-score">0 / {len(rows)}</span>{icon("down")}</summary>
+              <p>{esc(goal)}</p><ol>{"".join(rows)}</ol>{extra}</details>""")
+        count = len(self.route)
+        labs = sum(not k.startswith("set-") for k in self.route)
+        body = f"""<div id="roadmap">
+          <h1>Hands-on roadmap</h1>
+          <p class="map-intro">{labs} labs across five CKA domains, then two timed runs. Open a title for the task and worked solution, or launch directly in Killercoda. Mark it done once you pass Check without hints.</p>
+          <div class="map-progress">
+            <div><strong role="status" id="map-count">0 of {count} complete</strong>
+            <progress max="{count}" value="0" aria-label="Roadmap progress"></progress></div>
+            <a class="primary" id="resume" href="#step-{self.route[0]}">Start with {self.route[0]}</a></div>
+          <div class="map-controls"><small data-store-notice>Saved only in this browser. Clearing site data removes progress.</small>
+          <label><input type="checkbox" id="remaining"> Hide completed</label>
+          <button type="button" id="reset-map" disabled>Reset progress</button></div>
+          <noscript>Enable JavaScript to save your progress and resume practice.</noscript>
+          {''.join(stages)}
+          <div id="readiness"><h2>Ready to sit the exam?</h2>
+          <p>Use both timed runs as a self-check. Aim for at least 16 of 20 and 13 of 16 on the first attempt, with time left to verify your work. Repeat missed skills in fresh labs without hints. Practise joining a node and configuring a highly available control plane on a disposable cluster too.</p>
+          <p>These are practice targets. Completion cannot predict an exam result. Check the <a href="@ROOT@docs/">exam resources</a> and current rules before booking.</p></div>
+          </div>"""
+        self.page("roadmap/", "Hands-on CKA roadmap", body)
 
     def resources(self):
         links = "".join(f'<h3>{doclink(url, name)}</h3><p>{esc(desc)}</p>' for url, (name, desc) in SITES.items())
@@ -458,6 +544,7 @@ class Site:
         shutil.copyfile(pdf, self.output / "guide.pdf")
         self.home()
         self.resources()
+        self.roadmap()
         for key, lab in self.exercises.items():
             self.lab(lab, key, False)
         for key, lab in self.sets.items():
@@ -487,8 +574,15 @@ class Site:
                     f'<meta property="og:image" content="{data["image"]}">' not in body or
                     f'<meta name="description" content="{esc(data["description"])}">' not in body):
                 raise ValueError(f"Page metadata mismatch on {page}")
+            if relative == "roadmap/":
+                if re.findall(r'data-done="([^"]+)"', body) != self.route:
+                    raise ValueError("Incomplete roadmap checklist")
             if relative.startswith(("exercises/", "sets/")) and relative.count("/") == 2:
                 section, key = relative.rstrip("/").split("/")
+                milestone = key if section == "exercises" else "set-" + key
+                if milestone in self.route and (f'data-done="{milestone}"' not in body or
+                                                 f'roadmap/#step-{milestone}' not in body):
+                    raise ValueError(f"Missing roadmap navigation on {page}")
                 lab = self.exercises[key] if section == "exercises" else self.sets[int(key)]
                 if (body.count('<details class="solution">') != len(lab["steps"]) or
                         body.count('<details class="hint">') != len(lab["steps"]) or
