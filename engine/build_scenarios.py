@@ -73,6 +73,8 @@ def generate(selection,qs,folder,title,group):
     backend='ubuntu-4GB' if mode=='kind' else 'kubernetes-kubeadm-1node-4GB' if mode=='gateway' else 'kubernetes-kubeadm-2nodes'
     dump(d/'index.json',dict(title=title,description=('Written checkpoint · ' if mode=='decision' else 'Native two-node lab · ' if selection in practice.NATIVE else mode.capitalize()+' exercise · ')+', '.join(qs),backend=dict(imageid=backend),details=dict(intro=dict(text='intro.md',background='background.sh',foreground='foreground.sh'),steps=steps)))
     warning=('**Disposable two-node cluster.** Setup interrupts a control-plane dependency. The API outage is intentional. Stay in this terminal. Ready means the incident has been confirmed.\n\n' if selection in ['T25','T11'] else '**Native two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.\n\n' if selection in practice.NATIVE else '**Written review on Kubernetes.** This step grades a short answer. It does not inject the incident.\n\n' if mode=='decision' else '')
+    if selection=='B1':
+        warning='**Disposable two-node lab.** Setup removes Cilium from this session. Ready means both nodes have reported a missing network plugin. The API remains available.\n\n'
     setup='Wait for **Ready** before working. Open the first step for **Check** and hints.'
     if mode=='kind':setup+=' Allow several minutes for the nested cluster.'
     setup+=' If setup fails, inspect `~/.cka-start/setup.log`.'
@@ -138,7 +140,7 @@ for q in sorted(bank,key=order):
         image='Isolated kind' if c['mode']=='kind' else 'Two-node kubeadm'
         matrix.append(f"| [{q}]({path}/task.md) | {image} | {c['prompt']} |")
     if q in practice.CASES:
-        scope=practice.NATIVE.get(q) or c['note'].split(' Use only kind-exam.')[0].split(' Envoy Gateway is installed.')[0]
+        scope=c['prompt'] if q=='B1' else practice.NATIVE.get(q) or c['note'].split(' Use only kind-exam.')[0].split(' Envoy Gateway is installed.')[0]
         image={'cluster':'Two-node kubeadm','kind':'Isolated kind','gateway':'Envoy Gateway'}[c['mode']]
         matrix.append(f"| [{q}]({path}/task.md) | {image} | {scope} |")
     table.append(f'| [{q}]({path}/task.md) | [Open]({launch(path)}) | '+c['title']+' | '+c['mode']+' | `startexam '+q+'` | `verifyexam '+q+'` |')

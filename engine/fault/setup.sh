@@ -2,9 +2,8 @@
 # Only a newly created kind cluster is targeted. Never use an ambient kubeconfig.
 set -euo pipefail
 umask 077
-case "$1" in A35|B[1-6]|L[0-9]*[ab]|T[0-9]*|m[0-9]*|J[0-9]*) ;; *) exit 2;; esac
+case "$1" in A35|B[2-6]|L[0-9]*[ab]|T[0-9]*|m[0-9]*|J[0-9]*) ;; *) exit 2;; esac
 case "$1" in A35|L2a|L7a|L7b|L11b|L13a|L19b|L24b|L25a|L25b|L26a|L26b|L28a|L28b|T8|J2|J3|J7|J9|J28|m12) count=2;; *) count=1;; esac
-case "$1" in L24a) set -- B1;; esac
 test "$(uname -sm)" = 'Linux x86_64'
 docker info >/dev/null
 if docker info --format '{{json .SecurityOptions}}' | grep -q rootless; then
@@ -72,7 +71,7 @@ done
 kubectl get ns kube-system -o jsonpath='{.metadata.uid}' >uid
 kubectl create ns drill
 # A namespace can exist before the controller creates its default account.
-# B1 and L24a deliberately have no CNI yet, so waiting for node readiness here
+# L24a deliberately has no CNI yet, so waiting for node readiness here
 # would deadlock the exercise. Only wait for the prerequisite for Pod admission.
 if ! kubectl -n drill wait --for=create serviceaccount/default --timeout=90s; then
   echo 'Cannot create drill/probe because drill/default is unavailable.' >&2
@@ -80,7 +79,7 @@ if ! kubectl -n drill wait --for=create serviceaccount/default --timeout=90s; th
   kubectl -n kube-system get pods -l component=kube-controller-manager >&2 || true
   exit 1
 fi
-if test "$1" != B1; then
+if test "$1" != L24a; then
   if test "$1" != A35; then
     kubectl apply -f flannel.yaml
     kubectl -n kube-flannel rollout status ds/kube-flannel-ds --timeout=180s
@@ -89,7 +88,7 @@ if test "$1" != B1; then
   kubectl -n kube-system rollout status deployment/coredns --timeout=180s
 fi
 kubectl -n drill run probe --image=busybox:1.36 --restart=Never -- sleep 7200
-if test "$1" != B1; then
+if test "$1" != L24a; then
   kubectl -n drill wait --for=condition=Ready pod/probe --timeout=180s
   # BusyBox may skip the search path for a partially qualified name.
   for attempt in $(seq 1 15); do

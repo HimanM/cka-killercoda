@@ -6,7 +6,7 @@ Select **Check** or run `verifyexam L24a`.
 
 <details><summary>Tip</summary>
 
-Check node readiness and the Flannel DaemonSet.
+Check node readiness and the configured Pod range. The supplied manifest matches this isolated cluster.
 
 </details>
 
@@ -26,13 +26,22 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.
 
-
+Check for an existing network before installing Flannel. The node Pod CIDR must fit within the supplied network.
 
 ```bash
+kubectl get ds -A
+kubectl get node exam-control-plane -o jsonpath='{.spec.podCIDR}'
+grep Network ~/fault/flannel.yaml
 kubectl apply -f ~/fault/flannel.yaml
 kubectl -n kube-flannel rollout status ds/kube-flannel-ds
+kubectl wait nodes --all --for=condition=Ready --timeout=180s
+kubectl -n kube-system rollout status deploy/coredns
+kubectl -n drill wait pod/probe --for=condition=Ready --timeout=180s
+kubectl -n drill get pod probe -o wide
 kubectl -n drill exec probe -- nslookup kubernetes.default.svc.cluster.local
 ```{{copy}}
+
+A Pod IP proves address allocation. The lookup also exercises DNS Service routing. Flannel alone does not enforce NetworkPolicy.
 
 **Read node networking evidence alongside CNI logs**
 

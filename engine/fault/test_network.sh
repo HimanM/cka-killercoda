@@ -3,7 +3,6 @@
 set -euo pipefail
 test "${GITHUB_ACTIONS:-}" = true
 case "$1" in
-  B1) lab=course-b/b1 ;;
   L24a) lab=network-labs/l24a ;;
   B2) lab=course-b/b2 ;;
   *) exit 2 ;;

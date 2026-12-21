@@ -93,6 +93,9 @@ def wait_for_previous(target, expected):
     until(stable,'previous app log after restart',150)
 
 def setup(q,s):
+    if q == "B1":
+        import native_cni
+        return native_cni.setup(s)
     if q == "P6":
         import books
         return books.setup(s)
@@ -238,6 +241,9 @@ def setup(q,s):
     else:raise RuntimeError('No workload recipe '+q)
 
 def check(q,s):
+    if q == "B1":
+        import native_cni
+        return native_cni.check(s)
     if q == "P6":
         import books
         return books.check(s)

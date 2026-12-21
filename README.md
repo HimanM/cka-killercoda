@@ -21,9 +21,11 @@ Pick a Kubernetes task, try it in a disposable cluster and check your work. Each
 | Practice one skill | [Search 437 exercises](https://cka.himanm.com/) by ID, topic or keyword. |
 | Work through several tasks | [Choose from 60 sets](https://cka.himanm.com/sets/). Sets 1–4 and 53–60 use live tasks. Sets 5–52 are written reviews. |
 | Rehearse under time pressure | [Start the timed paper](https://cka.himanm.com/guide.pdf#page=635) and use the [16-case scoring guide](engine/answers/timed/M3.md) after your attempt. |
-| Study offline | [Download edition 20](docs/CKA-Field-Guide-v20.pdf). Use the chapter index and the **OPEN**, **LAB** and **DOCS** links in the 678-page PDF. |
+| Study offline | [Download edition 21](docs/CKA-Field-Guide-v21.pdf). Use the chapter index and the **OPEN**, **LAB** and **DOCS** links in the 678-page PDF. |
 
 ## Try a lab by topic
+
+[B1](https://killercoda.com/himan-cka/course/course-b/b1) removes Cilium on a fresh two-node Killercoda cluster. Both nodes should show `NotReady` when setup finishes. Restore the release using the supplied chart and values. For a first Flannel installation, open [L24a](https://killercoda.com/himan-cka/course/network-labs/l24a) in its own isolated cluster.
 
 | Topic | Exercise and solution | Start the lab |
 | --- | --- | --- |

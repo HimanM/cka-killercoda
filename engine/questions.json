@@ -5736,10 +5736,10 @@
     ]
   },
   "B1": {
-    "title": "Install the first Pod network",
+    "title": "Restore Cilium on two nodes",
     "lesson": "B1",
-    "prompt": "The new exam cluster has no primary CNI. Restore ordinary Pod networking using the supplied Flannel manifest. Leave the outer host network unchanged. Verify a new Pod IP and a working DNS lookup.",
-    "mode": "fault"
+    "prompt": "Pod networking is down on controlplane and node01. Reinstall the cilium Helm release in kube-system using ~/network/cilium.tgz and ~/network/values.yaml. Keep the original nodes and drill/probe. Restore both nodes to Ready and resolve kubernetes.default.svc.cluster.local from the probe.",
+    "mode": "cluster"
   },
   "B2": {
     "title": "Recover a removed Flannel agent",

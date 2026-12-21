@@ -13,6 +13,7 @@ def need(ids, *files):
         FILES.setdefault(q, []).extend(files)
 
 
+need('B1','network/cilium.tgz','network/values.yaml')
 need('F12','nodes.top','pods.top')
 need('W28','queue.yaml')
 need('W29','health.yaml')

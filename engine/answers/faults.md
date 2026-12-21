@@ -1,51 +1,42 @@
 # Repair lab solutions
 
-Run B1 through B6 only on the dedicated nested kind cluster. Use a new playground for each task. B7 and B8 use the regular CKA playground.
+B1 uses a fresh two-node Killercoda cluster. Setup removes Cilium automatically. B2 through B6 use isolated kind clusters. B7 and B8 use the regular CKA playground.
 
-# B1 · Install the first Pod network
+# B1 · Restore Cilium on two nodes
 
-Edition 10, page 307
+Pod networking is down on controlplane and node01. Reinstall the cilium Helm release in kube-system using ~/network/cilium.tgz and ~/network/values.yaml. Keep the original nodes and drill/probe. Restore both nodes to Ready and resolve kubernetes.default.svc.cluster.local from the probe. Use the controlplane terminal. Cilium handles Service routing. Keep kube-proxy absent and preserve the supplied settings.
 
-**Task** The new exam cluster has no primary CNI. Restore ordinary Pod networking using the supplied Flannel manifest. Leave the outer host network unchanged. Verify a new Pod IP and a working DNS lookup.
-
-## 01   Launch on the Ubuntu 4GB image
+The API server uses host networking. New Pod sandboxes need a CNI plugin. Check the two kubelets and the missing release first.
 
 ```bash
-startexam B1
-source ~/fault/env
-kubectl config current-context
 kubectl get nodes
-kubectl -n drill describe pod probe
+kubectl describe node node01 | grep NetworkPluginNotReady
+kubectl -n kube-system get ds
+helm list -n kube-system
+ls ~/network
 ```
 
-In an automatic scenario skip the first line. The only permitted context is kind-exam. A fresh kubeadm API can run host-network components before normal Pods can obtain a sandbox.
-
-## 02   Verify the intended range
+Use the local chart and values together. The values provide a direct API endpoint while Service routing is unavailable. Wait for both agents and the operator.
 
 ```bash
-kubectl get node exam-control-plane -o jsonpath='{.spec.podCIDR}'
-grep Network ~/fault/flannel.yaml
-kubectl get ds -A
+helm install cilium ~/network/cilium.tgz -n kube-system \
+  -f ~/network/values.yaml
+kubectl -n kube-system rollout status ds/cilium --timeout=240s
+kubectl -n kube-system rollout status deploy/cilium-operator
+kubectl wait nodes --all --for=condition=Ready --timeout=180s
 ```
 
-The node range must fall inside 10.77.0.0/16. The supplied manifest is pinned and adjusted for this lab. The ordinary CKA playground already has a network. Stop if you see an existing primary provider here.
-
-## 03   Install and prove it works
+Wait for the original probe to get a Pod IP. Compare the lookup answer with the Kubernetes Service IP. The DNS server address is a different value.
 
 ```bash
-kubectl apply -f ~/fault/flannel.yaml
-kubectl -n kube-flannel rollout status ds/kube-flannel-ds
-kubectl wait node/exam-control-plane --for=condition=Ready --timeout=180s
 kubectl -n kube-system rollout status deploy/coredns
+kubectl -n drill wait pod/probe --for=condition=Ready --timeout=180s
 kubectl -n drill get pod probe -o wide
+kubectl -n default get svc kubernetes
 kubectl -n drill exec probe -- nslookup kubernetes.default.svc.cluster.local
-verifyexam B1
 ```
 
-The probe needs an address and CoreDNS needs a ready endpoint. A successful API submission alone proves neither. If Pod creation stalls, read events for image pull failures before changing the network.
-
-> **Tip** Flannel alone supplies Pod connectivity. Standard NetworkPolicy requires a separate enforcing implementation. Use B7 for an enforcement exercise on the stock Cilium playground.
-
+Select Check or run `verifyexam B1`. For a first Flannel installation, use L24a.
 
 # B2 · Recover a removed Flannel agent
 

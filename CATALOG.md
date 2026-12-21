@@ -39,7 +39,7 @@ Choose **Open** for the native lab with automatic setup. To read the question he
 | [A33](course-a/a33/task.md) | [Open](https://killercoda.com/himan-cka/course/course-a/a33) | Build a cross-namespace access chain | cluster | `startexam A33` | `verifyexam A33` |
 | [A34](course-a/a34/task.md) | [Open](https://killercoda.com/himan-cka/course/course-a/a34) | Repair a cluster-wide inventory grant | cluster | `startexam A34` | `verifyexam A34` |
 | [A35](course-a/a35/task.md) | [Open](https://killercoda.com/himan-cka/course/course-a/a35) | Upgrade an isolated kubeadm control plane | kind | `startexam A35` | `verifyexam A35` |
-| [B1](course-b/b1/task.md) | [Open](https://killercoda.com/himan-cka/course/course-b/b1) | Install the first Pod network | kind | `startexam B1` | `verifyexam B1` |
+| [B1](course-b/b1/task.md) | [Open](https://killercoda.com/himan-cka/course/course-b/b1) | Restore Cilium on two nodes | cluster | `startexam B1` | `verifyexam B1` |
 | [B2](course-b/b2/task.md) | [Open](https://killercoda.com/himan-cka/course/course-b/b2) | Recover a removed Flannel agent | kind | `startexam B2` | `verifyexam B2` |
 | [B3](course-b/b3/task.md) | [Open](https://killercoda.com/himan-cka/course/course-b/b3) | Clients lose access by name | kind | `startexam B3` | `verifyexam B3` |
 | [B4](course-b/b4/task.md) | [Open](https://killercoda.com/himan-cka/course/course-b/b4) | Repair the API with kubectl offline | kind | `startexam B4` | `verifyexam B4` |

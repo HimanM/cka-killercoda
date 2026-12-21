@@ -12,7 +12,6 @@ SYSTEM = 'kube-system'
 LAB = HOME / 'network'
 CHART = LAB / 'cilium.tgz'
 VALUES = LAB / 'values.yaml'
-CONF = '/etc/cni/net.d'
 FQDN = 'kubernetes.default.svc.cluster.local'
 
 

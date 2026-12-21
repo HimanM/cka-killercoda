@@ -93,7 +93,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lab: [B1, L24a, B2]
+        lab: [L24a, B2]
     runs-on: ubuntu-latest
     timeout-minutes: 16
     steps:

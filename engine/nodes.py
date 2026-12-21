@@ -44,7 +44,7 @@ def init(q,s):
         raise RuntimeError('Nested cluster setup failed. See the preceding output.')
     active();require(health(),'Missing baseline API')
     if q=='A35':return
-    if q in ('B1','L24a'):
+    if q == 'L24a':
         require(not get('ds/kube-flannel-ds','kube-flannel',True),'CNI already exists')
     elif q in ('B2','L30b'):
         k('-n','kube-flannel','delete','ds','kube-flannel-ds','--wait=false')
@@ -176,7 +176,7 @@ def check(q,s):
         return get('cm/release','shop')['data']['color']=='blue' and get('pod/etcd-'+CP,'kube-system')['spec']['volumes'] and any(x.get('hostPath',{}).get('path') not in (None,'/var/lib/etcd') and x['name']=='etcd-data' for x in get('pod/etcd-'+CP,'kube-system')['spec']['volumes'])
     if not ready('probe','drill'):return False
     k('-n','drill','exec','probe','--','nslookup','kubernetes.default.svc.cluster.local')
-    if q in ('B1','L24a','B2','L30b'):
+    if q in ('L24a','B2','L30b'):
         if q in ('B2','L30b'):
             k('-n','drill','exec','fresh','--','nslookup','kubernetes.default.svc.cluster.local')
         return get('ds/kube-flannel-ds','kube-flannel')['status']['numberReady']==1
