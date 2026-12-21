@@ -1,0 +1,21 @@
+{
+  "title": "N30 · Compare DNS from two workload controllers",
+  "description": "Cluster exercise · N30",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "N30 · Hands-on",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

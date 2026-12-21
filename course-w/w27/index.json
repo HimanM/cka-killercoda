@@ -1,0 +1,21 @@
+{
+  "title": "W27 · Follow a failed configuration reference",
+  "description": "Cluster exercise · W27",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W27 · Hands-on",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

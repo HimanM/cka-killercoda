@@ -1,6 +1,6 @@
 {
   "title": "Exam techniques",
-  "description": "10 scenarios",
+  "description": "14 scenarios",
   "items": [
     {
       "path": "f1"
@@ -31,6 +31,18 @@
     },
     {
       "path": "f10"
+    },
+    {
+      "path": "f12"
+    },
+    {
+      "path": "f13"
+    },
+    {
+      "path": "f14"
+    },
+    {
+      "path": "f15"
     }
   ]
 }

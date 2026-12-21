@@ -1,6 +1,6 @@
 {
   "title": "Services and networking",
-  "description": "28 scenarios",
+  "description": "30 scenarios",
   "items": [
     {
       "path": "n1"
@@ -85,6 +85,12 @@
     },
     {
       "path": "n28"
+    },
+    {
+      "path": "n29"
+    },
+    {
+      "path": "n30"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "title": "Workloads",
-  "description": "26 scenarios",
+  "description": "35 scenarios",
   "items": [
     {
       "path": "w1"
@@ -79,6 +79,33 @@
     },
     {
       "path": "w26"
+    },
+    {
+      "path": "w27"
+    },
+    {
+      "path": "w28"
+    },
+    {
+      "path": "w29"
+    },
+    {
+      "path": "w30"
+    },
+    {
+      "path": "w31"
+    },
+    {
+      "path": "w32"
+    },
+    {
+      "path": "w33"
+    },
+    {
+      "path": "w34"
+    },
+    {
+      "path": "w35"
     }
   ]
 }
