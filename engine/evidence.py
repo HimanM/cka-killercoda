@@ -123,14 +123,28 @@ def user_pod(name, claim_name, cmd='sleep 7200'):
                volumes=[dict(name='files',persistentVolumeClaim=dict(claimName=claim_name))])
 
 
+def worker_hostname():
+    # API readiness can precede worker registration and CNI readiness.
+    candidates = []
+    def find_worker():
+        for node in get('nodes')['items']:
+            labels = node['metadata']['labels']
+            if ('node-role.kubernetes.io/control-plane' in labels or
+                    node['spec'].get('unschedulable') or not labels.get(HOST)):
+                continue
+            if any(c['type']=='Ready' and c['status']=='True'
+                   for c in node.get('status', {}).get('conditions', [])):
+                candidates.append(labels[HOST])
+                return True
+        return False
+    until(find_worker, 'a Ready, schedulable worker with a hostname label')
+    return candidates[0]
+
+
 def local_volume(q, s, name, sc):
     # A writable, per-attempt directory on the disposable worker only. Never
     # expose a parent directory, pre-existing disk or kubelet data to a Pod.
-    nodes=[o for o in get('nodes')['items'] if 'node-role.kubernetes.io/control-plane' not in o['metadata']['labels']
-           and not o['spec'].get('unschedulable') and any(c['type']=='Ready' and c['status']=='True'
-                                                        for c in o['status']['conditions'])]
-    require(bool(nodes),'A Ready worker is required')
-    host=nodes[0]['metadata']['labels'][HOST]
+    host=worker_hostname()
     path='/var/local/cka-'+s['ns'][NS]
     s.update(host=host,path=path,marker='ledger-'+s['ns'][NS][:8])
     seed=pod('seed',NS,[container(cmd='echo '+s['marker']+' > /disk/record; sleep 7200',

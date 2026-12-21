@@ -29,6 +29,21 @@ class Checks(unittest.TestCase):
                 self.assertFalse(e.has_event('vault', claim, 'FailedMount'))
                 self.assertEqual(e.has_event('vault', claim, 'FailedBinding', 'Warning'), kind=='Warning')
 
+    def test_local_storage_waits_for_worker_readiness(self):
+        import evidence as e
+        cp = {'metadata': {'labels': {e.HOST: 'cp', 'node-role.kubernetes.io/control-plane': ''}},
+              'spec': {}, 'status': {'conditions': [{'type': 'Ready', 'status': 'True'}]}}
+        worker = copy.deepcopy(cp)
+        worker['metadata']['labels'] = {e.HOST: 'worker'}
+        booting = copy.deepcopy(worker)
+        booting['status']['conditions'][0]['status'] = 'False'
+        cordoned = copy.deepcopy(worker)
+        cordoned['spec']['unschedulable'] = True
+        snapshots = [{'items': items} for items in ([cp], [cp, booting], [cp, cordoned], [cp, worker])]
+        with patch.object(e, 'get', side_effect=snapshots), patch('workloads.time.sleep') as sleep:
+            self.assertEqual(e.worker_hostname(), 'worker')
+            self.assertEqual(sleep.call_count, 3)
+
     def test_shared_log_starts_with_two_separate_mounts(self):
         import workloads as w
         state={}
