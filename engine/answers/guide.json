@@ -2,8 +2,8 @@
   "edition": 19,
   "pdf": "docs/CKA-Field-Guide-v19.pdf",
   "pages": 633,
-  "pdf_sha256": "22f01213de08e7c5d5f727dd7e23bff24179b95203f548870638c05242d88e97",
-  "source_sha256": "2d00d33ac93d61d513998aa48ce3d74117d36ba1688f0b98a0dd758263e4bfcd",
+  "pdf_sha256": "1ad2c91654d0bb85750e0f51e9512b58b8dda0d1bbe85bcdb30ce83642ffe5b1",
+  "source_sha256": "f04d9f1d47e303c211bd36d0afe6fa6c042a761e4f40ba6791c623ab93ffb9f7",
   "questions": {
     "F1": {
       "page": 29,
