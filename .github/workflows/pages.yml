@@ -44,6 +44,7 @@ jobs:
           # Pages may return HTTP while the custom domain certificate is pending.
           SITE_URL="${SITE_URL/#http:\/\//https:\/\/}"
           node --check web/assets/site.js
+          node --check web/assets/theme.js
           python3 web/build.py --output "$RUNNER_TEMP/site" --base-url "$SITE_URL"
       - name: Package GitHub Pages artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && (github.event.repository.has_pages || github.event_name == 'workflow_dispatch')

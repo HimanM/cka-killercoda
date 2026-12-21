@@ -106,6 +106,19 @@ def icon(name):
     return f'<svg class="icon" aria-hidden="true"><use href="@ROOT@assets/icons.svg#{name}"/></svg>'
 
 
+def theme_picker():
+    choices = "".join(
+        f'<button type="button" data-choice="{mode}" aria-pressed="false">'
+        f'{icon(symbol)}{mode.title()}{icon("check")}</button>'
+        for mode, symbol in (("light", "sun"), ("dark", "moon"), ("auto", "auto"))
+    )
+    return f"""<div class="theme-picker">
+<button id="theme-toggle" type="button" aria-controls="theme-options" aria-expanded="false"
+        aria-label="Choose theme" title="Choose theme">{icon("auto")}{icon("down")}</button>
+<div id="theme-options" role="group" aria-label="Color theme" hidden>{choices}</div>
+</div>"""
+
+
 def inline(value):
     tokens = re.split(r"(\x60[^\x60\n]+\x60|\*\*[^*\n]+\*\*)", value)
     out = []
@@ -335,6 +348,7 @@ class Site:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {self.metadata(path, title)}
+<script src="@ROOT@assets/theme.js"></script>
 <link rel="stylesheet" href="@ROOT@assets/site.css">
 <script src="@ROOT@assets/site.js" defer></script>
 </head>
@@ -344,7 +358,8 @@ class Site:
 <button class="menu" aria-label="Practice navigation" aria-expanded="false" aria-controls="side">{icon("menu")}</button>
 <a class="brand" href="@ROOT@"><img alt="" width="44" height="44" src="@ROOT@assets/cka.png">CKA Practice</a>
 <nav aria-label="Main">{nav}</nav>
-<a class="guide" title="PDF field guide for preparation" href="@ROOT@guide.pdf" target="_blank" rel="noopener">{icon("book")}Field guide{icon("external")}</a>
+<a class="guide" aria-label="Field guide" title="PDF field guide for preparation" href="@ROOT@guide.pdf" target="_blank" rel="noopener">{icon("book")}<span>Field guide</span>{icon("external")}</a>
+{theme_picker()}
 <a href="{REPO}" aria-label="GitHub repository" class="repo" target="_blank" rel="noopener">{icon("github")}</a>
 </div></header>
 <div class="layout">{self.sidebar(section, group)}
