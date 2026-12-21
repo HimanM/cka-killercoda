@@ -59,6 +59,10 @@ def manifest(name,o):
 
 
 def metrics(s):
+    import os
+    from native_control import playground
+    require(playground() or (os.getenv("GITHUB_ACTIONS")=="true" and s["context"]=="kind-p6"),
+            "Use the disposable hosted lab for this metrics exercise")
     if not get('apiservice/v1beta1.metrics.k8s.io',optional=True):
         url='https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.9.2/components.yaml'
         path=HOME/'metrics-lab.yaml'
@@ -208,7 +212,7 @@ def check(q,s):
         return (stored(s,'pod/front') and stored(s,'svc/front') and p['metadata']['labels'].get('track')=='live'
                 and p['metadata']['labels'].get('app')=='front' and ready('front',NS)
                 and fetch('svc/front')['spec']['selector']=={'app':'front'} and answer('front.txt')==s['token']
-                and run('front','wget','-T','4','-qO-','http://front')==s['token'])
+                and run('front','wget','-T','4','-qO-','http://front.studio.svc.cluster.local')==s['token'])
     if q=='N30':
         svc=fetch('svc/web')['spec']
         if svc['type']!='ClusterIP' or svc['selector']!={'app':'web'} or svc['ports'][0]['targetPort']!=8080 or svc['ports'][0]['port']!=80:return False

@@ -45,10 +45,10 @@ Keep the forward running. In a second terminal on the same host, run the followi
 ```bash
 curl -fsS http://127.0.0.1:18080/ > ~/front.txt
 cat ~/front.txt
-kubectl -n studio exec front -- wget -T 4 -qO- http://front
+kubectl -n studio exec front -- wget -T 4 -qO- http://front.studio.svc.cluster.local
 ```{{copy}}
 
-Compare both results, then stop the forward with Ctrl+C. Check validates the saved body and an independent in-cluster request. The required local port is a practice instruction and is not recorded after the process exits.
+Use the full Service name because front alone can resolve to the local Pod. Compare both results, then stop the forward with Ctrl+C. Check validates the saved body and an independent in-cluster request. The required local port is a practice instruction and is not recorded after the process exits.
 
 **Pod labels**
 

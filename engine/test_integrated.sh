@@ -199,6 +199,8 @@ print(json.dumps(p))' "$id" > ~/pod.json
     v patch pvc data --type=merge -p '{"spec":{"resources":{"requests":{"storage":"64Mi"}}}}'
     v wait pvc/data --for=jsonpath='{.status.capacity.storage}'=64Mi --timeout=180s
     reject
+    v get pvc data -o yaml
+    kubectl get pv
     v exec reader -- cat /data/record > ~/record.txt
     ;;
   *) exit 2 ;;

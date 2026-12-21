@@ -33,6 +33,10 @@ chmod 700 bin/kind bin/kubectl
 sed 's@10\.244\.0\.0/16@10.77.0.0/16@g' original.yml >flannel.yaml
 grep -q 10.77.0.0/16 flannel.yaml
 cp "$src/cluster.yaml" cluster.yaml
+# Use kind's native CNI for the upgrade. No Flannel fault is involved.
+if test "$1" = A35; then
+  sed -i 's/disableDefaultCNI: true/disableDefaultCNI: false/' cluster.yaml
+fi
 if [ "$count" = 2 ]; then
   printf 'nodes:\n- role: control-plane\n- role: worker\n' >>cluster.yaml
 fi
@@ -55,8 +59,10 @@ done
 kubectl get ns kube-system -o jsonpath='{.metadata.uid}' >uid
 kubectl create ns drill
 if test "$1" != B1; then
-  kubectl apply -f flannel.yaml
-  kubectl -n kube-flannel rollout status ds/kube-flannel-ds --timeout=180s
+  if test "$1" != A35; then
+    kubectl apply -f flannel.yaml
+    kubectl -n kube-flannel rollout status ds/kube-flannel-ds --timeout=180s
+  fi
   kubectl wait --for=condition=Ready node --all --timeout=180s
   kubectl -n kube-system rollout status deployment/coredns --timeout=180s
 fi

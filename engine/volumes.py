@@ -101,8 +101,10 @@ def check(q,s):
                 and m['name']=='files' and spec['nodeSelector'][HOST]==s['host'] and mounted('app','record')==s['marker'])
     if mounted('app','record')!=s['marker']:return False
     if q=='S15':
-        return (uid(r)==s['reader'] and c['spec']['resources']['requests']['storage']==c['status']['capacity']['storage']
-                ==v['spec']['capacity']['storage']=='64Mi' and not c['status'].get('conditions')
+        # The external resizer can report capacity in bytes while the claim uses Mi.
+        sizes=[c['spec']['resources']['requests']['storage'],c['status']['capacity']['storage'],v['spec']['capacity']['storage']]
+        return (uid(r)==s['reader'] and all(x in ('64Mi','65536Ki','67108864') for x in sizes)
+                and not any(x['status']=='True' for x in c['status'].get('conditions',[]))
                 and v['spec']['csi']['driver']=='hostpath.csi.k8s.io' and answer('record.txt')==s['marker'])
     if q=='S16':
         a=cs['audit']
