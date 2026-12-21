@@ -1,4 +1,4 @@
-#### The unused PVC vault/archive is Pending. Record its Warning reason alone in ~/binding.txt. Bind it to the original 1Gi PV cka-archive using a 1Gi classless ReadWriteOnce claim. Preserve the existing selector and PV. You may replace only this empty, never-bound claim.
+#### The unused PVC vault/archive is Pending. Record the binding event reason alone in ~/binding.txt. Bind it to the original 1Gi PV cka-archive using a 1Gi classless ReadWriteOnce claim. Preserve the existing selector and PV. You may replace only this empty, never-bound claim.
 
 Select **Check** or run `verifyexam S12`.
 
@@ -31,7 +31,7 @@ kubectl get pv cka-archive -o yaml
 kubectl -n vault get pods -o wide
 ```{{copy}}
 
-The claim requests 2Gi. The matching PV is only 1Gi and remains Available. The claim has no volumeName or consumer. Save the event before deletion. Stop if the claim has already bound or a consumer is using it.
+The claim requests 2Gi. The matching PV has only 1Gi. Read the Reason column even when Type is Normal. Filtering for warnings can hide FailedBinding. Save the reason before deletion. Stop if the claim has bound or a Pod uses it.
 
 **archive.yaml**
 
