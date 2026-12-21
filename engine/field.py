@@ -58,6 +58,13 @@ def manifest(name,o):
                       data=json.dumps(o))+'\n')
 
 
+def wait_for_dns(client, service_name):
+    # Early kubeadm clusters can have Ready nodes before CoreDNS serves records.
+    address=fetch('svc/'+service_name)['spec']['clusterIP']
+    fqdn=service_name+'.'+NS+'.svc.cluster.local'
+    until(lambda:address in run(client,'nslookup',fqdn).split(),'DNS record for '+fqdn,180)
+
+
 def metrics(s):
     import os
     from native_control import playground
@@ -126,10 +133,13 @@ def setup(q,s):
         keep(s,'pod/front',pod('front',NS,[server(token)],labels={'track':'live'}))
         keep(s,'svc/front',service('front',NS))
         until(lambda:ready('front',NS),'web server')
+        s['service_spec']=fetch('svc/front')['spec']
+        wait_for_dns('front','front')
     elif q=='N30':
         create(pod('web',NS,[server()]))
         until(lambda:ready('web',NS),'DNS target')
         s['apiIP']=get('svc/kubernetes','default')['spec']['clusterIP']
+        until(lambda:s['apiIP'] in run('web','nslookup','kubernetes.default.svc.cluster.local').split(),'cluster DNS',180)
     elif q=='D22':
         until(lambda:len(get('nodes')['items'])==2,'both nodes')
         cp=next(n for n in get('nodes')['items'] if CONTROL in n['metadata']['labels'])
@@ -209,10 +219,14 @@ def check(q,s):
     if q in ('A33','A34'):return policy_ok(q,s)
     if q=='N29':
         p=fetch('pod/front')
-        return (stored(s,'pod/front') and stored(s,'svc/front') and p['metadata']['labels'].get('track')=='live'
+        if not (stored(s,'pod/front') and stored(s,'svc/front') and p['metadata']['labels'].get('track')=='live'
                 and p['metadata']['labels'].get('app')=='front' and ready('front',NS)
-                and fetch('svc/front')['spec']['selector']=={'app':'front'} and answer('front.txt')==s['token']
-                and run('front','wget','-T','4','-qO-','http://front.studio.svc.cluster.local')==s['token'])
+                and fetch('svc/front')['spec']==s['service_spec'] and answer('front.txt')==s['token']):
+            return False
+        # Port forwarding can succeed before the node has the updated Service rules.
+        until(lambda:run('front','wget','-T','3','-qO-','http://front.studio.svc.cluster.local')==s['token'],
+              'traffic through the original Service',12)
+        return True
     if q=='N30':
         svc=fetch('svc/web')['spec']
         if svc['type']!='ClusterIP' or svc['selector']!={'app':'web'} or svc['ports'][0]['targetPort']!=8080 or svc['ports'][0]['port']!=80:return False

@@ -2,7 +2,7 @@
 import base64
 from field import (NS, NG, BUSY, k, get, create, put, keep, stored, fetch, uid, pods,
                    deploy, container, resource, pod, ready, server, service, logs, run,
-                   until, rolled, seen, save, answer, HOME)
+                   until, rolled, seen, save, answer, HOME, wait_for_dns)
 
 
 def ref(name,kind,source,key):
@@ -84,6 +84,7 @@ spec:
         cj=resource('CronJob','pulse',NS,'batch/v1',spec=dict(schedule='0 0 * * *',jobTemplate=job))
         keep(s,'cronjob/pulse',cj)
         until(lambda:ready('beacon',NS),'healthy target')
+        wait_for_dns('beacon','beacon')
         k('-n',NS,'create','job','broken','--from=cronjob/pulse')
         until(lambda:fetch('job/broken')['status'].get('failed',0)>0,'failed monitor job')
     elif q=='W34':

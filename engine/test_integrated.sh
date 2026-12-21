@@ -178,6 +178,10 @@ print(json.dumps(p))' "$id" > ~/pod.json
     pf=$!
     curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:18080/ > ~/front.txt
     kill "$pf"
+    # A shortcut that edits the original Service should not earn credit.
+    k patch svc front --type=merge -p '{"spec":{"sessionAffinity":"ClientIP"}}'
+    reject
+    k patch svc front --type=merge -p '{"spec":{"sessionAffinity":"None","sessionAffinityConfig":null}}'
     ;;
   N30)
     k expose pod web --port=80 --target-port=8080
