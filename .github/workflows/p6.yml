@@ -127,3 +127,13 @@ jobs:
           kubectl -n kube-flannel logs ds/kube-flannel-ds -c kube-flannel --tail=35
           kubectl get events -A --sort-by=.metadata.creationTimestamp | tail -35
           SH
+
+  cilium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Exercise B1 removal, network failure and Cilium recovery on two nodes
+        run: bash engine/test_native_cni.sh

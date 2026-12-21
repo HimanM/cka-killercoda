@@ -11,6 +11,16 @@ if docker info --format '{{json .SecurityOptions}}' | grep -q rootless; then
   echo 'Use a fresh Ubuntu 4GB playground with system Docker and cgroup delegation.' >&2
   exit 1
 fi
+# Flannel's bridge needs conntrack on replies to same-node Service traffic.
+# Only load a missing module on a disposable hosted VM or the CI runner.
+if [[ $1 != A35 && ! -e /proc/sys/net/bridge/bridge-nf-call-iptables ]]; then
+  if [[ ${GITHUB_ACTIONS:-} == true ]] || pgrep -x kc-terminal >/dev/null; then
+    modprobe br_netfilter
+  else
+    echo 'Flannel requires br_netfilter. Use a disposable Killercoda lab with that kernel module.' >&2
+    exit 1
+  fi
+fi
 src="$(cd "$(dirname "$0")" && pwd)"
 mkdir "$HOME/fault"
 cd "$HOME/fault"
@@ -48,6 +58,9 @@ kubectl get node exam-control-plane
 for node in $(kind get nodes --name exam); do
   test "$(docker inspect -f '{{ index .Config.Labels "io.x-k8s.kind.cluster" }}' "$node")" = exam
   docker inspect -f '{{.Id}}' "$node" > "$node.id"
+  if [[ $1 != A35 ]]; then
+    docker exec "$node" sysctl -w net.bridge.bridge-nf-call-iptables=1
+  fi
   if ! docker exec "$node" test -x /opt/cni/bin/bridge; then
     curl -fLsS --retry 2 https://github.com/containernetworking/plugins/releases/download/v1.7.1/cni-plugins-linux-amd64-v1.7.1.tgz -o plugins.tgz
     echo "1a28a0506bfe5bcdc981caf1a49eeab7e72da8321f1119b7be85f22621013098  plugins.tgz" | sha256sum -c -
