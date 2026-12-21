@@ -1,12 +1,12 @@
-#### The new exam cluster has no primary CNI. Restore ordinary Pod networking using the supplied Flannel manifest. Leave the outer host network unchanged. Verify a new Pod IP and a working DNS lookup.
+#### Pod networking is down on controlplane and node01. Reinstall the cilium Helm release in kube-system using ~/network/cilium.tgz and ~/network/values.yaml. Keep the original nodes and drill/probe. Restore both nodes to Ready and resolve kubernetes.default.svc.cluster.local from the probe.
 
-Install the supplied ~/fault/flannel.yaml and confirm Pod networking and DNS from drill/probe. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+Use the controlplane terminal. Cilium handles Service routing. Keep kube-proxy absent and preserve the supplied settings.
 
 Select **Check** or run `verifyexam B1`.
 
 <details><summary>Tip</summary>
 
-Check node readiness and the Flannel DaemonSet.
+A working API can coexist with failed Pod networking. Compare the Ready message on each node with the CNI configuration and the Helm release list.
 
 </details>
 
@@ -24,13 +24,33 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.
-
-
+The API server uses host networking. New Pod sandboxes need a CNI plugin. Check the two kubelets and the missing release first.
 
 ```bash
-kubectl apply -f ~/fault/flannel.yaml
-kubectl -n kube-flannel rollout status ds/kube-flannel-ds
+kubectl get nodes
+kubectl describe node node01 | grep NetworkPluginNotReady
+kubectl -n kube-system get ds
+helm list -n kube-system
+ls ~/network
+```{{copy}}
+
+Use the local chart and values together. The values provide a direct API endpoint while Service routing is unavailable. Wait for both agents and the operator.
+
+```bash
+helm install cilium ~/network/cilium.tgz -n kube-system \
+  -f ~/network/values.yaml
+kubectl -n kube-system rollout status ds/cilium --timeout=240s
+kubectl -n kube-system rollout status deploy/cilium-operator
+kubectl wait nodes --all --for=condition=Ready --timeout=180s
+```{{copy}}
+
+Wait for the original probe to get a Pod IP. Compare the lookup answer with the Kubernetes Service IP. The DNS server address is a different value.
+
+```bash
+kubectl -n kube-system rollout status deploy/coredns
+kubectl -n drill wait pod/probe --for=condition=Ready --timeout=180s
+kubectl -n drill get pod probe -o wide
+kubectl -n default get svc kubernetes
 kubectl -n drill exec probe -- nslookup kubernetes.default.svc.cluster.local
 ```{{copy}}
 

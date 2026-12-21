@@ -1,8 +1,8 @@
 {
-  "title": "B1 · Install the first Pod network",
-  "description": "Kind exercise · B1",
+  "title": "B1 · Restore Cilium on two nodes",
+  "description": "Cluster exercise · B1",
   "backend": {
-    "imageid": "ubuntu-4GB"
+    "imageid": "kubernetes-kubeadm-2nodes"
   },
   "details": {
     "intro": {
