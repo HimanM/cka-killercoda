@@ -2,8 +2,8 @@
   "edition": 20,
   "pdf": "docs/CKA-Field-Guide-v20.pdf",
   "pages": 678,
-  "pdf_sha256": "959d595f8bc27efa04e50d5c40c81ec73e16159c7e92ed295f21c6e7aa59c49d",
-  "source_sha256": "58324201844a2a94760c7460c1c177258aaa1ee75f9c5db5971f43cc935e69c8",
+  "pdf_sha256": "8995774bf9a5a4b2739adaffe46cb4478d69d5f41a3259767b1cc252e9c4a78f",
+  "source_sha256": "cab84ea4cc4e1f272010f1146147fbd9103fcada71a92a34798af883c9d4a1db",
   "questions": {
     "F1": {
       "page": 31,
@@ -3010,7 +3010,7 @@
       "page": 124,
       "samples": [
         {
-          "title": "Readiness target",
+          "title": "Numeric readiness target",
           "yaml": "readinessProbe:\n  httpGet:\n    path: /readyz\n    port: 6443\n    scheme: HTTPS"
         }
       ]

@@ -29,11 +29,11 @@ crictl ps -a --name kube-apiserver
 journalctl -u kubelet -n 80 --no-pager
 ss -lnt | grep 6443
 cd /etc/kubernetes/manifests
-grep -nE 'secure-port|port:|Probe:' kube-apiserver.yaml
+grep -nE 'secure-port|[pP]ort:|probe-port|Probe:' kube-apiserver.yaml
 diff -u ~/cka-recovery/kube-apiserver.yaml kube-apiserver.yaml
 ```{{copy}}
 
-The configured listener is 6443. The changed probe ports point to 6433. Keep the backup outside the watched manifest directory. A second file there can be read as a second static Pod.
+The listener uses 6443 but the probes target 6433. In the backup, port may be 6443 or the name probe-port. Match that name to containerPort 6443. Keep backups outside the manifest directory so kubelet cannot load a second copy.
 
 **02   Restore only the expected configuration**
 
@@ -47,7 +47,7 @@ kubectl -n kube-system get pod kube-apiserver-controlplane
 
 Give kubelet time to reread the file. Retry the last two checks after the container starts. Require a successful readyz result and a Ready mirror Pod. Deleting the mirror would leave the faulty source unchanged.
 
-**Readiness target**
+**Numeric readiness target**
 
 Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
 

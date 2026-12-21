@@ -13,7 +13,8 @@ else
   ! docker inspect exam-control-plane >/dev/null 2>&1 || exit 1
 fi
 mkdir -p "$HOME"
-sed 's|^git clone .*|cp -R . "$HOME/cka-killercoda"|' "$lab/background.sh" | bash
+sed 's|^git clone .*|cp -R . "$HOME/cka-killercoda"|' "$lab/background.sh" > "$HOME/launch.sh"
+bash "$HOME/launch.sh" </dev/null
 test -s "$HOME/.cka-start/question"
 test -e "$HOME/.cka-start/ready"
 reject() {

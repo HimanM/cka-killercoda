@@ -8,6 +8,23 @@ import recovery
 
 
 class TestRecovery(TestCase):
+    def test_named_and_numeric_probe_targets(self):
+        from maintenance import break_probes, probe_ports, PROBES
+        for target in ('probe-port',6443):
+            container={'ports':[{'name':'probe-port','containerPort':6443}]}
+            raw='    - --secure-port=6443\n    ports:\n    - containerPort: 6443\n      name: probe-port\n'
+            for probe in PROBES:
+                container[probe]={'httpGet':{'port':target}}
+                raw+=f'    {probe}:\n      httpGet:\n        port: {target}\n'
+            self.assertEqual(probe_ports(container),[6443]*3)
+            broken=break_probes(raw,container)
+            self.assertEqual(broken.count('port: 6433'),3)
+            self.assertIn('containerPort: 6443',broken)
+            self.assertIn('--secure-port=6443',broken)
+            container['startupProbe']['httpGet']['port']='missing'
+            with self.assertRaises(RuntimeError):
+                break_probes(raw,container)
+
     def setUp(self):
         tmp=TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

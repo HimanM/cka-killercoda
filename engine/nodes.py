@@ -10,7 +10,7 @@ API='/etc/kubernetes/manifests/kube-apiserver.yaml'
 ETCD='/etc/kubernetes/manifests/etcd.yaml'
 def docker(node,*args,data=None):
     require(node in (CP,W) and call('docker','inspect','-f','{{.Id}}',node)==(D/(node+'.id')).read_text().strip(),'Nested container changed')
-    return call('docker','exec','-i',node,*args,data=data,seconds=55)
+    return call('docker','exec','-i',node,*args,data=data if data is not None else '',seconds=55)
 def cp(*a):return docker(CP,*a)
 def worker(*a):return docker(W,*a)
 def active():

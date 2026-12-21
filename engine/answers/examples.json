@@ -580,7 +580,7 @@
     "ids": [
       "T35"
     ],
-    "title": "Readiness target",
+    "title": "Numeric readiness target",
     "yaml": "readinessProbe:\n  httpGet:\n    path: /readyz\n    port: 6443\n    scheme: HTTPS"
   },
   {
