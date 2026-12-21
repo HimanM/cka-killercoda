@@ -114,6 +114,16 @@ jobs:
           test "$(kubectl config current-context)" = kind-exam || exit 0
           kubectl get nodes -o wide
           kubectl get pods -A -o wide
+          kubectl -n drill exec probe -- cat /etc/resolv.conf
+          kubectl -n kube-system get svc kube-dns -o wide
+          kubectl -n kube-system logs ds/kube-proxy --tail=15
+          kubectl -n kube-system logs deploy/coredns --tail=15
+          for ip in $(kubectl -n kube-system get pod -l k8s-app=kube-dns -o jsonpath='{.items[*].status.podIP}'); do
+            kubectl -n drill exec probe -- nslookup kubernetes.default.svc.cluster.local "$ip"
+          done
+          docker exec exam-control-plane ip route
+          docker exec exam-control-plane sysctl net.ipv4.ip_forward net.bridge.bridge-nf-call-iptables
+          docker exec exam-control-plane iptables-save -c | grep -E 'FORWARD|FLANNEL|kube-dns' | head -45
           kubectl -n kube-flannel logs ds/kube-flannel-ds -c kube-flannel --tail=35
           kubectl get events -A --sort-by=.metadata.creationTimestamp | tail -35
           SH
