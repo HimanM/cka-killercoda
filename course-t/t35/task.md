@@ -1,0 +1,64 @@
+#### The API server on controlplane has become unhealthy after a manifest edit. Restore the original probe configuration and API readiness. Keep the existing data, certificates and API endpoint. The preserved manifests are under ~/cka-recovery.
+
+Select **Check** or run `verifyexam T35`.
+
+<details><summary>Tip</summary>
+
+When API requests fail, inspect kubelet and CRI output from the host. A listening socket alone does not establish readiness.
+
+</details>
+
+<details><summary>Solution and commands</summary>
+
+**How to read the evidence**
+
+Static Pod probes are executed by kubelet. A mismatch between their ports and the API listener can make a running process look unavailable.
+
+**Find it from kubernetes.io**
+
+Open [Kubernetes documentation](https://kubernetes.io/docs/) and search for **create static pods**. Choose [Create static Pods](https://kubernetes.io/docs/tasks/configure-pod-container/static-pod/), then use Ctrl+F for `kubelet`.
+
+Use the exam VM browser. Skip external search results. Follow additional links only when supplied in the task’s Quick Reference.
+
+**Worked solution**
+
+**01   Trace the failing port**
+
+```bash
+crictl ps -a --name kube-apiserver
+journalctl -u kubelet -n 80 --no-pager
+ss -lnt | grep 6443
+cd /etc/kubernetes/manifests
+grep -nE 'secure-port|port:|Probe:' kube-apiserver.yaml
+diff -u ~/cka-recovery/kube-apiserver.yaml kube-apiserver.yaml
+```{{copy}}
+
+The configured listener is 6443. The changed probe ports point to 6433. Keep the backup outside the watched manifest directory. A second file there can be read as a second static Pod.
+
+**02   Restore only the expected configuration**
+
+```bash
+cp ~/cka-recovery/kube-apiserver.yaml ~/api.fixed
+mv ~/api.fixed /etc/kubernetes/manifests/kube-apiserver.yaml
+crictl ps --name kube-apiserver
+kubectl get --raw='/readyz?verbose'
+kubectl -n kube-system get pod kube-apiserver-controlplane
+```{{copy}}
+
+Give kubelet time to reread the file. Retry the last two checks after the container starts. Require a successful readyz result and a Ready mirror Pod. Deleting the mirror would leave the faulty source unchanged.
+
+**Readiness target**
+
+Illustrative excerpt only. Read these fields in your own output. Do not apply this example.
+
+```yaml
+readinessProbe:
+  httpGet:
+    path: /readyz
+    port: 6443
+    scheme: HTTPS
+```
+
+</details>
+
+Terminal help: `startexam help T35`

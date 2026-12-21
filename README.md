@@ -17,10 +17,10 @@ Pick a Kubernetes task, try it in a disposable cluster and check your work. Each
 
 | Goal | Where to start |
 | --- | --- |
-| Practice one skill | [Search 411 exercises](https://cka.himanm.com/) by ID, topic or keyword. |
+| Practice one skill | [Search 437 exercises](https://cka.himanm.com/) by ID, topic or keyword. |
 | Work through several tasks | [Choose from 60 sets](https://cka.himanm.com/sets/). Sets 1–4 and 53–60 use live tasks. Sets 5–52 are written reviews. |
-| Rehearse under time pressure | [Start the timed paper](https://cka.himanm.com/guide.pdf#page=590) and use the [16-case scoring guide](engine/answers/timed/M3.md) after your attempt. |
-| Study offline | [Download edition 19](docs/CKA-Field-Guide-v19.pdf). Use the chapter index and the **OPEN**, **LAB** and **DOCS** links in the 633-page PDF. |
+| Rehearse under time pressure | [Start the timed paper](https://cka.himanm.com/guide.pdf#page=635) and use the [16-case scoring guide](engine/answers/timed/M3.md) after your attempt. |
+| Study offline | [Download edition 20](docs/CKA-Field-Guide-v20.pdf). Use the chapter index and the **OPEN**, **LAB** and **DOCS** links in the 678-page PDF. |
 
 ## Try a lab by topic
 
@@ -35,9 +35,23 @@ Pick a Kubernetes task, try it in a disposable cluster and check your work. Each
 | Control plane | [T25 · Diagnose an API server that cannot reach storage](https://cka.himanm.com/exercises/T25/) | [Open T25](https://killercoda.com/himan-cka/course/course-t/t25) |
 | Recovery | [T5 · Restore an etcd snapshot into a fresh directory](https://cka.himanm.com/exercises/T5/) | [Open T5](https://killercoda.com/himan-cka/course/course-t/t5) |
 
+## Practise multi-part tasks
+
+[Open the 26-lab index](https://cka.himanm.com/guide.pdf#page=580). Start each exercise in a fresh session. Check the result before reading the worked solution.
+
+| Exercises | Skills | Try a lab |
+|---|---|---|
+| F12–F15 | Metrics Server, field selection and reports | [Rank resource usage](https://cka.himanm.com/exercises/F12/) |
+| A33–A35 | Service accounts, RBAC and a patch upgrade in an isolated kind cluster | [Upgrade the cluster](https://cka.himanm.com/exercises/A35/) |
+| T34–T35 | Native control plane faults and etcd recovery | [Recover the API](https://cka.himanm.com/exercises/T35/) |
+| W27–W35 | Configuration, manifests, rollouts and batch workloads | [Investigate a rollout](https://cka.himanm.com/exercises/W32/) |
+| D22–D23 | Node placement and scheduling constraints | [Fix a DaemonSet](https://cka.himanm.com/exercises/D22/) |
+| N29–N30 | Service access, port forwarding and DNS | [Compare DNS records](https://cka.himanm.com/exercises/N30/) |
+| S14–S17 | Static provisioning, CSI expansion, shared mounts and binding | [Expand a claim](https://cka.himanm.com/exercises/S15/) |
+
 ## Investigate events, logs and storage
 
-[Open the eight-lab index in the field guide](https://cka.himanm.com/guide.pdf#page=537). T31 and T32 cover two different kinds of history. A restarted container can have previous logs in the same Pod. A replacement Pod has a different UID, so T32 provides an archive of the original logs.
+[Open the eight-lab index in the field guide](https://cka.himanm.com/guide.pdf#page=582). T31 and T32 cover two different kinds of history. A restarted container can have previous logs in the same Pod. A replacement Pod has a different UID, so T32 provides an archive of the original logs.
 
 | Exercise and solution | Start the lab |
 | --- | --- |

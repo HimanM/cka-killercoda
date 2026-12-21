@@ -3405,5 +3405,187 @@
     "find": "persistentVolumeClaim",
     "query": "persistent volumes",
     "why": "Follow the bound claim to its PV. Compare reclaim policy, provisioning and container mount permissions separately. Check the original file through a new consumer without modifying the data."
+  },
+  "F12": {
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/",
+    "title": "Resource metrics pipeline",
+    "find": "kubectl top",
+    "query": "resource metrics pipeline",
+    "why": "Metrics are samples. Rank the same observation used by the question and identify units before sorting. A CPU request is a scheduling input."
+  },
+  "F13": {
+    "url": "https://kubernetes.io/docs/reference/kubectl/jsonpath/",
+    "title": "JSONPath Support",
+    "find": "range",
+    "query": "jsonpath support",
+    "why": "Inspect the object first. Labels form a map and ports form an array. Select a key in the former and an index in the latter."
+  },
+  "F14": {
+    "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/",
+    "title": "kubectl logs",
+    "find": "--previous",
+    "query": "kubectl logs",
+    "why": "Capture once and filter the same stream twice. Anchoring a pattern at the beginning distinguishes a severity field from message content."
+  },
+  "F15": {
+    "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/",
+    "title": "kubectl Quick Reference",
+    "find": "custom-columns",
+    "query": "kubectl quick reference",
+    "why": "A Service virtual IP represents the frontend. Read each matching Pod’s status for backend addresses. Sort numeric address components before adding the header."
+  },
+  "A33": {
+    "url": "https://kubernetes.io/docs/concepts/security/service-accounts/",
+    "title": "Service Accounts",
+    "find": "RoleBinding",
+    "query": "service accounts",
+    "why": "Start with the requested scope. A namespaced binding can name an account from a different namespace. Test the full service account identity."
+  },
+  "A34": {
+    "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+    "title": "Using RBAC Authorization",
+    "find": "ClusterRoleBinding",
+    "query": "using rbac authorization",
+    "why": "Deployment requests use the apps API group. Inspect the binding subject, role reference and rule separately before editing access."
+  },
+  "A35": {
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/",
+    "title": "Upgrading kubeadm clusters",
+    "find": "kubeadm upgrade apply",
+    "query": "upgrading kubeadm clusters",
+    "why": "Patch the control plane first. The server version, node agent version and client version describe different processes. Verify each and preserve cluster identity."
+  },
+  "T34": {
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+    "title": "Operating etcd clusters for Kubernetes",
+    "find": "snapshot save",
+    "query": "operating etcd clusters for kubernetes",
+    "why": "Check the service journal before touching the data plane. A failed client CA read points to a local configuration error. A separate restore directory tests snapshot usability."
+  },
+  "T35": {
+    "url": "https://kubernetes.io/docs/tasks/configure-pod-container/static-pod/",
+    "title": "Create static Pods",
+    "find": "kubelet",
+    "query": "create static pods",
+    "why": "Static Pod probes are executed by kubelet. A mismatch between their ports and the API listener can make a running process look unavailable."
+  },
+  "S14": {
+    "url": "https://kubernetes.io/docs/concepts/storage/volumes/",
+    "title": "Volumes",
+    "find": "hostPath",
+    "query": "volumes",
+    "why": "A static class names a matching policy. The PV supplies real storage. Match the claim’s class, capacity and mode and keep the consumer on the correct host."
+  },
+  "S15": {
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "title": "Persistent Volumes",
+    "find": "allowVolumeExpansion",
+    "query": "persistent volumes",
+    "why": "Inspect the StorageClass and driver before requesting more capacity. A changed request, a larger PV and updated PVC status are three different observations."
+  },
+  "S16": {
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "title": "Persistent Volumes",
+    "find": "readOnly",
+    "query": "persistent volumes",
+    "why": "A Pod using a local PV must run on a compatible node. A toleration permits placement. Volume affinity still constrains it."
+  },
+  "S17": {
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "title": "Persistent Volumes",
+    "find": "ReadWriteOnce",
+    "query": "persistent volumes",
+    "why": "A Pod references an exact claim name in its namespace. Binding then requires the requested access mode to be offered by the selected volume."
+  },
+  "W27": {
+    "url": "https://kubernetes.io/docs/concepts/configuration/configmap/",
+    "title": "ConfigMaps",
+    "find": "configMapKeyRef",
+    "query": "configmaps",
+    "why": "A reference has two independent names, the source object and the key within its data. An application can fail before it produces a log stream."
+  },
+  "W28": {
+    "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+    "title": "Resource Management for Pods and Containers",
+    "find": "requests",
+    "query": "resource management for pods and containers",
+    "why": "Validate the namespace and request limits before debugging image pulls. The server can accept a manifest that names a nonexistent image tag."
+  },
+  "W29": {
+    "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/",
+    "title": "Configure Liveness, Readiness and Startup Probes",
+    "find": "tcpSocket",
+    "query": "configure liveness, readiness and startup probes",
+    "why": "Look up the handler beneath each probe. An exec handler receives an argument array and a TCP socket takes the port directly."
+  },
+  "W30": {
+    "url": "https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/",
+    "title": "Define a Command and Arguments for a Container",
+    "find": "args",
+    "query": "define a command and arguments for a container",
+    "why": "The command overrides the image entrypoint. The args list supplies arguments to it. A command string containing spaces requires a shell or separate argument tokens."
+  },
+  "W31": {
+    "url": "https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/",
+    "title": "Distribute Credentials Securely Using Secrets",
+    "find": "secretKeyRef",
+    "query": "distribute credentials securely using secrets",
+    "why": "Separate migration from verification. A reference proves where a value comes from. Check the replacement process and compare raw bytes without displaying them."
+  },
+  "W32": {
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "title": "Deployments",
+    "find": "rollout history",
+    "query": "deployments",
+    "why": "A restored template becomes the current revision. Use historical output before the change, then compare the active template and available replicas."
+  },
+  "W33": {
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/",
+    "title": "CronJob",
+    "find": "schedule",
+    "query": "cronjob",
+    "why": "Inspect the Service endpoints separately from the schedule. A valid cron expression can still be the wrong schedule for the task."
+  },
+  "W34": {
+    "url": "https://kubernetes.io/docs/tasks/inject-data-application/define-environment-variable-container/",
+    "title": "Define Environment Variables for a Container",
+    "find": "env",
+    "query": "define environment variables for a container",
+    "why": "A standalone Pod has no controller to produce its replacement. Preserve its required labels and command when changing an immutable environment entry."
+  },
+  "W35": {
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "title": "Deployments",
+    "find": "maxSurge",
+    "query": "deployments",
+    "why": "RollingUpdate rounds unavailable replicas down and surge replicas up. With three desired replicas this budget permits zero unavailable and two extra."
+  },
+  "D22": {
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/",
+    "title": "DaemonSet",
+    "find": "tolerations",
+    "query": "daemonset",
+    "why": "Compare the number of eligible nodes with the machines that should run the agent. An explicit toleration can change eligibility without changing the node."
+  },
+  "D23": {
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+    "title": "Assigning Pods to Nodes",
+    "find": "nodeSelectorTerms",
+    "query": "assigning pods to nodes",
+    "why": "A required expression is a scheduling filter. More CPU cannot make a retired hostname match. Use events to distinguish an unsatisfied rule from a resource shortage."
+  },
+  "N29": {
+    "url": "https://kubernetes.io/docs/tasks/access-application-cluster/port-forward-access-application-cluster/",
+    "title": "Use Port Forwarding to Access Applications in a Cluster",
+    "find": "service/",
+    "query": "use port forwarding to access applications in a cluster",
+    "why": "Separate selector matching from port translation. A successful port-forward alone cannot establish that the normal Service path works."
+  },
+  "N30": {
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/",
+    "title": "ReplicaSet",
+    "find": "matchLabels",
+    "query": "replicaset",
+    "why": "A DNS client needs the correct search target and a functioning resolver. Check the answer against the corresponding Service IP and distinguish it from the DNS server address."
   }
 }

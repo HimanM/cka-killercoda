@@ -1,0 +1,21 @@
+{
+  "title": "W35 · Restart delivery with a percentage budget",
+  "description": "Cluster exercise · W35",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W35 · Hands-on",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

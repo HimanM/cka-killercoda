@@ -8,7 +8,7 @@ Work from the root of the repository. The course folders are generated. Edit the
 4. Publish the matching PDF under `docs/` and update the links and page references in the root README. Keep the edition number in the file name and the lesson IDs in the level-two bookmarks. The indexer reads an already typeset PDF. It requires PyMuPDF on the editor’s machine. It checks the question IDs at the bookmarked pages and records source and PDF fingerprints.
 
 ```sh
-python3 engine/test_guide.py --index docs/CKA-Field-Guide-v19.pdf
+python3 engine/test_guide.py --index docs/CKA-Field-Guide-v20.pdf
 python3 engine/test_course.py
 python3 engine/test_startup.py
 python3 engine/test_advanced.py

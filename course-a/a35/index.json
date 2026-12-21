@@ -1,0 +1,21 @@
+{
+  "title": "A35 · Upgrade an isolated kubeadm control plane",
+  "description": "Kind exercise · A35",
+  "backend": {
+    "imageid": "ubuntu-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "A35 · Hands-on",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+name: Integrated lab checks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/integrated.yml'
+      - 'engine/test_integrated.sh'
+      - 'engine/field.py'
+      - 'engine/maintenance.py'
+      - 'engine/volumes.py'
+      - 'engine/releases.py'
+      - 'engine/fixtures/csi/**'
+
+permissions:
+  contents: read
+
+jobs:
+  exercise:
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        lab: [A35, S15, W32, F12, N30, S17, W33, W31, W28, W29, W30, W35, A33, A34, F13, F14, F15, D22, D23, N29, S14, S16, W27, W34]
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Create a fresh two-node Kubernetes cluster
+        if: matrix.lab != 'A35'
+        run: |
+          set -eu
+          curl -fsSL --retry 3 https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64 -o "$RUNNER_TEMP/kind"
+          echo "aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d  $RUNNER_TEMP/kind" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/kind"
+          printf '%s\n' 'kind: Cluster' 'apiVersion: kind.x-k8s.io/v1alpha4' 'nodes:' '- role: control-plane' '- role: worker' > "$RUNNER_TEMP/cluster.yaml"
+          "$RUNNER_TEMP/kind" create cluster --name p6 --wait 180s \
+            --kubeconfig "$RUNNER_TEMP/p6.conf" --config "$RUNNER_TEMP/cluster.yaml" \
+            --image kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+      - name: Check startup, reject incomplete attempts and solve
+        env:
+          EXERCISE: ${{ matrix.lab }}
+        run: |
+          sudo env PATH="$PATH" KUBECONFIG="$RUNNER_TEMP/p6.conf" HOME="$RUNNER_TEMP/student" GITHUB_ACTIONS=true bash engine/test_integrated.sh "$EXERCISE"
+      - name: Show diagnostics on failure
+        if: failure()
+        run: |
+          export KUBECONFIG="$RUNNER_TEMP/p6.conf"
+          sudo tail -40 "$RUNNER_TEMP/student/.cka-start/setup.log" || true
+          kubectl get pods -A -o wide || true
+          kubectl get events -A --sort-by=.metadata.creationTimestamp | tail -35 || true

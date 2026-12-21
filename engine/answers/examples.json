@@ -526,5 +526,82 @@
     ],
     "title": "Read the source of a mounted volume",
     "yaml": "spec:\n  volumes:\n    - name: settings\n      configMap:\n        name: billing"
+  },
+  {
+    "ids": [
+      "F12"
+    ],
+    "title": "Metrics API units",
+    "yaml": "usage:\n  cpu: 200000000n\n  memory: 102400Ki"
+  },
+  {
+    "ids": [
+      "F13"
+    ],
+    "title": "Port order",
+    "yaml": "spec:\n  ports:\n    - port: 80\n      targetPort: 8080"
+  },
+  {
+    "ids": [
+      "F14"
+    ],
+    "title": "The emitting container",
+    "yaml": "spec:\n  containers:\n    - name: app\n      image: busybox:1.36"
+  },
+  {
+    "ids": [
+      "F15"
+    ],
+    "title": "Backend address",
+    "yaml": "status:\n  podIP: 10.244.1.15"
+  },
+  {
+    "ids": [
+      "A33"
+    ],
+    "title": "Binding subject",
+    "yaml": "subjects:\n  - kind: ServiceAccount\n    name: reviewer\n    namespace: studio"
+  },
+  {
+    "ids": [
+      "A35"
+    ],
+    "title": "Version after restart",
+    "yaml": "status:\n  nodeInfo:\n    kubeletVersion: v1.37.1"
+  },
+  {
+    "ids": [
+      "T34"
+    ],
+    "title": "Expected trust path",
+    "yaml": "authentication:\n  x509:\n    clientCAFile: /etc/kubernetes/pki/ca.crt"
+  },
+  {
+    "ids": [
+      "T35"
+    ],
+    "title": "Readiness target",
+    "yaml": "readinessProbe:\n  httpGet:\n    path: /readyz\n    port: 6443\n    scheme: HTTPS"
+  },
+  {
+    "ids": [
+      "S15"
+    ],
+    "title": "Updated request",
+    "yaml": "spec:\n  resources:\n    requests:\n      storage: 64Mi"
+  },
+  {
+    "ids": [
+      "W32"
+    ],
+    "title": "Historical application image",
+    "yaml": "containers:\n  - name: app\n    image: nginx:1.28"
+  },
+  {
+    "ids": [
+      "N29"
+    ],
+    "title": "Pod labels",
+    "yaml": "metadata:\n  labels:\n    app: front\n    track: live"
   }
 ]

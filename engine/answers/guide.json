@@ -1,12 +1,12 @@
 {
-  "edition": 19,
-  "pdf": "docs/CKA-Field-Guide-v19.pdf",
-  "pages": 633,
-  "pdf_sha256": "1ad2c91654d0bb85750e0f51e9512b58b8dda0d1bbe85bcdb30ce83642ffe5b1",
-  "source_sha256": "f04d9f1d47e303c211bd36d0afe6fa6c042a761e4f40ba6791c623ab93ffb9f7",
+  "edition": 20,
+  "pdf": "docs/CKA-Field-Guide-v20.pdf",
+  "pages": 678,
+  "pdf_sha256": "4e85753026e4d3c0e91005620559a5e698cf2fbc59ee38e6105d36ae50669ded",
+  "source_sha256": "934920d1958df08177dbbd0044482d311aabdb921653a2e1e2ca4fae4a5739e7",
   "questions": {
     "F1": {
-      "page": 29,
+      "page": 31,
       "samples": [
         {
           "title": "Check the active context and its user",
@@ -15,11 +15,11 @@
       ]
     },
     "F2": {
-      "page": 32,
+      "page": 34,
       "samples": []
     },
     "T1": {
-      "page": 42,
+      "page": 50,
       "samples": [
         {
           "title": "Find the kubelet’s watched directory",
@@ -28,7 +28,7 @@
       ]
     },
     "T2": {
-      "page": 50,
+      "page": 58,
       "samples": [
         {
           "title": "Match the API client endpoint and etcd trust files",
@@ -37,7 +37,7 @@
       ]
     },
     "T3": {
-      "page": 52,
+      "page": 60,
       "samples": [
         {
           "title": "Find the kubelet’s watched directory",
@@ -46,7 +46,7 @@
       ]
     },
     "T4": {
-      "page": 74,
+      "page": 82,
       "samples": [
         {
           "title": "Distinguish the client listener from the peer listener",
@@ -55,7 +55,7 @@
       ]
     },
     "T5": {
-      "page": 83,
+      "page": 91,
       "samples": [
         {
           "title": "Follow the volume name from container to host",
@@ -64,1556 +64,6 @@
       ]
     },
     "T6": {
-      "page": 85,
-      "samples": [
-        {
-          "title": "Follow the volume name from container to host",
-          "yaml": "containers:\n  - name: etcd\n    volumeMounts:\n      - name: etcd-data\n        mountPath: /var/lib/etcd\nvolumes:\n  - name: etcd-data\n    hostPath:\n      path: /var/lib/etcd-restored"
-        }
-      ]
-    },
-    "T7": {
-      "page": 87,
-      "samples": [
-        {
-          "title": "Follow the volume name from container to host",
-          "yaml": "containers:\n  - name: etcd\n    volumeMounts:\n      - name: etcd-data\n        mountPath: /var/lib/etcd\nvolumes:\n  - name: etcd-data\n    hostPath:\n      path: /var/lib/etcd-restored"
-        }
-      ]
-    },
-    "T8": {
-      "page": 61,
-      "samples": [
-        {
-          "title": "Read the holder and heartbeat in a Lease",
-          "yaml": "kind: Lease\nmetadata:\n  name: node01\n  namespace: kube-node-lease\nspec:\n  holderIdentity: node01\n  renewTime: \"2026-12-20T09:10:00Z\""
-        }
-      ]
-    },
-    "T9": {
-      "page": 59,
-      "samples": [
-        {
-          "title": "Read the holder and heartbeat in a Lease",
-          "yaml": "kind: Lease\nmetadata:\n  name: node01\n  namespace: kube-node-lease\nspec:\n  holderIdentity: node01\n  renewTime: \"2026-12-20T09:10:00Z\""
-        }
-      ]
-    },
-    "T10": {
-      "page": 437,
-      "samples": [
-        {
-          "title": "Find the failed container before reading previous logs",
-          "yaml": "status:\n  containerStatuses:\n    - name: api\n      restartCount: 4\n      lastState:\n        terminated:\n          reason: Error\n          exitCode: 1"
-        }
-      ]
-    },
-    "A1": {
-      "page": 149,
-      "samples": [
-        {
-          "title": "Trace the API certificate to its mounted files",
-          "yaml": "command:\n  - kube-apiserver\n  - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt\n  - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key\n  - --client-ca-file=/etc/kubernetes/pki/ca.crt"
-        }
-      ]
-    },
-    "A2": {
-      "page": 151,
-      "samples": [
-        {
-          "title": "Trace the API certificate to its mounted files",
-          "yaml": "command:\n  - kube-apiserver\n  - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt\n  - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key\n  - --client-ca-file=/etc/kubernetes/pki/ca.crt"
-        }
-      ]
-    },
-    "A3": {
-      "page": 157,
-      "samples": []
-    },
-    "A4": {
-      "page": 160,
-      "samples": []
-    },
-    "A5": {
-      "page": 123,
-      "samples": [
-        {
-          "title": "Compare the kubelet runtime socket and cgroup driver",
-          "yaml": "kind: KubeletConfiguration\napiVersion: kubelet.config.k8s.io/v1beta1\ncontainerRuntimeEndpoint: unix:///run/containerd/containerd.sock\ncgroupDriver: systemd"
-        }
-      ]
-    },
-    "A6": {
-      "page": 124,
-      "samples": [
-        {
-          "title": "Compare the join endpoint with the advertised address",
-          "yaml": "kind: JoinConfiguration\napiVersion: kubeadm.k8s.io/v1beta4\ndiscovery:\n  bootstrapToken:\n    apiServerEndpoint: api.lab:6443"
-        }
-      ]
-    },
-    "A7": {
-      "page": 125,
-      "samples": [
-        {
-          "title": "Distinguish the shared endpoint from a node address",
-          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
-        }
-      ]
-    },
-    "A8": {
-      "page": 126,
-      "samples": [
-        {
-          "title": "Distinguish the shared endpoint from a node address",
-          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
-        }
-      ]
-    },
-    "P1": {
-      "page": 175,
-      "samples": [
-        {
-          "title": "Compare the rendered Deployment with release history",
-          "yaml": "spec:\n  replicas: 2\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.28"
-        }
-      ]
-    },
-    "P2": {
-      "page": 185,
-      "samples": [
-        {
-          "title": "Check the served version and CRD establishment",
-          "yaml": "spec:\n  versions:\n    - name: v1\n      served: true\n      storage: true\nstatus:\n  conditions:\n    - type: Established\n      status: \"True\""
-        }
-      ]
-    },
-    "P3": {
-      "page": 189,
-      "samples": [
-        {
-          "title": "Compare the rendered Deployment with release history",
-          "yaml": "spec:\n  replicas: 2\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.28"
-        }
-      ]
-    },
-    "P4": {
-      "page": 191,
-      "samples": []
-    },
-    "P5": {
-      "page": 192,
-      "samples": []
-    },
-    "P6": {
-      "page": 209,
-      "samples": [
-        {
-          "title": "Check the served version and CRD establishment",
-          "yaml": "spec:\n  versions:\n    - name: v1\n      served: true\n      storage: true\nstatus:\n  conditions:\n    - type: Established\n      status: \"True\""
-        }
-      ]
-    },
-    "P7": {
-      "page": 207,
-      "samples": [
-        {
-          "title": "Check the served version and CRD establishment",
-          "yaml": "spec:\n  versions:\n    - name: v1\n      served: true\n      storage: true\nstatus:\n  conditions:\n    - type: Established\n      status: \"True\""
-        }
-      ]
-    },
-    "N1": {
-      "page": 224,
-      "samples": [
-        {
-          "title": "Compare the EndpointSlice backend port and readiness",
-          "yaml": "ports:\n  - port: 8080\n    protocol: TCP\nendpoints:\n  - addresses: [\"10.244.2.8\"]\n    conditions:\n      ready: true"
-        }
-      ]
-    },
-    "N2": {
-      "page": 233,
-      "samples": []
-    },
-    "N3": {
-      "page": 234,
-      "samples": []
-    },
-    "N4": {
-      "page": 241,
-      "samples": [
-        {
-          "title": "Check Pod DNS policy and the peer subdomain",
-          "yaml": "spec:\n  dnsPolicy: ClusterFirst\n  hostname: db-0\n  subdomain: peers"
-        }
-      ]
-    },
-    "N5": {
-      "page": 243,
-      "samples": []
-    },
-    "N6": {
-      "page": 244,
-      "samples": []
-    },
-    "N7": {
-      "page": 253,
-      "samples": []
-    },
-    "N8": {
-      "page": 260,
-      "samples": []
-    },
-    "N9": {
-      "page": 296,
-      "samples": []
-    },
-    "N10": {
-      "page": 284,
-      "samples": []
-    },
-    "N11": {
-      "page": 308,
-      "samples": []
-    },
-    "W1": {
-      "page": 410,
-      "samples": [
-        {
-          "title": "Compare desired, updated and available replicas",
-          "yaml": "spec:\n  replicas: 3\nstatus:\n  updatedReplicas: 3\n  availableReplicas: 2"
-        }
-      ]
-    },
-    "W2": {
-      "page": 414,
-      "samples": []
-    },
-    "W3": {
-      "page": 420,
-      "samples": []
-    },
-    "W4": {
-      "page": 428,
-      "samples": [
-        {
-          "title": "Compare requests and limits in the same container",
-          "yaml": "resources:\n  requests:\n    cpu: 200m\n    memory: 64Mi\n  limits:\n    memory: 256Mi"
-        }
-      ]
-    },
-    "W5": {
-      "page": 444,
-      "samples": []
-    },
-    "W6": {
-      "page": 488,
-      "samples": []
-    },
-    "W7": {
-      "page": 454,
-      "samples": []
-    },
-    "W8": {
-      "page": 489,
-      "samples": []
-    },
-    "S1": {
-      "page": 508,
-      "samples": []
-    },
-    "S2": {
-      "page": 510,
-      "samples": []
-    },
-    "S3": {
-      "page": 511,
-      "samples": []
-    },
-    "S4": {
-      "page": 517,
-      "samples": [
-        {
-          "title": "Check the bound claim before touching the volume",
-          "yaml": "spec:\n  persistentVolumeReclaimPolicy: Retain\n  claimRef:\n    namespace: shop\n    name: data\nstatus:\n  phase: Bound"
-        }
-      ]
-    },
-    "F3": {
-      "page": 38,
-      "samples": [
-        {
-          "title": "Read object identity before editing a draft",
-          "yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web\n  namespace: shop\nspec:\n  containers:\n    - name: web\n      image: nginx:1.27"
-        }
-      ]
-    },
-    "F4": {
-      "page": 37,
-      "samples": [
-        {
-          "title": "Read object identity before editing a draft",
-          "yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web\n  namespace: shop\nspec:\n  containers:\n    - name: web\n      image: nginx:1.27"
-        }
-      ]
-    },
-    "T11": {
-      "page": 57,
-      "samples": [
-        {
-          "title": "Match the API client endpoint and etcd trust files",
-          "yaml": "command:\n  - kube-apiserver\n  - --etcd-servers=https://127.0.0.1:2379\n  - --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt\n  - --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt\n  - --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key"
-        }
-      ]
-    },
-    "T12": {
-      "page": 89,
-      "samples": [
-        {
-          "title": "Follow the volume name from container to host",
-          "yaml": "containers:\n  - name: etcd\n    volumeMounts:\n      - name: etcd-data\n        mountPath: /var/lib/etcd\nvolumes:\n  - name: etcd-data\n    hostPath:\n      path: /var/lib/etcd-restored"
-        }
-      ]
-    },
-    "T13": {
-      "page": 103,
-      "samples": [
-        {
-          "title": "Distinguish the client listener from the peer listener",
-          "yaml": "command:\n  - etcd\n  - --name=cp1\n  - --listen-client-urls=https://127.0.0.1:2379\n  - --listen-peer-urls=https://10.0.0.11:2380"
-        }
-      ]
-    },
-    "T14": {
-      "page": 105,
-      "samples": [
-        {
-          "title": "Distinguish the client listener from the peer listener",
-          "yaml": "command:\n  - etcd\n  - --name=cp1\n  - --listen-client-urls=https://127.0.0.1:2379\n  - --listen-peer-urls=https://10.0.0.11:2380"
-        }
-      ]
-    },
-    "T15": {
-      "page": 155,
-      "samples": [
-        {
-          "title": "Check kubelet client rotation",
-          "yaml": "apiVersion: kubelet.config.k8s.io/v1beta1\nkind: KubeletConfiguration\nrotateCertificates: true"
-        }
-      ]
-    },
-    "T16": {
-      "page": 411,
-      "samples": [
-        {
-          "title": "Find the failed container before reading previous logs",
-          "yaml": "status:\n  containerStatuses:\n    - name: api\n      restartCount: 4\n      lastState:\n        terminated:\n          reason: Error\n          exitCode: 1"
-        }
-      ]
-    },
-    "A9": {
-      "page": 158,
-      "samples": [
-        {
-          "title": "Check the active context and its user",
-          "yaml": "current-context: practice\ncontexts:\n  - name: practice\n    context:\n      cluster: lab\n      user: learner\n      namespace: shop"
-        }
-      ]
-    },
-    "P8": {
-      "page": 178,
-      "samples": [
-        {
-          "title": "Compare the rendered Deployment with release history",
-          "yaml": "spec:\n  replicas: 2\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.28"
-        }
-      ]
-    },
-    "P9": {
-      "page": 214,
-      "samples": [
-        {
-          "title": "Check the served version and CRD establishment",
-          "yaml": "spec:\n  versions:\n    - name: v1\n      served: true\n      storage: true\nstatus:\n  conditions:\n    - type: Established\n      status: \"True\""
-        }
-      ]
-    },
-    "P10": {
-      "page": 215,
-      "samples": []
-    },
-    "P11": {
-      "page": 193,
-      "samples": []
-    },
-    "W9": {
-      "page": 445,
-      "samples": []
-    },
-    "W10": {
-      "page": 449,
-      "samples": []
-    },
-    "S5": {
-      "page": 522,
-      "samples": []
-    },
-    "D1": {
-      "page": 475,
-      "samples": [
-        {
-          "title": "Match every required node label",
-          "yaml": "spec:\n  nodeSelector:\n    kubernetes.io/hostname: node01"
-        }
-      ]
-    },
-    "D2": {
-      "page": 476,
-      "samples": []
-    },
-    "D3": {
-      "page": 477,
-      "samples": []
-    },
-    "D4": {
-      "page": 478,
-      "samples": []
-    },
-    "D5": {
-      "page": 479,
-      "samples": []
-    },
-    "D6": {
-      "page": 480,
-      "samples": []
-    },
-    "D7": {
-      "page": 483,
-      "samples": []
-    },
-    "D8": {
-      "page": 484,
-      "samples": []
-    },
-    "D9": {
-      "page": 490,
-      "samples": []
-    },
-    "D10": {
-      "page": 491,
-      "samples": []
-    },
-    "D11": {
-      "page": 495,
-      "samples": [
-        {
-          "title": "Compare requests and limits in the same container",
-          "yaml": "resources:\n  requests:\n    cpu: 200m\n    memory: 64Mi\n  limits:\n    memory: 256Mi"
-        }
-      ]
-    },
-    "K9": {
-      "page": 557,
-      "samples": [
-        {
-          "title": "Check the active context and its user",
-          "yaml": "current-context: practice\ncontexts:\n  - name: practice\n    context:\n      cluster: lab\n      user: learner\n      namespace: shop"
-        }
-      ]
-    },
-    "D12": {
-      "page": 496,
-      "samples": []
-    },
-    "W11": {
-      "page": 450,
-      "samples": []
-    },
-    "W12": {
-      "page": 458,
-      "samples": []
-    },
-    "S6": {
-      "page": 524,
-      "samples": []
-    },
-    "A10": {
-      "page": 132,
-      "samples": [
-        {
-          "title": "Distinguish the shared endpoint from a node address",
-          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
-        }
-      ]
-    },
-    "A11": {
-      "page": 135,
-      "samples": []
-    },
-    "A12": {
-      "page": 136,
-      "samples": [
-        {
-          "title": "Distinguish the shared endpoint from a node address",
-          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
-        }
-      ]
-    },
-    "N12": {
-      "page": 225,
-      "samples": [
-        {
-          "title": "Follow the Service port to the target port",
-          "yaml": "spec:\n  selector:\n    app: api\n  ports:\n    - name: http\n      port: 80\n      targetPort: 8080"
-        }
-      ]
-    },
-    "N13": {
-      "page": 229,
-      "samples": []
-    },
-    "N14": {
-      "page": 235,
-      "samples": [
-        {
-          "title": "Follow the Service port to the target port",
-          "yaml": "spec:\n  selector:\n    app: api\n  ports:\n    - name: http\n      port: 80\n      targetPort: 8080"
-        }
-      ]
-    },
-    "N15": {
-      "page": 276,
-      "samples": []
-    },
-    "P12": {
-      "page": 199,
-      "samples": []
-    },
-    "F5": {
-      "page": 34,
-      "samples": [
-        {
-          "title": "Read object identity before editing a draft",
-          "yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web\n  namespace: shop\nspec:\n  containers:\n    - name: web\n      image: nginx:1.27"
-        }
-      ]
-    },
-    "F6": {
-      "page": 35,
-      "samples": [
-        {
-          "title": "Read object identity before editing a draft",
-          "yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web\n  namespace: shop\nspec:\n  containers:\n    - name: web\n      image: nginx:1.27"
-        }
-      ]
-    },
-    "W13": {
-      "page": 421,
-      "samples": [
-        {
-          "title": "Read the CPU target as a percentage of requests",
-          "yaml": "metrics:\n  - type: Resource\n    resource:\n      name: cpu\n      target:\n        type: Utilization\n        averageUtilization: 60"
-        }
-      ]
-    },
-    "W14": {
-      "page": 425,
-      "samples": [
-        {
-          "title": "Read the CPU target as a percentage of requests",
-          "yaml": "metrics:\n  - type: Resource\n    resource:\n      name: cpu\n      target:\n        type: Utilization\n        averageUtilization: 60"
-        }
-      ]
-    },
-    "N16": {
-      "page": 307,
-      "samples": []
-    },
-    "K13": {
-      "page": 561,
-      "samples": [
-        {
-          "title": "Check the active context and its user",
-          "yaml": "current-context: practice\ncontexts:\n  - name: practice\n    context:\n      cluster: lab\n      user: learner\n      namespace: shop"
-        }
-      ]
-    },
-    "A13": {
-      "page": 131,
-      "samples": [
-        {
-          "title": "Trace the API certificate to its mounted files",
-          "yaml": "command:\n  - kube-apiserver\n  - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt\n  - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key\n  - --client-ca-file=/etc/kubernetes/pki/ca.crt"
-        }
-      ]
-    },
-    "A14": {
-      "page": 150,
-      "samples": [
-        {
-          "title": "Read the client CSR signer and intended use",
-          "yaml": "spec:\n  signerName: kubernetes.io/kube-apiserver-client\n  usages:\n    - client auth"
-        }
-      ]
-    },
-    "A15": {
-      "page": 141,
-      "samples": [
-        {
-          "title": "Compare the join endpoint with the advertised address",
-          "yaml": "kind: JoinConfiguration\napiVersion: kubeadm.k8s.io/v1beta4\ndiscovery:\n  bootstrapToken:\n    apiServerEndpoint: api.lab:6443"
-        }
-      ]
-    },
-    "A16": {
-      "page": 139,
-      "samples": [
-        {
-          "title": "Distinguish the shared endpoint from a node address",
-          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
-        }
-      ]
-    },
-    "N17": {
-      "page": 259,
-      "samples": []
-    },
-    "X1a": {
-      "page": 68,
-      "samples": [
-        {
-          "title": "Read the holder and heartbeat in a Lease",
-          "yaml": "kind: Lease\nmetadata:\n  name: node01\n  namespace: kube-node-lease\nspec:\n  holderIdentity: node01\n  renewTime: \"2026-12-20T09:10:00Z\""
-        }
-      ]
-    },
-    "X1b": {
-      "page": 68,
-      "samples": [
-        {
-          "title": "Read the holder and heartbeat in a Lease",
-          "yaml": "kind: Lease\nmetadata:\n  name: node01\n  namespace: kube-node-lease\nspec:\n  holderIdentity: node01\n  renewTime: \"2026-12-20T09:10:00Z\""
-        }
-      ]
-    },
-    "X2a": {
-      "page": 71,
-      "samples": [
-        {
-          "title": "Match the API client endpoint and etcd trust files",
-          "yaml": "command:\n  - kube-apiserver\n  - --etcd-servers=https://127.0.0.1:2379\n  - --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt\n  - --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt\n  - --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key"
-        }
-      ]
-    },
-    "X2b": {
-      "page": 71,
-      "samples": [
-        {
-          "title": "Match the API client endpoint and etcd trust files",
-          "yaml": "command:\n  - kube-apiserver\n  - --etcd-servers=https://127.0.0.1:2379\n  - --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt\n  - --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt\n  - --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key"
-        }
-      ]
-    },
-    "X3a": {
-      "page": 442,
-      "samples": [
-        {
-          "title": "Compare requests and limits in the same container",
-          "yaml": "resources:\n  requests:\n    cpu: 200m\n    memory: 64Mi\n  limits:\n    memory: 256Mi"
-        }
-      ]
-    },
-    "X3b": {
-      "page": 442,
-      "samples": [
-        {
-          "title": "Compare requests and limits in the same container",
-          "yaml": "resources:\n  requests:\n    cpu: 200m\n    memory: 64Mi\n  limits:\n    memory: 256Mi"
-        }
-      ]
-    },
-    "X4a": {
-      "page": 443,
-      "samples": [
-        {
-          "title": "Find the failed container before reading previous logs",
-          "yaml": "status:\n  containerStatuses:\n    - name: api\n      restartCount: 4\n      lastState:\n        terminated:\n          reason: Error\n          exitCode: 1"
-        }
-      ]
-    },
-    "X4b": {
-      "page": 443,
-      "samples": [
-        {
-          "title": "Find the failed container before reading previous logs",
-          "yaml": "status:\n  containerStatuses:\n    - name: api\n      restartCount: 4\n      lastState:\n        terminated:\n          reason: Error\n          exitCode: 1"
-        }
-      ]
-    },
-    "X5a": {
-      "page": 396,
-      "samples": [
-        {
-          "title": "Compare the EndpointSlice backend port and readiness",
-          "yaml": "ports:\n  - port: 8080\n    protocol: TCP\nendpoints:\n  - addresses: [\"10.244.2.8\"]\n    conditions:\n      ready: true"
-        }
-      ]
-    },
-    "X5b": {
-      "page": 396,
-      "samples": [
-        {
-          "title": "Compare the EndpointSlice backend port and readiness",
-          "yaml": "ports:\n  - port: 8080\n    protocol: TCP\nendpoints:\n  - addresses: [\"10.244.2.8\"]\n    conditions:\n      ready: true"
-        }
-      ]
-    },
-    "X6a": {
-      "page": 165,
-      "samples": [
-        {
-          "title": "Check the API group and exact verbs in a Role",
-          "yaml": "rules:\n  - apiGroups: [\"\"]\n    resources: [\"pods\"]\n    verbs: [\"get\", \"list\"]"
-        }
-      ]
-    },
-    "X6b": {
-      "page": 165,
-      "samples": [
-        {
-          "title": "Check the API group and exact verbs in a Role",
-          "yaml": "rules:\n  - apiGroups: [\"\"]\n    resources: [\"pods\"]\n    verbs: [\"get\", \"list\"]"
-        }
-      ]
-    },
-    "X7a": {
-      "page": 127,
-      "samples": [
-        {
-          "title": "Compare the kubelet runtime socket and cgroup driver",
-          "yaml": "kind: KubeletConfiguration\napiVersion: kubelet.config.k8s.io/v1beta1\ncontainerRuntimeEndpoint: unix:///run/containerd/containerd.sock\ncgroupDriver: systemd"
-        }
-      ]
-    },
-    "X7b": {
-      "page": 127,
-      "samples": []
-    },
-    "X8a": {
-      "page": 128,
-      "samples": [
-        {
-          "title": "Compare the join endpoint with the advertised address",
-          "yaml": "kind: JoinConfiguration\napiVersion: kubeadm.k8s.io/v1beta4\ndiscovery:\n  bootstrapToken:\n    apiServerEndpoint: api.lab:6443"
-        }
-      ]
-    },
-    "X8b": {
-      "page": 128,
-      "samples": [
-        {
-          "title": "Compare the join endpoint with the advertised address",
-          "yaml": "kind: JoinConfiguration\napiVersion: kubeadm.k8s.io/v1beta4\ndiscovery:\n  bootstrapToken:\n    apiServerEndpoint: api.lab:6443"
-        }
-      ]
-    },
-    "X9a": {
-      "page": 129,
-      "samples": [
-        {
-          "title": "Distinguish the shared endpoint from a node address",
-          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
-        }
-      ]
-    },
-    "X9b": {
-      "page": 129,
-      "samples": [
-        {
-          "title": "Distinguish the shared endpoint from a node address",
-          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
-        }
-      ]
-    },
-    "X10a": {
-      "page": 108,
-      "samples": [
-        {
-          "title": "Distinguish the shared endpoint from a node address",
-          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
-        }
-      ]
-    },
-    "X10b": {
-      "page": 108,
-      "samples": [
-        {
-          "title": "Distinguish the client listener from the peer listener",
-          "yaml": "command:\n  - etcd\n  - --name=cp1\n  - --listen-client-urls=https://127.0.0.1:2379\n  - --listen-peer-urls=https://10.0.0.11:2380"
-        }
-      ]
-    },
-    "X11a": {
-      "page": 206,
-      "samples": [
-        {
-          "title": "Compare the rendered Deployment with release history",
-          "yaml": "spec:\n  replicas: 2\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.28"
-        }
-      ]
-    },
-    "X11b": {
-      "page": 206,
-      "samples": [
-        {
-          "title": "Test the list entry before applying a positional patch",
-          "yaml": "- op: test\n  path: /spec/template/spec/containers/0/name\n  value: nginx\n- op: add\n  path: /spec/template/spec/containers/0/resources/limits\n  value:\n    memory: 256Mi"
-        }
-      ]
-    },
-    "X12a": {
-      "page": 208,
-      "samples": [
-        {
-          "title": "Read node networking evidence alongside CNI logs",
-          "yaml": "spec:\n  podCIDR: 10.244.1.0/24\nstatus:\n  conditions:\n    - type: Ready\n      status: \"False\"\n      reason: KubeletNotReady"
-        }
-      ]
-    },
-    "X12b": {
-      "page": 208,
-      "samples": [
-        {
-          "title": "Check the bound claim before touching the volume",
-          "yaml": "spec:\n  persistentVolumeReclaimPolicy: Retain\n  claimRef:\n    namespace: shop\n    name: data\nstatus:\n  phase: Bound"
-        }
-      ]
-    },
-    "X13a": {
-      "page": 216,
-      "samples": [
-        {
-          "title": "Check the served version and CRD establishment",
-          "yaml": "spec:\n  versions:\n    - name: v1\n      served: true\n      storage: true\nstatus:\n  conditions:\n    - type: Established\n      status: \"True\""
-        }
-      ]
-    },
-    "X13b": {
-      "page": 216,
-      "samples": [
-        {
-          "title": "Check the served version and CRD establishment",
-          "yaml": "spec:\n  versions:\n    - name: v1\n      served: true\n      storage: true\nstatus:\n  conditions:\n    - type: Established\n      status: \"True\""
-        }
-      ]
-    },
-    "X14a": {
-      "page": 232,
-      "samples": [
-        {
-          "title": "Compare the EndpointSlice backend port and readiness",
-          "yaml": "ports:\n  - port: 8080\n    protocol: TCP\nendpoints:\n  - addresses: [\"10.244.2.8\"]\n    conditions:\n      ready: true"
-        }
-      ]
-    },
-    "X14b": {
-      "page": 232,
-      "samples": [
-        {
-          "title": "Compare the EndpointSlice backend port and readiness",
-          "yaml": "ports:\n  - port: 8080\n    protocol: TCP\nendpoints:\n  - addresses: [\"10.244.2.8\"]\n    conditions:\n      ready: true"
-        }
-      ]
-    },
-    "X15a": {
-      "page": 246,
-      "samples": []
-    },
-    "X15b": {
-      "page": 246,
-      "samples": [
-        {
-          "title": "Follow the Service port to the target port",
-          "yaml": "spec:\n  selector:\n    app: api\n  ports:\n    - name: http\n      port: 80\n      targetPort: 8080"
-        }
-      ]
-    },
-    "X16a": {
-      "page": 240,
-      "samples": [
-        {
-          "title": "Follow the Service port to the target port",
-          "yaml": "spec:\n  selector:\n    app: api\n  ports:\n    - name: http\n      port: 80\n      targetPort: 8080"
-        }
-      ]
-    },
-    "X16b": {
-      "page": 240,
-      "samples": [
-        {
-          "title": "Follow the Service port to the target port",
-          "yaml": "spec:\n  selector:\n    app: api\n  ports:\n    - name: http\n      port: 80\n      targetPort: 8080"
-        }
-      ]
-    },
-    "X17a": {
-      "page": 322,
-      "samples": [
-        {
-          "title": "Follow the parent listener and backend Service port",
-          "yaml": "spec:\n  parentRefs:\n    - name: edge\n      sectionName: http\n  rules:\n    - backendRefs:\n        - name: api\n          port: 80"
-        }
-      ]
-    },
-    "X17b": {
-      "page": 322,
-      "samples": [
-        {
-          "title": "Follow the parent listener and backend Service port",
-          "yaml": "spec:\n  parentRefs:\n    - name: edge\n      sectionName: http\n  rules:\n    - backendRefs:\n        - name: api\n          port: 80"
-        }
-      ]
-    },
-    "X18a": {
-      "page": 258,
-      "samples": [
-        {
-          "title": "Trace the Ingress path to a Service port",
-          "yaml": "paths:\n  - path: /api\n    pathType: Prefix\n    backend:\n      service:\n        name: api\n        port:\n          number: 80"
-        }
-      ]
-    },
-    "X18b": {
-      "page": 258,
-      "samples": [
-        {
-          "title": "Trace the Ingress path to a Service port",
-          "yaml": "paths:\n  - path: /api\n    pathType: Prefix\n    backend:\n      service:\n        name: api\n        port:\n          number: 80"
-        }
-      ]
-    },
-    "X19a": {
-      "page": 397,
-      "samples": [
-        {
-          "title": "Check Pod DNS policy and the peer subdomain",
-          "yaml": "spec:\n  dnsPolicy: ClusterFirst\n  hostname: db-0\n  subdomain: peers"
-        }
-      ]
-    },
-    "X19b": {
-      "page": 397,
-      "samples": [
-        {
-          "title": "Read the destination selector and allowed source together",
-          "yaml": "spec:\n  podSelector:\n    matchLabels:\n      app: api\n  ingress:\n    - from:\n        - namespaceSelector:\n            matchLabels:\n              kubernetes.io/metadata.name: tools"
-        }
-      ]
-    },
-    "P13": {
-      "page": 177,
-      "samples": []
-    },
-    "X20a": {
-      "page": 413,
-      "samples": [
-        {
-          "title": "Compare desired, updated and available replicas",
-          "yaml": "spec:\n  replicas: 3\nstatus:\n  updatedReplicas: 3\n  availableReplicas: 2"
-        }
-      ]
-    },
-    "X20b": {
-      "page": 413,
-      "samples": [
-        {
-          "title": "Compare desired, updated and available replicas",
-          "yaml": "spec:\n  replicas: 3\nstatus:\n  updatedReplicas: 3\n  availableReplicas: 2"
-        }
-      ]
-    },
-    "X21a": {
-      "page": 419,
-      "samples": [
-        {
-          "title": "Trace an environment variable to its ConfigMap key",
-          "yaml": "env:\n  - name: MODE\n    valueFrom:\n      configMapKeyRef:\n        name: mode\n        key: MODE"
-        }
-      ]
-    },
-    "X21b": {
-      "page": 419,
-      "samples": [
-        {
-          "title": "Reference a key without exposing its contents",
-          "yaml": "env:\n  - name: DB_PASSWORD\n    valueFrom:\n      secretKeyRef:\n        name: login\n        key: password"
-        }
-      ]
-    },
-    "X22a": {
-      "page": 427,
-      "samples": [
-        {
-          "title": "Read the CPU target as a percentage of requests",
-          "yaml": "metrics:\n  - type: Resource\n    resource:\n      name: cpu\n      target:\n        type: Utilization\n        averageUtilization: 60"
-        }
-      ]
-    },
-    "X22b": {
-      "page": 427,
-      "samples": [
-        {
-          "title": "Read the CPU target as a percentage of requests",
-          "yaml": "metrics:\n  - type: Resource\n    resource:\n      name: cpu\n      target:\n        type: Utilization\n        averageUtilization: 60"
-        }
-      ]
-    },
-    "X23a": {
-      "page": 459,
-      "samples": []
-    },
-    "X23b": {
-      "page": 459,
-      "samples": [
-        {
-          "title": "Check how many disruptions are currently allowed",
-          "yaml": "spec:\n  minAvailable: 2\nstatus:\n  currentHealthy: 2\n  disruptionsAllowed: 0"
-        }
-      ]
-    },
-    "X24a": {
-      "page": 497,
-      "samples": []
-    },
-    "X24b": {
-      "page": 497,
-      "samples": [
-        {
-          "title": "Compare namespace usage against quota",
-          "yaml": "status:\n  hard:\n    requests.cpu: \"2\"\n  used:\n    requests.cpu: 1900m"
-        }
-      ]
-    },
-    "X25a": {
-      "page": 521,
-      "samples": []
-    },
-    "X25b": {
-      "page": 521,
-      "samples": []
-    },
-    "X26a": {
-      "page": 523,
-      "samples": []
-    },
-    "X26b": {
-      "page": 523,
-      "samples": [
-        {
-          "title": "Check the bound claim before touching the volume",
-          "yaml": "spec:\n  persistentVolumeReclaimPolicy: Retain\n  claimRef:\n    namespace: shop\n    name: data\nstatus:\n  phase: Bound"
-        }
-      ]
-    },
-    "X27a": {
-      "page": 525,
-      "samples": []
-    },
-    "X27b": {
-      "page": 525,
-      "samples": [
-        {
-          "title": "Check the bound claim before touching the volume",
-          "yaml": "spec:\n  persistentVolumeReclaimPolicy: Retain\n  claimRef:\n    namespace: shop\n    name: data\nstatus:\n  phase: Bound"
-        }
-      ]
-    },
-    "U3": {
-      "page": 27,
-      "samples": [
-        {
-          "title": "Read object identity before editing a draft",
-          "yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web\n  namespace: shop\nspec:\n  containers:\n    - name: web\n      image: nginx:1.27"
-        }
-      ]
-    },
-    "T17": {
-      "page": 44,
-      "samples": [
-        {
-          "title": "Check the active context and its user",
-          "yaml": "current-context: practice\ncontexts:\n  - name: practice\n    context:\n      cluster: lab\n      user: learner\n      namespace: shop"
-        }
-      ]
-    },
-    "T18": {
-      "page": 46,
-      "samples": [
-        {
-          "title": "Check the active context and its user",
-          "yaml": "current-context: practice\ncontexts:\n  - name: practice\n    context:\n      cluster: lab\n      user: learner\n      namespace: shop"
-        }
-      ]
-    },
-    "T19": {
-      "page": 78,
-      "samples": [
-        {
-          "title": "Match the API client endpoint and etcd trust files",
-          "yaml": "command:\n  - kube-apiserver\n  - --etcd-servers=https://127.0.0.1:2379\n  - --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt\n  - --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt\n  - --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key"
-        }
-      ]
-    },
-    "T20": {
-      "page": 91,
-      "samples": [
-        {
-          "title": "Distinguish the client listener from the peer listener",
-          "yaml": "command:\n  - etcd\n  - --name=cp1\n  - --listen-client-urls=https://127.0.0.1:2379\n  - --listen-peer-urls=https://10.0.0.11:2380"
-        }
-      ]
-    },
-    "T21": {
-      "page": 95,
-      "samples": [
-        {
-          "title": "Follow the volume name from container to host",
-          "yaml": "containers:\n  - name: etcd\n    volumeMounts:\n      - name: etcd-data\n        mountPath: /var/lib/etcd\nvolumes:\n  - name: etcd-data\n    hostPath:\n      path: /var/lib/etcd-restored"
-        }
-      ]
-    },
-    "T22": {
-      "page": 97,
-      "samples": [
-        {
-          "title": "Follow the volume name from container to host",
-          "yaml": "containers:\n  - name: etcd\n    volumeMounts:\n      - name: etcd-data\n        mountPath: /var/lib/etcd\nvolumes:\n  - name: etcd-data\n    hostPath:\n      path: /var/lib/etcd-restored"
-        }
-      ]
-    },
-    "D13": {
-      "page": 481,
-      "samples": []
-    },
-    "D14": {
-      "page": 485,
-      "samples": []
-    },
-    "P14": {
-      "page": 176,
-      "samples": [
-        {
-          "title": "Compare the rendered Deployment with release history",
-          "yaml": "spec:\n  replicas: 2\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.28"
-        }
-      ]
-    },
-    "P15": {
-      "page": 179,
-      "samples": [
-        {
-          "title": "Compare the rendered Deployment with release history",
-          "yaml": "spec:\n  replicas: 2\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.28"
-        }
-      ]
-    },
-    "P16": {
-      "page": 180,
-      "samples": [
-        {
-          "title": "Compare the rendered Deployment with release history",
-          "yaml": "spec:\n  replicas: 2\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.28"
-        }
-      ]
-    },
-    "P17": {
-      "page": 200,
-      "samples": []
-    },
-    "P18": {
-      "page": 201,
-      "samples": []
-    },
-    "P19": {
-      "page": 202,
-      "samples": []
-    },
-    "T23": {
-      "page": 76,
-      "samples": [
-        {
-          "title": "Distinguish the client listener from the peer listener",
-          "yaml": "command:\n  - etcd\n  - --name=cp1\n  - --listen-client-urls=https://127.0.0.1:2379\n  - --listen-peer-urls=https://10.0.0.11:2380"
-        }
-      ]
-    },
-    "G1": {
-      "page": 261,
-      "samples": [
-        {
-          "title": "Follow the parent listener and backend Service port",
-          "yaml": "spec:\n  parentRefs:\n    - name: edge\n      sectionName: http\n  rules:\n    - backendRefs:\n        - name: api\n          port: 80"
-        }
-      ]
-    },
-    "G2": {
-      "page": 265,
-      "samples": []
-    },
-    "G3": {
-      "page": 269,
-      "samples": [
-        {
-          "title": "Follow the parent listener and backend Service port",
-          "yaml": "spec:\n  parentRefs:\n    - name: edge\n      sectionName: http\n  rules:\n    - backendRefs:\n        - name: api\n          port: 80"
-        }
-      ]
-    },
-    "G4": {
-      "page": 277,
-      "samples": []
-    },
-    "G5": {
-      "page": 285,
-      "samples": []
-    },
-    "G6": {
-      "page": 292,
-      "samples": []
-    },
-    "G7": {
-      "page": 303,
-      "samples": []
-    },
-    "G8": {
-      "page": 309,
-      "samples": []
-    },
-    "F7": {
-      "page": 31,
-      "samples": [
-        {
-          "title": "Read object identity before editing a draft",
-          "yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web\n  namespace: shop\nspec:\n  containers:\n    - name: web\n      image: nginx:1.27"
-        }
-      ]
-    },
-    "F8": {
-      "page": 36,
-      "samples": [
-        {
-          "title": "Read object identity before editing a draft",
-          "yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web\n  namespace: shop\nspec:\n  containers:\n    - name: web\n      image: nginx:1.27"
-        }
-      ]
-    },
-    "F9": {
-      "page": 39,
-      "samples": [
-        {
-          "title": "Check the active context and its user",
-          "yaml": "current-context: practice\ncontexts:\n  - name: practice\n    context:\n      cluster: lab\n      user: learner\n      namespace: shop"
-        }
-      ]
-    },
-    "W15": {
-      "page": 426,
-      "samples": []
-    },
-    "W16": {
-      "page": 434,
-      "samples": [
-        {
-          "title": "Compare requests and limits in the same container",
-          "yaml": "resources:\n  requests:\n    cpu: 200m\n    memory: 64Mi\n  limits:\n    memory: 256Mi"
-        }
-      ]
-    },
-    "W17": {
-      "page": 435,
-      "samples": []
-    },
-    "S7": {
-      "page": 509,
-      "samples": [
-        {
-          "title": "Check the bound claim before touching the volume",
-          "yaml": "spec:\n  persistentVolumeReclaimPolicy: Retain\n  claimRef:\n    namespace: shop\n    name: data\nstatus:\n  phase: Bound"
-        }
-      ]
-    },
-    "A17": {
-      "page": 130,
-      "samples": [
-        {
-          "title": "Find the kubelet’s watched directory",
-          "yaml": "apiVersion: kubelet.config.k8s.io/v1beta1\nkind: KubeletConfiguration\nstaticPodPath: /etc/kubernetes/manifests"
-        }
-      ]
-    },
-    "A18": {
-      "page": 133,
-      "samples": [
-        {
-          "title": "Distinguish the shared endpoint from a node address",
-          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
-        }
-      ]
-    },
-    "A19": {
-      "page": 134,
-      "samples": [
-        {
-          "title": "Distinguish the shared endpoint from a node address",
-          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
-        }
-      ]
-    },
-    "A20": {
-      "page": 137,
-      "samples": [
-        {
-          "title": "Distinguish the shared endpoint from a node address",
-          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
-        }
-      ]
-    },
-    "A21": {
-      "page": 154,
-      "samples": [
-        {
-          "title": "Trace the API certificate to its mounted files",
-          "yaml": "command:\n  - kube-apiserver\n  - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt\n  - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key\n  - --client-ca-file=/etc/kubernetes/pki/ca.crt"
-        }
-      ]
-    },
-    "A22": {
-      "page": 140,
-      "samples": [
-        {
-          "title": "Compare the join endpoint with the advertised address",
-          "yaml": "kind: JoinConfiguration\napiVersion: kubeadm.k8s.io/v1beta4\ndiscovery:\n  bootstrapToken:\n    apiServerEndpoint: api.lab:6443"
-        }
-      ]
-    },
-    "A23": {
-      "page": 144,
-      "samples": [
-        {
-          "title": "Distinguish the shared endpoint from a node address",
-          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
-        }
-      ]
-    },
-    "A24": {
-      "page": 107,
-      "samples": [
-        {
-          "title": "Trace the API certificate to its mounted files",
-          "yaml": "command:\n  - kube-apiserver\n  - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt\n  - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key\n  - --client-ca-file=/etc/kubernetes/pki/ca.crt"
-        }
-      ]
-    },
-    "N18": {
-      "page": 226,
-      "samples": [
-        {
-          "title": "Compare the EndpointSlice backend port and readiness",
-          "yaml": "ports:\n  - port: 8080\n    protocol: TCP\nendpoints:\n  - addresses: [\"10.244.2.8\"]\n    conditions:\n      ready: true"
-        }
-      ]
-    },
-    "N19": {
-      "page": 227,
-      "samples": [
-        {
-          "title": "Compare the EndpointSlice backend port and readiness",
-          "yaml": "ports:\n  - port: 8080\n    protocol: TCP\nendpoints:\n  - addresses: [\"10.244.2.8\"]\n    conditions:\n      ready: true"
-        }
-      ]
-    },
-    "N20": {
-      "page": 228,
-      "samples": [
-        {
-          "title": "Read node networking evidence alongside CNI logs",
-          "yaml": "spec:\n  podCIDR: 10.244.1.0/24\nstatus:\n  conditions:\n    - type: Ready\n      status: \"False\"\n      reason: KubeletNotReady"
-        }
-      ]
-    },
-    "N21": {
-      "page": 230,
-      "samples": []
-    },
-    "N22": {
-      "page": 231,
-      "samples": [
-        {
-          "title": "Read node networking evidence alongside CNI logs",
-          "yaml": "spec:\n  podCIDR: 10.244.1.0/24\nstatus:\n  conditions:\n    - type: Ready\n      status: \"False\"\n      reason: KubeletNotReady"
-        }
-      ]
-    },
-    "N23": {
-      "page": 236,
-      "samples": []
-    },
-    "N24": {
-      "page": 237,
-      "samples": []
-    },
-    "N25": {
-      "page": 245,
-      "samples": []
-    },
-    "N26": {
-      "page": 257,
-      "samples": []
-    },
-    "J26": {
-      "page": 242,
-      "samples": [
-        {
-          "title": "Inspect the Corefile inside the CoreDNS ConfigMap",
-          "yaml": "data:\n  Corefile: |\n    .:53 {\n        errors\n        kubernetes cluster.local\n        forward . /etc/resolv.conf\n        loop\n        reload\n    }"
-        }
-      ]
-    },
-    "W18": {
-      "page": 418,
-      "samples": []
-    },
-    "A25": {
-      "page": 138,
-      "samples": [
-        {
-          "title": "Distinguish the shared endpoint from a node address",
-          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
-        }
-      ]
-    },
-    "A26": {
-      "page": 159,
-      "samples": [
-        {
-          "title": "Read the client CSR signer and intended use",
-          "yaml": "spec:\n  signerName: kubernetes.io/kube-apiserver-client\n  usages:\n    - client auth"
-        }
-      ]
-    },
-    "T24": {
-      "page": 101,
-      "samples": [
-        {
-          "title": "Match the API client endpoint and etcd trust files",
-          "yaml": "command:\n  - kube-apiserver\n  - --etcd-servers=https://127.0.0.1:2379\n  - --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt\n  - --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt\n  - --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key"
-        }
-      ]
-    },
-    "J27": {
-      "page": 361,
-      "samples": [
-        {
-          "title": "Identify the proxy mode if kube-proxy is installed",
-          "yaml": "apiVersion: kubeproxy.config.k8s.io/v1alpha1\nkind: KubeProxyConfiguration\nmode: iptables\nclusterCIDR: 10.244.0.0/16"
-        }
-      ]
-    },
-    "T25": {
-      "page": 48,
-      "samples": [
-        {
-          "title": "Match the API client endpoint and etcd trust files",
-          "yaml": "command:\n  - kube-apiserver\n  - --etcd-servers=https://127.0.0.1:2379\n  - --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt\n  - --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt\n  - --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key"
-        }
-      ]
-    },
-    "T26": {
-      "page": 99,
-      "samples": [
-        {
-          "title": "Follow the volume name from container to host",
-          "yaml": "containers:\n  - name: etcd\n    volumeMounts:\n      - name: etcd-data\n        mountPath: /var/lib/etcd\nvolumes:\n  - name: etcd-data\n    hostPath:\n      path: /var/lib/etcd-restored"
-        }
-      ]
-    },
-    "A27": {
-      "page": 142,
-      "samples": [
-        {
-          "title": "Compare the join endpoint with the advertised address",
-          "yaml": "kind: JoinConfiguration\napiVersion: kubeadm.k8s.io/v1beta4\ndiscovery:\n  bootstrapToken:\n    apiServerEndpoint: api.lab:6443"
-        }
-      ]
-    },
-    "A28": {
-      "page": 143,
-      "samples": [
-        {
-          "title": "Compare the join endpoint with the advertised address",
-          "yaml": "kind: JoinConfiguration\napiVersion: kubeadm.k8s.io/v1beta4\ndiscovery:\n  bootstrapToken:\n    apiServerEndpoint: api.lab:6443"
-        }
-      ]
-    },
-    "P20": {
-      "page": 181,
-      "samples": [
-        {
-          "title": "Compare the rendered Deployment with release history",
-          "yaml": "spec:\n  replicas: 2\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.28"
-        }
-      ]
-    },
-    "P21": {
-      "page": 183,
-      "samples": [
-        {
-          "title": "Compare the rendered Deployment with release history",
-          "yaml": "spec:\n  replicas: 2\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.28"
-        }
-      ]
-    },
-    "P22": {
-      "page": 195,
-      "samples": []
-    },
-    "P23": {
-      "page": 197,
-      "samples": []
-    },
-    "W19": {
-      "page": 436,
-      "samples": []
-    },
-    "J28": {
-      "page": 342,
-      "samples": [
-        {
-          "title": "Read node networking evidence alongside CNI logs",
-          "yaml": "spec:\n  podCIDR: 10.244.1.0/24\nstatus:\n  conditions:\n    - type: Ready\n      status: \"False\"\n      reason: KubeletNotReady"
-        }
-      ]
-    },
-    "J29": {
-      "page": 384,
-      "samples": [
-        {
-          "title": "Check Pod DNS policy and the peer subdomain",
-          "yaml": "spec:\n  dnsPolicy: ClusterFirst\n  hostname: db-0\n  subdomain: peers"
-        }
-      ]
-    },
-    "F10": {
-      "page": 33,
-      "samples": [
-        {
-          "title": "Read object identity before editing a draft",
-          "yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web\n  namespace: shop\nspec:\n  containers:\n    - name: web\n      image: nginx:1.27"
-        }
-      ]
-    },
-    "T27": {
       "page": 93,
       "samples": [
         {
@@ -1622,20 +72,1570 @@
         }
       ]
     },
+    "T7": {
+      "page": 95,
+      "samples": [
+        {
+          "title": "Follow the volume name from container to host",
+          "yaml": "containers:\n  - name: etcd\n    volumeMounts:\n      - name: etcd-data\n        mountPath: /var/lib/etcd\nvolumes:\n  - name: etcd-data\n    hostPath:\n      path: /var/lib/etcd-restored"
+        }
+      ]
+    },
+    "T8": {
+      "page": 69,
+      "samples": [
+        {
+          "title": "Read the holder and heartbeat in a Lease",
+          "yaml": "kind: Lease\nmetadata:\n  name: node01\n  namespace: kube-node-lease\nspec:\n  holderIdentity: node01\n  renewTime: \"2026-12-20T09:10:00Z\""
+        }
+      ]
+    },
+    "T9": {
+      "page": 67,
+      "samples": [
+        {
+          "title": "Read the holder and heartbeat in a Lease",
+          "yaml": "kind: Lease\nmetadata:\n  name: node01\n  namespace: kube-node-lease\nspec:\n  holderIdentity: node01\n  renewTime: \"2026-12-20T09:10:00Z\""
+        }
+      ]
+    },
+    "T10": {
+      "page": 457,
+      "samples": [
+        {
+          "title": "Find the failed container before reading previous logs",
+          "yaml": "status:\n  containerStatuses:\n    - name: api\n      restartCount: 4\n      lastState:\n        terminated:\n          reason: Error\n          exitCode: 1"
+        }
+      ]
+    },
+    "A1": {
+      "page": 165,
+      "samples": [
+        {
+          "title": "Trace the API certificate to its mounted files",
+          "yaml": "command:\n  - kube-apiserver\n  - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt\n  - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key\n  - --client-ca-file=/etc/kubernetes/pki/ca.crt"
+        }
+      ]
+    },
+    "A2": {
+      "page": 167,
+      "samples": [
+        {
+          "title": "Trace the API certificate to its mounted files",
+          "yaml": "command:\n  - kube-apiserver\n  - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt\n  - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key\n  - --client-ca-file=/etc/kubernetes/pki/ca.crt"
+        }
+      ]
+    },
+    "A3": {
+      "page": 173,
+      "samples": []
+    },
+    "A4": {
+      "page": 176,
+      "samples": []
+    },
+    "A5": {
+      "page": 134,
+      "samples": [
+        {
+          "title": "Compare the kubelet runtime socket and cgroup driver",
+          "yaml": "kind: KubeletConfiguration\napiVersion: kubelet.config.k8s.io/v1beta1\ncontainerRuntimeEndpoint: unix:///run/containerd/containerd.sock\ncgroupDriver: systemd"
+        }
+      ]
+    },
+    "A6": {
+      "page": 135,
+      "samples": [
+        {
+          "title": "Compare the join endpoint with the advertised address",
+          "yaml": "kind: JoinConfiguration\napiVersion: kubeadm.k8s.io/v1beta4\ndiscovery:\n  bootstrapToken:\n    apiServerEndpoint: api.lab:6443"
+        }
+      ]
+    },
+    "A7": {
+      "page": 136,
+      "samples": [
+        {
+          "title": "Distinguish the shared endpoint from a node address",
+          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
+        }
+      ]
+    },
+    "A8": {
+      "page": 137,
+      "samples": [
+        {
+          "title": "Distinguish the shared endpoint from a node address",
+          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
+        }
+      ]
+    },
+    "P1": {
+      "page": 191,
+      "samples": [
+        {
+          "title": "Compare the rendered Deployment with release history",
+          "yaml": "spec:\n  replicas: 2\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.28"
+        }
+      ]
+    },
+    "P2": {
+      "page": 201,
+      "samples": [
+        {
+          "title": "Check the served version and CRD establishment",
+          "yaml": "spec:\n  versions:\n    - name: v1\n      served: true\n      storage: true\nstatus:\n  conditions:\n    - type: Established\n      status: \"True\""
+        }
+      ]
+    },
+    "P3": {
+      "page": 205,
+      "samples": [
+        {
+          "title": "Compare the rendered Deployment with release history",
+          "yaml": "spec:\n  replicas: 2\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.28"
+        }
+      ]
+    },
+    "P4": {
+      "page": 207,
+      "samples": []
+    },
+    "P5": {
+      "page": 208,
+      "samples": []
+    },
+    "P6": {
+      "page": 225,
+      "samples": [
+        {
+          "title": "Check the served version and CRD establishment",
+          "yaml": "spec:\n  versions:\n    - name: v1\n      served: true\n      storage: true\nstatus:\n  conditions:\n    - type: Established\n      status: \"True\""
+        }
+      ]
+    },
+    "P7": {
+      "page": 223,
+      "samples": [
+        {
+          "title": "Check the served version and CRD establishment",
+          "yaml": "spec:\n  versions:\n    - name: v1\n      served: true\n      storage: true\nstatus:\n  conditions:\n    - type: Established\n      status: \"True\""
+        }
+      ]
+    },
+    "N1": {
+      "page": 240,
+      "samples": [
+        {
+          "title": "Compare the EndpointSlice backend port and readiness",
+          "yaml": "ports:\n  - port: 8080\n    protocol: TCP\nendpoints:\n  - addresses: [\"10.244.2.8\"]\n    conditions:\n      ready: true"
+        }
+      ]
+    },
+    "N2": {
+      "page": 249,
+      "samples": []
+    },
+    "N3": {
+      "page": 250,
+      "samples": []
+    },
+    "N4": {
+      "page": 257,
+      "samples": [
+        {
+          "title": "Check Pod DNS policy and the peer subdomain",
+          "yaml": "spec:\n  dnsPolicy: ClusterFirst\n  hostname: db-0\n  subdomain: peers"
+        }
+      ]
+    },
+    "N5": {
+      "page": 259,
+      "samples": []
+    },
+    "N6": {
+      "page": 260,
+      "samples": []
+    },
+    "N7": {
+      "page": 273,
+      "samples": []
+    },
+    "N8": {
+      "page": 280,
+      "samples": []
+    },
+    "N9": {
+      "page": 316,
+      "samples": []
+    },
+    "N10": {
+      "page": 304,
+      "samples": []
+    },
+    "N11": {
+      "page": 328,
+      "samples": []
+    },
+    "W1": {
+      "page": 430,
+      "samples": [
+        {
+          "title": "Compare desired, updated and available replicas",
+          "yaml": "spec:\n  replicas: 3\nstatus:\n  updatedReplicas: 3\n  availableReplicas: 2"
+        }
+      ]
+    },
+    "W2": {
+      "page": 434,
+      "samples": []
+    },
+    "W3": {
+      "page": 440,
+      "samples": []
+    },
+    "W4": {
+      "page": 448,
+      "samples": [
+        {
+          "title": "Compare requests and limits in the same container",
+          "yaml": "resources:\n  requests:\n    cpu: 200m\n    memory: 64Mi\n  limits:\n    memory: 256Mi"
+        }
+      ]
+    },
+    "W5": {
+      "page": 464,
+      "samples": []
+    },
+    "W6": {
+      "page": 521,
+      "samples": []
+    },
+    "W7": {
+      "page": 474,
+      "samples": []
+    },
+    "W8": {
+      "page": 522,
+      "samples": []
+    },
+    "S1": {
+      "page": 544,
+      "samples": []
+    },
+    "S2": {
+      "page": 546,
+      "samples": []
+    },
+    "S3": {
+      "page": 547,
+      "samples": []
+    },
+    "S4": {
+      "page": 553,
+      "samples": [
+        {
+          "title": "Check the bound claim before touching the volume",
+          "yaml": "spec:\n  persistentVolumeReclaimPolicy: Retain\n  claimRef:\n    namespace: shop\n    name: data\nstatus:\n  phase: Bound"
+        }
+      ]
+    },
+    "F3": {
+      "page": 40,
+      "samples": [
+        {
+          "title": "Read object identity before editing a draft",
+          "yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web\n  namespace: shop\nspec:\n  containers:\n    - name: web\n      image: nginx:1.27"
+        }
+      ]
+    },
+    "F4": {
+      "page": 39,
+      "samples": [
+        {
+          "title": "Read object identity before editing a draft",
+          "yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web\n  namespace: shop\nspec:\n  containers:\n    - name: web\n      image: nginx:1.27"
+        }
+      ]
+    },
+    "T11": {
+      "page": 65,
+      "samples": [
+        {
+          "title": "Match the API client endpoint and etcd trust files",
+          "yaml": "command:\n  - kube-apiserver\n  - --etcd-servers=https://127.0.0.1:2379\n  - --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt\n  - --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt\n  - --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key"
+        }
+      ]
+    },
+    "T12": {
+      "page": 97,
+      "samples": [
+        {
+          "title": "Follow the volume name from container to host",
+          "yaml": "containers:\n  - name: etcd\n    volumeMounts:\n      - name: etcd-data\n        mountPath: /var/lib/etcd\nvolumes:\n  - name: etcd-data\n    hostPath:\n      path: /var/lib/etcd-restored"
+        }
+      ]
+    },
+    "T13": {
+      "page": 111,
+      "samples": [
+        {
+          "title": "Distinguish the client listener from the peer listener",
+          "yaml": "command:\n  - etcd\n  - --name=cp1\n  - --listen-client-urls=https://127.0.0.1:2379\n  - --listen-peer-urls=https://10.0.0.11:2380"
+        }
+      ]
+    },
+    "T14": {
+      "page": 113,
+      "samples": [
+        {
+          "title": "Distinguish the client listener from the peer listener",
+          "yaml": "command:\n  - etcd\n  - --name=cp1\n  - --listen-client-urls=https://127.0.0.1:2379\n  - --listen-peer-urls=https://10.0.0.11:2380"
+        }
+      ]
+    },
+    "T15": {
+      "page": 171,
+      "samples": [
+        {
+          "title": "Check kubelet client rotation",
+          "yaml": "apiVersion: kubelet.config.k8s.io/v1beta1\nkind: KubeletConfiguration\nrotateCertificates: true"
+        }
+      ]
+    },
+    "T16": {
+      "page": 431,
+      "samples": [
+        {
+          "title": "Find the failed container before reading previous logs",
+          "yaml": "status:\n  containerStatuses:\n    - name: api\n      restartCount: 4\n      lastState:\n        terminated:\n          reason: Error\n          exitCode: 1"
+        }
+      ]
+    },
+    "A9": {
+      "page": 174,
+      "samples": [
+        {
+          "title": "Check the active context and its user",
+          "yaml": "current-context: practice\ncontexts:\n  - name: practice\n    context:\n      cluster: lab\n      user: learner\n      namespace: shop"
+        }
+      ]
+    },
+    "P8": {
+      "page": 194,
+      "samples": [
+        {
+          "title": "Compare the rendered Deployment with release history",
+          "yaml": "spec:\n  replicas: 2\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.28"
+        }
+      ]
+    },
+    "P9": {
+      "page": 230,
+      "samples": [
+        {
+          "title": "Check the served version and CRD establishment",
+          "yaml": "spec:\n  versions:\n    - name: v1\n      served: true\n      storage: true\nstatus:\n  conditions:\n    - type: Established\n      status: \"True\""
+        }
+      ]
+    },
+    "P10": {
+      "page": 231,
+      "samples": []
+    },
+    "P11": {
+      "page": 209,
+      "samples": []
+    },
+    "W9": {
+      "page": 465,
+      "samples": []
+    },
+    "W10": {
+      "page": 469,
+      "samples": []
+    },
+    "S5": {
+      "page": 558,
+      "samples": []
+    },
+    "D1": {
+      "page": 508,
+      "samples": [
+        {
+          "title": "Match every required node label",
+          "yaml": "spec:\n  nodeSelector:\n    kubernetes.io/hostname: node01"
+        }
+      ]
+    },
+    "D2": {
+      "page": 509,
+      "samples": []
+    },
+    "D3": {
+      "page": 510,
+      "samples": []
+    },
+    "D4": {
+      "page": 511,
+      "samples": []
+    },
+    "D5": {
+      "page": 512,
+      "samples": []
+    },
+    "D6": {
+      "page": 513,
+      "samples": []
+    },
+    "D7": {
+      "page": 516,
+      "samples": []
+    },
+    "D8": {
+      "page": 517,
+      "samples": []
+    },
+    "D9": {
+      "page": 523,
+      "samples": []
+    },
+    "D10": {
+      "page": 524,
+      "samples": []
+    },
+    "D11": {
+      "page": 528,
+      "samples": [
+        {
+          "title": "Compare requests and limits in the same container",
+          "yaml": "resources:\n  requests:\n    cpu: 200m\n    memory: 64Mi\n  limits:\n    memory: 256Mi"
+        }
+      ]
+    },
+    "K9": {
+      "page": 602,
+      "samples": [
+        {
+          "title": "Check the active context and its user",
+          "yaml": "current-context: practice\ncontexts:\n  - name: practice\n    context:\n      cluster: lab\n      user: learner\n      namespace: shop"
+        }
+      ]
+    },
+    "D12": {
+      "page": 529,
+      "samples": []
+    },
+    "W11": {
+      "page": 470,
+      "samples": []
+    },
+    "W12": {
+      "page": 478,
+      "samples": []
+    },
+    "S6": {
+      "page": 560,
+      "samples": []
+    },
+    "A10": {
+      "page": 143,
+      "samples": [
+        {
+          "title": "Distinguish the shared endpoint from a node address",
+          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
+        }
+      ]
+    },
+    "A11": {
+      "page": 146,
+      "samples": []
+    },
+    "A12": {
+      "page": 147,
+      "samples": [
+        {
+          "title": "Distinguish the shared endpoint from a node address",
+          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
+        }
+      ]
+    },
+    "N12": {
+      "page": 241,
+      "samples": [
+        {
+          "title": "Follow the Service port to the target port",
+          "yaml": "spec:\n  selector:\n    app: api\n  ports:\n    - name: http\n      port: 80\n      targetPort: 8080"
+        }
+      ]
+    },
+    "N13": {
+      "page": 245,
+      "samples": []
+    },
+    "N14": {
+      "page": 251,
+      "samples": [
+        {
+          "title": "Follow the Service port to the target port",
+          "yaml": "spec:\n  selector:\n    app: api\n  ports:\n    - name: http\n      port: 80\n      targetPort: 8080"
+        }
+      ]
+    },
+    "N15": {
+      "page": 296,
+      "samples": []
+    },
+    "P12": {
+      "page": 215,
+      "samples": []
+    },
+    "F5": {
+      "page": 36,
+      "samples": [
+        {
+          "title": "Read object identity before editing a draft",
+          "yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web\n  namespace: shop\nspec:\n  containers:\n    - name: web\n      image: nginx:1.27"
+        }
+      ]
+    },
+    "F6": {
+      "page": 37,
+      "samples": [
+        {
+          "title": "Read object identity before editing a draft",
+          "yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web\n  namespace: shop\nspec:\n  containers:\n    - name: web\n      image: nginx:1.27"
+        }
+      ]
+    },
+    "W13": {
+      "page": 441,
+      "samples": [
+        {
+          "title": "Read the CPU target as a percentage of requests",
+          "yaml": "metrics:\n  - type: Resource\n    resource:\n      name: cpu\n      target:\n        type: Utilization\n        averageUtilization: 60"
+        }
+      ]
+    },
+    "W14": {
+      "page": 445,
+      "samples": [
+        {
+          "title": "Read the CPU target as a percentage of requests",
+          "yaml": "metrics:\n  - type: Resource\n    resource:\n      name: cpu\n      target:\n        type: Utilization\n        averageUtilization: 60"
+        }
+      ]
+    },
+    "N16": {
+      "page": 327,
+      "samples": []
+    },
+    "K13": {
+      "page": 606,
+      "samples": [
+        {
+          "title": "Check the active context and its user",
+          "yaml": "current-context: practice\ncontexts:\n  - name: practice\n    context:\n      cluster: lab\n      user: learner\n      namespace: shop"
+        }
+      ]
+    },
+    "A13": {
+      "page": 142,
+      "samples": [
+        {
+          "title": "Trace the API certificate to its mounted files",
+          "yaml": "command:\n  - kube-apiserver\n  - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt\n  - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key\n  - --client-ca-file=/etc/kubernetes/pki/ca.crt"
+        }
+      ]
+    },
+    "A14": {
+      "page": 166,
+      "samples": [
+        {
+          "title": "Read the client CSR signer and intended use",
+          "yaml": "spec:\n  signerName: kubernetes.io/kube-apiserver-client\n  usages:\n    - client auth"
+        }
+      ]
+    },
+    "A15": {
+      "page": 152,
+      "samples": [
+        {
+          "title": "Compare the join endpoint with the advertised address",
+          "yaml": "kind: JoinConfiguration\napiVersion: kubeadm.k8s.io/v1beta4\ndiscovery:\n  bootstrapToken:\n    apiServerEndpoint: api.lab:6443"
+        }
+      ]
+    },
+    "A16": {
+      "page": 150,
+      "samples": [
+        {
+          "title": "Distinguish the shared endpoint from a node address",
+          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
+        }
+      ]
+    },
+    "N17": {
+      "page": 279,
+      "samples": []
+    },
+    "X1a": {
+      "page": 76,
+      "samples": [
+        {
+          "title": "Read the holder and heartbeat in a Lease",
+          "yaml": "kind: Lease\nmetadata:\n  name: node01\n  namespace: kube-node-lease\nspec:\n  holderIdentity: node01\n  renewTime: \"2026-12-20T09:10:00Z\""
+        }
+      ]
+    },
+    "X1b": {
+      "page": 76,
+      "samples": [
+        {
+          "title": "Read the holder and heartbeat in a Lease",
+          "yaml": "kind: Lease\nmetadata:\n  name: node01\n  namespace: kube-node-lease\nspec:\n  holderIdentity: node01\n  renewTime: \"2026-12-20T09:10:00Z\""
+        }
+      ]
+    },
+    "X2a": {
+      "page": 79,
+      "samples": [
+        {
+          "title": "Match the API client endpoint and etcd trust files",
+          "yaml": "command:\n  - kube-apiserver\n  - --etcd-servers=https://127.0.0.1:2379\n  - --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt\n  - --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt\n  - --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key"
+        }
+      ]
+    },
+    "X2b": {
+      "page": 79,
+      "samples": [
+        {
+          "title": "Match the API client endpoint and etcd trust files",
+          "yaml": "command:\n  - kube-apiserver\n  - --etcd-servers=https://127.0.0.1:2379\n  - --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt\n  - --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt\n  - --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key"
+        }
+      ]
+    },
+    "X3a": {
+      "page": 462,
+      "samples": [
+        {
+          "title": "Compare requests and limits in the same container",
+          "yaml": "resources:\n  requests:\n    cpu: 200m\n    memory: 64Mi\n  limits:\n    memory: 256Mi"
+        }
+      ]
+    },
+    "X3b": {
+      "page": 462,
+      "samples": [
+        {
+          "title": "Compare requests and limits in the same container",
+          "yaml": "resources:\n  requests:\n    cpu: 200m\n    memory: 64Mi\n  limits:\n    memory: 256Mi"
+        }
+      ]
+    },
+    "X4a": {
+      "page": 463,
+      "samples": [
+        {
+          "title": "Find the failed container before reading previous logs",
+          "yaml": "status:\n  containerStatuses:\n    - name: api\n      restartCount: 4\n      lastState:\n        terminated:\n          reason: Error\n          exitCode: 1"
+        }
+      ]
+    },
+    "X4b": {
+      "page": 463,
+      "samples": [
+        {
+          "title": "Find the failed container before reading previous logs",
+          "yaml": "status:\n  containerStatuses:\n    - name: api\n      restartCount: 4\n      lastState:\n        terminated:\n          reason: Error\n          exitCode: 1"
+        }
+      ]
+    },
+    "X5a": {
+      "page": 416,
+      "samples": [
+        {
+          "title": "Compare the EndpointSlice backend port and readiness",
+          "yaml": "ports:\n  - port: 8080\n    protocol: TCP\nendpoints:\n  - addresses: [\"10.244.2.8\"]\n    conditions:\n      ready: true"
+        }
+      ]
+    },
+    "X5b": {
+      "page": 416,
+      "samples": [
+        {
+          "title": "Compare the EndpointSlice backend port and readiness",
+          "yaml": "ports:\n  - port: 8080\n    protocol: TCP\nendpoints:\n  - addresses: [\"10.244.2.8\"]\n    conditions:\n      ready: true"
+        }
+      ]
+    },
+    "X6a": {
+      "page": 181,
+      "samples": [
+        {
+          "title": "Check the API group and exact verbs in a Role",
+          "yaml": "rules:\n  - apiGroups: [\"\"]\n    resources: [\"pods\"]\n    verbs: [\"get\", \"list\"]"
+        }
+      ]
+    },
+    "X6b": {
+      "page": 181,
+      "samples": [
+        {
+          "title": "Check the API group and exact verbs in a Role",
+          "yaml": "rules:\n  - apiGroups: [\"\"]\n    resources: [\"pods\"]\n    verbs: [\"get\", \"list\"]"
+        }
+      ]
+    },
+    "X7a": {
+      "page": 138,
+      "samples": [
+        {
+          "title": "Compare the kubelet runtime socket and cgroup driver",
+          "yaml": "kind: KubeletConfiguration\napiVersion: kubelet.config.k8s.io/v1beta1\ncontainerRuntimeEndpoint: unix:///run/containerd/containerd.sock\ncgroupDriver: systemd"
+        }
+      ]
+    },
+    "X7b": {
+      "page": 138,
+      "samples": []
+    },
+    "X8a": {
+      "page": 139,
+      "samples": [
+        {
+          "title": "Compare the join endpoint with the advertised address",
+          "yaml": "kind: JoinConfiguration\napiVersion: kubeadm.k8s.io/v1beta4\ndiscovery:\n  bootstrapToken:\n    apiServerEndpoint: api.lab:6443"
+        }
+      ]
+    },
+    "X8b": {
+      "page": 139,
+      "samples": [
+        {
+          "title": "Compare the join endpoint with the advertised address",
+          "yaml": "kind: JoinConfiguration\napiVersion: kubeadm.k8s.io/v1beta4\ndiscovery:\n  bootstrapToken:\n    apiServerEndpoint: api.lab:6443"
+        }
+      ]
+    },
+    "X9a": {
+      "page": 140,
+      "samples": [
+        {
+          "title": "Distinguish the shared endpoint from a node address",
+          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
+        }
+      ]
+    },
+    "X9b": {
+      "page": 140,
+      "samples": [
+        {
+          "title": "Distinguish the shared endpoint from a node address",
+          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
+        }
+      ]
+    },
+    "X10a": {
+      "page": 116,
+      "samples": [
+        {
+          "title": "Distinguish the shared endpoint from a node address",
+          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
+        }
+      ]
+    },
+    "X10b": {
+      "page": 116,
+      "samples": [
+        {
+          "title": "Distinguish the client listener from the peer listener",
+          "yaml": "command:\n  - etcd\n  - --name=cp1\n  - --listen-client-urls=https://127.0.0.1:2379\n  - --listen-peer-urls=https://10.0.0.11:2380"
+        }
+      ]
+    },
+    "X11a": {
+      "page": 222,
+      "samples": [
+        {
+          "title": "Compare the rendered Deployment with release history",
+          "yaml": "spec:\n  replicas: 2\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.28"
+        }
+      ]
+    },
+    "X11b": {
+      "page": 222,
+      "samples": [
+        {
+          "title": "Test the list entry before applying a positional patch",
+          "yaml": "- op: test\n  path: /spec/template/spec/containers/0/name\n  value: nginx\n- op: add\n  path: /spec/template/spec/containers/0/resources/limits\n  value:\n    memory: 256Mi"
+        }
+      ]
+    },
+    "X12a": {
+      "page": 224,
+      "samples": [
+        {
+          "title": "Read node networking evidence alongside CNI logs",
+          "yaml": "spec:\n  podCIDR: 10.244.1.0/24\nstatus:\n  conditions:\n    - type: Ready\n      status: \"False\"\n      reason: KubeletNotReady"
+        }
+      ]
+    },
+    "X12b": {
+      "page": 224,
+      "samples": [
+        {
+          "title": "Check the bound claim before touching the volume",
+          "yaml": "spec:\n  persistentVolumeReclaimPolicy: Retain\n  claimRef:\n    namespace: shop\n    name: data\nstatus:\n  phase: Bound"
+        }
+      ]
+    },
+    "X13a": {
+      "page": 232,
+      "samples": [
+        {
+          "title": "Check the served version and CRD establishment",
+          "yaml": "spec:\n  versions:\n    - name: v1\n      served: true\n      storage: true\nstatus:\n  conditions:\n    - type: Established\n      status: \"True\""
+        }
+      ]
+    },
+    "X13b": {
+      "page": 232,
+      "samples": [
+        {
+          "title": "Check the served version and CRD establishment",
+          "yaml": "spec:\n  versions:\n    - name: v1\n      served: true\n      storage: true\nstatus:\n  conditions:\n    - type: Established\n      status: \"True\""
+        }
+      ]
+    },
+    "X14a": {
+      "page": 248,
+      "samples": [
+        {
+          "title": "Compare the EndpointSlice backend port and readiness",
+          "yaml": "ports:\n  - port: 8080\n    protocol: TCP\nendpoints:\n  - addresses: [\"10.244.2.8\"]\n    conditions:\n      ready: true"
+        }
+      ]
+    },
+    "X14b": {
+      "page": 248,
+      "samples": [
+        {
+          "title": "Compare the EndpointSlice backend port and readiness",
+          "yaml": "ports:\n  - port: 8080\n    protocol: TCP\nendpoints:\n  - addresses: [\"10.244.2.8\"]\n    conditions:\n      ready: true"
+        }
+      ]
+    },
+    "X15a": {
+      "page": 262,
+      "samples": []
+    },
+    "X15b": {
+      "page": 262,
+      "samples": [
+        {
+          "title": "Follow the Service port to the target port",
+          "yaml": "spec:\n  selector:\n    app: api\n  ports:\n    - name: http\n      port: 80\n      targetPort: 8080"
+        }
+      ]
+    },
+    "X16a": {
+      "page": 256,
+      "samples": [
+        {
+          "title": "Follow the Service port to the target port",
+          "yaml": "spec:\n  selector:\n    app: api\n  ports:\n    - name: http\n      port: 80\n      targetPort: 8080"
+        }
+      ]
+    },
+    "X16b": {
+      "page": 256,
+      "samples": [
+        {
+          "title": "Follow the Service port to the target port",
+          "yaml": "spec:\n  selector:\n    app: api\n  ports:\n    - name: http\n      port: 80\n      targetPort: 8080"
+        }
+      ]
+    },
+    "X17a": {
+      "page": 342,
+      "samples": [
+        {
+          "title": "Follow the parent listener and backend Service port",
+          "yaml": "spec:\n  parentRefs:\n    - name: edge\n      sectionName: http\n  rules:\n    - backendRefs:\n        - name: api\n          port: 80"
+        }
+      ]
+    },
+    "X17b": {
+      "page": 342,
+      "samples": [
+        {
+          "title": "Follow the parent listener and backend Service port",
+          "yaml": "spec:\n  parentRefs:\n    - name: edge\n      sectionName: http\n  rules:\n    - backendRefs:\n        - name: api\n          port: 80"
+        }
+      ]
+    },
+    "X18a": {
+      "page": 278,
+      "samples": [
+        {
+          "title": "Trace the Ingress path to a Service port",
+          "yaml": "paths:\n  - path: /api\n    pathType: Prefix\n    backend:\n      service:\n        name: api\n        port:\n          number: 80"
+        }
+      ]
+    },
+    "X18b": {
+      "page": 278,
+      "samples": [
+        {
+          "title": "Trace the Ingress path to a Service port",
+          "yaml": "paths:\n  - path: /api\n    pathType: Prefix\n    backend:\n      service:\n        name: api\n        port:\n          number: 80"
+        }
+      ]
+    },
+    "X19a": {
+      "page": 417,
+      "samples": [
+        {
+          "title": "Check Pod DNS policy and the peer subdomain",
+          "yaml": "spec:\n  dnsPolicy: ClusterFirst\n  hostname: db-0\n  subdomain: peers"
+        }
+      ]
+    },
+    "X19b": {
+      "page": 417,
+      "samples": [
+        {
+          "title": "Read the destination selector and allowed source together",
+          "yaml": "spec:\n  podSelector:\n    matchLabels:\n      app: api\n  ingress:\n    - from:\n        - namespaceSelector:\n            matchLabels:\n              kubernetes.io/metadata.name: tools"
+        }
+      ]
+    },
+    "P13": {
+      "page": 193,
+      "samples": []
+    },
+    "X20a": {
+      "page": 433,
+      "samples": [
+        {
+          "title": "Compare desired, updated and available replicas",
+          "yaml": "spec:\n  replicas: 3\nstatus:\n  updatedReplicas: 3\n  availableReplicas: 2"
+        }
+      ]
+    },
+    "X20b": {
+      "page": 433,
+      "samples": [
+        {
+          "title": "Compare desired, updated and available replicas",
+          "yaml": "spec:\n  replicas: 3\nstatus:\n  updatedReplicas: 3\n  availableReplicas: 2"
+        }
+      ]
+    },
+    "X21a": {
+      "page": 439,
+      "samples": [
+        {
+          "title": "Trace an environment variable to its ConfigMap key",
+          "yaml": "env:\n  - name: MODE\n    valueFrom:\n      configMapKeyRef:\n        name: mode\n        key: MODE"
+        }
+      ]
+    },
+    "X21b": {
+      "page": 439,
+      "samples": [
+        {
+          "title": "Reference a key without exposing its contents",
+          "yaml": "env:\n  - name: DB_PASSWORD\n    valueFrom:\n      secretKeyRef:\n        name: login\n        key: password"
+        }
+      ]
+    },
+    "X22a": {
+      "page": 447,
+      "samples": [
+        {
+          "title": "Read the CPU target as a percentage of requests",
+          "yaml": "metrics:\n  - type: Resource\n    resource:\n      name: cpu\n      target:\n        type: Utilization\n        averageUtilization: 60"
+        }
+      ]
+    },
+    "X22b": {
+      "page": 447,
+      "samples": [
+        {
+          "title": "Read the CPU target as a percentage of requests",
+          "yaml": "metrics:\n  - type: Resource\n    resource:\n      name: cpu\n      target:\n        type: Utilization\n        averageUtilization: 60"
+        }
+      ]
+    },
+    "X23a": {
+      "page": 479,
+      "samples": []
+    },
+    "X23b": {
+      "page": 479,
+      "samples": [
+        {
+          "title": "Check how many disruptions are currently allowed",
+          "yaml": "spec:\n  minAvailable: 2\nstatus:\n  currentHealthy: 2\n  disruptionsAllowed: 0"
+        }
+      ]
+    },
+    "X24a": {
+      "page": 530,
+      "samples": []
+    },
+    "X24b": {
+      "page": 530,
+      "samples": [
+        {
+          "title": "Compare namespace usage against quota",
+          "yaml": "status:\n  hard:\n    requests.cpu: \"2\"\n  used:\n    requests.cpu: 1900m"
+        }
+      ]
+    },
+    "X25a": {
+      "page": 557,
+      "samples": []
+    },
+    "X25b": {
+      "page": 557,
+      "samples": []
+    },
+    "X26a": {
+      "page": 559,
+      "samples": []
+    },
+    "X26b": {
+      "page": 559,
+      "samples": [
+        {
+          "title": "Check the bound claim before touching the volume",
+          "yaml": "spec:\n  persistentVolumeReclaimPolicy: Retain\n  claimRef:\n    namespace: shop\n    name: data\nstatus:\n  phase: Bound"
+        }
+      ]
+    },
+    "X27a": {
+      "page": 561,
+      "samples": []
+    },
+    "X27b": {
+      "page": 561,
+      "samples": [
+        {
+          "title": "Check the bound claim before touching the volume",
+          "yaml": "spec:\n  persistentVolumeReclaimPolicy: Retain\n  claimRef:\n    namespace: shop\n    name: data\nstatus:\n  phase: Bound"
+        }
+      ]
+    },
+    "U3": {
+      "page": 29,
+      "samples": [
+        {
+          "title": "Read object identity before editing a draft",
+          "yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web\n  namespace: shop\nspec:\n  containers:\n    - name: web\n      image: nginx:1.27"
+        }
+      ]
+    },
+    "T17": {
+      "page": 52,
+      "samples": [
+        {
+          "title": "Check the active context and its user",
+          "yaml": "current-context: practice\ncontexts:\n  - name: practice\n    context:\n      cluster: lab\n      user: learner\n      namespace: shop"
+        }
+      ]
+    },
+    "T18": {
+      "page": 54,
+      "samples": [
+        {
+          "title": "Check the active context and its user",
+          "yaml": "current-context: practice\ncontexts:\n  - name: practice\n    context:\n      cluster: lab\n      user: learner\n      namespace: shop"
+        }
+      ]
+    },
+    "T19": {
+      "page": 86,
+      "samples": [
+        {
+          "title": "Match the API client endpoint and etcd trust files",
+          "yaml": "command:\n  - kube-apiserver\n  - --etcd-servers=https://127.0.0.1:2379\n  - --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt\n  - --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt\n  - --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key"
+        }
+      ]
+    },
+    "T20": {
+      "page": 99,
+      "samples": [
+        {
+          "title": "Distinguish the client listener from the peer listener",
+          "yaml": "command:\n  - etcd\n  - --name=cp1\n  - --listen-client-urls=https://127.0.0.1:2379\n  - --listen-peer-urls=https://10.0.0.11:2380"
+        }
+      ]
+    },
+    "T21": {
+      "page": 103,
+      "samples": [
+        {
+          "title": "Follow the volume name from container to host",
+          "yaml": "containers:\n  - name: etcd\n    volumeMounts:\n      - name: etcd-data\n        mountPath: /var/lib/etcd\nvolumes:\n  - name: etcd-data\n    hostPath:\n      path: /var/lib/etcd-restored"
+        }
+      ]
+    },
+    "T22": {
+      "page": 105,
+      "samples": [
+        {
+          "title": "Follow the volume name from container to host",
+          "yaml": "containers:\n  - name: etcd\n    volumeMounts:\n      - name: etcd-data\n        mountPath: /var/lib/etcd\nvolumes:\n  - name: etcd-data\n    hostPath:\n      path: /var/lib/etcd-restored"
+        }
+      ]
+    },
+    "D13": {
+      "page": 514,
+      "samples": []
+    },
+    "D14": {
+      "page": 518,
+      "samples": []
+    },
+    "P14": {
+      "page": 192,
+      "samples": [
+        {
+          "title": "Compare the rendered Deployment with release history",
+          "yaml": "spec:\n  replicas: 2\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.28"
+        }
+      ]
+    },
+    "P15": {
+      "page": 195,
+      "samples": [
+        {
+          "title": "Compare the rendered Deployment with release history",
+          "yaml": "spec:\n  replicas: 2\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.28"
+        }
+      ]
+    },
+    "P16": {
+      "page": 196,
+      "samples": [
+        {
+          "title": "Compare the rendered Deployment with release history",
+          "yaml": "spec:\n  replicas: 2\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.28"
+        }
+      ]
+    },
+    "P17": {
+      "page": 216,
+      "samples": []
+    },
+    "P18": {
+      "page": 217,
+      "samples": []
+    },
+    "P19": {
+      "page": 218,
+      "samples": []
+    },
+    "T23": {
+      "page": 84,
+      "samples": [
+        {
+          "title": "Distinguish the client listener from the peer listener",
+          "yaml": "command:\n  - etcd\n  - --name=cp1\n  - --listen-client-urls=https://127.0.0.1:2379\n  - --listen-peer-urls=https://10.0.0.11:2380"
+        }
+      ]
+    },
+    "G1": {
+      "page": 281,
+      "samples": [
+        {
+          "title": "Follow the parent listener and backend Service port",
+          "yaml": "spec:\n  parentRefs:\n    - name: edge\n      sectionName: http\n  rules:\n    - backendRefs:\n        - name: api\n          port: 80"
+        }
+      ]
+    },
+    "G2": {
+      "page": 285,
+      "samples": []
+    },
+    "G3": {
+      "page": 289,
+      "samples": [
+        {
+          "title": "Follow the parent listener and backend Service port",
+          "yaml": "spec:\n  parentRefs:\n    - name: edge\n      sectionName: http\n  rules:\n    - backendRefs:\n        - name: api\n          port: 80"
+        }
+      ]
+    },
+    "G4": {
+      "page": 297,
+      "samples": []
+    },
+    "G5": {
+      "page": 305,
+      "samples": []
+    },
+    "G6": {
+      "page": 312,
+      "samples": []
+    },
+    "G7": {
+      "page": 323,
+      "samples": []
+    },
+    "G8": {
+      "page": 329,
+      "samples": []
+    },
+    "F7": {
+      "page": 33,
+      "samples": [
+        {
+          "title": "Read object identity before editing a draft",
+          "yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web\n  namespace: shop\nspec:\n  containers:\n    - name: web\n      image: nginx:1.27"
+        }
+      ]
+    },
+    "F8": {
+      "page": 38,
+      "samples": [
+        {
+          "title": "Read object identity before editing a draft",
+          "yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web\n  namespace: shop\nspec:\n  containers:\n    - name: web\n      image: nginx:1.27"
+        }
+      ]
+    },
+    "F9": {
+      "page": 41,
+      "samples": [
+        {
+          "title": "Check the active context and its user",
+          "yaml": "current-context: practice\ncontexts:\n  - name: practice\n    context:\n      cluster: lab\n      user: learner\n      namespace: shop"
+        }
+      ]
+    },
+    "W15": {
+      "page": 446,
+      "samples": []
+    },
+    "W16": {
+      "page": 454,
+      "samples": [
+        {
+          "title": "Compare requests and limits in the same container",
+          "yaml": "resources:\n  requests:\n    cpu: 200m\n    memory: 64Mi\n  limits:\n    memory: 256Mi"
+        }
+      ]
+    },
+    "W17": {
+      "page": 455,
+      "samples": []
+    },
+    "S7": {
+      "page": 545,
+      "samples": [
+        {
+          "title": "Check the bound claim before touching the volume",
+          "yaml": "spec:\n  persistentVolumeReclaimPolicy: Retain\n  claimRef:\n    namespace: shop\n    name: data\nstatus:\n  phase: Bound"
+        }
+      ]
+    },
+    "A17": {
+      "page": 141,
+      "samples": [
+        {
+          "title": "Find the kubelet’s watched directory",
+          "yaml": "apiVersion: kubelet.config.k8s.io/v1beta1\nkind: KubeletConfiguration\nstaticPodPath: /etc/kubernetes/manifests"
+        }
+      ]
+    },
+    "A18": {
+      "page": 144,
+      "samples": [
+        {
+          "title": "Distinguish the shared endpoint from a node address",
+          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
+        }
+      ]
+    },
+    "A19": {
+      "page": 145,
+      "samples": [
+        {
+          "title": "Distinguish the shared endpoint from a node address",
+          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
+        }
+      ]
+    },
+    "A20": {
+      "page": 148,
+      "samples": [
+        {
+          "title": "Distinguish the shared endpoint from a node address",
+          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
+        }
+      ]
+    },
+    "A21": {
+      "page": 170,
+      "samples": [
+        {
+          "title": "Trace the API certificate to its mounted files",
+          "yaml": "command:\n  - kube-apiserver\n  - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt\n  - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key\n  - --client-ca-file=/etc/kubernetes/pki/ca.crt"
+        }
+      ]
+    },
+    "A22": {
+      "page": 151,
+      "samples": [
+        {
+          "title": "Compare the join endpoint with the advertised address",
+          "yaml": "kind: JoinConfiguration\napiVersion: kubeadm.k8s.io/v1beta4\ndiscovery:\n  bootstrapToken:\n    apiServerEndpoint: api.lab:6443"
+        }
+      ]
+    },
+    "A23": {
+      "page": 155,
+      "samples": [
+        {
+          "title": "Distinguish the shared endpoint from a node address",
+          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
+        }
+      ]
+    },
+    "A24": {
+      "page": 115,
+      "samples": [
+        {
+          "title": "Trace the API certificate to its mounted files",
+          "yaml": "command:\n  - kube-apiserver\n  - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt\n  - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key\n  - --client-ca-file=/etc/kubernetes/pki/ca.crt"
+        }
+      ]
+    },
+    "N18": {
+      "page": 242,
+      "samples": [
+        {
+          "title": "Compare the EndpointSlice backend port and readiness",
+          "yaml": "ports:\n  - port: 8080\n    protocol: TCP\nendpoints:\n  - addresses: [\"10.244.2.8\"]\n    conditions:\n      ready: true"
+        }
+      ]
+    },
+    "N19": {
+      "page": 243,
+      "samples": [
+        {
+          "title": "Compare the EndpointSlice backend port and readiness",
+          "yaml": "ports:\n  - port: 8080\n    protocol: TCP\nendpoints:\n  - addresses: [\"10.244.2.8\"]\n    conditions:\n      ready: true"
+        }
+      ]
+    },
+    "N20": {
+      "page": 244,
+      "samples": [
+        {
+          "title": "Read node networking evidence alongside CNI logs",
+          "yaml": "spec:\n  podCIDR: 10.244.1.0/24\nstatus:\n  conditions:\n    - type: Ready\n      status: \"False\"\n      reason: KubeletNotReady"
+        }
+      ]
+    },
+    "N21": {
+      "page": 246,
+      "samples": []
+    },
+    "N22": {
+      "page": 247,
+      "samples": [
+        {
+          "title": "Read node networking evidence alongside CNI logs",
+          "yaml": "spec:\n  podCIDR: 10.244.1.0/24\nstatus:\n  conditions:\n    - type: Ready\n      status: \"False\"\n      reason: KubeletNotReady"
+        }
+      ]
+    },
+    "N23": {
+      "page": 252,
+      "samples": []
+    },
+    "N24": {
+      "page": 253,
+      "samples": []
+    },
+    "N25": {
+      "page": 261,
+      "samples": []
+    },
+    "N26": {
+      "page": 277,
+      "samples": []
+    },
+    "J26": {
+      "page": 258,
+      "samples": [
+        {
+          "title": "Inspect the Corefile inside the CoreDNS ConfigMap",
+          "yaml": "data:\n  Corefile: |\n    .:53 {\n        errors\n        kubernetes cluster.local\n        forward . /etc/resolv.conf\n        loop\n        reload\n    }"
+        }
+      ]
+    },
+    "W18": {
+      "page": 438,
+      "samples": []
+    },
+    "A25": {
+      "page": 149,
+      "samples": [
+        {
+          "title": "Distinguish the shared endpoint from a node address",
+          "yaml": "apiVersion: kubeadm.k8s.io/v1beta4\nkind: ClusterConfiguration\ncontrolPlaneEndpoint: api.lab:6443\nnetworking:\n  serviceSubnet: 10.96.0.0/12"
+        }
+      ]
+    },
+    "A26": {
+      "page": 175,
+      "samples": [
+        {
+          "title": "Read the client CSR signer and intended use",
+          "yaml": "spec:\n  signerName: kubernetes.io/kube-apiserver-client\n  usages:\n    - client auth"
+        }
+      ]
+    },
+    "T24": {
+      "page": 109,
+      "samples": [
+        {
+          "title": "Match the API client endpoint and etcd trust files",
+          "yaml": "command:\n  - kube-apiserver\n  - --etcd-servers=https://127.0.0.1:2379\n  - --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt\n  - --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt\n  - --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key"
+        }
+      ]
+    },
+    "J27": {
+      "page": 381,
+      "samples": [
+        {
+          "title": "Identify the proxy mode if kube-proxy is installed",
+          "yaml": "apiVersion: kubeproxy.config.k8s.io/v1alpha1\nkind: KubeProxyConfiguration\nmode: iptables\nclusterCIDR: 10.244.0.0/16"
+        }
+      ]
+    },
+    "T25": {
+      "page": 56,
+      "samples": [
+        {
+          "title": "Match the API client endpoint and etcd trust files",
+          "yaml": "command:\n  - kube-apiserver\n  - --etcd-servers=https://127.0.0.1:2379\n  - --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt\n  - --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt\n  - --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key"
+        }
+      ]
+    },
+    "T26": {
+      "page": 107,
+      "samples": [
+        {
+          "title": "Follow the volume name from container to host",
+          "yaml": "containers:\n  - name: etcd\n    volumeMounts:\n      - name: etcd-data\n        mountPath: /var/lib/etcd\nvolumes:\n  - name: etcd-data\n    hostPath:\n      path: /var/lib/etcd-restored"
+        }
+      ]
+    },
+    "A27": {
+      "page": 153,
+      "samples": [
+        {
+          "title": "Compare the join endpoint with the advertised address",
+          "yaml": "kind: JoinConfiguration\napiVersion: kubeadm.k8s.io/v1beta4\ndiscovery:\n  bootstrapToken:\n    apiServerEndpoint: api.lab:6443"
+        }
+      ]
+    },
+    "A28": {
+      "page": 154,
+      "samples": [
+        {
+          "title": "Compare the join endpoint with the advertised address",
+          "yaml": "kind: JoinConfiguration\napiVersion: kubeadm.k8s.io/v1beta4\ndiscovery:\n  bootstrapToken:\n    apiServerEndpoint: api.lab:6443"
+        }
+      ]
+    },
+    "P20": {
+      "page": 197,
+      "samples": [
+        {
+          "title": "Compare the rendered Deployment with release history",
+          "yaml": "spec:\n  replicas: 2\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.28"
+        }
+      ]
+    },
+    "P21": {
+      "page": 199,
+      "samples": [
+        {
+          "title": "Compare the rendered Deployment with release history",
+          "yaml": "spec:\n  replicas: 2\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.28"
+        }
+      ]
+    },
+    "P22": {
+      "page": 211,
+      "samples": []
+    },
+    "P23": {
+      "page": 213,
+      "samples": []
+    },
+    "W19": {
+      "page": 456,
+      "samples": []
+    },
+    "J28": {
+      "page": 362,
+      "samples": [
+        {
+          "title": "Read node networking evidence alongside CNI logs",
+          "yaml": "spec:\n  podCIDR: 10.244.1.0/24\nstatus:\n  conditions:\n    - type: Ready\n      status: \"False\"\n      reason: KubeletNotReady"
+        }
+      ]
+    },
+    "J29": {
+      "page": 404,
+      "samples": [
+        {
+          "title": "Check Pod DNS policy and the peer subdomain",
+          "yaml": "spec:\n  dnsPolicy: ClusterFirst\n  hostname: db-0\n  subdomain: peers"
+        }
+      ]
+    },
+    "F10": {
+      "page": 35,
+      "samples": [
+        {
+          "title": "Read object identity before editing a draft",
+          "yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web\n  namespace: shop\nspec:\n  containers:\n    - name: web\n      image: nginx:1.27"
+        }
+      ]
+    },
+    "T27": {
+      "page": 101,
+      "samples": [
+        {
+          "title": "Follow the volume name from container to host",
+          "yaml": "containers:\n  - name: etcd\n    volumeMounts:\n      - name: etcd-data\n        mountPath: /var/lib/etcd\nvolumes:\n  - name: etcd-data\n    hostPath:\n      path: /var/lib/etcd-restored"
+        }
+      ]
+    },
     "A29": {
-      "page": 164,
+      "page": 180,
       "samples": []
     },
     "N27": {
-      "page": 238,
+      "page": 254,
       "samples": []
     },
     "N28": {
-      "page": 239,
+      "page": 255,
       "samples": []
     },
     "J30": {
-      "page": 382,
+      "page": 402,
       "samples": [
         {
           "title": "Check Pod DNS policy and the peer subdomain",
@@ -1644,7 +1644,7 @@
       ]
     },
     "J31": {
-      "page": 383,
+      "page": 403,
       "samples": [
         {
           "title": "Check Pod DNS policy and the peer subdomain",
@@ -1653,7 +1653,7 @@
       ]
     },
     "S8": {
-      "page": 515,
+      "page": 551,
       "samples": [
         {
           "title": "Check the bound claim before touching the volume",
@@ -1662,7 +1662,7 @@
       ]
     },
     "T28": {
-      "page": 66,
+      "page": 74,
       "samples": [
         {
           "title": "Read the holder and heartbeat in a Lease",
@@ -1671,7 +1671,7 @@
       ]
     },
     "J32": {
-      "page": 389,
+      "page": 409,
       "samples": [
         {
           "title": "Read the destination selector and allowed source together",
@@ -1680,31 +1680,31 @@
       ]
     },
     "D15": {
-      "page": 482,
+      "page": 515,
       "samples": []
     },
     "D16": {
-      "page": 486,
+      "page": 519,
       "samples": []
     },
     "D17": {
-      "page": 487,
+      "page": 520,
       "samples": []
     },
     "W20": {
-      "page": 432,
+      "page": 452,
       "samples": []
     },
     "W21": {
-      "page": 433,
+      "page": 453,
       "samples": []
     },
     "S9": {
-      "page": 516,
+      "page": 552,
       "samples": []
     },
     "B1": {
-      "page": 565,
+      "page": 610,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -1713,7 +1713,7 @@
       ]
     },
     "B2": {
-      "page": 567,
+      "page": 612,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -1722,7 +1722,7 @@
       ]
     },
     "B3": {
-      "page": 569,
+      "page": 614,
       "samples": [
         {
           "title": "Check Pod DNS policy and the peer subdomain",
@@ -1731,7 +1731,7 @@
       ]
     },
     "B4": {
-      "page": 571,
+      "page": 616,
       "samples": [
         {
           "title": "Find the kubelet’s watched directory",
@@ -1740,7 +1740,7 @@
       ]
     },
     "B5": {
-      "page": 573,
+      "page": 618,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -1749,7 +1749,7 @@
       ]
     },
     "B6": {
-      "page": 575,
+      "page": 620,
       "samples": [
         {
           "title": "Read the holder and heartbeat in a Lease",
@@ -1758,7 +1758,7 @@
       ]
     },
     "B7": {
-      "page": 577,
+      "page": 622,
       "samples": [
         {
           "title": "Read the destination selector and allowed source together",
@@ -1767,7 +1767,7 @@
       ]
     },
     "B8": {
-      "page": 578,
+      "page": 623,
       "samples": [
         {
           "title": "Compare the rendered Deployment with release history",
@@ -1776,7 +1776,7 @@
       ]
     },
     "J1": {
-      "page": 330,
+      "page": 350,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -1785,7 +1785,7 @@
       ]
     },
     "J6": {
-      "page": 349,
+      "page": 369,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -1794,11 +1794,11 @@
       ]
     },
     "J10": {
-      "page": 368,
+      "page": 388,
       "samples": []
     },
     "J2": {
-      "page": 332,
+      "page": 352,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -1807,7 +1807,7 @@
       ]
     },
     "J3": {
-      "page": 337,
+      "page": 357,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -1816,7 +1816,7 @@
       ]
     },
     "J4": {
-      "page": 344,
+      "page": 364,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -1825,7 +1825,7 @@
       ]
     },
     "J5": {
-      "page": 348,
+      "page": 368,
       "samples": [
         {
           "title": "Read the destination selector and allowed source together",
@@ -1834,7 +1834,7 @@
       ]
     },
     "J7": {
-      "page": 356,
+      "page": 376,
       "samples": [
         {
           "title": "Identify the proxy mode if kube-proxy is installed",
@@ -1843,7 +1843,7 @@
       ]
     },
     "J8": {
-      "page": 362,
+      "page": 382,
       "samples": [
         {
           "title": "Identify the proxy mode if kube-proxy is installed",
@@ -1852,7 +1852,7 @@
       ]
     },
     "J9": {
-      "page": 363,
+      "page": 383,
       "samples": [
         {
           "title": "Follow the Service port to the target port",
@@ -1861,7 +1861,7 @@
       ]
     },
     "J11": {
-      "page": 373,
+      "page": 393,
       "samples": [
         {
           "title": "Inspect the Corefile inside the CoreDNS ConfigMap",
@@ -1870,7 +1870,7 @@
       ]
     },
     "J12": {
-      "page": 378,
+      "page": 398,
       "samples": [
         {
           "title": "Check Pod DNS policy and the peer subdomain",
@@ -1879,19 +1879,19 @@
       ]
     },
     "J13": {
-      "page": 385,
+      "page": 405,
       "samples": []
     },
     "J14": {
-      "page": 390,
+      "page": 410,
       "samples": []
     },
     "J15": {
-      "page": 394,
+      "page": 414,
       "samples": []
     },
     "L1a": {
-      "page": 429,
+      "page": 449,
       "samples": [
         {
           "title": "Compare requests and limits in the same container",
@@ -1900,7 +1900,7 @@
       ]
     },
     "L1b": {
-      "page": 429,
+      "page": 449,
       "samples": [
         {
           "title": "Compare desired, updated and available replicas",
@@ -1909,11 +1909,11 @@
       ]
     },
     "L2a": {
-      "page": 492,
+      "page": 525,
       "samples": []
     },
     "L2b": {
-      "page": 492,
+      "page": 525,
       "samples": [
         {
           "title": "Identify a gate blocking scheduling",
@@ -1922,7 +1922,7 @@
       ]
     },
     "L3a": {
-      "page": 439,
+      "page": 459,
       "samples": [
         {
           "title": "Find the failed container before reading previous logs",
@@ -1931,7 +1931,7 @@
       ]
     },
     "L3b": {
-      "page": 439,
+      "page": 459,
       "samples": [
         {
           "title": "Find the failed container before reading previous logs",
@@ -1940,7 +1940,7 @@
       ]
     },
     "L4a": {
-      "page": 350,
+      "page": 370,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -1949,7 +1949,7 @@
       ]
     },
     "L4b": {
-      "page": 350,
+      "page": 370,
       "samples": [
         {
           "title": "Follow the Service port to the target port",
@@ -1958,7 +1958,7 @@
       ]
     },
     "L5a": {
-      "page": 379,
+      "page": 399,
       "samples": [
         {
           "title": "Check Pod DNS policy and the peer subdomain",
@@ -1967,7 +1967,7 @@
       ]
     },
     "L5b": {
-      "page": 379,
+      "page": 399,
       "samples": [
         {
           "title": "Check Pod DNS policy and the peer subdomain",
@@ -1976,11 +1976,11 @@
       ]
     },
     "L6a": {
-      "page": 391,
+      "page": 411,
       "samples": []
     },
     "L6b": {
-      "page": 391,
+      "page": 411,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -1989,7 +1989,7 @@
       ]
     },
     "L7a": {
-      "page": 63,
+      "page": 71,
       "samples": [
         {
           "title": "Read the holder and heartbeat in a Lease",
@@ -1998,7 +1998,7 @@
       ]
     },
     "L7b": {
-      "page": 63,
+      "page": 71,
       "samples": [
         {
           "title": "Compare the kubelet runtime socket and cgroup driver",
@@ -2007,7 +2007,7 @@
       ]
     },
     "L8a": {
-      "page": 54,
+      "page": 62,
       "samples": [
         {
           "title": "Find the kubelet’s watched directory",
@@ -2016,7 +2016,7 @@
       ]
     },
     "L8b": {
-      "page": 54,
+      "page": 62,
       "samples": [
         {
           "title": "Match the API client endpoint and etcd trust files",
@@ -2025,7 +2025,7 @@
       ]
     },
     "L9a": {
-      "page": 80,
+      "page": 88,
       "samples": [
         {
           "title": "Match the API client endpoint and etcd trust files",
@@ -2034,7 +2034,7 @@
       ]
     },
     "L9b": {
-      "page": 80,
+      "page": 88,
       "samples": [
         {
           "title": "Match the API client endpoint and etcd trust files",
@@ -2043,7 +2043,7 @@
       ]
     },
     "L10a": {
-      "page": 518,
+      "page": 554,
       "samples": [
         {
           "title": "Inspect the StorageClass binding and expansion settings",
@@ -2052,7 +2052,7 @@
       ]
     },
     "L10b": {
-      "page": 518,
+      "page": 554,
       "samples": [
         {
           "title": "Check the bound claim before touching the volume",
@@ -2061,7 +2061,7 @@
       ]
     },
     "L11a": {
-      "page": 161,
+      "page": 177,
       "samples": [
         {
           "title": "Check the API group and exact verbs in a Role",
@@ -2070,7 +2070,7 @@
       ]
     },
     "L11b": {
-      "page": 161,
+      "page": 177,
       "samples": [
         {
           "title": "Check kubelet client rotation",
@@ -2079,7 +2079,7 @@
       ]
     },
     "L12a": {
-      "page": 422,
+      "page": 442,
       "samples": [
         {
           "title": "Read the CPU target as a percentage of requests",
@@ -2088,15 +2088,15 @@
       ]
     },
     "L12b": {
-      "page": 422,
+      "page": 442,
       "samples": []
     },
     "L13a": {
-      "page": 451,
+      "page": 471,
       "samples": []
     },
     "L13b": {
-      "page": 451,
+      "page": 471,
       "samples": [
         {
           "title": "Find the failed container before reading previous logs",
@@ -2105,7 +2105,7 @@
       ]
     },
     "L14a": {
-      "page": 415,
+      "page": 435,
       "samples": [
         {
           "title": "Compare requests and limits in the same container",
@@ -2114,7 +2114,7 @@
       ]
     },
     "L14b": {
-      "page": 415,
+      "page": 435,
       "samples": [
         {
           "title": "Trace an environment variable to its ConfigMap key",
@@ -2123,7 +2123,7 @@
       ]
     },
     "L15a": {
-      "page": 254,
+      "page": 274,
       "samples": [
         {
           "title": "Trace the Ingress path to a Service port",
@@ -2132,7 +2132,7 @@
       ]
     },
     "L15b": {
-      "page": 254,
+      "page": 274,
       "samples": [
         {
           "title": "Follow the parent listener and backend Service port",
@@ -2141,15 +2141,15 @@
       ]
     },
     "L16a": {
-      "page": 297,
+      "page": 317,
       "samples": []
     },
     "L16b": {
-      "page": 297,
+      "page": 317,
       "samples": []
     },
     "L17a": {
-      "page": 211,
+      "page": 227,
       "samples": [
         {
           "title": "Check the served version and CRD establishment",
@@ -2158,7 +2158,7 @@
       ]
     },
     "L17b": {
-      "page": 211,
+      "page": 227,
       "samples": [
         {
           "title": "Check the served version and CRD establishment",
@@ -2167,7 +2167,7 @@
       ]
     },
     "L18a": {
-      "page": 186,
+      "page": 202,
       "samples": [
         {
           "title": "Compare the rendered Deployment with release history",
@@ -2176,7 +2176,7 @@
       ]
     },
     "L18b": {
-      "page": 186,
+      "page": 202,
       "samples": [
         {
           "title": "Check the served version and CRD establishment",
@@ -2185,7 +2185,7 @@
       ]
     },
     "L19a": {
-      "page": 446,
+      "page": 466,
       "samples": [
         {
           "title": "Check how many disruptions are currently allowed",
@@ -2194,11 +2194,11 @@
       ]
     },
     "L19b": {
-      "page": 446,
+      "page": 466,
       "samples": []
     },
     "L20a": {
-      "page": 455,
+      "page": 475,
       "samples": [
         {
           "title": "Recognize the restart policy of a native sidecar",
@@ -2207,11 +2207,11 @@
       ]
     },
     "L20b": {
-      "page": 455,
+      "page": 475,
       "samples": []
     },
     "L21a": {
-      "page": 512,
+      "page": 548,
       "samples": [
         {
           "title": "Check the bound claim before touching the volume",
@@ -2220,7 +2220,7 @@
       ]
     },
     "L21b": {
-      "page": 512,
+      "page": 548,
       "samples": [
         {
           "title": "Inspect the StorageClass binding and expansion settings",
@@ -2229,7 +2229,7 @@
       ]
     },
     "L22a": {
-      "page": 152,
+      "page": 168,
       "samples": [
         {
           "title": "Trace the API certificate to its mounted files",
@@ -2238,11 +2238,11 @@
       ]
     },
     "L23a": {
-      "page": 204,
+      "page": 220,
       "samples": []
     },
     "L24a": {
-      "page": 334,
+      "page": 354,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -2251,7 +2251,7 @@
       ]
     },
     "L24b": {
-      "page": 334,
+      "page": 354,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -2260,7 +2260,7 @@
       ]
     },
     "L25a": {
-      "page": 345,
+      "page": 365,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -2269,7 +2269,7 @@
       ]
     },
     "L25b": {
-      "page": 345,
+      "page": 365,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -2278,7 +2278,7 @@
       ]
     },
     "L26a": {
-      "page": 339,
+      "page": 359,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -2287,7 +2287,7 @@
       ]
     },
     "L26b": {
-      "page": 339,
+      "page": 359,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -2296,7 +2296,7 @@
       ]
     },
     "L27a": {
-      "page": 353,
+      "page": 373,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -2305,7 +2305,7 @@
       ]
     },
     "L27b": {
-      "page": 353,
+      "page": 373,
       "samples": [
         {
           "title": "Follow the Service port to the target port",
@@ -2314,7 +2314,7 @@
       ]
     },
     "L28a": {
-      "page": 358,
+      "page": 378,
       "samples": [
         {
           "title": "Identify the proxy mode if kube-proxy is installed",
@@ -2323,7 +2323,7 @@
       ]
     },
     "L28b": {
-      "page": 358,
+      "page": 378,
       "samples": [
         {
           "title": "Identify the proxy mode if kube-proxy is installed",
@@ -2332,19 +2332,19 @@
       ]
     },
     "L29a": {
-      "page": 370,
+      "page": 390,
       "samples": []
     },
     "L29b": {
-      "page": 370,
+      "page": 390,
       "samples": []
     },
     "L30a": {
-      "page": 386,
+      "page": 406,
       "samples": []
     },
     "L30b": {
-      "page": 386,
+      "page": 406,
       "samples": [
         {
           "title": "Read node networking evidence alongside CNI logs",
@@ -2353,7 +2353,7 @@
       ]
     },
     "L31a": {
-      "page": 365,
+      "page": 385,
       "samples": [
         {
           "title": "Follow the Service port to the target port",
@@ -2362,7 +2362,7 @@
       ]
     },
     "L31b": {
-      "page": 365,
+      "page": 385,
       "samples": [
         {
           "title": "Trace the Ingress path to a Service port",
@@ -2371,7 +2371,7 @@
       ]
     },
     "L32a": {
-      "page": 375,
+      "page": 395,
       "samples": [
         {
           "title": "Inspect the Corefile inside the CoreDNS ConfigMap",
@@ -2380,7 +2380,7 @@
       ]
     },
     "L32b": {
-      "page": 375,
+      "page": 395,
       "samples": [
         {
           "title": "Follow the Service port to the target port",
@@ -2389,15 +2389,15 @@
       ]
     },
     "L33a": {
-      "page": 300,
+      "page": 320,
       "samples": []
     },
     "L33b": {
-      "page": 300,
+      "page": 320,
       "samples": []
     },
     "L34a": {
-      "page": 262,
+      "page": 282,
       "samples": [
         {
           "title": "Check controller ownership and observed generation",
@@ -2406,39 +2406,39 @@
       ]
     },
     "L34b": {
-      "page": 262,
+      "page": 282,
       "samples": []
     },
     "L35a": {
-      "page": 266,
+      "page": 286,
       "samples": []
     },
     "L35b": {
-      "page": 266,
+      "page": 286,
       "samples": []
     },
     "L36a": {
-      "page": 278,
+      "page": 298,
       "samples": []
     },
     "L36b": {
-      "page": 278,
+      "page": 298,
       "samples": []
     },
     "L37a": {
-      "page": 281,
+      "page": 301,
       "samples": []
     },
     "L37b": {
-      "page": 281,
+      "page": 301,
       "samples": []
     },
     "L38a": {
-      "page": 286,
+      "page": 306,
       "samples": []
     },
     "L38b": {
-      "page": 286,
+      "page": 306,
       "samples": [
         {
           "title": "Follow the parent listener and backend Service port",
@@ -2447,35 +2447,35 @@
       ]
     },
     "L39a": {
-      "page": 289,
+      "page": 309,
       "samples": []
     },
     "L39b": {
-      "page": 289,
+      "page": 309,
       "samples": []
     },
     "L40a": {
-      "page": 293,
+      "page": 313,
       "samples": []
     },
     "L40b": {
-      "page": 293,
+      "page": 313,
       "samples": []
     },
     "L41a": {
-      "page": 304,
+      "page": 324,
       "samples": []
     },
     "L41b": {
-      "page": 304,
+      "page": 324,
       "samples": []
     },
     "L42a": {
-      "page": 310,
+      "page": 330,
       "samples": []
     },
     "L42b": {
-      "page": 310,
+      "page": 330,
       "samples": [
         {
           "title": "Follow the parent listener and backend Service port",
@@ -2484,7 +2484,7 @@
       ]
     },
     "L43a": {
-      "page": 270,
+      "page": 290,
       "samples": [
         {
           "title": "Follow the parent listener and backend Service port",
@@ -2493,7 +2493,7 @@
       ]
     },
     "L43b": {
-      "page": 270,
+      "page": 290,
       "samples": [
         {
           "title": "Check controller ownership and observed generation",
@@ -2502,7 +2502,7 @@
       ]
     },
     "L44a": {
-      "page": 313,
+      "page": 333,
       "samples": [
         {
           "title": "Check controller ownership and observed generation",
@@ -2511,7 +2511,7 @@
       ]
     },
     "L44b": {
-      "page": 313,
+      "page": 333,
       "samples": [
         {
           "title": "Check controller ownership and observed generation",
@@ -2520,11 +2520,11 @@
       ]
     },
     "L45a": {
-      "page": 316,
+      "page": 336,
       "samples": []
     },
     "L45b": {
-      "page": 316,
+      "page": 336,
       "samples": [
         {
           "title": "Check controller ownership and observed generation",
@@ -2533,7 +2533,7 @@
       ]
     },
     "L46a": {
-      "page": 273,
+      "page": 293,
       "samples": [
         {
           "title": "Follow the parent listener and backend Service port",
@@ -2542,7 +2542,7 @@
       ]
     },
     "L46b": {
-      "page": 273,
+      "page": 293,
       "samples": [
         {
           "title": "Check controller ownership and observed generation",
@@ -2551,11 +2551,11 @@
       ]
     },
     "L47a": {
-      "page": 319,
+      "page": 339,
       "samples": []
     },
     "L47b": {
-      "page": 319,
+      "page": 339,
       "samples": [
         {
           "title": "Follow the parent listener and backend Service port",
@@ -2564,27 +2564,27 @@
       ]
     },
     "q1": {
-      "page": 550,
+      "page": 595,
       "samples": []
     },
     "q2": {
-      "page": 550,
+      "page": 595,
       "samples": []
     },
     "q3": {
-      "page": 550,
+      "page": 595,
       "samples": []
     },
     "q4": {
-      "page": 550,
+      "page": 595,
       "samples": []
     },
     "q5": {
-      "page": 550,
+      "page": 595,
       "samples": []
     },
     "q6": {
-      "page": 551,
+      "page": 596,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -2593,7 +2593,7 @@
       ]
     },
     "q7": {
-      "page": 551,
+      "page": 596,
       "samples": [
         {
           "title": "Trace an environment variable to its ConfigMap key",
@@ -2602,7 +2602,7 @@
       ]
     },
     "q8": {
-      "page": 551,
+      "page": 596,
       "samples": [
         {
           "title": "Check the API group and exact verbs in a Role",
@@ -2611,11 +2611,11 @@
       ]
     },
     "q9": {
-      "page": 551,
+      "page": 596,
       "samples": []
     },
     "q10": {
-      "page": 551,
+      "page": 596,
       "samples": [
         {
           "title": "Compare requests and limits in the same container",
@@ -2624,7 +2624,7 @@
       ]
     },
     "q11": {
-      "page": 558,
+      "page": 603,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -2633,7 +2633,7 @@
       ]
     },
     "q12": {
-      "page": 558,
+      "page": 603,
       "samples": [
         {
           "title": "Follow the Service port to the target port",
@@ -2642,19 +2642,19 @@
       ]
     },
     "q13": {
-      "page": 558,
+      "page": 603,
       "samples": []
     },
     "q14": {
-      "page": 558,
+      "page": 603,
       "samples": []
     },
     "q15": {
-      "page": 558,
+      "page": 603,
       "samples": []
     },
     "q16": {
-      "page": 562,
+      "page": 607,
       "samples": [
         {
           "title": "Compare the rendered Deployment with release history",
@@ -2663,7 +2663,7 @@
       ]
     },
     "q17": {
-      "page": 562,
+      "page": 607,
       "samples": [
         {
           "title": "Compare the rendered Deployment with release history",
@@ -2672,19 +2672,19 @@
       ]
     },
     "q18": {
-      "page": 562,
+      "page": 607,
       "samples": []
     },
     "q19": {
-      "page": 562,
+      "page": 607,
       "samples": []
     },
     "q20": {
-      "page": 562,
+      "page": 607,
       "samples": []
     },
     "m1": {
-      "page": 590,
+      "page": 635,
       "samples": [
         {
           "title": "Match the API client endpoint and etcd trust files",
@@ -2693,7 +2693,7 @@
       ]
     },
     "m2": {
-      "page": 590,
+      "page": 635,
       "samples": [
         {
           "title": "Distinguish the client listener from the peer listener",
@@ -2702,11 +2702,11 @@
       ]
     },
     "m3": {
-      "page": 590,
+      "page": 635,
       "samples": []
     },
     "m4": {
-      "page": 590,
+      "page": 635,
       "samples": [
         {
           "title": "Check the served version and CRD establishment",
@@ -2715,23 +2715,23 @@
       ]
     },
     "m5": {
-      "page": 590,
+      "page": 635,
       "samples": []
     },
     "m6": {
-      "page": 590,
+      "page": 635,
       "samples": []
     },
     "m7": {
-      "page": 590,
+      "page": 635,
       "samples": []
     },
     "m8": {
-      "page": 590,
+      "page": 635,
       "samples": []
     },
     "m9": {
-      "page": 593,
+      "page": 638,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -2740,15 +2740,15 @@
       ]
     },
     "m10": {
-      "page": 593,
+      "page": 638,
       "samples": []
     },
     "m11": {
-      "page": 593,
+      "page": 638,
       "samples": []
     },
     "m12": {
-      "page": 593,
+      "page": 638,
       "samples": [
         {
           "title": "Compare the kubelet runtime socket and cgroup driver",
@@ -2757,11 +2757,11 @@
       ]
     },
     "m13": {
-      "page": 593,
+      "page": 638,
       "samples": []
     },
     "m14": {
-      "page": 593,
+      "page": 638,
       "samples": [
         {
           "title": "Inspect the StorageClass binding and expansion settings",
@@ -2770,7 +2770,7 @@
       ]
     },
     "m15": {
-      "page": 593,
+      "page": 638,
       "samples": [
         {
           "title": "Check Pod DNS policy and the peer subdomain",
@@ -2779,7 +2779,7 @@
       ]
     },
     "m16": {
-      "page": 593,
+      "page": 638,
       "samples": [
         {
           "title": "Find the failed container before reading previous logs",
@@ -2788,7 +2788,7 @@
       ]
     },
     "W22": {
-      "page": 460,
+      "page": 480,
       "samples": [
         {
           "title": "Identify the StatefulSet peer Service and rollout boundary",
@@ -2797,7 +2797,7 @@
       ]
     },
     "W23": {
-      "page": 461,
+      "page": 481,
       "samples": [
         {
           "title": "Identify the StatefulSet peer Service and rollout boundary",
@@ -2806,23 +2806,23 @@
       ]
     },
     "W24": {
-      "page": 462,
+      "page": 482,
       "samples": []
     },
     "W25": {
-      "page": 463,
+      "page": 483,
       "samples": []
     },
     "W26": {
-      "page": 464,
+      "page": 484,
       "samples": []
     },
     "A30": {
-      "page": 166,
+      "page": 182,
       "samples": []
     },
     "A31": {
-      "page": 168,
+      "page": 184,
       "samples": [
         {
           "title": "Check the active context and its user",
@@ -2831,7 +2831,7 @@
       ]
     },
     "A32": {
-      "page": 170,
+      "page": 186,
       "samples": [
         {
           "title": "Check the active context and its user",
@@ -2840,19 +2840,19 @@
       ]
     },
     "D18": {
-      "page": 498,
+      "page": 531,
       "samples": []
     },
     "D19": {
-      "page": 499,
+      "page": 532,
       "samples": []
     },
     "D20": {
-      "page": 500,
+      "page": 533,
       "samples": []
     },
     "D21": {
-      "page": 502,
+      "page": 535,
       "samples": [
         {
           "title": "Read the holder and heartbeat in a Lease",
@@ -2861,7 +2861,7 @@
       ]
     },
     "J33": {
-      "page": 398,
+      "page": 418,
       "samples": [
         {
           "title": "Inspect the Corefile inside the CoreDNS ConfigMap",
@@ -2870,7 +2870,7 @@
       ]
     },
     "J34": {
-      "page": 400,
+      "page": 420,
       "samples": [
         {
           "title": "Compare the EndpointSlice backend port and readiness",
@@ -2879,7 +2879,7 @@
       ]
     },
     "T29": {
-      "page": 109,
+      "page": 117,
       "samples": [
         {
           "title": "Distinguish the client listener from the peer listener",
@@ -2888,7 +2888,7 @@
       ]
     },
     "T30": {
-      "page": 110,
+      "page": 118,
       "samples": [
         {
           "title": "Identify the event object and reason",
@@ -2897,7 +2897,7 @@
       ]
     },
     "T31": {
-      "page": 111,
+      "page": 119,
       "samples": [
         {
           "title": "Locate the terminated instance",
@@ -2906,7 +2906,7 @@
       ]
     },
     "T32": {
-      "page": 112,
+      "page": 120,
       "samples": [
         {
           "title": "Distinguish a Pod name from its UID",
@@ -2915,7 +2915,7 @@
       ]
     },
     "T33": {
-      "page": 113,
+      "page": 121,
       "samples": [
         {
           "title": "Read the source of a mounted volume",
@@ -2924,19 +2924,178 @@
       ]
     },
     "S10": {
-      "page": 526,
+      "page": 562,
       "samples": []
     },
     "S11": {
-      "page": 527,
+      "page": 563,
       "samples": []
     },
     "S12": {
-      "page": 528,
+      "page": 564,
       "samples": []
     },
     "S13": {
-      "page": 529,
+      "page": 565,
+      "samples": []
+    },
+    "F12": {
+      "page": 42,
+      "samples": [
+        {
+          "title": "Metrics API units",
+          "yaml": "usage:\n  cpu: 200000000n\n  memory: 102400Ki"
+        }
+      ]
+    },
+    "F13": {
+      "page": 43,
+      "samples": [
+        {
+          "title": "Port order",
+          "yaml": "spec:\n  ports:\n    - port: 80\n      targetPort: 8080"
+        }
+      ]
+    },
+    "F14": {
+      "page": 44,
+      "samples": [
+        {
+          "title": "The emitting container",
+          "yaml": "spec:\n  containers:\n    - name: app\n      image: busybox:1.36"
+        }
+      ]
+    },
+    "F15": {
+      "page": 45,
+      "samples": [
+        {
+          "title": "Backend address",
+          "yaml": "status:\n  podIP: 10.244.1.15"
+        }
+      ]
+    },
+    "A33": {
+      "page": 156,
+      "samples": [
+        {
+          "title": "Binding subject",
+          "yaml": "subjects:\n  - kind: ServiceAccount\n    name: reviewer\n    namespace: studio"
+        }
+      ]
+    },
+    "A34": {
+      "page": 157,
+      "samples": []
+    },
+    "A35": {
+      "page": 158,
+      "samples": [
+        {
+          "title": "Version after restart",
+          "yaml": "status:\n  nodeInfo:\n    kubeletVersion: v1.37.1"
+        }
+      ]
+    },
+    "T34": {
+      "page": 122,
+      "samples": [
+        {
+          "title": "Expected trust path",
+          "yaml": "authentication:\n  x509:\n    clientCAFile: /etc/kubernetes/pki/ca.crt"
+        }
+      ]
+    },
+    "T35": {
+      "page": 124,
+      "samples": [
+        {
+          "title": "Readiness target",
+          "yaml": "readinessProbe:\n  httpGet:\n    path: /readyz\n    port: 6443\n    scheme: HTTPS"
+        }
+      ]
+    },
+    "S14": {
+      "page": 566,
+      "samples": []
+    },
+    "S15": {
+      "page": 568,
+      "samples": [
+        {
+          "title": "Updated request",
+          "yaml": "spec:\n  resources:\n    requests:\n      storage: 64Mi"
+        }
+      ]
+    },
+    "S16": {
+      "page": 569,
+      "samples": []
+    },
+    "S17": {
+      "page": 570,
+      "samples": []
+    },
+    "W27": {
+      "page": 485,
+      "samples": []
+    },
+    "W28": {
+      "page": 486,
+      "samples": []
+    },
+    "W29": {
+      "page": 487,
+      "samples": []
+    },
+    "W30": {
+      "page": 488,
+      "samples": []
+    },
+    "W31": {
+      "page": 489,
+      "samples": []
+    },
+    "W32": {
+      "page": 491,
+      "samples": [
+        {
+          "title": "Historical application image",
+          "yaml": "containers:\n  - name: app\n    image: nginx:1.28"
+        }
+      ]
+    },
+    "W33": {
+      "page": 492,
+      "samples": []
+    },
+    "W34": {
+      "page": 493,
+      "samples": []
+    },
+    "W35": {
+      "page": 494,
+      "samples": []
+    },
+    "D22": {
+      "page": 536,
+      "samples": []
+    },
+    "D23": {
+      "page": 537,
+      "samples": []
+    },
+    "N29": {
+      "page": 263,
+      "samples": [
+        {
+          "title": "Pod labels",
+          "yaml": "metadata:\n  labels:\n    app: front\n    track: live"
+        }
+      ]
+    },
+    "N30": {
+      "page": 264,
       "samples": []
     }
   }

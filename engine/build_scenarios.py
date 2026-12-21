@@ -135,7 +135,8 @@ for q in sorted(bank,key=order):
     path=('course-'+group.lower() if len(group)==1 else group)+'/'+slug(q)
     generate(q,[q],path,q+' · '+c['title'],group)
     if q in advanced.IDS:
-        matrix.append(f"| [{q}]({path}/task.md) | Two-node kubeadm | {c['prompt']} |")
+        image='Isolated kind' if c['mode']=='kind' else 'Two-node kubeadm'
+        matrix.append(f"| [{q}]({path}/task.md) | {image} | {c['prompt']} |")
     if q in practice.CASES:
         scope=practice.NATIVE.get(q) or c['note'].split(' Use only kind-exam.')[0].split(' Envoy Gateway is installed.')[0]
         image={'cluster':'Two-node kubeadm','kind':'Isolated kind','gateway':'Envoy Gateway'}[c['mode']]

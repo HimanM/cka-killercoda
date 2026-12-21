@@ -1,0 +1,6 @@
+Copyright The Kubernetes Authors. Licensed under Apache-2.0.
+Adapted for the disposable S15 lab. Removed snapshot and unused identity resources and renamed RBAC grants.
+https://github.com/kubernetes-csi/csi-driver-host-path/tree/v1.19.0/deploy/kubernetes-1.35/hostpath
+https://github.com/kubernetes-csi/external-attacher/blob/v4.13.0/deploy/kubernetes/rbac.yaml
+https://github.com/kubernetes-csi/external-provisioner/blob/v6.4.0/deploy/kubernetes/rbac.yaml
+https://github.com/kubernetes-csi/external-resizer/blob/v2.3.0/deploy/kubernetes/rbac.yaml

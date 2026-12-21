@@ -13,6 +13,12 @@ def need(ids, *files):
         FILES.setdefault(q, []).extend(files)
 
 
+need('F12','nodes.top','pods.top')
+need('W28','queue.yaml')
+need('W29','health.yaml')
+need('T34','cka-recovery/config.yaml')
+need('T35','cka-recovery/kube-apiserver.yaml')
+need('S14','worker.txt','value.txt')
 need('T32', 'relay-before.uid', 'relay-before.log')
 need('S11', 'disk.txt')
 need('W2', 'token')

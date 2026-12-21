@@ -43,6 +43,7 @@ def init(q,s):
     if subprocess.run(['bash',str(HERE/'fault/setup.sh'),q],timeout=950).returncode:
         raise RuntimeError('Nested cluster setup failed. See the preceding output.')
     active();require(health(),'Missing baseline API')
+    if q=='A35':return
     if q in ('B1','L24a'):
         require(not get('ds/kube-flannel-ds','kube-flannel',True),'CNI already exists')
     elif q in ('B2','L30b'):

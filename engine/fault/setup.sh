@@ -2,8 +2,8 @@
 # Only a newly created kind cluster is targeted. Never use an ambient kubeconfig.
 set -euo pipefail
 umask 077
-case "$1" in B[1-6]|L[0-9]*[ab]|T[0-9]*|m[0-9]*|J[0-9]*) ;; *) exit 2;; esac
-case "$1" in L2a|L7a|L7b|L11b|L13a|L19b|L24b|L25a|L25b|L26a|L26b|L28a|L28b|T8|J2|J3|J7|J9|J28|m12) count=2;; *) count=1;; esac
+case "$1" in A35|B[1-6]|L[0-9]*[ab]|T[0-9]*|m[0-9]*|J[0-9]*) ;; *) exit 2;; esac
+case "$1" in A35|L2a|L7a|L7b|L11b|L13a|L19b|L24b|L25a|L25b|L26a|L26b|L28a|L28b|T8|J2|J3|J7|J9|J28|m12) count=2;; *) count=1;; esac
 case "$1" in L24a) set -- B1;; esac
 test "$(uname -sm)" = 'Linux x86_64'
 docker info >/dev/null
