@@ -58,6 +58,15 @@ for node in $(kind get nodes --name exam); do
 done
 kubectl get ns kube-system -o jsonpath='{.metadata.uid}' >uid
 kubectl create ns drill
+# A namespace can exist before the controller creates its default account.
+# B1 and L24a deliberately have no CNI yet, so waiting for node readiness here
+# would deadlock the exercise. Only wait for the prerequisite for Pod admission.
+if ! kubectl -n drill wait --for=create serviceaccount/default --timeout=90s; then
+  echo 'Cannot create drill/probe because drill/default is unavailable.' >&2
+  kubectl -n drill get serviceaccounts >&2 || true
+  kubectl -n kube-system get pods -l component=kube-controller-manager >&2 || true
+  exit 1
+fi
 if test "$1" != B1; then
   if test "$1" != A35; then
     kubectl apply -f flannel.yaml

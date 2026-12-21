@@ -88,3 +88,32 @@ jobs:
           kubectl -n shop logs deploy/checkout -c app --previous || true
           kubectl -n shop logs checkout -c app --previous || true
           kubectl get events -A --sort-by=.metadata.creationTimestamp | tail -40 || true
+
+  flannel:
+    strategy:
+      fail-fast: false
+      matrix:
+        lab: [B1, L24a, B2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Launch the nested lab, check the fault and restore Pod networking
+        env:
+          EXERCISE: ${{ matrix.lab }}
+        run: |
+          sudo env PATH="$PATH" HOME="$RUNNER_TEMP/student" GITHUB_ACTIONS=true bash engine/fault/test_network.sh "$EXERCISE"
+      - name: Show nested cluster diagnostics
+        if: failure()
+        run: |
+          sudo tail -60 "$RUNNER_TEMP/student/.cka-start/setup.log" || true
+          sudo env HOME="$RUNNER_TEMP/student" bash <<'SH'
+          source ~/fault/env || exit 0
+          test "$(kubectl config current-context)" = kind-exam || exit 0
+          kubectl get nodes -o wide
+          kubectl get pods -A -o wide
+          kubectl -n kube-flannel logs ds/kube-flannel-ds -c kube-flannel --tail=35
+          kubectl get events -A --sort-by=.metadata.creationTimestamp | tail -35
+          SH
