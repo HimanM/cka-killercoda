@@ -19,11 +19,12 @@ def answer(name):
     return f.read_text().strip() if f.is_file() and not f.is_symlink() and f.stat().st_size <= 8192 else ''
 
 
-def warning(ns, obj, reason):
+def has_event(ns, obj, reason, event_type=None):
     # Events for a previous object with this name must never satisfy startup.
     events = json.loads(k('-n', ns, 'get', 'events', '--field-selector',
                          'involvedObject.uid='+uid(obj), '-o', 'json'))['items']
-    return any(ev['type']=='Warning' and ev['reason']==reason for ev in events)
+    return any(ev['reason']==reason and (event_type is None or ev['type']==event_type)
+               for ev in events)
 
 
 def logs(ns, name, previous=False):
@@ -87,7 +88,7 @@ def setup(q, s):
         until(previous_available,'previous and current checkout logs')
     else:
         reason='FailedScheduling' if q=='T30' else 'FailedMount'
-        until(lambda:warning(bad,get('pod/'+name,bad),reason),reason+' event')
+        until(lambda:has_event(bad,get('pod/'+name,bad),reason,'Warning'),reason+' event')
 
 
 def check(q,s):
@@ -168,8 +169,10 @@ def storage(q,s):
         c=claim('archive','','2Gi')
         c['spec']['selector']={'matchLabels':{'lab.example/volume':'archive'}}
         k('label','pv',name,'lab.example/volume=archive')
-        s['empty']=uid(create(c))
-        until(lambda:warning(NS,get('pvc/archive',NS),'FailedBinding'),'FailedBinding for empty claim')
+        empty=create(c)
+        s['empty']=uid(empty)
+        # The PV controller reports no match as Normal/FailedBinding on 1.37.
+        until(lambda:has_event(NS,empty,'FailedBinding'),'FailedBinding for empty claim')
     else:
         require(not get('sc/cka-session',optional=True),'Class cka-session already exists')
         # Prefer an installed local-path provisioner. Native playgrounds vary.

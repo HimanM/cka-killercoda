@@ -17,6 +17,18 @@ class Checks(unittest.TestCase):
             mock.start()
             self.addCleanup(mock.stop)
 
+    def test_binding_reason_is_independent_of_event_type(self):
+        import evidence as e
+        claim = {'metadata': {'uid': 'original'}}
+        for kind in ('Normal', 'Warning'):
+            with self.subTest(kind=kind), patch.object(e, 'k') as read:
+                read.return_value = '{"items":[{"reason":"FailedBinding","type":"'+kind+'"}]}'
+                self.assertTrue(e.has_event('vault', claim, 'FailedBinding'))
+                read.assert_called_once_with('-n', 'vault', 'get', 'events', '--field-selector',
+                                             'involvedObject.uid=original', '-o', 'json')
+                self.assertFalse(e.has_event('vault', claim, 'FailedMount'))
+                self.assertEqual(e.has_event('vault', claim, 'FailedBinding', 'Warning'), kind=='Warning')
+
     def test_shared_log_starts_with_two_separate_mounts(self):
         import workloads as w
         state={}
