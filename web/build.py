@@ -1,6 +1,7 @@
 """Generate the GitHub Pages site directly from the published course. Python 3.10+."""
 import argparse
 import copy
+import hashlib
 import json
 import re
 import shutil
@@ -102,8 +103,24 @@ def doclink(url, title):
     return external(url, title, "doclink")
 
 
+def load_icons():
+    # Embed the actual shapes so the header never depends on a second SVG request.
+    source = (HERE / "assets/icons.svg").read_text(encoding="utf-8")
+    symbols = ET.fromstring(source.replace(' xmlns="http://www.w3.org/2000/svg"', "", 1))
+    icons = {}
+    for symbol in symbols:
+        shapes = "".join(ET.tostring(node, encoding="unicode") for node in symbol)
+        icons[symbol.attrib["id"]] = (
+            f'<svg class="icon" aria-hidden="true" viewBox="{symbol.attrib["viewBox"]}">{shapes}</svg>'
+        )
+    return icons
+
+
+ICONS = load_icons()
+
+
 def icon(name):
-    return f'<svg class="icon" aria-hidden="true"><use href="@ROOT@assets/icons.svg#{name}"/></svg>'
+    return ICONS[name]
 
 
 def theme_picker():
@@ -114,7 +131,7 @@ def theme_picker():
     )
     return f"""<div class="theme-picker">
 <button id="theme-toggle" type="button" aria-controls="theme-options" aria-expanded="false"
-        aria-label="Choose theme" title="Choose theme">{icon("auto")}{icon("down")}</button>
+        aria-label="Choose theme" title="Choose theme">{icon("auto")}<span>Auto</span>{icon("down")}</button>
 <div id="theme-options" role="group" aria-label="Color theme" hidden>{choices}</div>
 </div>"""
 
@@ -237,6 +254,12 @@ class Site:
         self.help = read(ENGINE / "answers/help.json")
         if set(self.guide["questions"]) != set(self.exercises):
             raise ValueError("Guide page map and exercises differ")
+        # The HTML, styles and scripts may have different cache ages on GitHub Pages.
+        self.assets = {}
+        for filename in ("site.css", "site.js", "theme.js"):
+            src = HERE / "assets" / filename
+            digest = hashlib.sha256(src.read_bytes()).hexdigest()[:16]
+            self.assets[filename] = f"{src.stem}.{digest}{src.suffix}"
         self.pages = []
         self.urls = []
 
@@ -348,9 +371,9 @@ class Site:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {self.metadata(path, title)}
-<script src="@ROOT@assets/theme.js"></script>
-<link rel="stylesheet" href="@ROOT@assets/site.css">
-<script src="@ROOT@assets/site.js" defer></script>
+<script src="@ROOT@assets/{self.assets['theme.js']}"></script>
+<link rel="stylesheet" href="@ROOT@assets/{self.assets['site.css']}">
+<script src="@ROOT@assets/{self.assets['site.js']}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -552,7 +575,10 @@ class Site:
     def build(self):
         if self.output.exists() and any(self.output.iterdir()):
             raise ValueError("Choose an empty output directory to avoid publishing unrelated files")
+        # Keep the plain URLs for previously cached pages during the transition.
         shutil.copytree(HERE / "assets", self.output / "assets")
+        for filename, versioned in self.assets.items():
+            shutil.copyfile(HERE / "assets" / filename, self.output / "assets" / versioned)
         pdf = (ROOT / self.guide["pdf"]).resolve()
         if pdf.parent != ROOT / "docs" or pdf.suffix != ".pdf":
             raise ValueError("Expected the guide PDF under docs/")
@@ -589,6 +615,10 @@ class Site:
                     f'<meta property="og:image" content="{data["image"]}">' not in body or
                     f'<meta name="description" content="{esc(data["description"])}">' not in body):
                 raise ValueError(f"Page metadata mismatch on {page}")
+            if any(f'assets/{name}"' not in body for name in self.assets.values()):
+                raise ValueError(f"Unversioned site assets on {page}")
+            if "icons.svg#" in body or body.count('id="theme-toggle"') != 1:
+                raise ValueError(f"Missing theme control or external icon dependency on {page}")
             if relative == "roadmap/":
                 if re.findall(r'data-done="([^"]+)"', body) != self.route:
                     raise ValueError("Incomplete roadmap checklist")

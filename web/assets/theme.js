@@ -16,9 +16,10 @@
     apply();
   }
   read();
-  system.addEventListener("change", apply);
+  if (system.addEventListener) system.addEventListener("change", apply);
+  else if (system.addListener) system.addListener(apply);
 
-  document.addEventListener("DOMContentLoaded", () => {
+  function initPicker() {
     const picker = document.querySelector(".theme-picker");
     const toggle = document.getElementById("theme-toggle");
     const group = document.getElementById("theme-options");
@@ -29,6 +30,7 @@
         button.setAttribute("aria-pressed", String(selected));
         if (selected) {
           const label = "Choose theme (" + button.textContent + ")";
+          toggle.querySelector("span").textContent = button.textContent;
           toggle.title = label;
           toggle.setAttribute("aria-label", label);
           toggle.firstElementChild.replaceWith(button.firstElementChild.cloneNode(true));
@@ -74,5 +76,7 @@
       if (event.persisted) { read(); update(); }
     });
     update();
-  });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initPicker);
+  else initPicker();
 })();
