@@ -42,10 +42,11 @@ ls -l /root/*.next
 install -m 755 /root/kubeadm.next /usr/bin/kubeadm
 kubeadm version -o short
 kubeadm upgrade plan v1.37.1
-kubeadm upgrade apply v1.37.1
+kubeadm upgrade apply v1.37.1 \
+  --ignore-preflight-errors=SystemVerification
 ```{{copy}}
 
-Use the paths printed by command -v if they differ from the examples. Confirm the target when prompted. kubeadm updates static Pod manifests and configuration. Watch the upgrade output until it completes. If a pull fails, inspect the named image before proceeding. Leave the API certificates and stored data in place.
+Only in this disposable kind node, the host kernel configuration can be invisible. The flag permits that specific preflight check to warn. On a real host, omit the flag and investigate failures. Use the paths printed by command -v. Confirm the target, then wait for kubeadm to update the static Pods.
 
 **03   Drain before restarting the node agent**
 

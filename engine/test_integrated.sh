@@ -71,7 +71,7 @@ case "$id" in
 export KUBECONFIG=/etc/kubernetes/admin.conf
 install -m 755 /root/kubeadm.next /usr/bin/kubeadm
 kubeadm upgrade plan v1.37.1
-kubeadm upgrade apply v1.37.1 -y
+kubeadm upgrade apply v1.37.1 --ignore-preflight-errors=SystemVerification -y
 kubectl drain exam-control-plane --ignore-daemonsets --delete-emptydir-data --force --timeout=180s
 systemctl stop kubelet
 install -m 755 /root/kubelet.next /usr/bin/kubelet
