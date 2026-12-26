@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A user’s request shows Approved but the exported file is empty. Repair the handoff without signing a new administrative identity or sharing the CA key. Use the intended CSR name from A3.
+A user's CertificateSigningRequest (`mira-lab`) shows `Approved`, but the exported certificate file is empty. Identify the status field containing the issued certificate without creating a new administrative identity.
 
-#### Question
+### Question
 
 Status field containing an issued CSR certificate, using dot notation
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A26.answer`.
 
-`vi ~/A26.answer`
-
-Select **Check** or run `verifyexam A26`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -72,7 +70,7 @@ k --kubeconfig=mira.config -n shop auth can-i get pods
 k --kubeconfig=mira.config -n shop auth can-i delete secrets
 ```{{copy}}
 
-Build the isolated kubeconfig as in A9 before the final checks. The common name identifies the user. Organization entries can become groups. Use a namespaced RoleBinding for ordinary access.
+Build an isolated kubeconfig with the key and issued certificate before the final checks. The common name identifies the user. Organization entries can become groups. Use a namespaced RoleBinding for ordinary access.
 
 A trusted client certificate can still receive Forbidden. Confirm the authenticated username before changing RBAC. Reissuing a broader credential obscures the original fault.
 
@@ -89,4 +87,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help A26`
+Terminal help: startexam help A26

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Network 04   /   Two Pods on w1 communicate. The same client times out only against a backend on w2.
+Two Pods on `w1` communicate. The same client times out only against a backend on `w2`.
 
-#### Question
+### Question
 
 Give the Linux command prefix for looking up the remote Pod IP route
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L25b.answer`.
 
-`vi ~/L25b.answer`
-
-Select **Check** or run `verifyexam L25b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -52,4 +50,4 @@ Do not expand an address pool into existing host, Service or VPN ranges. An avai
 
 </details>
 
-Terminal help: `startexam help L25b`
+Terminal help: startexam help L25b

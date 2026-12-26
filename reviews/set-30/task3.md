@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 17   /   The route names web-typo. Resolve BackendNotFound without creating another Service.
+The route names `web-typo`. Resolve `BackendNotFound` without creating another Service.
 
-#### Question
+### Question
 
 Give the corrected backend name
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L42a.answer`.
 
-`vi ~/L42a.answer`
-
-Select **Check** or run `verifyexam L42a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ Correct the intended backendRef name to web and compare its port with the Servic
 
 </details>
 
-Terminal help: `startexam help L42a`
+Terminal help: startexam help L42a

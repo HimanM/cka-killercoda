@@ -1,16 +1,14 @@
 **L7a · Read the host before changing the node**
 
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 11   /   A worker stops updating its lease after a reboot. The runtime is active but kubelet is failed.
+A worker stops updating its lease after a reboot. The runtime is active but kubelet is failed.
 
-#### Question
+### Question
 
 Give the systemd service and the Lease spec field used to confirm recovery
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/L7a.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L7a.answer`.
 
 ---
 

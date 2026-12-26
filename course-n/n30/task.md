@@ -1,6 +1,11 @@
-#### Expose studio/web as ClusterIP Service web on 80 targeting 8080. In studio create standalone ReplicaSet lookup and Deployment dns, each with two replicas, label app equal to its controller name and container tools using busybox:1.36 sleeping 3600. From lookup save nslookup of web.studio.svc.cluster.local in ~/lookup.txt. From dns save kubernetes.default.svc.cluster.local in ~/dns.txt.
+In namespace `studio`, configure Service exposure and compare DNS resolution from two controllers:
+- Expose Pod `web` in namespace `studio` as `ClusterIP` Service `web` on port `80` with `targetPort` `8080`.
+- Create standalone `ReplicaSet` `lookup` in namespace `studio` with `2` replicas, label `app=lookup`, and container `tools` using image `busybox:1.36` sleeping `3600` seconds.
+- Create `Deployment` `dns` in namespace `studio` with `2` replicas, label `app=dns`, and container `tools` using image `busybox:1.36` sleeping `3600` seconds.
+- From a Pod in `ReplicaSet` `lookup`, run a DNS lookup for `web.studio.svc.cluster.local` and save the output to `~/lookup.txt`.
+- From a Pod in `Deployment` `dns`, run a DNS lookup for `kubernetes.default.svc.cluster.local` and save the output to `~/dns.txt`.
 
-Select **Check** or run `verifyexam N30`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -92,4 +97,4 @@ A ReplicaSet requires a selector matching its Pod template. Look for four client
 
 </details>
 
-Terminal help: `startexam help N30`
+Terminal help: startexam help N30

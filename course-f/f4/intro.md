@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Write only the CRD names in API group cert-manager.io to /tmp/types. Sort them alphabetically, one per line. Exclude the separate acme.cert-manager.io group, even though it ends in the same text.
+List the CustomResourceDefinition names in API group `cert-manager.io` sorted alphabetically, one per line, and save them to `/tmp/types`. Exclude CRDs in `acme.cert-manager.io`.
 
-#### Question
+### Question
 
 Give the exact CRD spec field used for equality filtering and the requested group
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/F4.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/F4.answer`.
 
 ---
 

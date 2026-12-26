@@ -1,6 +1,6 @@
-#### B   User lina may fetch only the ConfigMap named banner in shop. Deny listing and reading other ConfigMaps. Assume no existing grants.
+Grant user `lina` permission to get only ConfigMap `banner` in namespace `shop`. Deny listing and reading other ConfigMaps. Assume no existing grants.
 
-Create the narrow grant for lina in shop.
+Create the narrow RBAC grant for user `lina` in namespace `shop`.
 
 ---
 

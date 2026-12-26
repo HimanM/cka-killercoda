@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   A three-voter etcd cluster also has one learner. One voter is unavailable. Is it safe to restart another healthy voter?
+A `3`-voter `etcd` cluster also has `1` learner member, and one voter is unavailable. Determine whether it is safe to restart another healthy voter.
 
-#### Question
+### Question
 
 Is another voter restart safe? Give yes/no and the required number of available voters
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X10b.answer`.
 
-`vi ~/X10b.answer`
-
-Select **Check** or run `verifyexam X10b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X10b.answer`
 no 2
 ```{{copy}}
 
-**Answer B   Count voting members**
+**Count voting members**
 
 ```bash
 etcdctl member list -w table
@@ -46,7 +44,7 @@ etcdctl endpoint status --cluster -w table
 etcdctl endpoint health --cluster
 ```{{copy}}
 
-Use the ETCDCTL settings in T4 on a healthy member. Three voters require two votes. A learner cannot supply the missing vote. Defer the restart and restore redundancy first.
+Use the `ETCDCTL_*` TLS settings from `/etc/kubernetes/pki/etcd` on a healthy member. Three voters require two votes. A learner cannot supply the missing vote. Defer the restart and restore redundancy first.
 
 Voters · Minimum votes required  
 
@@ -74,4 +72,4 @@ command:
 
 </details>
 
-Terminal help: `startexam help X10b`
+Terminal help: startexam help X10b

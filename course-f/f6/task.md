@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Create drafts for six independent tasks. Use a public IngressClass, NodePort 30080, an app=web selector, a non-preempting priority of 8999, a namespace quota and an hourly UTC date command.
+Prepare YAML drafts for six independent resources in namespace `shop` (and cluster scope for the PriorityClass): an Ingress using IngressClass `public`, a NodePort Service on node port `30080` selecting `app=web`, a PodDisruptionBudget, a PriorityClass with preemption policy `Never` and value `8999`, a ResourceQuota, and a CronJob running an hourly UTC `date` command.
 
-#### Question
+### Question
 
 Non-preempting policy value, priority and five-field hourly cron expression
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/F6.answer`.
 
-`vi ~/F6.answer`
-
-Select **Check** or run `verifyexam F6`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -96,4 +94,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help F6`
+Terminal help: startexam help F6

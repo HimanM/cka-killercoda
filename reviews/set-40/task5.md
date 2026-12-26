@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A previous snapshot contains shop/release with color blue. The current value is green. Restore the earlier state in an isolated lab and show that new writes work. Do not count a healthy socket as success.
+A prior snapshot contains ConfigMap `release` with `color=blue` in namespace `shop`, whereas the live ConfigMap currently has `color=green`.
+- Restore the earlier state in an isolated lab and verify that new writes succeed without relying solely on a healthy socket.
 
-#### Question
+### Question
 
 Expected recovered color and the kubectl verb for changing one field to test a write
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T12.answer`.
 
-`vi ~/T12.answer`
-
-Select **Check** or run `verifyexam T12`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -40,7 +39,7 @@ blue patch
 
 **Make the before and after states unambiguous**
 
-On a fresh lab namespace create the marker. Take the T4 snapshot after the first command and before changing the value.
+On a fresh lab namespace create the marker. Take the snapshot after the first command and before changing the value.
 
 ```bash
 kubectl -n shop create configmap release --from-literal=color=blue
@@ -52,7 +51,7 @@ kubectl -n shop get cm release -o jsonpath='{.data.color}{"\n"}'
 
 **Restore and verify independently**
 
-For a single-node kubeadm lab follow T5-T6. In the test behind this example the API and etcd were separate local processes. After simulated failure, the API was stopped, a fresh directory was restored and etcd was brought back before restarting the API.
+For a single-node kubeadm lab, perform an offline restore into a new directory and update the static Pod hostPath. In the test behind this example the API and etcd were separate local processes. After simulated failure, the API was stopped, a fresh directory was restored and etcd was brought back before restarting the API.
 
 ```bash
 kubectl get --raw=/readyz
@@ -75,4 +74,4 @@ Use a dedicated verification object only in an authorized lab. On a task asking 
 
 </details>
 
-Terminal help: `startexam help T12`
+Terminal help: startexam help T12

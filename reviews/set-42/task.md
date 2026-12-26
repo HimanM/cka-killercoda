@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Two files have the same size, reported revision, key count and displayed hash. The backup directory contains a trusted checksum for the original. Which evidence can distinguish the files before a cutover?
+Two `etcd` snapshot files report the same size, revision, key count, and database hash, and the backup directory contains a trusted checksum for the original file.
+- Identify which verification method distinguishes the intact snapshot from the corrupted copy before cutover.
 
-#### Question
+### Question
 
 Command and flag to verify a saved SHA-256 checklist
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T20.answer`.
 
-`vi ~/T20.answer`
-
-Select **Check** or run `verifyexam T20`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -60,7 +59,7 @@ Damaged copy · A single byte of the appended checksum differed. Both status tab
 
 Restore attempt on the copy · etcdutl stopped with an expected sha256 mismatch. The damaged file was never started.  
 
-Restore from the original · The integrity check passed. A fresh member started with the expected revision bump. T22 verifies the Kubernetes data.  
+Restore from the original · The integrity check passed. A fresh member started with the expected revision bump. Verify the restored Kubernetes object separately.  
 
 **Optional restore rehearsal in an isolated location**
 
@@ -70,10 +69,10 @@ test ! -e /var/backups/cka/check-may
 etcdutl snapshot restore may.db --data-dir /var/backups/cka/check-may
 ```{{copy}}
 
-Proceed only if the path does not exist and the protected filesystem has capacity. This creates an offline test directory with default membership. Never point the real static Pod at it. T5 covers deployment-specific restore settings.
+Proceed only if the path does not exist and the protected filesystem has capacity. This creates an offline test directory with default membership. Never point the real static Pod at it. Supply deployment-specific member name, peer URL, and revision flags for a live restore.
 
 A live snapshot saved through etcdctl carries an integrity checksum. A copied member/snap/db may lack it and omit recent WAL data. Never use --skip-hash-check to force a damaged live snapshot through validation.
 
 </details>
 
-Terminal help: `startexam help T20`
+Terminal help: startexam help T20

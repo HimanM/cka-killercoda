@@ -1,14 +1,14 @@
-**Namespace** `repair`
+**Namespace:** `repair`
 
-#### Change mode ConfigMap key MODE to prod. Inject only that key as MODE into the nginx container of Deployment web via configMapKeyRef. No literal values. Verify the new environment.
+Change ConfigMap `mode` key `MODE` to `prod` in namespace `repair`. Inject only that key as `MODE` into container `nginx` of Deployment `web` via `configMapKeyRef`, with no literal values, and verify the new environment.
 
-Keep the original web Deployment and clients. Verify the intended behavior in addition to the object.
+Keep the original Deployment `web` and client Pods in namespace `repair`. Verify the intended behavior in addition to the object.
 
-Select **Check** or run `verifyexam q7`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Run each command separately. For the full set, grade with verifyexam cka-mock 2. See K17 for the answer key and check live behavior separately.
+Run each command separately. For the full set, grade with `verifyexam cka-mock 2` and check live behavior separately.
 
 </details>
 
@@ -26,7 +26,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-Answer B2   Generate the key reference
+Generate the key reference
 
 ```bash
 kubectl -n repair patch cm mode --type=merge -p '{"data":{"MODE":"prod"}}'
@@ -52,4 +52,4 @@ env:
 
 </details>
 
-Terminal help: `startexam help q7`
+Terminal help: startexam help q7

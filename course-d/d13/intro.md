@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Three lab nodes have distinct hostnames. Nodes one and two have disk=ssd. Node three is still labelled disk=hdd after a confirmed SSD upgrade. Three Pods use the rules below. Correct only a stale node label and preserve hard separation.
+Three cluster nodes have distinct hostnames: nodes `one` and `two` carry label `disk=ssd`, while node `three` still carries `disk=hdd` after a confirmed SSD upgrade. A `3`-replica workload requires `disk=ssd` and hard Pod anti-affinity across nodes. Identify which node and label assignment correct the stale hardware inventory while preserving hard separation.
 
-#### Question
+### Question
 
 Which node and label assignment correct the stale hardware inventory?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/D13.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/D13.answer`.
 
 ---
 

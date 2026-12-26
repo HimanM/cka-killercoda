@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A log agent must run on every eligible Linux node. A separate database needs a stable per-replica identity and separate claims. Choose a controller for each and explain the difference from a Deployment.
+A log agent must run one Pod on every eligible Linux node (`kubernetes.io/os=linux`), and a database requires stable per-replica network identities and separate persistent volume claims. Identify the appropriate Kubernetes controller kind for each workload.
 
-#### Question
+### Question
 
 Controller for per-node placement, then controller for stable replicas
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/W11.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/W11.answer`.
 
 ---
 

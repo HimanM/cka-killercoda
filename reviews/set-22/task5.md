@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 26   /   Release cd is deployed but the requested number of server replicas is missing. The team used an unrecognized values key.
+Release `cd` is deployed but the requested number of server replicas is missing. The team used an unrecognized values key.
 
-#### Question
+### Question
 
 Which three-word Helm command shows the deployed manifests?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L18a.answer`.
 
-`vi ~/L18a.answer`
-
-Select **Check** or run `verifyexam L18a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -50,4 +48,4 @@ Compare the stored values with helm show values for the exact chart version. Loc
 
 </details>
 
-Terminal help: `startexam help L18a`
+Terminal help: startexam help L18a

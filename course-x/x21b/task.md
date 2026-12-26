@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   Create a new Secret named invoice using the exact contents of /opt/lab/token as the key api-token. Prove the key exists without displaying the secret.
+Create a new Secret named `invoice` using the exact contents of `/opt/lab/token` as key `api-token`, and prove the key exists without displaying the secret value.
 
-#### Question
+### Question
 
 Give the kubectl create secret file flag, including the explicit key and path
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X21b.answer`.
 
-`vi ~/X21b.answer`
-
-Select **Check** or run `verifyexam X21b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X21b.answer`
 --from-file=api-token=/opt/lab/token
 ```{{copy}}
 
-**Answer B   Import from the file**
+**Import from the file**
 
 ```bash
 alias k=kubectl
@@ -47,7 +45,7 @@ k -n shop describe secret invoice
 wc -c /opt/lab/token
 ```{{copy}}
 
-Compare the key name and byte count. If the file has a trailing newline, that newline is part of the value. Use W2 to reference a Secret by name and key in a Pod template.
+Compare the key name and byte count. If the file has a trailing newline, that newline is part of the value. Reference the Secret by name and key using `secretKeyRef` in the Pod template.
 
 Projected files update asynchronously. A subPath mount does not receive the usual projected volume updates. Recheck how the application reloads its configuration before declaring success.
 
@@ -66,4 +64,4 @@ env:
 
 </details>
 
-Terminal help: `startexam help X21b`
+Terminal help: startexam help X21b

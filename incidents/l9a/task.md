@@ -1,8 +1,8 @@
-#### Native two-node lab. Use controlplane and the original kubeadm files in /root/cka-recovery. Restore the API without changing the data or CA. This is a fresh incident. A startup error can leave port 6443 closed.
+On `controlplane`, the Kubernetes API server fails to connect to local etcd due to a TLS configuration mismatch. Compare `/etc/kubernetes/manifests` with `/root/cka-recovery` and restore full API readiness without changing data or the CA.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Work on `controlplane` and preserve existing etcd data, PKI, and ConfigMap `original` in namespace `cka-proof`.
 
-Select **Check** or run `verifyexam L9a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -52,4 +52,4 @@ command:
 
 </details>
 
-Terminal help: `startexam help L9a`
+Terminal help: startexam help L9a

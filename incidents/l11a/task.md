@@ -1,8 +1,8 @@
-#### Repair 17   /   The audit account can get Pods but receives Forbidden for logs in shop.
+In namespace `shop`, ServiceAccount `audit` can get Pods but receives `Forbidden` when reading Pod logs. Repair Role `audit` to permit `get` on `pods/log` while keeping Pod read access and denying access to `secrets`.
 
-In shop repair the audit Role. Permit get on pods/log while retaining Pod read and denying Secret read. Keep the existing binding.
+Keep the existing ServiceAccount `audit` and RoleBinding `audit` in namespace `shop`.
 
-Select **Check** or run `verifyexam L11a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -44,4 +44,4 @@ rules:
 
 </details>
 
-Terminal help: `startexam help L11a`
+Terminal help: startexam help L11a

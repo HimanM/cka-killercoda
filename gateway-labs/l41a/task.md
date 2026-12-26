@@ -1,8 +1,8 @@
-#### Gateway 15   /   Allow attachment to listener http only from namespaces labeled gateway-access=allowed. The route is in apps.
+HTTPRoute `shop` in namespace `apps` cannot attach to listener `http` on Gateway `edge` in namespace `cka-gw`. Configure `allowedRoutes` on listener `http` of Gateway `edge` to select namespaces labeled `gateway-access=allowed`, and label namespace `apps` accordingly.
 
-Set allowedRoutes on edge/http to select gateway-access=allowed. Label the route namespace accordingly. Only explicitly allowed namespaces should attach. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation. Only explicitly labeled namespaces should attach.
 
-Select **Check** or run `verifyexam L41a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -44,4 +44,4 @@ allowedRoutes:
 
 </details>
 
-Terminal help: `startexam help L41a`
+Terminal help: startexam help L41a

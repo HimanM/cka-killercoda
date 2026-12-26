@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A new lab has no IngressClass. The assignment specifies Traefik and requests a non-default class. Confirm the chart accepts the intended values before installing. Reuse an existing controller on a managed cluster.
+A cluster has no `IngressClass`, and a Traefik Ingress controller is to be installed with a non-default `IngressClass`. Identify whether the `IngressClass` should be marked default and the `Ingress` spec field used to select a class.
 
-#### Question
+### Question
 
 Should the class be default? Give true or false followed by the Ingress spec field selecting a class
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/N26.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N26.answer`.
 
 ---
 

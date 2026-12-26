@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The class is accepted and both resources exist, yet the load balancer has no address. Prove local routing and record exactly what is still unresolved.
+A `GatewayClass` is `Accepted` and both the `Gateway` and `HTTPRoute` exist, yet the proxy Service has no external load-balancer address. Identify the kubectl subcommand used to reach the proxy Service locally through the API server.
 
-#### Question
+### Question
 
 Which kubectl operation can reach a proxy Service through the API? Give the verb only
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/G3.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/G3.answer`.
 
 ---
 

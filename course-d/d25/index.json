@@ -1,0 +1,21 @@
+{
+  "title": "D25 · Size Deployment containers from worker allocatable capacity",
+  "description": "Cluster exercise · D25",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "D25 · Hands-on",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

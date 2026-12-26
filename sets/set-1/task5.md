@@ -1,14 +1,14 @@
-**Namespace** `place`
+**Namespace:** `place`
 
-#### Add a hostname topology spread constraint to front with maxSkew 1, ScheduleAnyway and matchLabels app=front. Preserve the earlier anti-affinity when doing the whole set.
+Add a `kubernetes.io/hostname` topology spread constraint to Deployment `front` in namespace `place` with `maxSkew` `1`, `ScheduleAnyway`, and `matchLabels` `app=front`. Preserve the earlier anti-affinity when running the full set.
 
-Use Deployment Pod templates. Wait for cache to be scheduled before Q1. Do not change nodes.
+Use Deployment Pod templates in namespace `place`. Wait for Pod `cache` to be scheduled before starting. Do not change nodes.
 
-Select **Check** or run `verifyexam q5`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Run each command separately. For the full set, grade with verifyexam cka-mock 1. See K17 for the answer key and check live behavior separately.
+Run each command separately. For the full set, grade with `verifyexam cka-mock 1` and check live behavior separately.
 
 </details>
 
@@ -26,7 +26,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-Answer A3   Define the preference
+Define the preference
 
 Save the following as front-rules.yaml. The two fields align under the Pod spec. To practice separately, apply only the affinity portion first. Then add topologySpreadConstraints and reapply the patch.
 
@@ -54,7 +54,7 @@ spec:
               app: front
 ```{{copy}}
 
-Answer A5   Apply both constraints and verify
+Apply both constraints and verify
 
 ```bash
 kubectl -n place patch deployment front --type=merge \
@@ -68,9 +68,6 @@ Both rules contribute to scoring. The preferred anti-affinity term discourages o
 
 > **Tip** JSON merge patch replaces an entire array. These Deployments start without custom placement lists. On an existing configuration, preserve unrelated terms when adding a new one.
 
-
-# K6 · Answer A4 and the placement scorecard
-
 </details>
 
-Terminal help: `startexam help q5`
+Terminal help: startexam help q5

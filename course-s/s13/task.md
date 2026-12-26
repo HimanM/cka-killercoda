@@ -1,6 +1,8 @@
-#### A writer has finished and its Pod has been removed. Keep the original vault/exports PVC and its PV. Create vault/reader with container app using busybox:1.36. Mount the claim read-only as files at /data. Keep the Pod running and save the unchanged /data/receipt line in ~/receipt.txt.
+A writer Pod has finished and been removed. Preserve PersistentVolumeClaim `exports` in namespace `vault` and its bound PersistentVolume.
+- Create Pod `reader` in namespace `vault` with container `app` (`busybox:1.36`), mounting claim `exports` as volume `files` at `/data` (`readOnly: true`).
+- Keep Pod `reader` running and save the unchanged `/data/receipt` line in `~/receipt.txt`.
 
-Select **Check** or run `verifyexam S13`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -64,4 +66,4 @@ Redirection occurs on controlplane. The receipt differs between sessions. The re
 
 </details>
 
-Terminal help: `startexam help S13`
+Terminal help: startexam help S13

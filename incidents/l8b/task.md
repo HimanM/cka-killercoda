@@ -1,8 +1,8 @@
-#### Native two-node lab. This lab stages a scheduling outage. Recover Pod waiting in cka-proof without recreating the workload. Inspect /root/cka-recovery.
+Pod `waiting` in namespace `cka-proof` remains `Pending` with no scheduling events. On `controlplane`, inspect `/root/cka-recovery` and restore scheduling so Pod `waiting` starts without recreating the workload.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Preserve Pod `waiting` and ConfigMap `original` in namespace `cka-proof`.
 
-Select **Check** or run `verifyexam L8b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +49,4 @@ command:
 
 </details>
 
-Terminal help: `startexam help L8b`
+Terminal help: startexam help L8b

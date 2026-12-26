@@ -1,8 +1,8 @@
-**Namespace** `pathlab`
+**Namespace:** `pathlab`
 
-#### Create echo-in, ingress only. Select app=echo, allow only role=probe from the same namespace on TCP port 80. Use matchLabels. Preserve isolate.
+In namespace `pathlab`, create ingress-only NetworkPolicy `echo-in` selecting `app=echo` and allowing only Pods with `role=probe` in the same namespace on TCP port `80`. Use `matchLabels` and preserve NetworkPolicy `isolate`.
 
-Keep both clients and isolate. The DNS exercise assumes the standard kube-dns labels and a policy-capable cluster.
+Keep both client Pods and NetworkPolicy `isolate` in namespace `pathlab`. DNS checks assume standard `kube-dns` labels and a policy-capable cluster.
 
 ---
 

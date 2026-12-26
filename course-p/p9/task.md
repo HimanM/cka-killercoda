@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Install cert-manager v1.22.0 on a fresh lab cluster with its CRDs. Render the release first and determine which values control CRD installation. Use the cert-manager namespace.
+Install `cert-manager` version `v1.22.0` into namespace `cert-manager` with its CRDs enabled. Render the chart first to determine which Helm values override enables CRD installation.
 
-#### Question
+### Question
 
 Give the cert-manager values override to enable CRD installation
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/P9.answer`.
 
-`vi ~/P9.answer`
-
-Select **Check** or run `verifyexam P9`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -47,7 +45,7 @@ Chart download for separate practice only. On an exam host use the chart locatio
 ```bash
 helm repo add jetstack https://charts.jetstack.io
 helm repo update jetstack
-helm show values jetstack/cert-manager --version "v1.22.0" | grep -A12 '^crds:'
+helm show values jetstack/cert-manager --version "v1.22.0" | grep -A 12 '^crds:'
 helm template cert-manager jetstack/cert-manager -n cert-manager \
   --version "v1.22.0" --kube-version 1.37.0 --set crds.enabled=true \
   > /tmp/cert-manager.yaml
@@ -94,4 +92,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help P9`
+Terminal help: startexam help P9

@@ -1,8 +1,8 @@
-#### Gateway 16   /   That route now needs the Service web in cka-gw. The parent accepts it but backend access is denied.
+HTTPRoute `shop` in namespace `apps` attaches to Gateway `edge` in namespace `cka-gw`, but backend access to Service `web` in namespace `cka-gw` is denied. Create a `ReferenceGrant` in namespace `cka-gw` authorizing only `HTTPRoute` resources from namespace `apps` to access Service `web`, keeping route and Gateway unchanged.
 
-Add a ReferenceGrant in the backend namespace. Authorize only the source namespace’s HTTPRoutes to access the single target Service. Keep route and parent unchanged. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
-Select **Check** or run `verifyexam L41b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -52,4 +52,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help L41b`
+Terminal help: startexam help L41b

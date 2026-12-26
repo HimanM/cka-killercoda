@@ -1,8 +1,8 @@
-**Namespace** `place`
+**Namespace:** `place`
 
-#### Give Deployment front a preferred Pod anti-affinity term of weight 100 against app=front in its namespace, on hostname. Retain two replicas. They must be allowed to share one worker.
+Give Deployment `front` in namespace `place` a preferred Pod anti-affinity term of weight `100` against `app=front` in its own namespace using `kubernetes.io/hostname` topology. Retain `2` replicas and allow them to share one worker node.
 
-Use Deployment Pod templates. Wait for cache to be scheduled before Q1. Do not change nodes.
+Use Deployment Pod templates in namespace `place`. Wait for Pod `cache` to be scheduled before starting. Do not change nodes.
 
 ---
 

@@ -1,8 +1,8 @@
-**Namespace** `pathlab`
+**Namespace:** `pathlab`
 
-#### Create Egress-only policy probe-out for role=probe. Use one rule allowing app=echo in the same namespace on TCP 80. Keep isolate. DNS is a separate rule in q15.
+In namespace `pathlab`, create egress-only NetworkPolicy `probe-out` for `role=probe` with one rule allowing `app=echo` in the same namespace on TCP port `80`. Keep NetworkPolicy `isolate`; DNS egress is configured in a separate task.
 
-Keep both clients and isolate. The DNS exercise assumes the standard kube-dns labels and a policy-capable cluster.
+Keep both client Pods and NetworkPolicy `isolate` in namespace `pathlab`. DNS checks assume standard `kube-dns` labels and a policy-capable cluster.
 
 ---
 

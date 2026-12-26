@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A single-control-plane lab stopped partway through init. You have a validated /root/recovery.yaml and a protected copy of the host. Find the first missing output. The commands below are alternatives selected by evidence.
+A single-control-plane kubeadm initialization stopped partway through. You have a validated `/root/recovery.yaml` and a protected host backup; identify the next kubeadm phase to wait for control-plane readiness.
 
-#### Question
+### Question
 
 After kubeadm init phase, name the phase that waits for the control plane
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A20.answer`.
 
-`vi ~/A20.answer`
-
-Select **Check** or run `verifyexam A20`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,7 +49,7 @@ Use the preflight phase for an intended new build. On an existing host, occupied
 
 **02   Trust and client identities**
 
-Check that the existing cluster CA, front proxy CA, etcd CA and service-account signing material agree with the retained configuration. See A21 for generating an individual missing kubeconfig. Do not generate a replacement root during ordinary leaf recovery.
+Check that the existing cluster CA, front proxy CA, etcd CA and service-account signing material agree with the retained configuration. Use the kubeconfig subphase to regenerate an individual missing client kubeconfig. Do not generate a replacement root during ordinary leaf recovery.
 
 **03   Storage and static manifests**
 
@@ -61,7 +59,7 @@ kubeadm init phase control-plane apiserver \
   --config /root/recovery.yaml --dry-run
 ```{{copy}}
 
-A dry run previews the desired definition. Verify dataDir, original peer and client URLs, certificates and host mounts. For an external store skip local etcd. With lost data use T4-T6 before permitting writers. Regenerate only the confirmed missing file by repeating its phase without --dry-run.
+A dry run previews the desired definition. Verify dataDir, original peer and client URLs, certificates and host mounts. For an external store skip local etcd. With lost data, restore the etcd snapshot to a new directory and verify it before permitting writers. Regenerate only the confirmed missing file by repeating its phase without --dry-run.
 
 **04   Start the reader and wait**
 
@@ -77,4 +75,4 @@ A running kubelet can immediately start any manifest written into its watched pa
 
 </details>
 
-Terminal help: `startexam help A20`
+Terminal help: startexam help A20

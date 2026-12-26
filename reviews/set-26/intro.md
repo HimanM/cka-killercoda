@@ -1,16 +1,14 @@
 **L29a · A blocked request and a blocked lookup**
 
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Network 09   /   After isolation, clients can resolve api.shop but connections time out. The backend listens on 8080.
+After isolation, clients can resolve `api.shop` but connections time out. The backend listens on `8080`.
 
-#### Question
+### Question
 
 Give the two policy directions in connection order, then the server port
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/L29a.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L29a.answer`.
 
 ---
 

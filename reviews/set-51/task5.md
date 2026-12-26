@@ -1,19 +1,17 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The API is unavailable. Its last container log names a refused localhost port. The etcd manifest lists the client on 2379. Correct only the cause and leave evidence that the API is ready.
+The API server is unavailable and its last container log reports a refused localhost port, while the `etcd` manifest lists the client on port `2379`. Correct only the cause and leave evidence that the API server is ready.
 
-Evidence exercise only. Write your plan on this playground. Do not run host or storage changes here.
-Offline evidence or prepared cp1. Never introduce a fault on a working cluster. The API Pod stopped with a connection refusal on 127.0.0.1:2399. Its manifest contains --etcd-servers=https://127.0.0.1:2399. The local member listens on https://127.0.0.1:2379 and a TLS-authenticated endpoint health check succeeds. Write the minimal edit, backup location and readiness check.
+Evidence exercise only; write your answer on this playground without changing host or storage state.
+The API Pod stopped with a connection refusal on `127.0.0.1:2399`, and its manifest contains `--etcd-servers=https://127.0.0.1:2399`. The local `etcd` member listens on `https://127.0.0.1:2379` and passes a TLS-authenticated endpoint health check. Identify the minimal edit, backup location, and readiness check.
 
-#### Question
+### Question
 
 Give the complete corrected datastore flag and the readiness endpoint
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/m1.answer`.
 
-`vi ~/m1.answer`
-
-Select **Check** or run `verifyexam m1`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -43,7 +41,7 @@ Save this line in `~/m1.answer`
 
 **01   Correct the failing connection**
 
-Run as root on cp1. Replace CONTAINER_ID with the failed API server ID. Check the client listener and health before changing the file.
+Run as root on the control-plane node. Replace CONTAINER_ID with the failed API server ID. Check the client listener and health before changing the file.
 
 ```bash
 crictl ps -a --name kube-apiserver
@@ -71,4 +69,4 @@ kubectl --kubeconfig=/etc/kubernetes/admin.conf get --raw=/readyz
 
 </details>
 
-Terminal help: `startexam help m1`
+Terminal help: startexam help m1

@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   Gateway edge in shop has HTTP listener public and HTTPS listener secure. HTTPRoute store attaches to public. Move only that route to secure without creating a new Gateway.
+Gateway `edge` in namespace `shop` has HTTP listener `public` and HTTPS listener `secure`. HTTPRoute `store` attaches to `public`. Move only that route to `secure` without creating a new Gateway.
 
-#### Question
+### Question
 
 Parent reference field and listener name to use
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X17a.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X17a.answer`.
 
 ---
 

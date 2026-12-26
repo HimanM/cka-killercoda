@@ -1,6 +1,7 @@
-#### The existing shop/web HPA shows unknown CPU. Its target is 60%. nginx requests no CPU. A sidecar already requests 50m. Assign nginx 200m and explain why the first reading of 175m per Pod can request a third replica.
+In namespace `shop`, the existing `HorizontalPodAutoscaler` `web` targets Deployment `web` at `60%` CPU utilization, but reports `unknown` CPU because container `nginx` has no CPU request.
+- Set the CPU request for container `nginx` in Deployment `web` to `200m`.
 
-Edit nginx only and keep observer unchanged.
+Keep sidecar container `observer` (`50m` CPU request) and `HorizontalPodAutoscaler` `web` unchanged.
 
 ---
 

@@ -1,8 +1,12 @@
-#### Use F2’s web Deployment and the base/kustomization.yaml from P4. Create west-web and a matching Service in dev. Add team=orders to the template, set HOST to the final Service name and read a generated ConfigMap. Keep base unchanged.
+Using the Kustomize base under `~/cka-mock/05/base`, build an overlay at `~/cka-mock/05/west` without modifying `base`:
+- Produce Deployment `west-web` and a matching Service `west-web` in namespace `dev`, keeping selector `app=web` on both.
+- Add label `team=orders` to the Pod template without altering selectors.
+- Generate ConfigMap `flags` with `COLOR=blue` and import it via `envFrom` on container `nginx`.
+- Populate environment variable `HOST` on container `nginx` from the final Service name using a Kustomize replacement.
 
-Work from ~/cka-mock/05. Build west with COLOR=blue, envFrom and a replacement from the Service name to HOST. Check the complete render. The full overlay is in the solution.
+Work from `~/cka-mock/05` and build overlay `west` with `COLOR=blue`, `envFrom`, and a `replacements` rule setting `HOST` from the final Service name.
 
-Select **Check** or run `verifyexam P17`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -39,7 +43,7 @@ vi west/service.yaml
 vi west/env.yaml
 ```{{copy}}
 
-Save the following two files. The original identity is web in shop. The overlay in P18 transforms the namespace and prefix. Use an isolated dev namespace with no other app=web backends.
+Save the following two files. The original identity is web in shop. The overlay in `west` transforms the namespace and prefix. Use an isolated dev namespace with no other app=web backends.
 
 **west/service.yaml**
 
@@ -78,7 +82,7 @@ spec:
                 name: flags
 ```{{copy}}
 
-env.yaml is a patch. List it under patches, not resources. The existing container name determines which item is merged. HOST is an ordinary string. The next page shows how to replace it with the final Service name.
+env.yaml is a patch. List it under patches, not resources. The existing container name determines which item is merged. HOST is an ordinary string. The `west/kustomization.yaml` file below replaces it with the final Service name.
 
 Complete the overlay with these settings.
 
@@ -135,4 +139,4 @@ The prefix transformer handles recognized Kubernetes name references. A free-for
 
 </details>
 
-Terminal help: `startexam help P17`
+Terminal help: startexam help P17

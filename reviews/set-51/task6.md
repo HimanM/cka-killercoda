@@ -1,19 +1,17 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Create a verified live snapshot at /var/backups/cka/before.db using the configured client credentials. Save a checksum alongside it. Do not interrupt the API or restart etcd.
+Create a verified live `etcd` snapshot at `/var/backups/cka/before.db` using the configured client credentials and save a checksum alongside it. Do not interrupt the API server or restart `etcd`.
 
-Evidence exercise only. Write your plan on this playground. Do not run host or storage changes here.
-On a prepared single-member kubeadm lab, check the snapshot path is unused. The local client listens on https://127.0.0.1:2379. The manifest mounts /etc/kubernetes/pki/etcd, including ca.crt, healthcheck-client.crt and healthcheck-client.key. The backup destination allows root access. Offline, record the commands and required successful checks without inventing output.
+Evidence exercise only; write your answer on this playground without changing host or storage state.
+On a single-member `kubeadm` cluster, verify `/var/backups/cka/before.db` is unused. The local client listens on `https://127.0.0.1:2379` and `/etc/kubernetes/pki/etcd` contains `ca.crt`, `healthcheck-client.crt`, and `healthcheck-client.key`. Record the exact save and status commands.
 
-#### Question
+### Question
 
 Give the three-word live save command followed by the offline status command for etcd 3.6
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/m2.answer`.
 
-`vi ~/m2.answer`
-
-Select **Check** or run `verifyexam m2`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -43,7 +41,7 @@ etcdctl snapshot save etcdutl snapshot status
 
 **02   Save and verify without a restart**
 
-If this is a new terminal, repeat the four exports above. Stop if before.db exists. Check the revision and checksum.
+If this is a new terminal, export `ETCDCTL_ENDPOINTS=https://127.0.0.1:2379`, `ETCDCTL_CACERT`, `ETCDCTL_CERT`, and `ETCDCTL_KEY` from `/etc/kubernetes/pki/etcd`. Stop if before.db exists. Check the revision and checksum.
 
 ```bash
 umask 077
@@ -59,4 +57,4 @@ The snapshot task ends with the verified file. Do not stop etcd or restore it fo
 
 </details>
 
-Terminal help: `startexam help m2`
+Terminal help: startexam help m2

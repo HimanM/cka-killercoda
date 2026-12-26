@@ -1,8 +1,10 @@
-#### In a disposable lab, distinguish broken HTTP from missing ingress enforcement. Use two ordinary Pods as clients. Keep DNS and the Service proxy out of the test.
+In namespace `policytrial`, create `NetworkPolicy` `only-good` targeting Pods with label `app=server`:
+- Allow `Ingress` traffic on `TCP` port `80` only from Pods in namespace `policytrial` with label `role=good`.
+- Test direct Pod IP connectivity from client Pods `good` and `bad` without using DNS or a Service.
 
-Namespace policytrial. Server and both clients are ready to inspect. Add only-good for app=server allowing only role=good in this namespace over TCP 80.
+Keep existing Pods `server`, `good`, and `bad` in namespace `policytrial` intact.
 
-Select **Check** or run `verifyexam J13`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -68,4 +70,4 @@ Run k apply -f only-good.yaml. Wait for propagation, then repeat both wget comma
 
 </details>
 
-Terminal help: `startexam help J13`
+Terminal help: startexam help J13

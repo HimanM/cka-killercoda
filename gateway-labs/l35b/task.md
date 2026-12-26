@@ -1,8 +1,8 @@
-#### Gateway 04   /   Route all matching requests through http to web on Service port 80.
+Create HTTPRoute `shop` in namespace `cka-gw` attached to listener `http` on Gateway `edge` for hostname `app.example.com`, routing requests to Service `web` on port `80`, and confirm `web` responds at `/`.
 
-Create HTTPRoute shop in cka-gw attached to edge/http for app.example.com. Confirm web answers at /. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
-Select **Check** or run `verifyexam L35b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,4 +53,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help L35b`
+Terminal help: startexam help L35b

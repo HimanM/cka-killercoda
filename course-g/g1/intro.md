@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Prove whether a route sent the request to web, api or canary. Three identical nginx welcome pages would conceal a routing error. Prepare this disposable namespace once. Use the lab controller and class in N17.
+Three backend Deployments (`web`, `api`, and `canary`) in namespace `cka-gw` use the same `nginx` image, and traffic must be verified through a `Gateway` backed by Envoy Gateway (`GatewayClass` `cka-eg`). Determine how to distinguish which backend handled a request.
 
-#### Question
+### Question
 
 Three response body markers to distinguish backends, in prompt order
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/G1.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/G1.answer`.
 
 ---
 

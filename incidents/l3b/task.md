@@ -1,8 +1,8 @@
-#### Repair 05   /   An update stalls before a container starts. Decide whether to repair an image tag or registry credentials.
+Deployment `web` in namespace `shop` fails to pull its container image. Diagnose the failure and update Deployment `web` to use image `nginx:1.27` without adding registry credentials.
 
-Recover shop/web with nginx:1.27 without adding credentials.
+Verify Deployment `web` in namespace `shop` rolls out cleanly with `nginx:1.27`.
 
-Select **Check** or run `verifyexam L3b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -46,4 +46,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help L3b`
+Terminal help: startexam help L3b

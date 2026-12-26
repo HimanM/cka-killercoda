@@ -1,22 +1,20 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A request says “reserve 10% of what remains after other workloads.” The node already runs replicas of the Deployment being resized. Decide which requests to subtract and how much the application container can receive.
+A node has `3900m` allocatable CPU and `7600Mi` allocatable memory. Existing Pod requests total `2400m` CPU and `4000Mi` memory, which already include `900m` CPU and `1200Mi` memory from the `3` current replicas of the Deployment being resized. Reserve `10%` of the capacity remaining after other workloads, with each replica also running a `20m` CPU and `40Mi` memory sidecar.
 
-Use 3900m and 7600Mi allocatable. Existing requests of 2400m and 4000Mi already include 900m and 1200Mi of this app.
+Calculate the maximum CPU and memory request for each main container.
 
-#### Question
+### Question
 
 3900m and 7600Mi total. Other apps request 1500m and 2800Mi. Three replicas each need a 20m and 40Mi sidecar. Give main-container budgets with units
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/W16.answer`.
 
-`vi ~/W16.answer`
-
-Select **Check** or run `verifyexam W16`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-If asked for a reserve based on allocatable, use W4’s order of operations. The denominator changes the answer.
+If asked for a reserve based on total allocatable capacity instead of remaining capacity, subtract the reserve before subtracting other workloads, as the denominator changes the result.
 
 </details>
 
@@ -44,8 +42,8 @@ Save this line in `~/W16.answer`
 
 ```bash
 alias k=kubectl
-k describe node w2
-k get pods -A --field-selector spec.nodeName=w2 -o wide
+k describe node node01
+k get pods -A --field-selector spec.nodeName=node01 -o wide
 k -n shop get deploy web -o yaml
 k -n shop top pods --containers
 ```{{copy}}
@@ -79,7 +77,7 @@ k -n shop get pods -o wide
 
 8000m minus 5500m leaves 2500m. 8192Mi minus 6144Mi leaves 2048Mi. With no additional reserve, divide by three and round down to 833m and 682Mi per Pod. Check existing limits, init requests, overhead and surge separately.
 
-If asked for a reserve based on allocatable, use W4’s order of operations. The denominator changes the answer.
+If asked for a reserve based on total allocatable capacity instead of remaining capacity, calculate the reserve first, as the denominator changes the result.
 
 **Compare requests and limits in the same container**
 
@@ -96,4 +94,4 @@ resources:
 
 </details>
 
-Terminal help: `startexam help W16`
+Terminal help: startexam help W16

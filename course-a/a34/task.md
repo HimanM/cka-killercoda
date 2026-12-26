@@ -1,6 +1,6 @@
-#### The studio/observer ServiceAccount cannot watch Deployments across namespaces. Repair ClusterRole cka-inventory in place. Grant exactly get, list and watch on Deployments cluster-wide. Keep its ClusterRoleBinding and all other permissions unchanged.
+ServiceAccount `observer` in namespace `studio` cannot watch Deployments across namespaces. Repair ClusterRole `cka-inventory` in place to grant exactly `get`, `list`, and `watch` on `deployments` cluster-wide. Keep ClusterRoleBinding `cka-inventory` and the ClusterRole identity intact.
 
-Select **Check** or run `verifyexam A34`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -57,4 +57,4 @@ The expected sequence is yes, no, no. ClusterRoleBinding grants across namespace
 
 </details>
 
-Terminal help: `startexam help A34`
+Terminal help: startexam help A34

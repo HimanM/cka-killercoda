@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### In shop, client can reach a local backend but times out reaching the same app on w2. Find the first failing hop. All examples use an existing curl-capable Pod named client.
+In namespace `shop`, Pod `client` can reach a local backend Pod on its own node, but times out reaching a replica of the same application on a remote worker node. Identify the first diagnostic target to test directly from Pod `client` to bypass DNS and Service translation.
 
-#### Question
+### Question
 
 After testing a local Pod, which numeric address avoids DNS and Service translation on the remote worker? Use PodIP or ClusterIP
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/N1.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N1.answer`.
 
 ---
 

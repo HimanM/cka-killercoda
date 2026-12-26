@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 02   /   Three old replicas occupy all three slots. An update permits one extra Pod and zero unavailable. Finish while keeping two healthy replicas.
+Three old replicas occupy all three slots. An update permits one extra Pod and zero unavailable. Finish while keeping two healthy replicas.
 
-#### Question
+### Question
 
 Give integer maxSurge then maxUnavailable
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L1b.answer`.
 
-`vi ~/L1b.answer`
-
-Select **Check** or run `verifyexam L1b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ Check individual nodes. Two separate 400m gaps cannot hold one Pod requesting 70
 
 </details>
 
-Terminal help: `startexam help L1b`
+Terminal help: startexam help L1b

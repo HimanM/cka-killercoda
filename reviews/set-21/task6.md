@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 31   /   The Gateway serves a valid certificate for one site. A second hostname reports a mismatch.
+The Gateway serves a valid certificate for one site. A second hostname reports a mismatch.
 
-#### Question
+### Question
 
 Name the TLS handshake extension acronym selecting the host, then certificate name extension acronym
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L15b.answer`.
 
-`vi ~/L15b.answer`
-
-Select **Check** or run `verifyexam L15b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,4 +51,4 @@ A Host header arrives after TLS negotiation. Use the intended DNS name for both 
 
 </details>
 
-Terminal help: `startexam help L15b`
+Terminal help: startexam help L15b

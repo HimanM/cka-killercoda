@@ -1,6 +1,9 @@
-#### Move DB_HOST and DB_PASS from studio/report’s app container to same-named keys in Secret login. Use individual secretKeyRef entries. Keep TZ and original values. Save only the decoded DB_PASS bytes to ~/password.txt without a newline. Use the dummy lab credentials only.
+Move the literal `DB_HOST` and `DB_PASS` environment variables from container `app` in Deployment `report` in namespace `studio` into `Secret` `login` in namespace `studio`:
+- Store both values under keys `DB_HOST` and `DB_PASS` in `Secret` `login`, and reference them via individual `secretKeyRef` entries in Deployment `report`.
+- Preserve `TZ` and the original lab values.
+- Save the exact decoded `DB_PASS` value to `~/password.txt` with no trailing newline.
 
-Select **Check** or run `verifyexam W31`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -82,4 +85,4 @@ This exercise uses disposable data. Old ReplicaSets can still retain earlier lit
 
 </details>
 
-Terminal help: `startexam help W31`
+Terminal help: startexam help W31

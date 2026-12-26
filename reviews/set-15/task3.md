@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The J13 baseline succeeded for both clients. Score each possible result and explain why a second policy can silently widen access.
+In a `NetworkPolicy` isolation test where the baseline direct IP request succeeded for both client Pods (`good` and `bad`), evaluate each possible post-policy result and explain why a second policy can silently widen access.
 
-#### Question
+### Question
 
 The only allow selects good. Give expected results for good then bad using allow or deny
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J14.answer`.
 
-`vi ~/J14.answer`
-
-Select **Check** or run `verifyexam J14`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -83,4 +81,4 @@ An empty ingress list allows no incoming traffic through that policy. An ingress
 
 </details>
 
-Terminal help: `startexam help J14`
+Terminal help: startexam help J14

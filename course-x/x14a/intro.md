@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   A health request from the app container to 127.0.0.1:8080 succeeds. A different Pod cannot connect to the server’s Pod IP. A sidecar in the server Pod can use localhost. Find the first check.
+A health request from container `app` to `127.0.0.1:8080` succeeds, and a sidecar in the same Pod can reach it on `localhost`, but a different Pod cannot connect to the server's Pod IP.
 
-#### Question
+### Question
 
 Which IPv4 bind address exposes the listener on all interfaces?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X14a.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X14a.answer`.
 
 ---
 

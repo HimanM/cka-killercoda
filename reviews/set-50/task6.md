@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   A new static claim must avoid all dynamic provisioning even though the cluster has a default class. What value goes into the PVC?
+A new static PersistentVolumeClaim must avoid all dynamic provisioning even though the cluster has a default StorageClass. Specify the `storageClassName` value to set on the PVC.
 
-#### Question
+### Question
 
 Give the storageClassName value as a double-quoted empty string
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X25b.answer`.
 
-`vi ~/X25b.answer`
-
-Select **Check** or run `verifyexam X25b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X25b.answer`
 ""
 ```{{copy}}
 
-**Answer B   Request a classless volume**
+**Request a classless volume**
 
 **inside the PVC spec**
 
@@ -53,4 +51,4 @@ WaitForFirstConsumer is a timing rule. The empty class is a provisioning choice.
 
 </details>
 
-Terminal help: `startexam help X25b`
+Terminal help: startexam help X25b

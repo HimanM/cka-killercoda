@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 11   /   A worker stops updating its lease after a reboot. The runtime is active but kubelet is failed.
+A worker stops updating its lease after a reboot. The runtime is active but kubelet is failed.
 
-#### Question
+### Question
 
 Give the systemd service and the Lease spec field used to confirm recovery
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L7a.answer`.
 
-`vi ~/L7a.answer`
-
-Select **Check** or run `verifyexam L7a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ Run host commands on w2. If the journal names a malformed kubelet setting, resto
 
 </details>
 
-Terminal help: `startexam help L7a`
+Terminal help: startexam help L7a

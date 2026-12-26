@@ -1,6 +1,6 @@
-#### Save a two-replica Deployment named web in shop as web.yaml. Use nginx:1.27 and expose container port 80. Validate the file without creating anything.
+Create a manifest at `~/web.yaml` defining a two-replica Deployment named `web` in namespace `shop` using image `nginx:1.27` with container port `80`. Validate the manifest without creating the Deployment in the cluster.
 
-Write ~/web.yaml. Do not apply.
+Save the manifest to `~/web.yaml` and do not apply it.
 
 ---
 

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Build a new lab explicitly designed to replace kube-proxy. The API advertises 10.0.0.11:6443 and a verified Cilium chart is available. Preserve a different, healthy proxy-based cluster unchanged.
+A new cluster is initialized without `kube-proxy`, and the API server advertises `10.0.0.11:6443`. Identify the Cilium Helm settings (`key=value`) for the direct API server host and port.
 
-#### Question
+### Question
 
 Cilium Helm settings for the direct API host and port, key=value form, host first
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N21.answer`.
 
-`vi ~/N21.answer`
-
-Select **Check** or run `verifyexam N21`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -48,7 +46,7 @@ sudo kubeadm init --skip-phases=addon/kube-proxy
 
 Only use this initialization on a new designated host, adding the lab’s approved initialization options. Configure kubectl using the admin instructions. Verify every node can reach the actual API endpoint directly. A virtual IP may not work until the first Service rules exist.
 
-**02   Start from the cluster-pool values in N13**
+**02   Start from a cluster-pool values file**
 
 Chart download for separate practice only. On an exam host use the chart location supplied with the task. Read the installed chart values with helm show values.
 
@@ -59,7 +57,7 @@ helm show values cilium/cilium --version 1.20.6 | less
 vi cilium-values.yaml
 ```{{copy}}
 
-Edit the N13 file. Replace its kubeProxyReplacement value once and add the endpoint fields. Keep the existing IPAM block and verified non-overlapping address pool.
+Edit the values file. Replace its kubeProxyReplacement value once and add the endpoint fields. Keep the existing IPAM block and verified non-overlapping address pool.
 
 **top-level changes to the existing values**
 
@@ -90,4 +88,4 @@ Check a specific agent on each affected node. Test DNS and a Service from a new 
 
 </details>
 
-Terminal help: `startexam help N21`
+Terminal help: startexam help N21

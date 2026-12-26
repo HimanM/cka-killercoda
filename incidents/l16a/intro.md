@@ -1,6 +1,6 @@
-#### Repair 24   /   Route orders exists but does not attach to a shared Gateway. Its namespace is shop and the Gateway lives in edge.
+HTTPRoute `orders` in namespace `shop` cannot attach to listener `http` on Gateway `edge` in namespace `edge`. Set `allowedRoutes` on listener `http` of Gateway `edge` to select namespaces labeled `gateway-access=allowed`, and label namespace `shop` accordingly.
 
-Set allowedRoutes on edge/http to select gateway-access=allowed. Label the route namespace accordingly. Only explicitly allowed namespaces should attach. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation. Only explicitly labeled namespaces should attach.
 
 ---
 

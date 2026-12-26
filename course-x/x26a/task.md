@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   Two Pods on the same worker mount a ReadWriteOnce claim. The task needs a single writer Pod cluster-wide. Explain the observation and choose a suitable mode for a new claim.
+Two Pods on the same worker node mount a `ReadWriteOnce` PersistentVolumeClaim, while the task requires a single writer Pod cluster-wide. Explain the observation and choose a suitable access mode for a new claim.
 
-#### Question
+### Question
 
 Current and desired Kubernetes access modes, in full
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X26a.answer`.
 
-`vi ~/X26a.answer`
-
-Select **Check** or run `verifyexam X26a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X26a.answer`
 ReadWriteOnce ReadWriteOncePod
 ```{{copy}}
 
-**Answer A   Read the access promise**
+**Read the access promise**
 
 ```bash
 alias k=kubectl
@@ -63,4 +61,4 @@ resources:
 
 </details>
 
-Terminal help: `startexam help X26a`
+Terminal help: startexam help X26a

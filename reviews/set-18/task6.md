@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 32   /   The Tigera operator is Ready. New Pods still fail to obtain addresses on w2.
+The Tigera operator is `Ready`. New Pods still fail to obtain addresses on `w2`.
 
-#### Question
+### Question
 
 Name the standard Calico node DaemonSet and IP allocation subsystem acronym
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L6b.answer`.
 
-`vi ~/L6b.answer`
-
-Select **Check** or run `verifyexam L6b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ A healthy operator only proves that process is running. Verify its managed compo
 
 </details>
 
-Terminal help: `startexam help L6b`
+Terminal help: startexam help L6b

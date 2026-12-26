@@ -1,6 +1,8 @@
-#### Restore vault/reader using existing PV cka-vault. Replace only the empty, never-bound claim vault/backup with a classless 1Gi RWO claim for that volume. Keep app using busybox:1.36 and files mounted at /data. You may recreate the Pod. Preserve the original record.
+Restore Pod `reader` in namespace `vault` using existing PersistentVolume `cka-vault`.
+- Replace only the empty, never-bound claim `backup` in namespace `vault` with a classless `1Gi` `ReadWriteOnce` claim for `cka-vault`.
+- Recreate Pod `reader` in namespace `vault` with container `app` (`busybox:1.36`) mounting volume `files` at `/data` from claim `backup`, preserving the original record.
 
-Select **Check** or run `verifyexam S17`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -59,8 +61,8 @@ kubectl -n vault wait pod/reader --for=condition=Ready --timeout=120s
 kubectl -n vault exec reader -- cat /data/record
 ```{{copy}}
 
-Check the original record. Recreating a previously bound claim can destroy data when Delete applies. The explicit permission here is limited to the empty training claim.
+Check the original record. Recreating a previously bound claim can destroy data when Delete applies. The explicit permission here is limited to the empty `Pending` claim.
 
 </details>
 
-Terminal help: `startexam help S17`
+Terminal help: startexam help S17

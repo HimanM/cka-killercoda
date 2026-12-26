@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   The PV backing data/invoices uses Delete. The administrator wants that existing disk retained before any later claim removal. No removal is requested now.
+The PersistentVolume backing PersistentVolumeClaim `invoices` in namespace `data` uses reclaim policy `Delete`. Ensure that existing disk is retained before any later claim removal.
 
-#### Question
+### Question
 
 Give the PV spec field and replacement value
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X26b.answer`.
 
-`vi ~/X26b.answer`
-
-Select **Check** or run `verifyexam X26b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X26b.answer`
 persistentVolumeReclaimPolicy Retain
 ```{{copy}}
 
-**Answer B   Modify the existing PV**
+**Modify the existing PV**
 
 ```bash
 alias k=kubectl
@@ -69,4 +67,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help X26b`
+Terminal help: startexam help X26b

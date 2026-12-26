@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 14   /   Three new Pods have empty nodeName fields. There are no scheduler events. Existing Pods still serve traffic.
+Three new Pods have empty `nodeName` fields. There are no scheduler events. Existing Pods still serve traffic.
 
-#### Question
+### Question
 
 Give the component to inspect and its default static manifest filename
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L8b.answer`.
 
-`vi ~/L8b.answer`
-
-Select **Check** or run `verifyexam L8b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ A FailedScheduling event about insufficient CPU is positive evidence that a sche
 
 </details>
 
-Terminal help: `startexam help L8b`
+Terminal help: startexam help L8b

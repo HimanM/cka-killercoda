@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Prepare a two-document configuration for cp1 with local etcd, an API address of 10.0.0.11 and stable endpoint api.lab:6443. Validate it without initializing a new cluster.
+Prepare a two-document kubeadm configuration for node `controlplane` with local etcd, local API advertise address `10.0.0.11`, and stable endpoint `api.lab:6443`. Validate the file without initializing a cluster.
 
-#### Question
+### Question
 
 Two kubeadm configuration kinds in file order, node first
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/A11.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A11.answer`.
 
 ---
 

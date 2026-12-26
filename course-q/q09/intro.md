@@ -1,8 +1,8 @@
-**Namespace** `repair`
+**Namespace:** `repair`
 
-#### Create NetworkPolicy web-in for app=web. Permit ingress only from role=client Pods in this namespace on TCP 80. Use matchLabels. Leave egress untouched. Test good and bad clients.
+In namespace `repair`, create NetworkPolicy `web-in` for `app=web`. Permit ingress only from Pods with `role=client` in the same namespace on TCP port `80`. Use `matchLabels`, leave egress untouched, and test both allowed and denied client Pods.
 
-Keep the original web Deployment and clients. Verify the intended behavior in addition to the object.
+Keep the original Deployment `web` and client Pods in namespace `repair`. Verify the intended behavior in addition to the object.
 
 ---
 

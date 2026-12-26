@@ -1,8 +1,8 @@
-#### Network 03   /   Agents are Ready. One worker cannot allocate any more addresses, although its Node object still lists a Pod CIDR.
+Pod `waiting` in namespace `drill` cannot allocate an IP address on `exam-worker` even though the node lists a `podCIDR`. On `exam-worker`, repair `/etc/cni/net.d/10-flannel.conflist` using the original file under `/root` without clearing existing leases, and bring Pod `waiting` online.
 
-On exam-worker the host-local allocation range is artificially restricted. Repair /etc/cni/net.d/10-flannel.conflist using the original under /root and get drill/waiting online. Never clear existing leases. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+Use cluster context `kind-exam` (environment file `~/fault/env`) with nodes `exam-control-plane` and `exam-worker`. Never clear existing IPAM leases.
 
-Select **Check** or run `verifyexam L25a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +51,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help L25a`
+Terminal help: startexam help L25a

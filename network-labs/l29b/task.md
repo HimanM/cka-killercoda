@@ -1,8 +1,8 @@
-#### Network 10   /   The client still reaches a known Pod IP. A newly added default-deny egress policy broke all name lookups.
+In namespace `tools`, egress NetworkPolicy `out` permits Pod `probe` (label `role=client`) to reach Pod `api` in namespace `shop` on TCP port `8080`, but name lookups fail under default-deny NetworkPolicy `isolate`. Add DNS egress (`UDP` and `TCP` port `53`) in namespace `tools` while denying direct HTTP to Pod `private` in namespace `shop`.
 
-Repair only policy in tools. Preserve isolation. Permit tools/probe (role=client) DNS on UDP/TCP 53 and HTTP to shop/api on TCP 8080. Deny direct HTTP to shop/private. Preserve the existing policies in shop.
+Edit NetworkPolicy rules in namespace `tools` only and preserve all existing NetworkPolicy objects in namespace `shop`.
 
-Select **Check** or run `verifyexam L29b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -64,4 +64,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help L29b`
+Terminal help: startexam help L29b

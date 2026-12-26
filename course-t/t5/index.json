@@ -1,6 +1,6 @@
 {
   "title": "T5 · Restore into a fresh directory",
-  "description": "Native two-node lab · T5",
+  "description": "Two-node cluster lab · T5",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

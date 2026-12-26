@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Create a one-day client certificate request for mira. Submit it as mira-lab, inspect the actual request before authorized approval and save the issued certificate. Keep the private key local.
+Create a one-day client certificate signing request named `mira-lab` for user `mira`. Inspect the request before approving it, then save the issued certificate while keeping the private key local.
 
-#### Question
+### Question
 
 Kubernetes signer for a normal API client, then requested lifetime in seconds
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/A3.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A3.answer`.
 
 ---
 

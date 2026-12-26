@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 12   /   The API mirror Pod disappeared. No running API container appears locally. Determine which manifest kubelet watches.
+The API mirror Pod disappeared. No running API container appears locally. Determine which manifest kubelet watches.
 
-#### Question
+### Question
 
 Name the kubelet configuration field governing the watched directory
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L8a.answer`.
 
-`vi ~/L8a.answer`
-
-Select **Check** or run `verifyexam L8a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -48,4 +46,4 @@ Confirm the active kubelet config path. If a manifest disappeared after an edit,
 
 </details>
 
-Terminal help: `startexam help L8a`
+Terminal help: startexam help L8a

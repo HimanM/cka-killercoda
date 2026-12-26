@@ -1,6 +1,8 @@
-#### In catalog, create Services books for a stable virtual IP and peers for direct endpoint discovery. Both select app=books. Compare their DNS records before any backend is present.
+In namespace `catalog`, create two Services selecting `app=books`:
+- Service `books` with a standard virtual IP (`ClusterIP`), port name `http`, port `80`, and `targetPort` `web`.
+- Headless Service `peers` (`clusterIP: None`) for direct endpoint discovery, port name `http`, port `80`, and `targetPort` `web`.
 
-Expose port http on 80 targeting web. The lab supplies tools/probe. N28 is a separate session with a backend task.
+Pod `probe` in namespace `tools` is provided for testing DNS lookups.
 
 ---
 

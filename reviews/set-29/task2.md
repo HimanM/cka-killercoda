@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 10   /   A route reports healthy status. Sending a request directly to the IP returns 404.
+A route reports healthy status. Sending a request directly to the IP returns `404`.
 
-#### Question
+### Question
 
 Give the missing HTTP header name and its baseline host
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L38b.answer`.
 
-`vi ~/L38b.answer`
-
-Select **Check** or run `verifyexam L38b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ List any controller-specific annotations before migration. Authentication, rewri
 
 </details>
 
-Terminal help: `startexam help L38b`
+Terminal help: startexam help L38b

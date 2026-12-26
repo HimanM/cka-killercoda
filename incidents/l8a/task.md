@@ -1,8 +1,8 @@
-#### Native two-node lab. Use controlplane and the original kubeadm files in /root/cka-recovery. Restore the API without changing the data or CA. This is a fresh incident. A startup error can leave port 6443 closed.
+On `controlplane`, the Kubernetes API server is unavailable (port `6443` refuses connections). Inspect `/etc/kubernetes/manifests` and `/root/cka-recovery`, and restore full API readiness without changing cluster data or the CA.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Work on `controlplane` and preserve existing etcd data, PKI, and ConfigMap `original` in namespace `cka-proof`.
 
-Select **Check** or run `verifyexam L8a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +49,4 @@ staticPodPath: /etc/kubernetes/manifests
 
 </details>
 
-Terminal help: `startexam help L8a`
+Terminal help: startexam help L8a

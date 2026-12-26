@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   kubectl reports no matches for kind Issuer. The chart release exists. Decide whether the API is missing, still registering or being called with the wrong version.
+The cluster reports no matches for kind `Issuer`, even though the Helm release exists. Decide whether the API is missing, still registering, or being called with the wrong version.
 
-#### Question
+### Question
 
 Give the CRD condition and the kubectl command word to discover the served kind
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X13a.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X13a.answer`.
 
 ---
 

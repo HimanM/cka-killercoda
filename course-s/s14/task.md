@@ -1,10 +1,14 @@
-#### Create StorageClass cka-manual with no provisioner, Immediate binding, Retain and expansion allowed. Create 1Gi RWO Retain PV cka-disk using hostPath /var/local/cka-disk with DirectoryOrCreate. Bind vault/disk for 512Mi. Run vault/reader with app using busybox:1.36 and files at /data on the hostname in ~/worker.txt. Copy ~/value.txt to /data/record.
+Build the static storage stack in namespace `vault`:
+- Create StorageClass `cka-manual` (`kubernetes.io/no-provisioner`, `Immediate` binding, `Retain` reclaim policy, `allowVolumeExpansion: true`).
+- Create a `1Gi` `ReadWriteOnce` `Retain` PersistentVolume `cka-disk` in StorageClass `cka-manual` using `hostPath` `/var/local/cka-disk` (`DirectoryOrCreate`).
+- Create a `512Mi` `ReadWriteOnce` PersistentVolumeClaim `disk` in namespace `vault` using StorageClass `cka-manual`.
+- Run Pod `reader` in namespace `vault` scheduled to the hostname in `~/worker.txt`, with container `app` (`busybox:1.36`) mounting claim `disk` as volume `files` at `/data`, and copy `~/value.txt` to `/data/record`.
 
-Select **Check** or run `verifyexam S14`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Use hostPath only on the designated disposable worker. The same path on another node can contain entirely different data.
+Use hostPath only on the designated worker. The same path on another node can contain entirely different data.
 
 </details>
 
@@ -54,7 +58,7 @@ kubectl get pv cka-disk
 cat ~/worker.txt
 ```{{copy}}
 
-The class flag permits requests but cannot give a hostPath volume a resize driver. S15 uses a separate CSI setup. Set the PV’s policy explicitly because it is statically created.
+The class flag permits requests but cannot give a hostPath volume a resize driver. Resizing requires a CSI driver that supports volume expansion. Set the PV’s policy explicitly because it is statically created.
 
 **02   Claim the disk and select the worker**
 
@@ -100,4 +104,4 @@ The claim receives the whole matching PV. Compare the recorded value with the so
 
 </details>
 
-Terminal help: `startexam help S14`
+Terminal help: startexam help S14

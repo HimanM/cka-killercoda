@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 42   /   An admission rejection names runAsNonRoot, capabilities and seccomp. No Pod exists to describe.
+An admission rejection names `runAsNonRoot`, `capabilities`, and `seccomp`. No Pod exists to describe.
 
-#### Question
+### Question
 
 Give runAsNonRoot, the capabilities drop entry and the runtime default seccomp type
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L20b.answer`.
 
-`vi ~/L20b.answer`
-
-Select **Check** or run `verifyexam L20b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ A dry run of a Deployment can succeed while admission later rejects its Pods. Ch
 
 </details>
 
-Terminal help: `startexam help L20b`
+Terminal help: startexam help L20b

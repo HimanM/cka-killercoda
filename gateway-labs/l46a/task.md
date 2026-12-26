@@ -1,8 +1,8 @@
-#### Gateway 25   /   Two namespaces have Gateways named edge. Identify only the Envoy frontend for cka-gw.
+Gateways named `edge` exist in both namespace `cka-gw` and namespace `apps`. Write only the Envoy proxy Service name associated with Gateway `edge` in namespace `cka-gw` to `~/frontend`.
 
-Write only the Envoy Service name associated with cka-gw/edge to ~/frontend. Ignore the second Gateway in apps. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for the owning Gateway labels to match and ignore the second Gateway in namespace `apps`.
 
-Select **Check** or run `verifyexam L46a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -47,4 +47,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help L46a`
+Terminal help: startexam help L46a

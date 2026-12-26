@@ -1,8 +1,11 @@
-#### Install the Book operator from the local files on controlplane. Establish the namespaced books.lab.example CRD, deploy the controller, then create the atlas Book in shop.
+Install and verify the `Book` operator using the local files under `/opt/books`:
+- Apply `/opt/books/crds.yaml` and wait for CRD `books.lab.example` (`Namespaced`) to reach condition `Established`.
+- Install Helm chart `/opt/books/controller` as release `librarian` in existing namespace `tools`.
+- Apply `/opt/books/sample.yaml` to create `Book` `atlas` in existing namespace `shop` at `1` replica and verify it owns the ready Deployment `atlas` in namespace `shop`.
 
-Use the supplied /opt/books/crds.yaml, /opt/books/controller Helm chart and /opt/books/sample.yaml. The tools and shop namespaces already exist. Install the release as librarian in tools. Leave the sample at one replica and verify the Book owns the ready shop/atlas Deployment.
+Use `/opt/books/crds.yaml`, `/opt/books/controller`, and `/opt/books/sample.yaml`; namespaces `tools` and `shop` already exist.
 
-Select **Check** or run `verifyexam P6`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -73,4 +76,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help P6`
+Terminal help: startexam help P6

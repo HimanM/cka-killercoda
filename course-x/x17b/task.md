@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   The route is Accepted but ResolvedRefs is false with RefNotPermitted. It points at Service orders in data. Another team asks you to relax allowedRoutes.
+An HTTPRoute is `Accepted` but `ResolvedRefs` is `False` with reason `RefNotPermitted`. It references Service `orders` in namespace `data`. Identify the proper cross-namespace authorization resource instead of relaxing `allowedRoutes`.
 
-#### Question
+### Question
 
 Permission kind and namespace authorizing the backend
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X17b.answer`.
 
-`vi ~/X17b.answer`
-
-Select **Check** or run `verifyexam X17b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -40,7 +38,7 @@ Save this line in `~/X17b.answer`
 ReferenceGrant data
 ```{{copy}}
 
-**Answer B   Find the permission boundary**
+**Find the permission boundary**
 
 ```bash
 alias k=kubectl
@@ -49,7 +47,7 @@ k -n data get svc orders -o yaml
 k -n shop get httproute store -o yaml
 ```{{copy}}
 
-Use N9 to add a narrow ReferenceGrant in data from HTTPRoute in shop to Service orders. Check the Service port, current conditions and a TLS request using the intended hostname.
+Add a narrow `ReferenceGrant` in `data` from HTTPRoute in shop to Service orders. Check the Service port, current conditions and a TLS request using the intended hostname.
 
 allowedRoutes controls which routes may attach to a listener. ReferenceGrant authorizes a cross-namespace object reference in the destination namespace. A change to one cannot substitute for the other.
 
@@ -70,4 +68,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help X17b`
+Terminal help: startexam help X17b

@@ -1,8 +1,8 @@
-#### A   In tools, only Pods with role=reader should initiate connections to app=db in data on TCP 5432. Their DNS is already allowed by a separate rule. Add only the outbound database rule.
+In namespace `tools`, only Pods with label `role=reader` may initiate connections to Pods with label `app=db` in namespace `data` on TCP port `5432`. Their DNS is already allowed by a separate rule. Add only the outbound database rule.
 
-Use NetworkPolicy db-out. Do not add a DNS rule to this object.
+Create NetworkPolicy `db-out` in namespace `tools`. Do not add a DNS rule to this object.
 
-Select **Check** or run `verifyexam X15a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -55,4 +55,4 @@ Assume other clients are already isolated and no broader allows exist. Apply the
 
 </details>
 
-Terminal help: `startexam help X15a`
+Terminal help: startexam help X15a

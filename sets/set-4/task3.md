@@ -1,16 +1,16 @@
-**Namespace** `release-lab`
+**Namespace:** `release-lab`
 
-#### Save the manifest from beacon revision 2 as drill/base/app.yaml using helm get manifest. Add a kustomization.yaml referencing only app.yaml. Preserve original content, apart from whitespace and comments.
+Save the Helm manifest output from release `beacon` revision `2` in namespace `release-lab` as `drill/base/app.yaml`. Add `drill/base/kustomization.yaml` referencing only `app.yaml`, preserving original content apart from whitespace and comments.
 
-Work from ~/cka-mock/release. Use the starter chart there. Use a fresh lab for a new attempt.
+Work from `~/cka-mock/release` using the starter chart there. Use a fresh playground for a new attempt.
 
-`cd ~/cka-mock/release`
+Work in directory `~/cka-mock/release`.
 
-Select **Check** or run `verifyexam q18`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Run each command separately. For the full set, grade with verifyexam cka-mock 4. See K17 for the answer key and check live behavior separately.
+Run each command separately. For the full set, grade with `verifyexam cka-mock 4` and check live behavior separately.
 
 </details>
 
@@ -30,7 +30,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-03   Reuse the released manifest
+Reuse the released manifest
 
 ```bash
 mkdir -p drill/base drill/audit
@@ -52,8 +52,8 @@ alias k=kubectl
 k kustomize drill/base | grep -E 'namespace:|replicas:|image:'
 ```{{copy}}
 
-> **Tip** Give one point per target and one per check. D1 requires the recorded initial values. D2 needs the correct revision and image. D3 must render the unmodified base. On a worker cluster verify the rollout separately.
+> **Tip** Verify that the rendered base preserves namespace `release-lab`, `2` replicas, and `nginx:1.29`. On a worker cluster verify the rollout separately.
 
 </details>
 
-Terminal help: `startexam help q18`
+Terminal help: startexam help q18

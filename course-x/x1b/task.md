@@ -1,8 +1,8 @@
-#### Native two-node lab. Worker w2 is node01. Use ssh node01. Restore the original worker, a renewing lease and cka-proof/waiting. Keep the worker registration and data intact.
+On `node01`, restore the worker node, a renewing lease, and Pod `waiting` in namespace `cka-proof`. Keep the worker registration and data intact.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 
-Select **Check** or run `verifyexam X1b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -55,4 +55,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help X1b`
+Terminal help: startexam help X1b

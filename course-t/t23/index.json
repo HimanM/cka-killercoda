@@ -1,6 +1,6 @@
 {
   "title": "T23 · Take a snapshot with explicit flags",
-  "description": "Native two-node lab · T23",
+  "description": "Two-node cluster lab · T23",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

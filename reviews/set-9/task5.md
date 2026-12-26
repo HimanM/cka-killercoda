@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Keep a Deployment on Linux nodes. Prefer zone east with weight 80 and SSD nodes with weight 20. Never make either preference mandatory.
+Constrain a Deployment to Linux nodes using a required node label, and add soft preferences for zone `east` (weight `80`) and SSD nodes (weight `20`). Neither preference may be mandatory.
 
-#### Question
+### Question
 
 Name the required node label for Linux and the preferred node affinity field
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/D4.answer`.
 
-`vi ~/D4.answer`
-
-Select **Check** or run `verifyexam D4`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -86,4 +84,4 @@ IgnoredDuringExecution means a node label change alone does not cause the schedu
 
 </details>
 
-Terminal help: `startexam help D4`
+Terminal help: startexam help D4

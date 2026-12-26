@@ -1,8 +1,8 @@
-#### The P15 release shows APP VERSION 1.27, yet the task required nginx:1.29. Determine whether the upgrade failed. Save only the effective image string to /tmp/pilot-image.
+Helm release `pilot` in namespace `ops` reports `APP VERSION` `1.27`, even though an upgrade requested `nginx:1.29`. Determine whether the upgrade failed, and save only the effective container image string from Deployment `pilot` to `/tmp/pilot-image`.
 
-Namespace ops. The pilot release is prepared at revision 2. Inspect it from this host.
+Release `pilot` in namespace `ops` is already at revision `2`. Inspect it from this host.
 
-Select **Check** or run `verifyexam P16`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,7 +49,7 @@ nginx:1.29 in the Deployment · The live controller template agrees. Check actua
 
 **Write the exact answer**
 
-The question asks for the effective template image of container app. Select by name in a multi-container workload. Here P13 creates one container, verified as app, so index zero is sufficient.
+The question asks for the effective template image of container app. Select by name in a multi-container workload. Here the chart creates one container, verified as app, so index zero is sufficient.
 
 ```bash
 alias k=kubectl
@@ -75,4 +75,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help P16`
+Terminal help: startexam help P16

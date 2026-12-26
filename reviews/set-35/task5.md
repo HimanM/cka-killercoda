@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Written case for set 35. A namespaced Book CRD and a controller running as a Deployment are planned. Identify how to confirm API registration and which workload runs the controller. No operator files are provided in this review.
+A namespaced `Book` CRD and a controller running as a `Deployment` are planned for a custom operator. Identify the condition that confirms CRD API registration and the workload kind that runs the controller.
 
-#### Question
+### Question
 
 Condition required for a CRD to finish registration, then the controller workload kind used by this lab
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/P6.answer`.
 
-`vi ~/P6.answer`
-
-Select **Check** or run `verifyexam P6`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -34,14 +32,14 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-Save the following line in `~/P6.answer` for the written review.
+Save the following line in `~/P6.answer`.
 
 ```plain
 Established Deployment
 ```{{copy}}
 
-Established confirms that the API server registered the new type. The Deployment runs the controller. For the hands-on installation and the files under /opt/books, launch standalone P6 in a fresh session.
+`Established` confirms that the API server registered the new type, and the `Deployment` runs the controller.
 
 </details>
 
-Terminal help: `startexam help P6`
+Terminal help: startexam help P6

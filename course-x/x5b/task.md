@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   A developer proves that port-forward works but a real client cannot reach the same app. Determine what that test skipped.
+Port-forwarding to a Pod succeeds, but a client Pod cannot reach the same application through its Service. Determine what that test skipped.
 
-#### Question
+### Question
 
 Does successful port-forward prove that Service IP forwarding and policy both work? Answer yes or no
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X5b.answer`.
 
-`vi ~/X5b.answer`
-
-Select **Check** or run `verifyexam X5b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X5b.answer`
 no
 ```{{copy}}
 
-**Answer B   Reconstruct the ordinary path**
+**Reconstruct the ordinary path**
 
 ```bash
 alias k=kubectl
@@ -48,7 +46,7 @@ k -n tools get netpol -o yaml
 k -n shop get netpol -o yaml
 ```{{copy}}
 
-A port-forward reaches a selected Pod through the API path. It cannot establish whether the client can resolve DNS, reach the Service VIP or pass the original network policy. Use J1 to compare direct Pod IP and numeric Service IP from probe.
+A port-forward reaches a selected Pod through the API path. It cannot establish whether the client can resolve DNS, reach the Service VIP or pass the original network policy. Compare direct Pod IP and numeric Service IP access from `probe`.
 
 When one request in three fails, inspect every endpoint and port group before changing CoreDNS. Session affinity and connection reuse can hide a bad replica.
 
@@ -68,4 +66,4 @@ endpoints:
 
 </details>
 
-Terminal help: `startexam help X5b`
+Terminal help: startexam help X5b

@@ -1,4 +1,7 @@
-#### Recreate studio/banner so its app container prints east at startup using REGION. Keep its busybox:1.36 image, existing shell command and track label. The Pod must stay Running.
+Recreate standalone Pod `banner` in namespace `studio`:
+- Set environment variable `REGION` to `east` on container `app` so it prints `east` at startup.
+- Keep image `busybox:1.36`, the existing shell command, and the `track` label.
+- Ensure Pod `banner` stays `Running` and Ready.
 
 ---
 

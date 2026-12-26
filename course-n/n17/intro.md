@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A fresh practice cluster has no Gateway API resources or controller. The exercise explicitly selects Envoy Gateway. Build a class named cka-eg and verify the controller takes ownership.
+A fresh cluster has Envoy Gateway installed for Gateway API support. Identify the default `controllerName` required when creating `GatewayClass` `cka-eg`.
 
-#### Question
+### Question
 
 Full controllerName for the default Envoy Gateway controller
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/N17.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N17.answer`.
 
 ---
 

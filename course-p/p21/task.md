@@ -1,8 +1,10 @@
-#### Continue P20. The task explicitly asks for a rollback to the first release, followed by a corrected upgrade to nginx:1.29. Preserve the release, two replicas and original selector. Do not uninstall it.
+Helm release `pilot` in namespace `flight` already has revision `1` (`~/cka-mock/release/agent`, `nginx:1.28`, `2` replicas, selector `app=pilot`) and a failed revision `2` from `~/cka-mock/release/bad`.
+- Roll back release `pilot` in namespace `flight` to revision `1`.
+- Upgrade `pilot` to image tag `1.29` using `~/cka-mock/release/agent` while preserving the Deployment UID, `app=pilot` selector, and `2` replicas.
 
-Start with the failed upgrade already recorded. Use ~/cka-mock/release. Roll back pilot to 1 in flight, upgrade with agent and retain the Deployment UID, selector and two replicas.
+Work from `~/cka-mock/release` in namespace `flight`; do not uninstall release `pilot`.
 
-Select **Check** or run `verifyexam P21`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,4 +55,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help P21`
+Terminal help: startexam help P21

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   The frontend Service exposes 80 and sends to 8080. An ingress policy permits only TCP 80 on the server Pods. Direct access to 8080 fails from an otherwise eligible Pod.
+The frontend Service exposes port `80` and forwards to `8080`, while an ingress NetworkPolicy permits only TCP port `80` on the server Pods. Direct access to `8080` fails from an otherwise eligible Pod.
 
-#### Question
+### Question
 
 Transport and port to allow at the server Pod
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X15b.answer`.
 
-`vi ~/X15b.answer`
-
-Select **Check** or run `verifyexam X15b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X15b.answer`
 TCP 8080
 ```{{copy}}
 
-**Answer B   Inspect the receiving port**
+**Inspect the receiving port**
 
 ```bash
 kubectl -n shop get svc api -o yaml
@@ -52,4 +50,4 @@ Replies to an allowed connection are implicitly permitted. Avoid adding a revers
 
 </details>
 
-Terminal help: `startexam help X15b`
+Terminal help: startexam help X15b

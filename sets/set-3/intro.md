@@ -1,10 +1,10 @@
 **q11 · Service traffic**
 
-**Namespace** `pathlab`
+**Namespace:** `pathlab`
 
-#### Preserve the Service entry and its IP. Change its selector to app=echo only. Inspect the EndpointSlice. The numeric backend port is a separate task.
+In namespace `pathlab`, preserve Service `entry` and its `clusterIP`. Change its selector to `app=echo` only and inspect the EndpointSlice; the numeric backend port is updated in a separate task.
 
-Keep both clients and isolate. The DNS exercise assumes the standard kube-dns labels and a policy-capable cluster.
+Keep both client Pods and NetworkPolicy `isolate` in namespace `pathlab`. DNS checks assume standard `kube-dns` labels and a policy-capable cluster.
 
 ---
 

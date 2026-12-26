@@ -1,16 +1,16 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Pod checkout in shop has two containers. Save the last failed app instance’s logs to /tmp/previous.log. Find the highest-CPU Pod in shop and decide whether a memory limit caused the restart.
+Pod `checkout` in namespace `shop` has `2` containers.
+- Save the logs from the previous terminated instance of container `app` to `/tmp/previous.log`.
+- Identify the highest-CPU Pod in namespace `shop` and determine whether a memory limit caused the restart.
 
-#### Question
+### Question
 
 Log flag for a prior instance, then sort flag for busiest Pod
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T10.answer`.
 
-`vi ~/T10.answer`
-
-Select **Check** or run `verifyexam T10`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -74,4 +74,4 @@ If top reports an unavailable metrics API, inspect the APIService conditions and
 
 </details>
 
-Terminal help: `startexam help T10`
+Terminal help: startexam help T10

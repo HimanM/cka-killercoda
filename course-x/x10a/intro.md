@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   Three control planes sit behind api.lab. Every third client request fails. Direct checks show cp2 failing readyz. Identify the failing dependency before taking another node down.
+Three control-plane nodes sit behind `api.lab`, and every third client request fails. Direct checks show `cp2` failing `readyz`. Identify the failing host and readiness path to query directly before taking another node down.
 
-#### Question
+### Question
 
 Give the failing host and the verbose readiness path to query directly
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X10a.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X10a.answer`.
 
 ---
 

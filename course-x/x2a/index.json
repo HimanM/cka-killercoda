@@ -1,6 +1,6 @@
 {
   "title": "X2a · API refusal or storage failure?",
-  "description": "Native two-node lab · X2a",
+  "description": "Two-node cluster lab · X2a",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

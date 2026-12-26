@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### For store.lab, route requests carrying X-Track equal to preview to canary. Send all other requests to stable and canary in a 9 to 1 ratio. Both Services expose port 80 in shop.
+In namespace `shop` for host `store.lab`, route requests with header `X-Track` set to `preview` to Service `canary` (port `80`), and split all other traffic between Services `stable` and `canary` (port `80`) in a `9` to `1` ratio.
 
-#### Question
+### Question
 
 Give stable and canary weights for non-preview requests, reduced to the smallest integers
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/N15.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N15.answer`.
 
 ---
 

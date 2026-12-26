@@ -1,16 +1,14 @@
 **L41a · Two different namespace permissions**
 
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 15   /   Allow attachment to listener http only from namespaces labeled gateway-access=allowed. The route is in apps.
+Allow attachment to listener `http` only from namespaces labeled `gateway-access=allowed`. The route is in `apps`.
 
-#### Question
+### Question
 
 Give the allowedRoutes namespaces.from value and label in key=value form
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/L41a.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L41a.answer`.
 
 ---
 

@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Choose between name indirection, endpoint discovery and externally managed traffic. These three independent examples assume the shop namespace. Select just the resource the task calls for.
+In namespace `shop`, three Services are needed: one acting as a DNS `CNAME` alias, one providing direct endpoint discovery without a virtual IP, and one provisioning an externally managed cloud load balancer. Identify the Service `type` or `clusterIP` setting for each.
 
-#### Question
+### Question
 
 Service type for a DNS alias, clusterIP value for direct endpoint discovery, then managed external Service type
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/N24.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N24.answer`.
 
 ---
 

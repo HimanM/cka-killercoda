@@ -1,16 +1,14 @@
 **L10a · Binding failure or mount failure**
 
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 15   /   Claim reports is Pending. Its class delays binding and a consumer names a node directly.
+Claim `reports` is `Pending`. Its class delays binding and a consumer names a node directly.
 
-#### Question
+### Question
 
 Give the bypassing field then the exact-match scheduling alternative
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/L10a.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L10a.answer`.
 
 ---
 

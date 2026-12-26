@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 08   /   A client in tools resolves api.shop but fails to resolve api. Clients in shop use api successfully.
+A client in `tools` resolves `api.shop` but fails to resolve `api`. Clients in `shop` use `api` successfully.
 
-#### Question
+### Question
 
 Shortest namespace-qualified DNS name for this caller
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L5a.answer`.
 
-`vi ~/L5a.answer`
-
-Select **Check** or run `verifyexam L5a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ The short name searches tools first. Use api.shop or the full name with the obse
 
 </details>
 
-Terminal help: `startexam help L5a`
+Terminal help: startexam help L5a

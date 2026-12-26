@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A user reports that DNS is broken. The DNS server replies immediately. Work out why the answer differs between a normal Service, a headless Service and a misspelled name.
+A user reports that DNS is broken, yet the DNS server replies immediately.
+- Determine why the response differs across a normal `ClusterIP` Service, a headless Service, and a misspelled name.
 
-#### Question
+### Question
 
 What DNS code indicates a nonexistent name? Which code indicates a server failure?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J12.answer`.
 
-`vi ~/J12.answer`
-
-Select **Check** or run `verifyexam J12`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,7 +52,7 @@ Use a client that includes dig and the real cluster domain. Check AAAA in an IPv
 
 Observation · Worked interpretation  
 
-NOERROR, one VIP · A normal single-stack ClusterIP Service can resolve even when no backend is ready. Continue with J6.  
+NOERROR, one VIP · A normal single-stack ClusterIP Service can resolve even when no backend is ready. Inspect the Service selector, targetPort, and endpoint readiness.  
 
 Missing headless records · Check clusterIP None, endpoint addresses and readiness. Inspect publishNotReadyAddresses and the CoreDNS configuration before assuming this is a DNS outage.  
 
@@ -88,4 +87,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help J12`
+Terminal help: startexam help J12

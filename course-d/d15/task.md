@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A report Pod is Pending in away. It has no affinity block. Its selector matches host one, which has enough CPU. The event mentions existing Pods’ anti-affinity. Keep the existing guard and find a permitted host for the report.
+Pod `report` is `Pending` in namespace `away`. It has no affinity block, and its selector matches node `one`, which has sufficient CPU, yet scheduler events report existing Pod anti-affinity. Identify the resident Pod, its namespace, and a permitted hostname for `report` when `guard` runs on node `one` and the other host is `two`.
 
-#### Question
+### Question
 
 Name the resident Pod, its namespace and a permitted hostname for the report when the guard is on one and the other host is two
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/D15.answer`.
 
-`vi ~/D15.answer`
-
-Select **Check** or run `verifyexam D15`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -90,4 +88,4 @@ Read the event literally. A reference to existing Pods sends you to residents of
 
 </details>
 
-Terminal help: `startexam help D15`
+Terminal help: startexam help D15

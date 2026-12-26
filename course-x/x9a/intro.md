@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   The first control plane has completed the planned minor upgrade. The second is still on the previous minor. Choose the correct phase on the second host and verify it.
+The first control-plane node has completed the planned minor upgrade, while the second is still on the previous minor version. Choose the correct upgrade command on the second control-plane node and verify it.
 
-#### Question
+### Question
 
 Give the three-word kubeadm command to run on the second control plane
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X9a.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X9a.answer`.
 
 ---
 

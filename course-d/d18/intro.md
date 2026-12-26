@@ -1,4 +1,6 @@
-#### Deployment reader in placement cannot start. Require placement on the same host as a Pod labeled role=cache in this namespace. Use matchLabels. Keep its replica count and the original cache. Do not hard-code a host or change any node.
+Deployment `reader` in namespace `placement` cannot schedule. Update it to require placement on the same host (`kubernetes.io/hostname`) as a Pod labeled `role=cache` in namespace `placement` using `matchLabels`.
+- Preserve the replica count of `reader` and leave the existing `cache` Pod intact.
+- Do not hard-code a node name or modify any node.
 
 ---
 

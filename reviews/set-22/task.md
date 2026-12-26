@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 24   /   Route orders exists but does not attach to a shared Gateway. Its namespace is shop and the Gateway lives in edge.
+Route `orders` exists but does not attach to a shared Gateway. Its namespace is `shop` and the Gateway lives in `edge`.
 
-#### Question
+### Question
 
 Which listener field governs permission to attach from shop?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L16a.answer`.
 
-`vi ~/L16a.answer`
-
-Select **Check** or run `verifyexam L16a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ Read status.parents for this specific parent. Include namespace edge on the pare
 
 </details>
 
-Terminal help: `startexam help L16a`
+Terminal help: startexam help L16a

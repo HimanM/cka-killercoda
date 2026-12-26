@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Choose between name indirection, endpoint discovery and externally managed traffic. These three independent examples assume the shop namespace. Select just the resource the task calls for.
+In namespace `shop`, three Services are needed: one acting as a DNS `CNAME` alias, one providing direct endpoint discovery without a virtual IP, and one provisioning an externally managed cloud load balancer. Identify the Service `type` or `clusterIP` setting for each.
 
-#### Question
+### Question
 
 Service type for a DNS alias, clusterIP value for direct endpoint discovery, then managed external Service type
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N24.answer`.
 
-`vi ~/N24.answer`
-
-Select **Check** or run `verifyexam N24`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -89,4 +87,4 @@ sessionAffinity ClientIP can keep the same client on one endpoint. Check that fi
 
 </details>
 
-Terminal help: `startexam help N24`
+Terminal help: startexam help N24

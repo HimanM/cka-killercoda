@@ -1,8 +1,8 @@
-#### In shop, clients cannot reach web through Service front. Restore HTTP on TCP 80 without replacing the Service.
+In namespace `shop`, clients cannot reach Deployment `web` through Service `front`. Repair Service `front` in place so it routes TCP port `80` to container port `80` on the `web` Pods without replacing the Service.
 
-Deployment web and Pod probe are already running. Keep both intact.
+Deployment `web` and Pod `probe` are already running in namespace `shop`; keep both intact.
 
-Select **Check** or run `verifyexam F3`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -63,4 +63,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help F3`
+Terminal help: startexam help F3

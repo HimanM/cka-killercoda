@@ -1,6 +1,9 @@
-#### Supply a directory of public settings and expose only one Secret key to a consumer. The existing shop/app-config ConfigMap contains a key called mode. The existing db-secret holds DB_PASSWORD. Keep the credential out of logs.
+Create Pod `settings` in namespace `shop` with container `app` using image `busybox:1.36`:
+- Mount existing `ConfigMap` `app-config` as volume `config` at `/etc/app` (`readOnly: true`).
+- Expose only key `DB_PASSWORD` from existing `Secret` `db-secret` as environment variable `DB_PASSWORD` (do not use `envFrom`).
+- Keep the Pod running (for example, sleeping `3600` seconds).
 
-Run Pod shop/settings with container app using busybox:1.36. Keep it running. Mount volume config read-only at /etc/app. Expose only DB_PASSWORD as an environment variable of the same name.
+Do not expose any other keys from `db-secret` or print the credential to container logs.
 
 ---
 

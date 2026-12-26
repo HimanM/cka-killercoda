@@ -1,18 +1,16 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Route shop/store targets data/orders. Its attachment succeeds but status reports RefNotPermitted. Authorize HTTPRoutes from shop to reference only that Service in data.
+HTTPRoute `store` in namespace `shop` targets Service `orders` in namespace `data`. Attachment succeeds, but status reports `RefNotPermitted`. Authorize HTTPRoutes from namespace `shop` to reference only Service `orders` in namespace `data`.
 
 Use the supplied scenario evidence. No Gateway controller is required.
 
-#### Question
+### Question
 
 Give the permission kind, its namespace and the permitted target name
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/m11.answer`.
 
-`vi ~/m11.answer`
-
-Select **Check** or run `verifyexam m11`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -80,4 +78,4 @@ Check ResolvedRefs=True on the intended parent. The grant covers every HTTPRoute
 
 </details>
 
-Terminal help: `startexam help m11`
+Terminal help: startexam help m11

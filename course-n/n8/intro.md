@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Send HTTP requests for store.lab/api to shop/api port 80 using the accepted GatewayClass public. Place both resources in shop. The cluster already runs the corresponding controller.
+Configure a `Gateway` and `HTTPRoute` in namespace `shop` using accepted `GatewayClass` `public` to route HTTP requests for `store.lab` path `/api` to Service `api` on port `80` in namespace `shop`. Identify the `GatewayClass`, `HTTPRoute` hostname, and target Service port.
 
-#### Question
+### Question
 
 Gateway class, HTTPRoute hostname and Service port
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/N8.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N8.answer`.
 
 ---
 

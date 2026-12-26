@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 41   /   The API moved to 10.0.0.12. Its leaf certificate covers only 10.0.0.11. Retain the original CA.
+The API moved to `10.0.0.12`. Its leaf certificate covers only `10.0.0.11`. Retain the original CA.
 
-#### Question
+### Question
 
 Give the missing IP and the kubeadm apiServer field for extra SANs
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L22a.answer`.
 
-`vi ~/L22a.answer`
-
-Select **Check** or run `verifyexam L22a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -50,4 +48,4 @@ A new root would break existing trust. Keep all still-required DNS names and the
 
 </details>
 
-Terminal help: `startexam help L22a`
+Terminal help: startexam help L22a

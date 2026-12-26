@@ -1,20 +1,18 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A second attempt starts with AlreadyExists errors. Another attempt shows an empty endpoint list and a third gives a perfect configuration score with failed requests. Recover the practice workflow safely.
+A repeated attempt reports `AlreadyExists` errors, another shows an empty Endpoints list, and a third passes configuration checks while live requests fail. Decide how to reset to a pristine lab environment.
 
-#### Question
+### Question
 
 Safest way to obtain a pristine attempt, reuse or fresh?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/K9.answer`.
 
-`vi ~/K9.answer`
-
-Select **Check** or run `verifyexam K9`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-If your network policy test fails, repeat the same request before and after applying the rule. Use J13 to isolate the enforcement question.
+If your network policy test fails, repeat the same request before and after applying the rule to confirm policy enforcement.
 
 </details>
 
@@ -72,7 +70,7 @@ k apply --dry-run=server -f example.yaml
 
 Save your notes and scores before the playground expires. End the session through its controls. The four setups create separate namespaces and leave node labels and static manifests alone.
 
-If your network policy test fails, repeat the same request before and after applying the rule. Use J13 to isolate the enforcement question.
+If your network policy test fails, repeat the same request before and after applying the rule. Test traffic before and after applying the policy to isolate enforcement.
 
 **Check the active context and its user**
 
@@ -90,4 +88,4 @@ contexts:
 
 </details>
 
-Terminal help: `startexam help K9`
+Terminal help: startexam help K9

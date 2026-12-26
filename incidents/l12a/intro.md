@@ -1,6 +1,6 @@
-#### Repair 18   /   The HPA target is unknown even though top shows CPU use. A sidecar was added in the latest deployment.
+In namespace `shop`, HorizontalPodAutoscaler `web` cannot compute CPU utilization because sidecar container `proxy` in Deployment `web` has no CPU request. Set a `50m` CPU request on container `proxy` while preserving container `app` (`100m`) and HorizontalPodAutoscaler `web`.
 
-Set a 50m CPU request on the proxy sidecar of shop/web. Preserve the app request and the CPU HPA. This exercise checks requests, even on a host without Metrics Server.
+This lab verifies container resource requests directly, even on hosts without Metrics Server.
 
 ---
 

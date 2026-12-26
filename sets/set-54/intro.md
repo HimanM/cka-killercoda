@@ -1,8 +1,11 @@
 **W3 · Generate, edit and check an HPA**
 
-#### In shop, scale web from 2 to 6 replicas at 60% CPU. Set the scale-down stabilization window to 300 seconds. Create the HPA if absent. Repair an existing one if its CPU reading is unknown.
+Create a `HorizontalPodAutoscaler` named `web` in namespace `shop` targeting Deployment `web`:
+- Set `minReplicas` to `2` and `maxReplicas` to `6`.
+- Target an average CPU utilization of `60%`.
+- Set the scale-down `stabilizationWindowSeconds` to `300`.
 
-Create HPA web. The initial Deployment has CPU requests. Metrics availability depends on this playground.
+Deployment `web` in namespace `shop` already defines CPU requests. Live metrics availability depends on whether Metrics Server is installed in the cluster.
 
 ---
 

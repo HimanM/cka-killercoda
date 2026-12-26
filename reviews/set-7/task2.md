@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The API is Ready after a repair. A fresh worker receives Forbidden while reading kube-public/cluster-info. This lab intentionally uses standard kubeadm token discovery. Find the missing step without resetting the worker.
+After control-plane recovery, the API server is ready, but a joining worker receives `Forbidden` when reading ConfigMap `cluster-info` in namespace `kube-public`. Using standard kubeadm token discovery, identify the missing bootstrap resource without resetting the worker.
 
-#### Question
+### Question
 
 Namespace and ConfigMap required for public bootstrap discovery
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A15.answer`.
 
-`vi ~/A15.answer`
-
-Select **Check** or run `verifyexam A15`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -75,4 +73,4 @@ For intentionally restricted discovery, use a trusted discovery file or the assi
 
 </details>
 
-Terminal help: `startexam help A15`
+Terminal help: startexam help A15

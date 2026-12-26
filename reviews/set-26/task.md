@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Network 09   /   After isolation, clients can resolve api.shop but connections time out. The backend listens on 8080.
+After isolation, clients can resolve `api.shop` but connections time out. The backend listens on `8080`.
 
-#### Question
+### Question
 
 Give the two policy directions in connection order, then the server port
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L29a.answer`.
 
-`vi ~/L29a.answer`
-
-Select **Check** or run `verifyexam L29a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ If direct traffic also fails, match the source Pod and namespace on ingress and 
 
 </details>
 
-Terminal help: `startexam help L29a`
+Terminal help: startexam help L29a

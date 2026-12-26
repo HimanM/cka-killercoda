@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Clients cannot resolve kubernetes.default.svc.cluster.local. A direct connection to the API address succeeds. Use the observations below to plan your investigation.
+Clients cannot resolve `kubernetes.default.svc.cluster.local`, while a direct connection to the API server address succeeds.
+- Use the observed symptoms to diagnose the name resolution failure.
 
-#### Question
+### Question
 
 The server sends an unanswered request back to itself. Name the plugin that detects this and the stanza controlling upstream destinations.
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J11.answer`.
 
-`vi ~/J11.answer`
-
-Select **Check** or run `verifyexam J11`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,7 +50,7 @@ k -n kube-system get deploy coredns -o yaml | grep dnsPolicy
 Replace the Pod name. In this case the Corefile forwards unknown names to /etc/resolv.conf and the DNS Pod uses Default. Inspect how the kubelet on that worker populated its resolver file.
 
 ```bash
-ssh w2
+ssh node01
 readlink -f /etc/resolv.conf
 cat /etc/resolv.conf
 cat /run/systemd/resolve/resolv.conf
@@ -82,4 +81,4 @@ Check that the new Pod has no loop errors and that internal and approved externa
 
 </details>
 
-Terminal help: `startexam help J11`
+Terminal help: startexam help J11

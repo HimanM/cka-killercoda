@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Network 06   /   The rollout succeeded. The Service selector includes track=old while the current Pod template has track=stable.
+The rollout succeeded. The Service selector includes `track=old` while the current Pod template has `track=stable`.
 
-#### Question
+### Question
 
 Give the updated selector key=value
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L27a.answer`.
 
-`vi ~/L27a.answer`
-
-Select **Check** or run `verifyexam L27a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ Check that stable is the approved target. Change the track value in the Service 
 
 </details>
 
-Terminal help: `startexam help L27a`
+Terminal help: startexam help L27a

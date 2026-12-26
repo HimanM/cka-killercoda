@@ -1,9 +1,9 @@
-#### Native two-node lab. Worker w2 is node01. Use ssh node01. Restore the original worker, a renewing lease and cka-proof/waiting. Keep the worker registration and data intact.
+Worker `node01` stopped reporting a fresh heartbeat. Connect to `node01` via SSH and restore the worker to `Ready` with a renewing `Lease` so Pod `waiting` in namespace `cka-proof` starts running. Keep the existing worker registration and data intact.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Check `renewTime` on `Lease` `node01` in namespace `kube-node-lease` and inspect `kubelet` on `node01`.
 
 ---
 
-**Native two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.
+**Two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.
 
 Wait for **Ready** before working. Open the first step for **Check** and hints. If setup fails, inspect `~/.cka-start/setup.log`.

@@ -1,6 +1,6 @@
-#### In studio save Pod shop’s application label to ~/app.txt and the first targetPort of Service shop to ~/port.txt. Use JSONPath. Return only the values and leave both objects intact.
+In namespace `studio`, save the `application` label value of Pod `shop` to `~/app.txt` and the first `targetPort` of Service `shop` to `~/port.txt` using JSONPath. Write only the values and leave both objects intact.
 
-Select **Check** or run `verifyexam F13`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -57,4 +57,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help F13`
+Terminal help: startexam help F13

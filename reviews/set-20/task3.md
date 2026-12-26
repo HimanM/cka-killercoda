@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 17   /   The audit account can get Pods but receives Forbidden for logs in shop.
+The `audit` account can get Pods but receives `Forbidden` for logs in `shop`.
 
-#### Question
+### Question
 
 Give the RBAC subresource and required read verb
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L11a.answer`.
 
-`vi ~/L11a.answer`
-
-Select **Check** or run `verifyexam L11a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ Inspect the effective binding. Grant get on pods/log in the core API group throu
 
 </details>
 
-Terminal help: `startexam help L11a`
+Terminal help: startexam help L11a

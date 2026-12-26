@@ -1,8 +1,8 @@
-#### A   Scale shop/web from 3 to 10 replicas at 55% CPU. Save the object as /tmp/web-hpa.yaml. Do not change the cluster.
+Scale Deployment `web` in namespace `shop` from `3` to `10` replicas at `55%` CPU utilization. Save the HorizontalPodAutoscaler manifest to `/tmp/web-hpa.yaml` without changing the cluster.
 
-The Deployment is ready to query. Use the exact file location.
+Deployment `web` in namespace `shop` is ready to query. Save the manifest to `/tmp/web-hpa.yaml` only.
 
-Select **Check** or run `verifyexam X22a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -24,7 +24,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-**Answer A   Generate and stop at the requested file**
+**Generate and stop at the requested file**
 
 ```bash
 alias k=kubectl
@@ -53,4 +53,4 @@ metrics:
 
 </details>
 
-Terminal help: `startexam help X22a`
+Terminal help: startexam help X22a

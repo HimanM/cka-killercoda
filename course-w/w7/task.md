@@ -1,8 +1,10 @@
-#### Create Pod shop/logger with two regular containers, writer and reader, both using busybox:1.36. On each start, writer must append a line containing tick to /var/log/app.log. Stream the file to reader’s standard output.
+Create Pod `logger` in namespace `shop` with two regular containers using image `busybox:1.36`:
+- Container `writer`: mount `emptyDir` volume `logs` at `/var/log`, append a line containing `tick` to `/var/log/app.log` on each start, and exit so it restarts (for example, after sleeping `60` seconds).
+- Container `reader`: mount the same `emptyDir` volume `logs` at `/logs` and stream `/logs/app.log` to standard output.
 
-Mount one emptyDir named logs at /var/log in writer and /logs in reader. Confirm previous lines survive a writer restart within this Pod.
+Confirm that previous `tick` lines in `/logs/app.log` survive a restart of container `writer` within Pod `logger`.
 
-Select **Check** or run `verifyexam W7`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -66,4 +68,4 @@ This example uses two regular containers. When a native sidecar is required, use
 
 </details>
 
-Terminal help: `startexam help W7`
+Terminal help: startexam help W7

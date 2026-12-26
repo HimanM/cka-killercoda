@@ -1,16 +1,15 @@
 **T2 · Repair a crashing API server**
 
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The API server repeatedly exits on a single kubeadm control plane. Its last log reports a refused connection to 127.0.0.1:2378. Restore access without rebuilding the cluster.
+The API server repeatedly exits on a single `kubeadm` control-plane node, and its latest log reports a refused connection to `127.0.0.1` on port `2378`.
+- Identify the configuration fix needed to restore API access without rebuilding the cluster.
 
-#### Question
+### Question
 
 Confirmed client listener is 2379. Give the corrected complete API server flag
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/T2.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T2.answer`.
 
 ---
 

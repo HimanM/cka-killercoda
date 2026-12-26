@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 44   /   The Certificate object is stored. The expected Secret never appears.
+The Certificate object is stored. The expected Secret never appears.
 
-#### Question
+### Question
 
 Which cert-manager resource kind normally follows a Certificate when issuance starts?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L17b.answer`.
 
-`vi ~/L17b.answer`
-
-Select **Check** or run `verifyexam L17b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ The API stores a custom resource. Its controller carries out the desired operati
 
 </details>
 
-Terminal help: `startexam help L17b`
+Terminal help: startexam help L17b

@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Three etcd members exist. One disk has failed. The other two can commit proposals. A colleague suggests restoring yesterday’s snapshot to all members. What should happen first?
+In a `3`-member `etcd` cluster, `1` member disk has failed while the other `2` members can still commit proposals, and a colleague proposes restoring yesterday's snapshot across all members.
+- Determine whether the `2` live members maintain quorum and what action should happen first.
 
-#### Question
+### Question
 
 Can the two live members still commit? Give yes/no and required quorum size
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T13.answer`.
 
-`vi ~/T13.answer`
-
-Select **Check** or run `verifyexam T13`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -40,7 +39,7 @@ yes 2
 
 **Determine whether the cluster can make progress**
 
-Use the four ETCDCTL settings from T4 with a healthy endpoint. A learner does not vote. Compare voting membership with actual reachability.
+Use the four etcdctl TLS environment variables with a healthy endpoint. A learner does not vote. Compare voting membership with actual reachability.
 
 ```bash
 etcdctl member list -w table
@@ -69,4 +68,4 @@ A cluster of two voters needs both. Adding an unstarted voter at the wrong time 
 
 </details>
 
-Terminal help: `startexam help T13`
+Terminal help: startexam help T13

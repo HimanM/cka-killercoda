@@ -1,20 +1,18 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### You have a data snapshot. The control-plane disk is gone. Decide what can be restored before generating certificates or starting a replacement host.
+Given an etcd data snapshot after losing the control-plane disk, determine what can and cannot be recovered from the snapshot before generating new certificates or rebuilding.
 
-#### Question
+### Question
 
 Can the snapshot alone recover the original CA private key? Give yes/no and the standard key filename
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A24.answer`.
 
-`vi ~/A24.answer`
-
-Select **Check** or run `verifyexam A24`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-A new kubeadm init against existing state can make recovery harder. For a surviving HA quorum use member repair in T13. A fresh lab rebuild is a separate decision from restoring the original cluster.
+A new kubeadm init against existing state can make recovery harder. For a surviving HA quorum, follow member replacement rather than initializing a new cluster. A fresh lab rebuild is a separate decision from restoring the original cluster.
 
 </details>
 
@@ -50,7 +48,7 @@ Workload data · Volume snapshots or other application backups. Restoring a PV o
 
 **02   If the original trust chain survives**
 
-With relevant writers stopped, recover matched host files and verify identity, addresses, versions and mounts. Preserve a healthy data directory. If the database is lost, restore T5 before enabling the API. Start the runtime and kubelet, confirm etcd, restore the API, then return controllers and scheduling. Prove the expected marker and a new write.
+With relevant writers stopped, recover matched host files and verify identity, addresses, versions and mounts. Preserve a healthy data directory. If the database is lost, restore the etcd snapshot before enabling the API. Start the runtime and kubelet, confirm etcd, restore the API, then return controllers and scheduling. Prove the expected marker and a new write.
 
 **03   If the original signing keys are irrecoverable**
 
@@ -64,8 +62,8 @@ kubectl get nodes -o wide
 kubectl get pods -A
 ```{{copy}}
 
-A new kubeadm init against existing state can make recovery harder. For a surviving HA quorum use member repair in T13. A fresh lab rebuild is a separate decision from restoring the original cluster.
+A new kubeadm init against existing state can make recovery harder. For a surviving HA quorum, follow member replacement rather than initializing a new cluster. A fresh lab rebuild is a separate decision from restoring the original cluster.
 
 </details>
 
-Terminal help: `startexam help A24`
+Terminal help: startexam help A24

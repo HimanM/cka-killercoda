@@ -1,14 +1,13 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### All ready backends respond directly but one node misses the Service. Identify the active forwarding mechanism before reading a packet table. Use the affected node for the local checks.
+All `Ready` backend Pods respond directly by Pod IP, but one node fails to forward traffic to the Service `ClusterIP`.
+- Identify the active forwarding mechanism before inspecting packet-forwarding rules on the affected node.
 
-#### Question
+### Question
 
 Which kube-system DaemonSet should be checked first in standard kubeadm, then which common eBPF replacement?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/J27.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J27.answer`.
 
 ---
 

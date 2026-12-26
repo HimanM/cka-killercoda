@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   The node now shows Unknown. The API is healthy. The lease has stopped advancing and the worker’s runtime is healthy. On w2, kubelet is inactive after boot.
+Worker node `node01` now shows `Unknown`. The API server is healthy, the node lease has stopped advancing, the container runtime is healthy, and `kubelet` is inactive after boot.
 
-#### Question
+### Question
 
 Give the systemctl command to enable kubelet persistently and start it now
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X1b.answer`.
 
-`vi ~/X1b.answer`
-
-Select **Check** or run `verifyexam X1b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,24 +36,24 @@ Save this line in `~/X1b.answer`
 systemctl enable --now kubelet
 ```{{copy}}
 
-**Answer B   Restore the expected service**
+**Restore the expected service**
 
 ```bash
 alias k=kubectl
-k -n kube-node-lease get lease w2 -o yaml
-ssh w2
+k -n kube-node-lease get lease worker01 -o yaml
+ssh worker01
 sudo systemctl status kubelet --no-pager
 sudo journalctl -u kubelet -b -n 50
 sudo systemctl enable --now kubelet
 exit
-k wait --for=condition=Ready node/w2 --timeout=120s
-k -n kube-node-lease get lease w2 -o yaml
+k wait --for=condition=Ready node/worker01 --timeout=120s
+k -n kube-node-lease get lease worker01 -o yaml
 ```{{copy}}
 
-Expect a new renewTime. Verify recent Pod events. If the logs say Unauthorized, investigate credentials in T15. Repeated service restarts cannot renew a missing identity.
+Expect a new renewTime. Verify recent Pod events. If the logs say Unauthorized, investigate the kubelet client certificate and kubeconfig credentials. Repeated service restarts cannot renew a missing identity.
 
 Ready is a health condition. Unschedulable is a placement decision. A stale lease is evidence of missing heartbeats. Keep those observations separate.
 
 </details>
 
-Terminal help: `startexam help X1b`
+Terminal help: startexam help X1b

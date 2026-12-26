@@ -1,6 +1,8 @@
-#### Keep the shared base unchanged. Render a production variant of F2 with four replicas, namespace prod and image nginx:1.28. Save the complete rendered manifest to /tmp/prod.yaml.
+Using the Kustomize base under `~/cka-mock/05/base`, create an overlay at `~/cka-mock/05/overlays/prod` without modifying `base`:
+- Set the namespace to `prod`, scale Deployment `web` to `4` replicas, and update the `nginx` image to `nginx:1.28`.
+- Render the complete overlay output and save it to `/tmp/prod.yaml`.
 
-Use the supplied base in ~/cka-mock/05. Build the overlay in overlays/prod.
+Work from `~/cka-mock/05` and leave `base` unchanged.
 
 ---
 

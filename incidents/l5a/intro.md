@@ -1,6 +1,6 @@
-#### Repair 08   /   A client in tools resolves api.shop but fails to resolve api. Clients in shop use api successfully.
+Deployment `probe-client` in namespace `tools` fails to reach Service `api` in namespace `shop` because its `HEALTH_URL` uses an unqualified name. Update `HEALTH_URL` on Deployment `probe-client` to `http://api.shop/` and confirm its logs report `ok`.
 
-In tools, fix Deployment probe-client HEALTH_URL to http://api.shop/ and confirm its logs show ok. Keep clients in their own namespaces.
+Keep all clients and backends in their existing namespaces (`tools` and `shop`).
 
 ---
 

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   A new Calico cluster has a healthy operator Deployment. No network agent starts. The supplied bundle contains a CRD file, the operator and a separate custom-resources.yaml. Find the missing stage.
+A new Calico cluster has a healthy operator Deployment, but no network agent starts. The supplied bundle contains a CRD file, the operator, and `custom-resources.yaml`. Identify the missing installation resource.
 
-#### Question
+### Question
 
 Name the Tigera custom resource kind and its standard instance name for installation
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X12a.answer`.
 
-`vi ~/X12a.answer`
-
-Select **Check** or run `verifyexam X12a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X12a.answer`
 Installation default
 ```{{copy}}
 
-**Answer A   Verify the desired installation**
+**Verify the desired installation**
 
 ```bash
 alias k=kubectl
@@ -75,4 +73,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help X12a`
+Terminal help: startexam help X12a

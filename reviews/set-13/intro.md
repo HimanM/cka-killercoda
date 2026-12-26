@@ -1,16 +1,14 @@
 **G6 · Redirects and rewrites in working YAML**
 
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Choose a redirect to change the URL seen by the browser. Choose a rewrite when the browser should retain the URL and the upstream application needs a different path.
+In an `HTTPRoute`, configure one rule to redirect HTTP clients to HTTPS (changing the URL seen by the browser) and another rule to rewrite `/app` to `/` before forwarding upstream (preserving the browser URL). Identify the two `HTTPRoute` filter types in order.
 
-#### Question
+### Question
 
 Filter types for client-visible redirection and upstream-only rewriting, in order
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/G6.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/G6.answer`.
 
 ---
 

@@ -1,8 +1,8 @@
-#### Repair 01   /   Three copies need 900m each. A worker has 3900m allocatable and 1800m requested by other workloads. The dashboard shows 40% idle CPU. Can all three fit?
+Deployment `web` in namespace `shop` has `3` desired replicas, each requesting `900m` CPU, and cannot create Pods under ResourceQuota `budget` (`2100m` total CPU requests). Adjust the CPU request per replica on Deployment `web` to the largest equal integer number of millicores that allows all `3` replicas to fit.
 
-Adapted lab. This cluster uses a 2100m namespace CPU quota to model the worker budget. Reduce each of three shop/web requests to the largest equal number of millicores that fits. Keep the quota. Actual scheduling depends on the worker CPU.
+Keep ResourceQuota `budget` at `2100m` in namespace `shop` and verify all `3` replicas become `Ready`.
 
-Select **Check** or run `verifyexam L1a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -43,4 +43,4 @@ resources:
 
 </details>
 
-Terminal help: `startexam help L1a`
+Terminal help: startexam help L1a

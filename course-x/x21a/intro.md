@@ -1,6 +1,6 @@
-#### A   The shop/checkout Deployment consumes several settings. Add only MODE from ConfigMap settings to container app. Do not import other keys.
+Deployment `checkout` in namespace `shop` consumes several settings. Add only key `MODE` from ConfigMap `settings` to container `app`. Do not import other keys.
 
-ConfigMap settings and Deployment checkout exist. Edit container app.
+ConfigMap `settings` and Deployment `checkout` exist in namespace `shop`. Edit container `app`.
 
 ---
 

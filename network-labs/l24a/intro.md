@@ -1,6 +1,6 @@
-#### Network 01   /   All nodes are NotReady after init. The runtime reports NetworkPluginNotReady. Decide whether to install a plugin.
+Node `exam-control-plane` is `NotReady` after bootstrap because no CNI plugin is installed. Install the supplied manifest `~/fault/flannel.yaml` and confirm node readiness, Pod networking, and DNS lookups from Pod `probe` in namespace `drill`.
 
-Install the supplied ~/fault/flannel.yaml and confirm Pod networking and DNS from drill/probe. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+Use cluster context `kind-exam` (environment file `~/fault/env`) on single node `exam-control-plane`. Do not rebuild the cluster.
 
 ---
 

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The recovered API now accepts writes. Determine which remaining phases are missing. Work from a root shell with the intended administrative kubeconfig. Restore any required snapshot first so it cannot roll back newly repaired objects.
+After restoring the API server to accept writes, determine which remaining kubeadm phases for discovery tokens and cluster add-ons must be checked or re-run.
 
-#### Question
+### Question
 
 Phase for bootstrap discovery tokens and phase group for DNS and proxy
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A23.answer`.
 
-`vi ~/A23.answer`
-
-Select **Check** or run `verifyexam A23`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -57,7 +55,7 @@ kubectl -n kube-public get role,rolebinding
 kubectl get csr
 ```{{copy}}
 
-Run the first command only for the missing discovery setup in A15. Verify the precise anonymous read only if that discovery model is intended. For client rotation, verify the current signed PEM with A22 and check rotateCertificates first.
+Run the first command only when bootstrap discovery objects are missing. Verify the precise anonymous read only if that discovery model is intended. For client rotation, verify the current signed PEM and check rotateCertificates first.
 
 ```bash
 kubeadm init phase kubelet-finalize all --config /root/recovery.yaml
@@ -91,4 +89,4 @@ networking:
 
 </details>
 
-Terminal help: `startexam help A23`
+Terminal help: startexam help A23

@@ -1,8 +1,8 @@
-#### B   User lina may fetch only the ConfigMap named banner in shop. Deny listing and reading other ConfigMaps. Assume no existing grants.
+Grant user `lina` permission to get only ConfigMap `banner` in namespace `shop`. Deny listing and reading other ConfigMaps. Assume no existing grants.
 
-Create the narrow grant for lina in shop.
+Create the narrow RBAC grant for user `lina` in namespace `shop`.
 
-Select **Check** or run `verifyexam X6b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -24,7 +24,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-**Answer B   Restrict the resource name**
+**Restrict the resource name**
 
 ```bash
 alias k=kubectl
@@ -37,7 +37,7 @@ k -n shop auth can-i get configmap/other --as=lina
 k -n shop auth can-i list configmaps --as=lina
 ```{{copy}}
 
-Expect yes, no, no. Inspect the verbs and resourceNames fields if the result differs. Use A4 for separate Pod and log permissions.
+Expect yes, no, no. Inspect the verbs and resourceNames fields if the result differs. For separate Pod log access, add an explicit rule for `pods/log`.
 
 A RoleBinding’s roleRef is immutable. If it points to the wrong role, plan a controlled replacement while preserving the intended subjects. Avoid adding a second grant that leaves the old privilege active.
 
@@ -54,4 +54,4 @@ rules:
 
 </details>
 
-Terminal help: `startexam help X6b`
+Terminal help: startexam help X6b

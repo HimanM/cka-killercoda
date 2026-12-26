@@ -1,14 +1,14 @@
-**Namespace** `pathlab`
+**Namespace:** `pathlab`
 
-#### Create echo-in, ingress only. Select app=echo, allow only role=probe from the same namespace on TCP port 80. Use matchLabels. Preserve isolate.
+In namespace `pathlab`, create ingress-only NetworkPolicy `echo-in` selecting `app=echo` and allowing only Pods with `role=probe` in the same namespace on TCP port `80`. Use `matchLabels` and preserve NetworkPolicy `isolate`.
 
-Keep both clients and isolate. The DNS exercise assumes the standard kube-dns labels and a policy-capable cluster.
+Keep both client Pods and NetworkPolicy `isolate` in namespace `pathlab`. DNS checks assume standard `kube-dns` labels and a policy-capable cluster.
 
-Select **Check** or run `verifyexam q13`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Run each command separately. For the full set, grade with verifyexam cka-mock 3. See K17 for the answer key and check live behavior separately.
+Run each command separately. For the full set, grade with `verifyexam cka-mock 3` and check live behavior separately.
 
 </details>
 
@@ -26,7 +26,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-03   Limit the backend
+Limit the backend
 
 **echo-in.yaml**
 
@@ -54,9 +54,6 @@ spec:
 
 > **Tip** Apply with k apply -f echo-in.yaml. A lone podSelector selects peers in the policy namespace. Repeat the outsider request. It should fail once the policy is enforced.
 
-
-# K12 · Answers C4 and C5  /  allow DNS and HTTP
-
 </details>
 
-Terminal help: `startexam help q13`
+Terminal help: startexam help q13

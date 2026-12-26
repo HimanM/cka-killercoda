@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 27   /   A drain reports a disruption budget violation. Two of three desired replicas are Ready and minAvailable is two.
+A drain reports a disruption budget violation. Two of three desired replicas are `Ready` and `minAvailable` is two.
 
-#### Question
+### Question
 
 How many disruptions are allowed and how many Ready replicas allow one eviction?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L19a.answer`.
 
-`vi ~/L19a.answer`
-
-Select **Check** or run `verifyexam L19a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ Two healthy minus two required leaves zero voluntary disruptions. Recover the th
 
 </details>
 
-Terminal help: `startexam help L19a`
+Terminal help: startexam help L19a

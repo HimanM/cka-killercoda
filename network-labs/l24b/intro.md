@@ -1,6 +1,6 @@
-#### Network 02   /   One worker fails CNI ADD with “failed to find plugin bridge”. Other workers are healthy.
+Pod `waiting` in namespace `drill` fails sandbox creation on `exam-worker` with a missing CNI plugin error. Inspect `/root` inside `exam-worker` for the misplaced plugin, restore `/opt/cni/bin`, and recover Pod `waiting` without deleting the cluster.
 
-Recover CNI ADD on exam-worker. A misplaced plugin is under /root on that node. Recover drill/waiting without deleting the cluster. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+Use cluster context `kind-exam` (environment file `~/fault/env`) with nodes `exam-control-plane` and `exam-worker`. Confirm Pod `waiting` reaches `Ready` and resolves cluster DNS.
 
 ---
 

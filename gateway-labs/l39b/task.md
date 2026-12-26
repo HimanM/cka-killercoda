@@ -1,8 +1,8 @@
-#### Gateway 12   /   Add HTTPS for app.example.com with the supplied files. Use Secret edge-tls in the Gateway namespace.
+In namespace `cka-gw`, create TLS Secret `edge-tls` from `~/tls.crt` and `~/tls.key`, add HTTPS listener `secure` on port `443` for `app.example.com` on Gateway `edge` referencing Secret `edge-tls`, and attach HTTPRoute `shop` while keeping HTTP listener `http` active.
 
-Create Secret edge-tls in cka-gw from ~/tls.crt and ~/tls.key. Add HTTPS listener secure on 443 for app.example.com and attach shop. Keep HTTP. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
-Select **Check** or run `verifyexam L39b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -47,4 +47,4 @@ Add this listener. Remove sectionName from the existing parentRef so both listen
 
 </details>
 
-Terminal help: `startexam help L39b`
+Terminal help: startexam help L39b

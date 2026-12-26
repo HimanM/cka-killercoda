@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   A saved etcd snapshot is present but the operator cannot establish whether it predates an accidental deletion. Determine what is safe to conclude.
+A saved `etcd` snapshot is present, but it is unclear whether it predates an accidental deletion. Determine what is safe to conclude from a snapshot status check.
 
-#### Question
+### Question
 
 Can a successful status check alone prove the deleted data exists? Answer yes or no
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X9b.answer`.
 
-`vi ~/X9b.answer`
-
-Select **Check** or run `verifyexam X9b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X9b.answer`
 no
 ```{{copy}}
 
-**Answer B   Separate integrity from history**
+**Separate integrity from history**
 
 ```bash
 cd /var/backups/cka
@@ -47,7 +45,7 @@ etcdutl snapshot status before.db -w table
 stat before.db
 ```{{copy}}
 
-Compare with the protected backup record and the known deletion revision or audit timestamp. A copied file can have a new modification time. The internal revision alone cannot identify a wall-clock time. Use an isolated restore and query a known marker using T7 and T12 before deciding to roll back.
+Compare with the protected backup record and the known deletion revision or audit timestamp. A copied file can have a new modification time. The internal revision alone cannot identify a wall-clock time. Use an isolated restore and query a known marker using an isolated `etcd` restore before deciding to roll back.
 
 Snapshot verification answers whether a file is consistent. Only a recovered state check answers whether it contains the object you need.
 
@@ -65,4 +63,4 @@ networking:
 
 </details>
 
-Terminal help: `startexam help X9b`
+Terminal help: startexam help X9b

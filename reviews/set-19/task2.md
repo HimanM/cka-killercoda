@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 33   /   Kubelet logs a CRI connection failure. crictl without a specified endpoint also fails.
+Kubelet logs a CRI connection failure. Running crictl without a specified endpoint also fails.
 
-#### Question
+### Question
 
 Give the crictl flag for choosing a socket and command for reporting runtime information
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L7b.answer`.
 
-`vi ~/L7b.answer`
-
-Select **Check** or run `verifyexam L7b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -50,4 +48,4 @@ A stale crictl default can disagree with the kubelet. Match the tested socket to
 
 </details>
 
-Terminal help: `startexam help L7b`
+Terminal help: startexam help L7b

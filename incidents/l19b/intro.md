@@ -1,6 +1,6 @@
-#### Repair 35   /   A high-priority Pod remains Pending. All matching workers are tainted and preemption is Never.
+Deployment `batch` in namespace `drill` uses PriorityClass `special` (`preemptionPolicy: Never`) and `nodeSelector` `disk=ssd`, yet stays `Pending` because node `exam-worker` has taint `dedicated=batch:NoSchedule`. Add only a precise toleration to Deployment `batch` so it schedules on `exam-worker`.
 
-exam-worker represents w2. Get the batch Deployment in drill running there. Keep disk=ssd, dedicated=batch:NoSchedule and the existing scheduling requirements. Add only a precise toleration. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+Use cluster context `kind-exam` (environment file `~/fault/env`) with nodes `exam-control-plane` and `exam-worker`. Keep label `disk=ssd`, taint `dedicated=batch:NoSchedule`, and existing scheduling requirements intact.
 
 ---
 

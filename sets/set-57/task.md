@@ -1,8 +1,8 @@
-#### In namespace cilium-drill the standard ingress policy allows role=client to app=api on TCP 8080. The authorized client still fails. Remove only the obsolete Cilium deny object, preserve the Kubernetes policy and demonstrate that the wrong client remains blocked.
+In namespace `cilium-drill`, NetworkPolicy `protect` permits Pods labeled `role=client` (`good`) to reach Pods labeled `app=api` (`api`) on TCP port `8080`, yet `good` still fails to connect. Delete only the conflicting CiliumNetworkPolicy `retired`, keep NetworkPolicy `protect` intact, and verify `good` succeeds while `bad` (`role=other`) remains blocked.
 
-Requires CiliumNetworkPolicy v2 and a policy-enforcing Cilium installation. Use the regular CKA playground.
+Requires `cilium.io/v2` `CiliumNetworkPolicy` enforcement in the cluster.
 
-Select **Check** or run `verifyexam B7`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -79,4 +79,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help B7`
+Terminal help: startexam help B7

@@ -1,8 +1,10 @@
-#### In timed case 07, protect app=api in shop on TCP 8080. Only role=client in tools may connect. Demonstrate both selector requirements while keeping DNS and Service forwarding out of the first test.
+Create `NetworkPolicy` `allow-client` in namespace `shop` targeting Pods with label `app=api`:
+- Allow `Ingress` traffic on `TCP` port `8080` only from Pods with label `role=client` in namespace `tools`.
+- Verify connectivity directly against the backend Pod IP from test Pods `good` and `wrong` in namespace `tools` and Pod `local` in namespace `shop`, then verify DNS and Service access from `good`.
 
-Use NetworkPolicy allow-client. The three test clients are supplied.
+Keep existing Pods and Services in namespaces `shop` and `tools` unchanged.
 
-Select **Check** or run `verifyexam J32`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -26,7 +28,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **01   Establish a working baseline**
 
-Use the case 07 starter in a fresh lab with an enforcing provider. Wait until each client is Running and the server is Ready. Check existing policies in both namespaces. Replace the sample address with the current API Pod IP.
+Use a fresh lab with a policy-enforcing network provider. Wait until each client is Running and the server is Ready. Check existing policies in both namespaces. Replace the sample address with the current API Pod IP.
 
 ```bash
 alias k=kubectl
@@ -40,7 +42,7 @@ k -n tools exec wrong -- wget -T 3 -O- http://10.244.2.8:8080/health
 k -n shop exec local -- wget -T 3 -O- http://10.244.2.8:8080/health
 ```{{copy}}
 
-**02   Apply M7 and repeat those three requests**
+**02   Apply allow-client.yaml and repeat those three requests**
 
 ```bash
 alias k=kubectl
@@ -51,11 +53,11 @@ k -n shop describe netpol allow-client
 
 Client · Expected baseline and final result  
 
-tools/good · Success, then success. Both namespace and role match.  
+good in namespace tools · Success, then success. Both namespace and role match.  
 
-tools/wrong · Success, then blocked. Namespace matches but the role is other.  
+wrong in namespace tools · Success, then blocked. Namespace matches but the role is other.  
 
-shop/local · Success, then blocked. The role matches but the namespace is wrong.  
+local in namespace shop · Success, then blocked. The role matches but the namespace is wrong.  
 
 **03   Add the Service path back**
 
@@ -65,7 +67,7 @@ k -n tools exec good -- nslookup api.shop
 k -n tools exec good -- wget -T 3 -O- http://api.shop/health
 ```{{copy}}
 
-If all three still succeed, check for a broad second allow and test the provider using J5. If all fail, inspect namespace labels, Pod labels, target selection and source egress. Wait for convergence and use fresh connections.
+If all three still succeed, check for a broad second allow policy and verify that the cluster network plugin enforces NetworkPolicy. If all fail, inspect namespace labels, Pod labels, target selection and source egress. Wait for convergence and use fresh connections.
 
 Two separate peers make the namespace and Pod alternatives. Putting both selectors beneath one dash requires both. A negative test is meaningful only after you showed that the path worked before isolation.
 
@@ -87,4 +89,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help J32`
+Terminal help: startexam help J32

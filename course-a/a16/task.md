@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### An interrupted kubeadm initialization left a healthy local etcd and static API Pod. Determine how far initialization reached. A second host has lost its CA keys and all etcd data. Explain why the two cases need different decisions.
+An interrupted kubeadm initialization left a healthy local etcd and static API server Pod; determine how far initialization progressed. On a second host that lost both its CA keys and etcd data, determine why a different recovery decision is required.
 
-#### Question
+### Question
 
 Endpoint for API readiness, then the ConfigMap confirming cluster config upload
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A16.answer`.
 
-`vi ~/A16.answer`
-
-Select **Check** or run `verifyexam A16`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -56,15 +54,15 @@ Phase or checkpoint · Evidence to compare with the intended setup
 
 preflight through certs · Host prerequisites pass. Original CA and component identities match the configuration and endpoints.  
 
-kubeconfig through control-plane · Expected clients, etcd manifest and component manifests exist. A12 shows how to replace one missing file.  
+kubeconfig through control-plane · Expected clients, etcd manifest and component manifests exist. Use the narrowest kubeadm init phase to replace a single missing manifest.  
 
 kubelet-start and wait-control-plane · Kubelet reads the right config, runtime is healthy and readiness checks succeed.  
 
 upload-config and upload-certs · Required ConfigMaps exist. Shared certificate upload is optional and sensitive.  
 
-mark-control-plane and bootstrap-token · Expected labels and taint are present. Verify discovery through A15.  
+mark-control-plane and bootstrap-token · Expected labels and taint are present. Verify anonymous discovery permissions on cluster-info.  
 
-kubelet-finalize · Inspect the client certificate symlink and rotating kubeconfig before touching credentials. See T15.  
+kubelet-finalize · Inspect the client certificate symlink and rotating kubeconfig before touching credentials. Inspect client certificate rotation before modifying kubelet credentials.  
 
 addon and show-join-command · Verify CoreDNS and the intended Service routing design. Regenerate a short-lived join command if needed.  
 
@@ -88,4 +86,4 @@ networking:
 
 </details>
 
-Terminal help: `startexam help A16`
+Terminal help: startexam help A16

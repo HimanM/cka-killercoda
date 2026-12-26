@@ -1,8 +1,11 @@
-#### Run a Pod only on nodes labelled disk=ssd and tolerate dedicated=batch:NoSchedule. The namespace requires explicit CPU and memory requests and limits.
+Create Pod `batch` in namespace `shop` with container `worker` using image `nginx:1.27`:
+- Configure required node affinity (`requiredDuringSchedulingIgnoredDuringExecution`) matching label `disk=ssd`.
+- Add a toleration for taint `dedicated=batch:NoSchedule`.
+- Set resource requests to `100m` CPU and `64Mi` memory, and limits to `500m` CPU and `256Mi` memory.
 
-Create Pod shop/batch. Use container worker with nginx:1.27, requests of 100m and 64Mi, limits of 500m and 256Mi. Use required node affinity. Pending is acceptable.
+Pod `batch` in namespace `shop` may remain `Pending` if no node matches the scheduling constraints.
 
-Select **Check** or run `verifyexam W6`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -74,4 +77,4 @@ Toleration permits placement on a tainted node. It does not attract the Pod. A r
 
 </details>
 
-Terminal help: `startexam help W6`
+Terminal help: startexam help W6

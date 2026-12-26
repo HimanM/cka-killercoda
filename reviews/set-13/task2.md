@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A Route in apps needs to use the http listener on cka-gw/edge and the Service cka-gw/web. Only namespaces with gateway-access=allowed may attach. Confirm the served ReferenceGrant version before using this example.
+An `HTTPRoute` in namespace `apps` needs to attach to listener `http` on `Gateway` `edge` in namespace `cka-gw` and forward to Service `web` in namespace `cka-gw`. Only namespaces labeled `gateway-access=allowed` may attach. Identify the listener field controlling cross-namespace route attachment and the resource kind authorizing cross-namespace backend references.
 
-#### Question
+### Question
 
 Name the listener field enabling cross-namespace routes and the kind authorizing backend access
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/G7.answer`.
 
-`vi ~/G7.answer`
-
-Select **Check** or run `verifyexam G7`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,7 +51,7 @@ allowedRoutes:
         gateway-access: allowed
 ```{{copy}}
 
-The authorized namespace owner labels apps. In apps/app-route use the G2 structure with namespace cka-gw on both the edge parentRef and the web backendRef. Keep the hostname app.example.com. This selector also restricts same-namespace Routes.
+The authorized namespace owner labels apps. In `HTTPRoute` `app-route` in namespace `apps`, use the baseline structure with `namespace: cka-gw` on both the `edge` `parentRef` and the `web` `backendRef`. Keep the hostname app.example.com. This selector also restricts same-namespace Routes.
 
 **02   Backend owner   /   permit the reference**
 
@@ -88,4 +86,4 @@ The grant covers HTTPRoutes from apps and only the named target. A controller ca
 
 </details>
 
-Terminal help: `startexam help G7`
+Terminal help: startexam help G7

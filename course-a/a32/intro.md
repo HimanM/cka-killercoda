@@ -1,4 +1,4 @@
-#### In this disposable lab only, generate a fresh admin.conf in /root/issued using ~/cluster.yaml. Install it as learner’s default kubectl configuration. Keep the system admin.conf and the existing CA intact. Prove administrative access from learner’s login shell.
+Using `~/cluster.yaml`, generate a fresh `admin.conf` in `/root/issued` and install it as the default kubeconfig for Linux user `learner`. Keep `/etc/kubernetes/admin.conf` and the existing cluster CA intact, and verify administrative cluster access from `learner`'s login shell.
 
 ---
 

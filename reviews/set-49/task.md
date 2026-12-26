@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   A health request from the app container to 127.0.0.1:8080 succeeds. A different Pod cannot connect to the server’s Pod IP. A sidecar in the server Pod can use localhost. Find the first check.
+A health request from container `app` to `127.0.0.1:8080` succeeds, and a sidecar in the same Pod can reach it on `localhost`, but a different Pod cannot connect to the server's Pod IP.
 
-#### Question
+### Question
 
 Which IPv4 bind address exposes the listener on all interfaces?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X14a.answer`.
 
-`vi ~/X14a.answer`
-
-Select **Check** or run `verifyexam X14a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X14a.answer`
 0.0.0.0
 ```{{copy}}
 
-**Answer A   Inspect the listener**
+**Inspect the listener**
 
 ```bash
 alias k=kubectl
@@ -51,4 +49,4 @@ If ss is available and shows only 127.0.0.1:8080, the processes in the same Pod 
 
 </details>
 
-Terminal help: `startexam help X14a`
+Terminal help: startexam help X14a

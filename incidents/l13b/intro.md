@@ -1,6 +1,6 @@
-#### Repair 20   /   Pod init-shop shows Init:0/1 and no application logs. Its initializer waits for db on the wrong port.
+In namespace `shop`, Deployment `init-shop` is stuck in `Init:0/1` because init container `init` polls Service `db` on the wrong port. Update init container `init` to use the actual port exposed by Service `db` so the main container starts and becomes `Ready`.
 
-Fix the init container of Deployment shop/init-shop to use the actual db Service port. The main container must start.
+Inspect Service `db` and the logs of init container `init` in namespace `shop` before updating Deployment `init-shop`.
 
 ---
 

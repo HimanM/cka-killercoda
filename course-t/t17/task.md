@@ -1,8 +1,8 @@
-#### Native two-node lab. Use ~/lab.conf and the actual trusted API endpoint from /etc/kubernetes/admin.conf. Change only the assigned server. The displayed paper ports are examples.
+Update only the API server endpoint in `~/lab.conf` to match `/etc/kubernetes/admin.conf`. Preserve the existing context, CA data, and user credentials in `~/lab.conf`.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Inspect `~/lab.conf` and `/etc/kubernetes/admin.conf` before editing, and verify API readiness with `~/lab.conf`.
 
-Select **Check** or run `verifyexam T17`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +49,4 @@ contexts:
 
 </details>
 
-Terminal help: `startexam help T17`
+Terminal help: startexam help T17

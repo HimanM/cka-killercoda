@@ -1,6 +1,6 @@
-#### Repair 37   /   A replacement PVC has the original name but remains Pending against a Released, Retain volume.
+PersistentVolumeClaim `reports` in namespace `shop` is `Pending` while PersistentVolume `exam-reports` (`Retain` reclaim policy) stays `Released` due to a stale `claimRef`. Rebind PersistentVolume `exam-reports` to PersistentVolumeClaim `reports` while preserving the PV identity and data.
 
-Rebind Released Retain volume exam-reports to shop/reports. Preserve the PV identity and data. Do not mount the training volume.
+Do not recreate PersistentVolume `exam-reports` or mount any other volume.
 
 ---
 

@@ -1,6 +1,11 @@
-#### Both ops-blue and ops-green run checkout with app and audit containers. Find the ERROR for id=42 from the failed container instance. Save only the original matching line in ~/trace.log and its namespace, Pod and container in ~/source.txt, separated by spaces. Preserve the Pods.
+Both namespaces `ops-blue` and `ops-green` run a Pod named `checkout` with containers `app` and `audit`:
+- Locate the `ERROR` log line for `id=42` from the failed previous container instance.
+- Save only that original log line in `~/trace.log`.
+- Save `<namespace> <pod> <container>` as a single space-separated line in `~/source.txt`.
 
-Select **Check** or run `verifyexam T31`.
+Preserve both `checkout` Pods without recreating them.
+
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -61,4 +66,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help T31`
+Terminal help: startexam help T31

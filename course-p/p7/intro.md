@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Three Pods fail during startup. One reports a CRI socket error, another reports a sandbox network error, and the last reports FailedMount. Assign each incident to the appropriate component.
+Three Pods fail during startup: one reports a `CRI` socket error, another reports a sandbox network error, and the last reports `FailedMount`. Identify the failing extension interface for each incident in order.
 
-#### Question
+### Question
 
 Give the interface acronyms in the order of the three failures
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/P7.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/P7.answer`.
 
 ---
 

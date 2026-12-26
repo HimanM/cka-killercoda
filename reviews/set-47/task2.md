@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   A prepared worker needs a fresh short-lived join command. The previous token expired. Preserve the current discovery CA verification.
+A prepared worker node needs a fresh short-lived join command because the previous token expired. Preserve the current discovery CA verification.
 
-#### Question
+### Question
 
 Give the kubeadm token create flag to emit a complete join command
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X8a.answer`.
 
-`vi ~/X8a.answer`
-
-Select **Check** or run `verifyexam X8a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X8a.answer`
 --print-join-command
 ```{{copy}}
 
-**Answer A   Issue and verify**
+**Issue and verify**
 
 ```bash
 sudo kubeadm token list
@@ -50,9 +48,9 @@ Transfer the command privately and run it with the required privileges on the as
 ```bash
 kubectl get csr
 kubectl get nodes -o wide
-kubectl -n kube-node-lease get lease w3 -o yaml
+kubectl -n kube-node-lease get lease node01 -o yaml
 ```{{copy}}
 
 </details>
 
-Terminal help: `startexam help X8a`
+Terminal help: startexam help X8a

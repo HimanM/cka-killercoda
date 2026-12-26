@@ -1,6 +1,6 @@
 {
   "title": "T2 · Repair a crashing API server",
-  "description": "Native two-node lab · T2",
+  "description": "Two-node cluster lab · T2",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

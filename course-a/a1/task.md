@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The administrator receives an x509 error after a control-plane IP change. Determine whether a renewal, a new serving certificate or a kubeconfig correction will fix it.
+An administrator receives an `x509` certificate error after a control-plane IP change. Determine whether renewing the certificate, issuing a new serving certificate, or updating the kubeconfig resolves the error.
 
-#### Question
+### Question
 
 OpenSSL extension name to check for the new IP
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A1.answer`.
 
-`vi ~/A1.answer`
-
-Select **Check** or run `verifyexam A1`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -85,4 +83,4 @@ command:
 
 </details>
 
-Terminal help: `startexam help A1`
+Terminal help: startexam help A1

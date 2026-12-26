@@ -1,8 +1,8 @@
-#### Repair 31   /   The Gateway serves a valid certificate for one site. A second hostname reports a mismatch.
+Gateway `edge` in namespace `cka-gw` serves a mismatched TLS certificate on listener `secure` for host `store.lab`. Update listener `secure` to reference the supplied Secret `shop-tls` while preserving listener `primary` for `app.example.com`.
 
-Repair the certificate reference on the second HTTPS listener secure for store.lab. Use the supplied shop-tls Secret and preserve app.example.com. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
-Select **Check** or run `verifyexam L15b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +49,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help L15b`
+Terminal help: startexam help L15b

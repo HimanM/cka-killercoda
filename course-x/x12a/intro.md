@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   A new Calico cluster has a healthy operator Deployment. No network agent starts. The supplied bundle contains a CRD file, the operator and a separate custom-resources.yaml. Find the missing stage.
+A new Calico cluster has a healthy operator Deployment, but no network agent starts. The supplied bundle contains a CRD file, the operator, and `custom-resources.yaml`. Identify the missing installation resource.
 
-#### Question
+### Question
 
 Name the Tigera custom resource kind and its standard instance name for installation
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X12a.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X12a.answer`.
 
 ---
 

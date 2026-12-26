@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The cluster has no kube-proxy Pods. Services work on w1. A client on w2 cannot reach a ClusterIP even though the target is healthy. Check whether Cilium intentionally handles forwarding.
+The cluster has no `kube-proxy` Pods. Services work on `controlplane`, while a client on worker `node01` cannot reach a `ClusterIP` even though the backend is healthy.
+- Determine how to verify whether `Cilium` handles Service forwarding.
 
-#### Question
+### Question
 
 With Cilium proxy replacement, which DaemonSet should you inspect instead?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J8.answer`.
 
-`vi ~/J8.answer`
-
-Select **Check** or run `verifyexam J8`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -44,10 +43,10 @@ cilium
 alias k=kubectl
 k -n kube-system get pods -l k8s-app=cilium -o wide
 k -n kube-system get cm cilium-config -o yaml | grep kube-proxy
-k -n kube-system get pods --field-selector spec.nodeName=w2
+k -n kube-system get pods --field-selector spec.nodeName=node01
 ```{{copy}}
 
-Use the agent Pod on w2 in place of cilium-abcde. If none appears, check the DaemonSet and agent namespace first.
+Use the agent Pod on node01 in place of cilium-abcde. If none appears, check the DaemonSet and agent namespace first.
 
 ```bash
 alias k=kubectl
@@ -61,16 +60,16 @@ k -n shop get endpointslice -l kubernetes.io/service-name=web -o yaml
 
 Result · Next move  
 
-Replacement is true · Compare the Service IP, published port and resolved backends in the agent with the live API. Repeat on w1.  
+Replacement is true · Compare the Service IP, published port and resolved backends in the agent with the live API. Repeat on controlplane.  
 
-Only w2 has stale entries · Inspect its agent logs and direct API connectivity. Repair the observed configuration or reachability failure, then wait for resynchronization.  
+Only node01 has stale entries · Inspect its agent logs and direct API connectivity. Repair the observed configuration or reachability failure, then wait for resynchronization.  
 
 Replacement is false · Check for another provider or a missing intended kube-proxy installation. Recover the declared design from the cluster configuration.  
 
-Agent absent on w2 · Check desired versus ready counts, placement, init status and startup events on w2.  
+Agent absent on node01 · Check desired versus ready counts, placement, init status and startup events on node01.  
 
 Cilium can run alongside kube-proxy or replace it. Installing a second forwarding implementation changes the problem. Test the same Service from the same node after the repair.
 
 </details>
 
-Terminal help: `startexam help J8`
+Terminal help: startexam help J8

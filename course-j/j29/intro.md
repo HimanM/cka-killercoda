@@ -1,14 +1,13 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Two tools Pods with the same labels select the same policies. Only probe-b on w2 cannot resolve web.shop. The application IP works from both. CoreDNS has Ready replicas. Find the first different hop.
+Two Pods (`probe-a` and `probe-b`) in namespace `tools` share the same labels and policies, yet only `probe-b` on worker `node01` cannot resolve `web.shop`, while the application IP works from both and `CoreDNS` replicas are `Ready`.
+- Identify the first differing DNS hop.
 
-#### Question
+### Question
 
 The file listing resolvers in a Pod and the conventional DNS Service in kube-system
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/J29.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J29.answer`.
 
 ---
 

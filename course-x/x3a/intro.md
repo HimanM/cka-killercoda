@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   Save the highest CPU-consuming Pod in shop as a single bare name in /tmp/hot. A second question asks which of its containers is responsible.
+Save the highest CPU-consuming Pod in namespace `shop` as a single bare name in `/tmp/hot`, and determine which of its containers is responsible.
 
-#### Question
+### Question
 
 Two kubectl top flags for sorting by CPU and omitting headers
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X3a.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X3a.answer`.
 
 ---
 

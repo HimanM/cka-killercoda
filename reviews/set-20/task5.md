@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 18   /   The HPA target is unknown even though top shows CPU use. A sidecar was added in the latest deployment.
+The HPA target is unknown even though top shows CPU use. A sidecar was added in the latest deployment.
 
-#### Question
+### Question
 
 Give the sidecar resources subfield required for utilization, in dot notation from requests
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L12a.answer`.
 
-`vi ~/L12a.answer`
-
-Select **Check** or run `verifyexam L12a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ A resource utilization metric needs CPU requests on all relevant containers. Set
 
 </details>
 
-Terminal help: `startexam help L12a`
+Terminal help: startexam help L12a

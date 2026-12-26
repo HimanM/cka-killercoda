@@ -1,8 +1,8 @@
-#### Network 20   /   A new kube-proxy-free cluster has no Service forwarding. Cilium tries the Kubernetes Service IP during startup.
+Inspect `~/bootstrap.txt` and update `~/values.yaml` so Cilium uses direct API access instead of the Service VIP while keeping `kube-proxy` replacement enabled. Use unquoted keys and values.
 
-Adapted lab. Offline bootstrap case. Inspect ~/bootstrap.txt. Correct ~/values.yaml for direct API access without reintroducing kube-proxy. Use unquoted keys. Do not replace the outer CNI.
+Edit `~/values.yaml` locally only and do not replace the cluster CNI.
 
-Select **Check** or run `verifyexam L32b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -47,4 +47,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help L32b`
+Terminal help: startexam help L32b

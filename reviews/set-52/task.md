@@ -1,18 +1,16 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### On the public GatewayClass, build shop/edge and an HTTPRoute for store.lab/api. The backend is shop/api on Service port 80. Preserve the URL and demonstrate a successful response.
+On GatewayClass `public`, build Gateway `edge` and an HTTPRoute in namespace `shop` for `store.lab` path `/api` targeting Service `api` in namespace `shop` on port `80`. Preserve the URL path and demonstrate a successful response.
 
 Use the supplied scenario evidence. No Gateway controller is required.
 
-#### Question
+### Question
 
 Name the two Gateway API kinds to create and the backend Service port
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/m10.answer`.
 
-`vi ~/m10.answer`
-
-Select **Check** or run `verifyexam m10`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -87,4 +85,4 @@ The backend must serve the preserved path. A direct request to /health does not 
 
 </details>
 
-Terminal help: `startexam help m10`
+Terminal help: startexam help m10

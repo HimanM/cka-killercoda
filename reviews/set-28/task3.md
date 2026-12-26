@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 05   /   Send exactly /health to api and everything else to web. No rewrite is allowed.
+Send exactly `/health` to `api` and everything else to `web`. No rewrite is allowed.
 
-#### Question
+### Question
 
 Give the path match type for the health rule and fallback match type for slash
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L36a.answer`.
 
-`vi ~/L36a.answer`
-
-Select **Check** or run `verifyexam L36a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ Use the Exact rule and fallback in G4. Inspect access logs in api and web. An ng
 
 </details>
 
-Terminal help: `startexam help L36a`
+Terminal help: startexam help L36a

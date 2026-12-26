@@ -1,6 +1,8 @@
-#### In timed case 07, protect app=api in shop on TCP 8080. Only role=client in tools may connect. Demonstrate both selector requirements while keeping DNS and Service forwarding out of the first test.
+Create `NetworkPolicy` `allow-client` in namespace `shop` targeting Pods with label `app=api`:
+- Allow `Ingress` traffic on `TCP` port `8080` only from Pods with label `role=client` in namespace `tools`.
+- Verify connectivity directly against the backend Pod IP from test Pods `good` and `wrong` in namespace `tools` and Pod `local` in namespace `shop`, then verify DNS and Service access from `good`.
 
-Use NetworkPolicy allow-client. The three test clients are supplied.
+Keep existing Pods and Services in namespaces `shop` and `tools` unchanged.
 
 ---
 

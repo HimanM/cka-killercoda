@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A log agent must run on every eligible Linux node. A separate database needs a stable per-replica identity and separate claims. Choose a controller for each and explain the difference from a Deployment.
+A log agent must run one Pod on every eligible Linux node (`kubernetes.io/os=linux`), and a database requires stable per-replica network identities and separate persistent volume claims. Identify the appropriate Kubernetes controller kind for each workload.
 
-#### Question
+### Question
 
 Controller for per-node placement, then controller for stable replicas
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/W11.answer`.
 
-`vi ~/W11.answer`
-
-Select **Check** or run `verifyexam W11`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -80,10 +78,10 @@ Compare desired, current and ready counts. An unhandled custom taint can exclude
 
 **Solution for the database**
 
-Use a StatefulSet with a governing headless Service and a volumeClaimTemplates entry. S6 shows the full example. A Deployment instead maintains interchangeable replicas through ReplicaSets.
+Use a StatefulSet with a governing headless Service and a `volumeClaimTemplates` entry. A Deployment instead maintains interchangeable replicas through ReplicaSets.
 
 Adding replicas to a Deployment cannot guarantee exactly one Pod on each node. Choose a controller whose reconciliation rule matches the intended outcome.
 
 </details>
 
-Terminal help: `startexam help W11`
+Terminal help: startexam help W11

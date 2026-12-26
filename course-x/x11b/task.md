@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   The guarded overlay should keep the production replica count and image, then add one memory limit. Show the exact delta and the effective ConfigMap name. Do not modify the base.
+A guarded Kustomize overlay must keep the production replica count and image while adding one memory limit. Determine whether the image changes and specify the added memory limit without modifying the base.
 
-#### Question
+### Question
 
 Should the guarded overlay change the image? Give yes/no and the new memory limit
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X11b.answer`.
 
-`vi ~/X11b.answer`
-
-Select **Check** or run `verifyexam X11b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -40,9 +38,9 @@ Save this line in `~/X11b.answer`
 no 256Mi
 ```{{copy}}
 
-Copy the P5 overlay with cp -r overlays/prod overlays/guarded. Append the JSON patch item from P11 to the guarded copy’s patches list. Render both variants.
+Copy `overlays/prod` to `overlays/guarded` and append a JSON patch setting the `256Mi` memory limit to the guarded overlay's `patches` list. Render both variants.
 
-**Answer B   Compare rendered output**
+**Compare rendered output**
 
 ```bash
 kubectl kustomize overlays/prod > /tmp/prod.out
@@ -72,4 +70,4 @@ Illustrative excerpt only. Read these fields in your own output. Do not apply th
 
 </details>
 
-Terminal help: `startexam help X11b`
+Terminal help: startexam help X11b

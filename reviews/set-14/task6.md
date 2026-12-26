@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Only clients in tools time out after a new policy. A direct Service IP works. A Pod in shop resolves the same name. Another worker uses a local resolver address. Decide whether to edit CoreDNS.
+Only clients in namespace `tools` time out on DNS after a new `NetworkPolicy` is applied, while a direct Service IP succeeds and a Pod in namespace `shop` resolves the same name.
+- Determine whether `CoreDNS` requires changes.
 
-#### Question
+### Question
 
 Give the two transports to allow for DNS and the port, datagrams first
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J10.answer`.
 
-`vi ~/J10.answer`
-
-Select **Check** or run `verifyexam J10`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,7 +50,7 @@ k -n kube-system get endpointslice \
   -l kubernetes.io/service-name=kube-dns -o wide
 ```{{copy}}
 
-Start with source egress. If the resolver sends traffic to DNS Pods, the K12 policy permits both UDP and TCP 53 to the selected Pods. Match the actual labels. If node-local caching is active, inspect its DaemonSet, address and CNI policy semantics first. Allowing only the CoreDNS Pod selector may miss a host-network listener.
+Start with source egress. If the resolver sends traffic to DNS Pods, the egress policy permits both UDP and TCP 53 to the selected Pods. Match the actual labels. If node-local caching is active, inspect its DaemonSet, address and CNI policy semantics first. Allowing only the CoreDNS Pod selector may miss a host-network listener.
 
 **Variant  /  internal names succeed, external names fail**
 
@@ -79,4 +78,4 @@ A timeout, NXDOMAIN and a refused TCP connection point to different tests. Captu
 
 </details>
 
-Terminal help: `startexam help J10`
+Terminal help: startexam help J10

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 37   /   A replacement PVC has the original name but remains Pending against a Released, Retain volume.
+A replacement PVC has the original name but remains `Pending` against a `Released`, `Retain` volume.
 
-#### Question
+### Question
 
 Name the stale PV spec reference field and identity key within it
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L21a.answer`.
 
-`vi ~/L21a.answer`
-
-Select **Check** or run `verifyexam L21a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ Compare UID, volume identity, mode, capacity and class. Confirm backup, no write
 
 </details>
 
-Terminal help: `startexam help L21a`
+Terminal help: startexam help L21a

@@ -1,6 +1,9 @@
-#### A 1Gi local PV named cka-cache already exists. Create non-default StorageClass cka-wait for static local volumes with delayed binding and Retain. Create ReadWriteOnce PVC vault/cache for 512Mi using that class. Keep the existing reader Pod and confirm it can read /data/record.
+A `1Gi` local PersistentVolume named `cka-cache` already exists.
+- Create non-default StorageClass `cka-wait` with provisioner `kubernetes.io/no-provisioner`, `WaitForFirstConsumer` binding, and reclaim policy `Retain`.
+- Create a `512Mi` `ReadWriteOnce` PersistentVolumeClaim named `cache` in namespace `vault` using StorageClass `cka-wait`.
+- Keep the existing Pod `reader` in namespace `vault` and confirm it can read `/data/record`.
 
-Select **Check** or run `verifyexam S10`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -64,4 +67,4 @@ A 512Mi request can bind the entire 1Gi PV. The class reclaim policy applies to 
 
 </details>
 
-Terminal help: `startexam help S10`
+Terminal help: startexam help S10

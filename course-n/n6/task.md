@@ -1,8 +1,11 @@
-#### Isolate role=client Pods in tools for egress. Allow direct CoreDNS access and connections to app=api Pods in shop on TCP 8080. Assume a standard CoreDNS label and no other egress allows.
+Create a `NetworkPolicy` named `client-egress` in namespace `tools`:
+- Apply to Pods with label `role=client` in namespace `tools` (`policyTypes: ["Egress"]`).
+- Allow egress DNS traffic (`UDP` and `TCP` port `53`) to `kube-dns` Pods (`k8s-app=kube-dns`) in namespace `kube-system`.
+- Allow egress on `TCP` port `8080` to Pods with label `app=api` in namespace `shop`.
 
-Create client-egress. The server and clients are supplied.
+The backend server and test client Pods are already deployed.
 
-Select **Check** or run `verifyexam N6`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -68,4 +71,4 @@ Keep DNS and app destinations in distinct rules so that each has its own ports. 
 
 </details>
 
-Terminal help: `startexam help N6`
+Terminal help: startexam help N6

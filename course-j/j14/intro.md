@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The J13 baseline succeeded for both clients. Score each possible result and explain why a second policy can silently widen access.
+In a `NetworkPolicy` isolation test where the baseline direct IP request succeeded for both client Pods (`good` and `bad`), evaluate each possible post-policy result and explain why a second policy can silently widen access.
 
-#### Question
+### Question
 
 The only allow selects good. Give expected results for good then bad using allow or deny
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/J14.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J14.answer`.
 
 ---
 

@@ -1,8 +1,8 @@
-#### Gateway 07   /   Send about one fifth of traffic to canary and the rest to web. Leave replica counts unchanged.
+Edit HTTPRoute `shop` in namespace `cka-gw` to split traffic between Service `web` and Service `canary` (both on port `80`) at an `80` to `20` ratio using backend weights, without changing replica counts.
 
-Split cka-gw/shop between web and canary at 80/20 using backend weights. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
-Select **Check** or run `verifyexam L37a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -57,4 +57,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help L37a`
+Terminal help: startexam help L37a

@@ -1,14 +1,14 @@
-**Namespace** `place`
+**Namespace:** `place`
 
-#### Give Deployment near required Pod affinity for role=cache in its own namespace, using matchLabels and hostname topology. Do not hard-code a node.
+Give Deployment `near` in namespace `place` required Pod affinity for `role=cache` in its own namespace using `matchLabels` and `kubernetes.io/hostname` topology. Do not hard-code a node.
 
-Use Deployment Pod templates. Wait for cache to be scheduled before Q1. Do not change nodes.
+Use Deployment Pod templates in namespace `place`. Wait for Pod `cache` to be scheduled before starting. Do not change nodes.
 
-Select **Check** or run `verifyexam q2`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Run each command separately. For the full set, grade with verifyexam cka-mock 1. See K17 for the answer key and check live behavior separately.
+Run each command separately. For the full set, grade with `verifyexam cka-mock 1` and check live behavior separately.
 
 </details>
 
@@ -26,7 +26,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-Answer A2   Match the cache dynamically
+Match the cache dynamically
 
 Save this merge patch as near.yaml. This is a patch file. Its root is the Deployment spec wrapper, so the Pod rule belongs under template.spec.
 
@@ -51,11 +51,8 @@ kubectl -n place rollout status deploy/near --timeout=90s
 kubectl -n place get pods -o wide
 ```{{copy}}
 
-> **Tip** A1 keeps the chosen hostname if the cache later moves. A2 evaluates the cache location when a new near Pod is scheduled. Existing near Pods do not automatically follow a moving cache.
-
-
-# K5 · Answers A3 and A5  /  two soft rules
+> **Tip** A static `nodeSelector` keeps the chosen hostname if `cache` later moves. Required Pod affinity evaluates the `cache` location when a new `near` Pod is scheduled. Existing near Pods do not automatically follow a moving cache.
 
 </details>
 
-Terminal help: `startexam help q2`
+Terminal help: startexam help q2

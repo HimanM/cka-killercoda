@@ -1,4 +1,4 @@
-#### Both ledger replicas in studio must be reachable from client by their individual addresses under peers.studio.svc.cluster.local. Restore both lookups without replacing the StatefulSet, Service or ledger-0.
+In namespace `studio`, both replicas (`ledger-0` and `ledger-1`) of StatefulSet `ledger` must be resolvable from Pod `client` by their individual DNS names under `peers.studio.svc.cluster.local`. Restore both DNS lookups without replacing StatefulSet `ledger`, Service `peers`, or Pod `ledger-0`.
 
 ---
 

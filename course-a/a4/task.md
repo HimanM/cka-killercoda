@@ -1,8 +1,8 @@
-#### Allow mira to get and list Pods and read their logs in shop. Do not permit deleting Pods, reading Secrets or accessing Pods in data. Assume no existing grants.
+Grant user `mira` permission to `get` and `list` Pods and read Pod logs in namespace `shop`. Do not permit deleting Pods, reading Secrets, or accessing Pods in namespace `data`. Assume no existing grants.
 
-Create namespaced access for mira. The grader checks all required allow and deny results.
+Create namespaced RBAC objects for `mira` in namespace `shop`.
 
-Select **Check** or run `verifyexam A4`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -70,4 +70,4 @@ A RoleBinding may reference a ClusterRole while keeping access to namespaced res
 
 </details>
 
-Terminal help: `startexam help A4`
+Terminal help: startexam help A4

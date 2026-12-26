@@ -1,6 +1,9 @@
-#### Route store.lab/api and its child paths to shop/api on Service port 80. Preserve the path. Use class public and TLS Secret store-tls.
+Create an `Ingress` named `store` in namespace `shop`:
+- Set `ingressClassName` to `public`.
+- Configure TLS for host `store.lab` using `Secret` `store-tls`.
+- Route host `store.lab` path `/api` (`pathType: Prefix`) to Service `api` on port `80`.
 
-Create Ingress shop/store. Only the routing definition is graded. A controller, class and certificate are not provisioned.
+Only the `Ingress` resource definition is graded; an Ingress controller, `IngressClass`, and TLS `Secret` are not provisioned in this lab.
 
 ---
 

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 14   /   On the original HTTP baseline, forward /app to / on web. The browser must keep its URL.
+On the original HTTP baseline, forward `/app` to `/` on `web`. The browser must keep its URL.
 
-#### Question
+### Question
 
 Give filter type and prefix replacement type
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L40b.answer`.
 
-`vi ~/L40b.answer`
-
-Select **Check** or run `verifyexam L40b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,4 +51,4 @@ A redirect and a rewrite cannot share the same rule. Restore the original baseli
 
 </details>
 
-Terminal help: `startexam help L40b`
+Terminal help: startexam help L40b

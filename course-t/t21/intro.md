@@ -1,9 +1,9 @@
-#### Native two-node lab. The earlier state is already restored in /var/lib/etcd-may. Switch to it. Keep /var/lib/etcd. Recover the original checkout/invoice with batch=may.
+An earlier `etcd` snapshot is already restored in `/var/lib/etcd-may`. Switch the static `etcd` Pod to use `/var/lib/etcd-may` (keeping `/var/lib/etcd` intact) and recover ConfigMap `invoice` with `batch=may` in namespace `checkout`.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Keep both `/var/lib/etcd` and `/var/lib/etcd-may` on disk, and update only the `hostPath` in the static `etcd` manifest.
 
 ---
 
-**Native two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.
+**Two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.
 
 Wait for **Ready** before working. Open the first step for **Check** and hints. If setup fails, inspect `~/.cka-start/setup.log`.

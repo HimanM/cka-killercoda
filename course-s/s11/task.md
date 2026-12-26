@@ -1,6 +1,8 @@
-#### The classless claim vault/ledger and its reader already exist. Create a 1Gi local filesystem PV named cka-ledger with ReadWriteOnce and Retain using the worker hostname and directory in ~/disk.txt. Restrict it to that worker. Preserve the claim and Pod. Confirm /data/record is readable.
+Classless PersistentVolumeClaim `ledger` and Pod `reader` already exist in namespace `vault`.
+- Create a `1Gi` local filesystem PersistentVolume named `cka-ledger` with `ReadWriteOnce` and `Retain` using the worker hostname and directory in `~/disk.txt`, with `nodeAffinity` restricting it to that worker.
+- Preserve PersistentVolumeClaim `ledger` and Pod `reader`, and confirm `/data/record` is readable.
 
-Select **Check** or run `verifyexam S11`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -67,4 +69,4 @@ A Bound claim proves allocation. Verify the Pod landed on the correct worker and
 
 </details>
 
-Terminal help: `startexam help S11`
+Terminal help: startexam help S11

@@ -1,6 +1,6 @@
-#### Use the saved, headerless kubectl top samples ~/nodes.top and ~/pods.top. Save the highest memory user as context,node in ~/memory.txt and the highest CPU Pod across all namespaces as pod,namespace in ~/cpu.txt. Break ties alphabetically by node or by namespace then Pod.
+Using the saved, headerless top samples `~/nodes.top` and `~/pods.top`, save the highest-memory node as `context,node` in `~/memory.txt` and the highest-CPU Pod across all namespaces as `pod,namespace` in `~/cpu.txt`. Break ties alphabetically by node name, or by namespace then Pod name.
 
-Select **Check** or run `verifyexam F12`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -61,4 +61,4 @@ usage:
 
 </details>
 
-Terminal help: `startexam help F12`
+Terminal help: startexam help F12

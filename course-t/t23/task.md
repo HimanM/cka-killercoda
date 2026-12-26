@@ -1,8 +1,8 @@
-#### Native two-node lab. Work on controlplane. Save direct.db under /var/backups/cka with a sha256sum sidecar ending in .sha256. Keep the API and etcd running. Restore an offline copy into test or trial there.
+On `controlplane`, save a live `etcd` snapshot as `direct.db` in `/var/backups/cka` with a SHA-256 checksum sidecar ending in `.sha256` (`direct.db.sha256`). Keep both the API server and `etcd` running, and perform an offline restore into `/var/backups/cka/test` or `/var/backups/cka/trial`.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Do not switch the running cluster to the restored test directory.
 
-Select **Check** or run `verifyexam T23`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,4 +53,4 @@ command:
 
 </details>
 
-Terminal help: `startexam help T23`
+Terminal help: startexam help T23

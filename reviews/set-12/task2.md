@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Prove whether a route sent the request to web, api or canary. Three identical nginx welcome pages would conceal a routing error. Prepare this disposable namespace once. Use the lab controller and class in N17.
+Three backend Deployments (`web`, `api`, and `canary`) in namespace `cka-gw` use the same `nginx` image, and traffic must be verified through a `Gateway` backed by Envoy Gateway (`GatewayClass` `cka-eg`). Determine how to distinguish which backend handled a request.
 
-#### Question
+### Question
 
 Three response body markers to distinguish backends, in prompt order
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/G1.answer`.
 
-`vi ~/G1.answer`
-
-Select **Check** or run `verifyexam G1`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -71,10 +69,10 @@ echo canary | k -n cka-gw exec -i deploy/canary -- tee \
 k -n cka-gw logs deploy/web --tail=3
 ```{{copy}}
 
-The pipe supplies a word through standard input. The remote tee writes it into nginx’s default index and echoes it back. G2 defines the route. G3 sends a request through the generated proxy. The marker only affects the index path.
+The pipe supplies a word through standard input. The remote tee writes it into nginx’s default index and echoes it back. Subsequent steps define the `HTTPRoute` and send requests through the generated proxy. The marker only affects the index path.
 
 Pod replacement removes the temporary marker. Reapply that one line if a lab Pod changes. For a path such as /health, check access logs even when the response is 404.
 
 </details>
 
-Terminal help: `startexam help G1`
+Terminal help: startexam help G1

@@ -1,20 +1,20 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### From the P4 base, set DB_PASSWORD on nginx in dev. Use a generated Secret and keep its reference current.
+Using the Kustomize base under `~/cka-mock/05/base`, build overlay `vault` at `~/cka-mock/05/vault` for namespace `dev`:
+- Set `namePrefix` to `demo-` and configure `secretGenerator` for Secret `login` with key `password` (`lab-only`, no trailing newline), retaining the generated hash suffix.
+- Set environment variable `DB_PASSWORD` on container `nginx` from key `password` of Secret `login`.
 
-#### Question
+### Question
 
 Kustomize generator key followed by the Pod key for referencing one generated Secret key
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/P23.answer`.
 
-`vi ~/P23.answer`
-
-Select **Check** or run `verifyexam P23`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Match the two names. Change the dummy password and render again. The suffix changes in both places. The patch matches shop before the overlay sets dev. Keep real secrets out of Git.
+Match the two names. Change the password file value and render again. The suffix changes in both places. The patch matches shop before the overlay sets dev. Keep real secrets out of Git.
 
 </details>
 
@@ -94,8 +94,8 @@ k kustomize vault | grep 'name: demo-login-'
 k apply --dry-run=server -k vault
 ```{{copy}}
 
-Match the two names. Change the dummy password and render again. The suffix changes in both places. The patch matches shop before the overlay sets dev. Keep real secrets out of Git.
+Match the two names. Change the password file value and render again. The suffix changes in both places. The patch matches shop before the overlay sets dev. Keep real secrets out of Git.
 
 </details>
 
-Terminal help: `startexam help P23`
+Terminal help: startexam help P23

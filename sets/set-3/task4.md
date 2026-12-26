@@ -1,14 +1,14 @@
-**Namespace** `pathlab`
+**Namespace:** `pathlab`
 
-#### Create Egress-only policy probe-out for role=probe. Use one rule allowing app=echo in the same namespace on TCP 80. Keep isolate. DNS is a separate rule in q15.
+In namespace `pathlab`, create egress-only NetworkPolicy `probe-out` for `role=probe` with one rule allowing `app=echo` in the same namespace on TCP port `80`. Keep NetworkPolicy `isolate`; DNS egress is configured in a separate task.
 
-Keep both clients and isolate. The DNS exercise assumes the standard kube-dns labels and a policy-capable cluster.
+Keep both client Pods and NetworkPolicy `isolate` in namespace `pathlab`. DNS checks assume standard `kube-dns` labels and a policy-capable cluster.
 
-Select **Check** or run `verifyexam q14`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Run each command separately. For the full set, grade with verifyexam cka-mock 3. See K17 for the answer key and check live behavior separately.
+Run each command separately. For the full set, grade with `verifyexam cka-mock 3` and check live behavior separately.
 
 </details>
 
@@ -26,7 +26,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-04 and 05   Keep the two destinations separate
+Keep the two destinations separate
 
 **probe-out.yaml**
 
@@ -74,10 +74,10 @@ k -n pathlab exec outsider -- nslookup entry.pathlab
 k -n pathlab exec outsider -- wget -T 3 -O- http://entry/
 ```{{copy}}
 
-For q14 alone, use only the first rule and test HTTP against the numeric Service IP. DNS is still isolated. For q15 keep that rule and add DNS. Both clients should resolve entry. Only probe should receive the page.
+When adding only the application egress rule, test HTTP against the numeric Service IP because DNS is still isolated. When adding DNS egress as well, include both rules. Both clients should resolve entry. Only probe should receive the page.
 
 > **Tip** Keep isolate. Allowed traffic is additive across policies in the same direction. Score policy fields and observed traffic separately.
 
 </details>
 
-Terminal help: `startexam help q14`
+Terminal help: startexam help q14

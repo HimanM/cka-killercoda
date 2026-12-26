@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   A saved etcd snapshot is present but the operator cannot establish whether it predates an accidental deletion. Determine what is safe to conclude.
+A saved `etcd` snapshot is present, but it is unclear whether it predates an accidental deletion. Determine what is safe to conclude from a snapshot status check.
 
-#### Question
+### Question
 
 Can a successful status check alone prove the deleted data exists? Answer yes or no
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X9b.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X9b.answer`.
 
 ---
 

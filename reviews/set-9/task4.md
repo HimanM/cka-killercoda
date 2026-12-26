@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A team asks for four outcomes. Run only on SSD nodes, stay close to cache Pods, keep frontends on different hosts and distribute replicas evenly across zones. Which object does the scheduler inspect in each case?
+A team requires four placement behaviors: run only on SSD nodes, co-locate with cache Pods, spread frontend Pods across separate hosts, and distribute replicas evenly across zones. Identify the Pod `spec` field evaluated in each case.
 
-#### Question
+### Question
 
 One Pod spec key for exact node labels, two affinity subkeys, then the spread key
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/D1.answer`.
 
-`vi ~/D1.answer`
-
-Select **Check** or run `verifyexam D1`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -72,4 +70,4 @@ A Deployment selector decides which Pods it owns. A nodeSelector chooses eligibl
 
 </details>
 
-Terminal help: `startexam help D1`
+Terminal help: startexam help D1

@@ -1,8 +1,8 @@
-#### Gateway 21   /   There is no Gateway controller in kube-system. Locate it without modifying the cluster.
+There is no Gateway controller in namespace `kube-system`. Locate the Envoy Gateway controller Deployment across all namespaces and save its namespace and Deployment name separated by a space to `~/controller` without modifying the cluster.
 
-Save the controller namespace and Deployment name separated by a space in ~/controller. Make no changes. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for reference details and make no changes to cluster resources.
 
-Select **Check** or run `verifyexam L44a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -45,4 +45,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help L44a`
+Terminal help: startexam help L44a

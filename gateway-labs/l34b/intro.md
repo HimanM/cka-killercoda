@@ -1,6 +1,6 @@
-#### Gateway 02   /   Envoy Gateway is already installed. Define cka-eg only if the lab needs a new class.
+Create GatewayClass `cka-eg` for the installed Envoy Gateway controller and verify its current-generation `Accepted` condition is `True`.
 
-Create GatewayClass cka-eg for the installed Envoy Gateway controller. Verify its current Accepted condition. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names and allow time for controller reconciliation.
 
 ---
 

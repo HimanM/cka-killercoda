@@ -1,0 +1,21 @@
+{
+  "title": "W39 · Enforce container defaults with a LimitRange and immutable ConfigMap",
+  "description": "Cluster exercise · W39",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "W39 · Hands-on",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   A Debian worker has Docker Engine and a supplied cri-dockerd package. Docker works. The CRI probe fails. Enable the intended adapter and prove that kubelet can use its socket.
+A Debian worker node has Docker Engine and a supplied `cri-dockerd` package. Docker works, but the CRI probe fails. Enable the intended adapter and prove that `kubelet` can use its socket.
 
-#### Question
+### Question
 
 Give the cri-dockerd socket unit name and the crictl command word to check runtime status
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X7a.answer`.
 
-`vi ~/X7a.answer`
-
-Select **Check** or run `verifyexam X7a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X7a.answer`
 cri-docker.socket info
 ```{{copy}}
 
-**Answer A   Check both units**
+**Check both units**
 
 ```bash
 sudo systemctl status docker cri-docker.socket cri-docker.service
@@ -53,4 +51,4 @@ Read ListenStream before choosing the endpoint. A socket-activated service may s
 
 </details>
 
-Terminal help: `startexam help X7a`
+Terminal help: startexam help X7a

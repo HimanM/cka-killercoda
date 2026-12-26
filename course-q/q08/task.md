@@ -1,14 +1,14 @@
-**Namespace** `repair`
+**Namespace:** `repair`
 
-#### Create Role observe with one rule for get and list on core Pods only. Bind it to ServiceAccount audit via RoleBinding audit-read. Confirm Pod list and denied Secret read.
+In namespace `repair`, create Role `observe` with one rule for `get` and `list` on core `pods` only. Bind it to ServiceAccount `audit` via RoleBinding `audit-read`, and confirm Pod listing is allowed and Secret reading is denied.
 
-Keep the original web Deployment and clients. Verify the intended behavior in addition to the object.
+Keep the original Deployment `web` and client Pods in namespace `repair`. Verify the intended behavior in addition to the object.
 
-Select **Check** or run `verifyexam q8`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Run each command separately. For the full set, grade with verifyexam cka-mock 2. See K17 for the answer key and check live behavior separately.
+Run each command separately. For the full set, grade with `verifyexam cka-mock 2` and check live behavior separately.
 
 </details>
 
@@ -26,7 +26,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-Answer B3   Bind the existing ServiceAccount
+Bind the existing ServiceAccount
 
 ```bash
 kubectl -n repair create role observe --verb=get,list --resource=pods
@@ -38,9 +38,6 @@ kubectl -n repair auth can-i get secrets \
 ```{{copy}}
 
 > **Tip** Expect yes and no. The Role name and RoleBinding name are different. RoleBindings reference a Role or ClusterRole, while the subjects identify who receives its permissions.
-
-
-# K8 · Answers B4 and B5  /  verify the fix
 
 **Check the API group and exact verbs in a Role**
 
@@ -55,4 +52,4 @@ rules:
 
 </details>
 
-Terminal help: `startexam help q8`
+Terminal help: startexam help q8

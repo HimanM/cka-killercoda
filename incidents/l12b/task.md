@@ -1,8 +1,8 @@
-#### Repair 39   /   A queue worker must wake from zero. A CPU-only HPA with minimum zero fails validation.
+Update `~/queue.yaml` for Deployment `queue` in namespace `shop` to use an `External` metric named `queue_depth` and pass server dry-run validation. Set `minReplicas` to `1` since `HPAScaleToZero` is not enabled on this cluster.
 
-Adapted lab. Correct ~/queue.yaml to pass server dry-run using an External metric called queue_depth. Use minimum 1 on hosts without HPAScaleToZero. No external adapter is installed.
+No external metrics adapter is installed; validate `~/queue.yaml` with server dry-run.
 
-Select **Check** or run `verifyexam L12b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -44,4 +44,4 @@ metrics:
 
 </details>
 
-Terminal help: `startexam help L12b`
+Terminal help: startexam help L12b

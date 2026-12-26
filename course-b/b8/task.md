@@ -1,8 +1,8 @@
-#### The disposable release courier in courier-lab was installed from the wrong chart. Uninstall it, then install the supplied agent chart under the same release name. Use lab.yaml and override image.tag to the string 1.29. Keep the namespace and verify that two replicas are available.
+In namespace `courier-lab`, Helm release `courier` was installed from the wrong chart. Uninstall release `courier`, then install the supplied chart `~/cka-mock/release/agent` as release `courier` in namespace `courier-lab` using values file `~/cka-mock/release/lab.yaml` with `image.tag` set to the string `1.29`. Keep the namespace and verify that `2` replicas are available.
 
-Use ~/cka-mock/release. Inspect the installed release before replacing it.
+Work from `~/cka-mock/release` and inspect the existing release before uninstalling it.
 
-Select **Check** or run `verifyexam B8`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -81,4 +81,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help B8`
+Terminal help: startexam help B8

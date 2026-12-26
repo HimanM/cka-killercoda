@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   In dev a ReplicaSet reports a restricted Pod Security violation. The application runs as UID 1000 and needs no extra capabilities. What changes belong in the template?
+In namespace `dev`, a ReplicaSet reports a `restricted` Pod Security admission violation. The application runs as UID `1000` and needs no extra capabilities. Determine what changes belong in the Pod template.
 
-#### Question
+### Question
 
 Give the seccomp profile, dropped capability set and allowPrivilegeEscalation value
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X24b.answer`.
 
-`vi ~/X24b.answer`
-
-Select **Check** or run `verifyexam X24b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X24b.answer`
 RuntimeDefault ALL false
 ```{{copy}}
 
-**Answer B   Fix the admitted Pod**
+**Fix the admitted Pod**
 
 ```bash
 alias k=kubectl
@@ -53,4 +51,4 @@ FailedCreate means admission can block the Pod before scheduling begins. No node
 
 </details>
 
-Terminal help: `startexam help X24b`
+Terminal help: startexam help X24b

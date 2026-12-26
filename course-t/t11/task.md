@@ -1,8 +1,8 @@
-#### Native two-node lab. On controlplane the local storage process fails after a configuration edit. Recover full API readiness. Preserve the original data, PKI and cka-proof/original. A known-good copy is in /root/cka-recovery.
+On `controlplane`, the local `etcd` process fails after a configuration edit. Diagnose the failure and restore full API readiness while preserving existing `etcd` data, PKI, and ConfigMap `original` in namespace `cka-proof` (a known-good copy is in `/root/cka-recovery`).
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Inspect the running containers and static manifests on `controlplane` before making changes.
 
-Select **Check** or run `verifyexam T11`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -62,4 +62,4 @@ command:
 
 </details>
 
-Terminal help: `startexam help T11`
+Terminal help: startexam help T11

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Network 07   /   The Service refers to named target http. The new Pods declare only the port name web on 8080.
+The Service refers to named target `http`. The new Pods declare only the port name `web` on `8080`.
 
-#### Question
+### Question
 
 Give the Service field and corrected named target
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L27b.answer`.
 
-`vi ~/L27b.answer`
-
-Select **Check** or run `verifyexam L27b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ A named port is resolved per Pod. Read all matching slices when versions expose 
 
 </details>
 
-Terminal help: `startexam help L27b`
+Terminal help: startexam help L27b

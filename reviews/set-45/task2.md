@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   Worker w2 is Ready but shows SchedulingDisabled after completed maintenance. Verify the host can safely return to service and allow new Pods to schedule.
+Worker node `w2` is `Ready` but shows `SchedulingDisabled` after completed maintenance. Verify the host can safely return to service and allow new Pods to schedule.
 
-#### Question
+### Question
 
 Give the kubectl command that restores schedulability once maintenance is confirmed complete
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X1a.answer`.
 
-`vi ~/X1a.answer`
-
-Select **Check** or run `verifyexam X1a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X1a.answer`
 kubectl uncordon w2
 ```{{copy}}
 
-**Answer A   Cordon state**
+**Cordon state**
 
 ```bash
 alias k=kubectl
@@ -53,4 +51,4 @@ Check that maintenance is complete, Ready is true and the node has no unexpected
 
 </details>
 
-Terminal help: `startexam help X1a`
+Terminal help: startexam help X1a

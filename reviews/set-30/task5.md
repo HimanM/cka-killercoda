@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 19   /   An Envoy proxy Service exists with no external IP. Show a local request without installing a load balancer.
+An Envoy proxy Service exists with no external IP. Show a local request without installing a load balancer.
 
-#### Question
+### Question
 
 Give the kubectl subcommand for a temporary local tunnel
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L43a.answer`.
 
-`vi ~/L43a.answer`
-
-Select **Check** or run `verifyexam L43a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -50,4 +48,4 @@ Substitute the Service owned by edge in cka-gw. In another terminal run the G3 c
 
 </details>
 
-Terminal help: `startexam help L43a`
+Terminal help: startexam help L43a

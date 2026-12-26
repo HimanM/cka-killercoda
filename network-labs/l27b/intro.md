@@ -1,6 +1,6 @@
-#### Network 07   /   The Service refers to named target http. The new Pods declare only the port name web on 8080.
+Service `catalog` in namespace `shop` targets named port `http`, while Pod `catalog` declares only port name `web` on `8080`. Repair the existing Service `catalog` to use named `targetPort` `web` and preserve port `80`.
 
-Repair the existing Service catalog in shop. Preserve port 80. Test from tools/probe. Keep a named target port.
+Keep a named `targetPort` on Service `catalog` in namespace `shop` and test from Pod `probe` in namespace `tools`.
 
 ---
 

@@ -1,8 +1,8 @@
-#### Gateway 18   /   The name is now correct but web selects app=wrong. No healthy backend receives the request.
+In namespace `cka-gw`, HTTPRoute `shop` targets Service `web`, but Service `web` selects `app=wrong` and has no healthy backend endpoints. Repair Service `web` in place while keeping HTTPRoute `shop` unchanged, and confirm a working response through the proxy.
 
-Repair cka-gw/web in place. Keep the existing route. Test a real response through the proxy. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
-Select **Check** or run `verifyexam L42b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +49,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help L42b`
+Terminal help: startexam help L42b

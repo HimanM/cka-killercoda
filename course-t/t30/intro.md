@@ -1,4 +1,8 @@
-#### Both ops-blue and ops-green have a Pod named batch. One has no assigned node. Save its namespace, Pod name and Warning event reason as one space-separated line in ~/warning.txt. Leave both Pods and the nodes unchanged.
+Both namespaces `ops-blue` and `ops-green` contain a Pod named `batch`, and one of them has no assigned node:
+- Identify the unscheduled Pod and its `Warning` event reason.
+- Save `<namespace> <pod> <reason>` as a single space-separated line in `~/warning.txt`.
+
+Leave both `batch` Pods and all nodes unchanged.
 
 ---
 

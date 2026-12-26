@@ -1,8 +1,8 @@
-#### Isolate ingress to shop Pods labeled app=api. Allow only role=client Pods in tools on TCP 8080. Leave egress and all other Pods unchanged. No earlier policy selects these servers.
+Isolate ingress to Pods in namespace `shop` labeled `app=api`. Allow only Pods in namespace `tools` labeled `role=client` on TCP port `8080`, leaving egress and all other Pods unchanged. No earlier policy selects these servers.
 
-Name the policy allow-client. Check tools/good, tools/wrong and shop/local against the server Pod on TCP 8080 before isolating it. The server provides /health. Full credit needs policy enforcement.
+Name the NetworkPolicy `allow-client` in namespace `shop`. Check `/health` on TCP port `8080` from Pods `good` and `wrong` in namespace `tools` and Pod `local` in namespace `shop` before and after isolating.
 
-Select **Check** or run `verifyexam m7`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,8 +53,8 @@ k apply -f allow-client.yaml
 kubectl -n shop describe networkpolicy allow-client
 ```{{copy}}
 
-Use the three tests in J32. Only tools/good should reach port 8080.
+Test HTTP on port `8080` from Pods `good` and `wrong` in namespace `tools` and Pod `local` in namespace `shop`. Only tools/good should reach port 8080.
 
 </details>
 
-Terminal help: `startexam help m7`
+Terminal help: startexam help m7

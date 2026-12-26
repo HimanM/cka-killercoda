@@ -1,16 +1,15 @@
 **T14 · Understand a NOSPACE alarm**
 
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The API can read existing objects but new writes intermittently fail. The API log contains “database space exceeded.” Host free disk space is ample. Diagnose the difference between a full backend quota and a full filesystem.
+The API server reads existing objects normally, but new writes intermittently fail with `database space exceeded` in the API server logs while host filesystem free space is ample.
+- Distinguish between a full `etcd` backend quota and a full host filesystem.
 
-#### Question
+### Question
 
 etcd alarm name for quota exhaustion, then the maintenance operation that returns unused space to the filesystem
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/T14.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T14.answer`.
 
 ---
 

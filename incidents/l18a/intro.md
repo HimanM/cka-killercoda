@@ -1,6 +1,6 @@
-#### Repair 26   /   Release cd is deployed but the requested number of server replicas is missing. The team used an unrecognized values key.
+Helm release `cd` in namespace `shop` was installed from `~/chart` with an unrecognized values key, leaving `1` server replica. Upgrade release `cd` using the chart's recognized key so `3` replicas of Deployment `server` are `Ready`.
 
-Repair release cd in shop from ~/chart. Use the chart’s recognized key for three server replicas. Verify Helm state and Ready replicas.
+Inspect `~/chart/values.yaml` and `~/chart/templates` for the recognized replica key and verify the Helm release state.
 
 ---
 

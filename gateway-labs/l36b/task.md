@@ -1,8 +1,8 @@
-#### Gateway 06   /   Start again from G2. Only requests with X-Version set to beta should reach canary.
+Edit HTTPRoute `shop` in namespace `cka-gw` so requests with header `X-Version` set to `beta` route to Service `canary` on port `80`, keeping Service `web` on port `80` as fallback.
 
-Edit cka-gw/shop. Route only X-Version: beta to canary. Keep web as fallback. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
-Select **Check** or run `verifyexam L36b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -60,4 +60,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help L36b`
+Terminal help: startexam help L36b

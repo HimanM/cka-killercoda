@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Build a new lab control plane on 10.0.0.11. Use api.lab:6443 as the stable endpoint and the supplied CNI manifest configured for 10.244.0.0/16. Join one worker.
+Initialize a new control-plane node on `10.0.0.11` using `api.lab:6443` as the stable endpoint and a Pod network CIDR of `10.244.0.0/16` with the supplied CNI manifest, then join one worker node.
 
-#### Question
+### Question
 
 Name the two long kubeadm init flags for the stable address and Pod network
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/A6.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A6.answer`.
 
 ---
 

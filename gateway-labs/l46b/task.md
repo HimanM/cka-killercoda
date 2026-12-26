@@ -1,8 +1,8 @@
-#### Gateway 26   /   An old route still responds. A new route never gets status. Identify which workload to inspect.
+HTTPRoute `shop` in namespace `cka-gw` still responds, while newly created HTTPRoute `new` receives no status because the Envoy Gateway controller was scaled down. Restore the controller Deployment to `1` replica and verify current-generation conditions on both routes and traffic on `shop`.
 
-Restore the original Envoy Gateway controller to one replica. Verify current-generation conditions and traffic on the new route. This lab reproduces a stalled controller by scaling it down. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
-Select **Check** or run `verifyexam L46b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -45,4 +45,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help L46b`
+Terminal help: startexam help L46b

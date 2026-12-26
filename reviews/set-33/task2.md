@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The Gateway has an address. Requests return 404 through the proxy, but direct requests to the backend at /health succeed. The public URL must remain /api/health.
+A `Gateway` has an assigned address, but proxy requests to `/api/health` return `404` while direct backend requests to `/health` succeed. Identify the HTTP request header used to select the virtual host and the `HTTPRoute` field listing matching hostnames.
 
-#### Question
+### Question
 
 Which HTTP request header selects the virtual host and which route field lists names?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N11.answer`.
 
-`vi ~/N11.answer`
-
-Select **Check** or run `verifyexam N11`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -81,4 +79,4 @@ A rewrite changes the upstream request. A redirect returns a new location to the
 
 </details>
 
-Terminal help: `startexam help N11`
+Terminal help: startexam help N11

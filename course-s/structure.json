@@ -1,6 +1,6 @@
 {
   "title": "Storage",
-  "description": "17 scenarios",
+  "description": "18 scenarios",
   "items": [
     {
       "path": "s1"
@@ -52,6 +52,9 @@
     },
     {
       "path": "s17"
+    },
+    {
+      "path": "s18"
     }
   ]
 }

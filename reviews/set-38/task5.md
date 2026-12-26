@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The 1Gi claim seat/chair stays Pending while rack-two remains Available. The class delays binding. Preserve the local data and identify which consumer can use it.
+The `1Gi` PersistentVolumeClaim `chair` in namespace `seat` stays `Pending` while local PersistentVolume `rack-two` on host `two` remains `Available` under a delayed-binding StorageClass. Identify the binding mode and the eligible hostname for a consumer Pod.
 
-#### Question
+### Question
 
 The volume is on host two. Give its binding mode and eligible hostname
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/S9.answer`.
 
-`vi ~/S9.answer`
-
-Select **Check** or run `verifyexam S9`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -92,4 +90,4 @@ Changing a local volume’s node affinity cannot move its files. Keep the physic
 
 </details>
 
-Terminal help: `startexam help S9`
+Terminal help: startexam help S9

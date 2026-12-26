@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A deny policy was accepted. An unauthorized client still gets HTTP 200. You see Flannel on each node. Decide whether the fault is a selector, another policy or missing enforcement.
+A deny `NetworkPolicy` was accepted, yet an unauthorized client still receives HTTP `200`, and `Flannel` is running on each node.
+- Determine whether the fault is a selector mismatch, another policy, or missing policy enforcement.
 
-#### Question
+### Question
 
 Does standalone Flannel enforce standard NetworkPolicy? Reply yes or no
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J5.answer`.
 
-`vi ~/J5.answer`
-
-Select **Check** or run `verifyexam J5`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -66,7 +65,7 @@ Target selector misses · Correct spec.podSelector in the server namespace. Veri
 
 A broad allow also matches · Kubernetes adds allowed traffic across applicable policies. Fix the excessive allow when authorized. A new deny-all does not cancel it.  
 
-No enforcement engine · Keep the requested object. Record the missing capability and run J13 to demonstrate the gap. Install a provider only if explicitly assigned.  
+No enforcement engine · Keep the requested object. Record the missing capability and demonstrate the gap with a minimal isolation test. Install a provider only if explicitly assigned.  
 
 A DaemonSet listing can miss a policy controller inside another Pod or distribution. Inspect all container images and test fresh connections. Finding the word Flannel alone cannot settle the question.
 
@@ -88,4 +87,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help J5`
+Terminal help: startexam help J5

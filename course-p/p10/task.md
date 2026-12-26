@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### With P9 running, issue a demonstration self-signed certificate for store.lab in shop. Create a namespaced Issuer and a Certificate. Verify the resulting Secret without exposing its private key.
+With `cert-manager` running, issue a self-signed certificate for `store.lab` in namespace `shop` using a namespaced `Issuer` and a `Certificate`. Verify the resulting `Secret` without exposing its private key.
 
-#### Question
+### Question
 
 Two namespaced kinds to create in order, followed by the resulting credential kind
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/P10.answer`.
 
-`vi ~/P10.answer`
-
-Select **Check** or run `verifyexam P10`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -81,4 +79,4 @@ A self-signed test leaf has no automatic public trust. Use this to practice reco
 
 </details>
 
-Terminal help: `startexam help P10`
+Terminal help: startexam help P10

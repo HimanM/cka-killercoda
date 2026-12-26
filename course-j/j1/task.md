@@ -1,8 +1,8 @@
-#### Client probe in tools cannot open web.shop on TCP 80. Decide what to inspect in the first two minutes. Assume the client image has wget and nslookup. Run each test from that client.
+Client Pod `probe` in namespace `tools` cannot reach Service `web` in namespace `shop` on port `80`. Repair Service `web` while preserving port `80`, and verify connectivity from `probe`.
 
-Repair the existing Service web in shop. Preserve port 80. Test from tools/probe.
+Do not modify the backend Pod in namespace `shop` or Pod `probe` in namespace `tools`.
 
-Select **Check** or run `verifyexam J1`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -50,4 +50,4 @@ endpoints:
 
 </details>
 
-Terminal help: `startexam help J1`
+Terminal help: startexam help J1

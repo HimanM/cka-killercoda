@@ -1,8 +1,8 @@
-#### Gateway 09   /   Migrate /app from an existing Ingress to edge. Preserve the old route while proving the replacement.
+In namespace `cka-gw`, create HTTPRoute `shop` attached to listener `http` on Gateway `edge` to migrate path `/app` for hostname `app.example.com` to Service `web` on port `80`, keeping Ingress `old` intact.
 
-Create cka-gw/shop for /app on edge/http. Keep the old Ingress as migration input. Only Gateway traffic is graded. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
-Select **Check** or run `verifyexam L38a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -57,4 +57,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help L38a`
+Terminal help: startexam help L38a

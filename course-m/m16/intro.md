@@ -1,6 +1,6 @@
-#### Save the previous logs of container app in shop/checkout to /tmp/previous.log. Identify the last termination reason, then find the Pod using the most CPU in shop.
+Save the previous logs of container `app` in Pod `checkout` in namespace `shop` to `/tmp/previous.log`. Identify the last termination reason, then find the Pod using the most CPU in namespace `shop`.
 
-The file check compares your saved output with the previous instance. Report measurements separately. Wait for checkout to restart. Its missing file is intentional. Inspect the previous log before any repair. The baseline Pod keeps a stable metrics target. If metrics are missing leave that check unscored.
+Wait for Pod `checkout` to restart before inspecting the previous log; its missing file is intentional. Report the termination reason and top CPU Pod separately if metrics are missing.
 
 ---
 

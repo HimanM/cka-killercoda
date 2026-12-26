@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 36   /   The queue controller has approved one of two scheduling gates. Let the job advance only past that gate.
+The queue controller has approved one of two scheduling gates. Let the job advance only past that gate.
 
-#### Question
+### Question
 
 Name the Pod spec array that must keep the other gate
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L2b.answer`.
 
-`vi ~/L2b.answer`
-
-Select **Check** or run `verifyexam L2b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ Check schedulerName too. A missing custom scheduler can leave an ungated Pod wit
 
 </details>
 
-Terminal help: `startexam help L2b`
+Terminal help: startexam help L2b

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A 950m Pod cannot use an idle one-core worker. In another namespace a request for 600m is rejected before a Pod exists. Determine which component changed each resource calculation.
+A `950m` CPU Pod fails to schedule onto an idle `1000m` worker node due to added Pod overhead. In another namespace, a `600m` CPU Pod request is rejected at admission because it exceeds an inherited default limit. Identify the two configuration resource kinds responsible.
 
-#### Question
+### Question
 
 The admitted Pod has overhead and the rejected one inherited a limit. Name the two configuration kinds in order
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/W21.answer`.
 
-`vi ~/W21.answer`
-
-Select **Check** or run `verifyexam W21`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -85,4 +83,4 @@ A client dry run cannot show admission defaults. If the object exists, read its 
 
 </details>
 
-Terminal help: `startexam help W21`
+Terminal help: startexam help W21

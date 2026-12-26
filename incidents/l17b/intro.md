@@ -1,6 +1,6 @@
-#### Repair 44   /   The Certificate object is stored. The expected Secret never appears.
+In namespace `shop`, Certificate `site` is stored but Secret `site-tls` never appears. Diagnose Certificate `site` and update its `issuerRef` to the existing self-signed Issuer `local` until Secret `site-tls` is ready.
 
-cert-manager is installed. Diagnose Certificate shop/site. Correct its issuerRef to the existing self-signed Issuer and verify Secret site-tls.
+`cert-manager` is installed on this cluster; inspect Certificate `site` and Issuer resources in namespace `shop`.
 
 ---
 

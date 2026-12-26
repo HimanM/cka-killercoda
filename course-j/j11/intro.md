@@ -1,6 +1,6 @@
-#### From drill/probe, restore access by name to kubernetes.default.svc.cluster.local. Keep the original client and Service. Investigate before making changes.
+From Pod `probe` in namespace `drill` on this single-node `kind` cluster (`exam-control-plane`), restore name resolution for `kubernetes.default.svc.cluster.local` without replacing the cluster. Keep Pod `probe` and all existing Services intact.
 
-Restore the original lookup path without replacing the cluster. Verify a fresh lookup from the affected client. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+Use cluster context `kind-exam` (environment file `~/fault/env`). Inspect the cluster DNS configuration and deployment before making changes, and verify a fresh lookup from Pod `probe` in namespace `drill`.
 
 ---
 

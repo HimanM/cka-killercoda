@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The external tester reaches w1:30080 but fails on w2. From w1, localhost:30080 also fails. Determine which result matters and how to repair the affected external path.
+An external tester reaches `controlplane` on port `30080`, fails on worker `node01` on port `30080`, and `localhost` port `30080` on `controlplane` also fails.
+- Determine which result matters and how to repair the affected external path.
 
-#### Question
+### Question
 
 Which Service field may restrict external traffic to local endpoints, and which value does so?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J9.answer`.
 
-`vi ~/J9.answer`
-
-Select **Check** or run `verifyexam J9`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -59,7 +58,7 @@ curl -sv --max-time 3 http://10.0.0.12:30080/
 
 **Case A   Local policy and no local backend**
 
-If externalTrafficPolicy is Local and only w1 has a ready backend, direct traffic at nodes with local backends or arrange the required placement on w2. Keep Local when source IP preservation is a requirement. N14 covers the alternative when any node may forward.
+If externalTrafficPolicy is Local and only controlplane has a ready backend, direct traffic at nodes with local backends or arrange the required placement on node01. Keep Local when source IP preservation is a requirement. Use Cluster when any node may forward.
 
 **Case B   Secondary address or loopback**
 
@@ -73,4 +72,4 @@ ss lists sockets. Kernel forwarding rules can serve NodePorts with no process li
 
 </details>
 
-Terminal help: `startexam help J9`
+Terminal help: startexam help J9

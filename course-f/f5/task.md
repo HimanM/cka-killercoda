@@ -1,8 +1,8 @@
-#### In shop, prepare a two-replica Deployment called api, expose it at port 80 and prepare a CPU autoscaler. Keep every manifest for review. Do not create the Service or autoscaler yet.
+In namespace `shop`, prepare manifests for a two-replica Deployment named `api` (image `nginx:1.27`, port `80`), a Service named `front-api` exposing `api` on port `80`, and a HorizontalPodAutoscaler targeting `api` at `65%` CPU utilization with `2` to `8` replicas. Save the manifests without creating the Service or HorizontalPodAutoscaler in the cluster.
 
-From your home directory save api.yaml, svc.yaml and cpu.yaml. Name the Service front-api. Target api at CPU 65%, range 2 to 8.
+Save the manifests in your home directory as `~/api.yaml`, `~/svc.yaml`, and `~/cpu.yaml`. Keep Deployment `api` running with `2` replicas.
 
-Select **Check** or run `verifyexam F5`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -81,4 +81,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help F5`
+Terminal help: startexam help F5

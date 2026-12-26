@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A version request succeeds on cp1. Another administrator reports a failing API health check. Decide whether to edit the client configuration, restart the API server or investigate its storage connection. You have administrator access.
+A `/version` request succeeds on `controlplane`, while another administrator reports a failing API readiness check.
+- Determine whether to edit the client configuration, restart the API server, or investigate its storage dependency.
 
-#### Question
+### Question
 
 Which dependency should be investigated if /version works but readyz reports etcd failed?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T25.answer`.
 
-`vi ~/T25.answer`
-
-Select **Check** or run `verifyexam T25`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -72,10 +71,10 @@ sudo crictl ps -a --name kube-apiserver
 sudo grep -- '--etcd-' /etc/kubernetes/manifests/kube-apiserver.yaml
 ```{{copy}}
 
-Check the configured endpoint from the control plane with T4 and compare TLS settings in T19. Read logs for connection refusal, expiry or disk errors. Recover the failed service using the intact store when possible. Repeat full readiness and the original operation.
+Check the configured endpoint from the control plane and compare TLS settings. Read logs for connection refusal, expiry or disk errors. Recover the failed service using the intact store when possible. Repeat full readiness and the original operation.
 
 A failed etcd check describes what the API experienced. Network loss, bad client credentials and a stopped store can produce similar symptoms. Keep the database intact while you identify the cause.
 
 </details>
 
-Terminal help: `startexam help T25`
+Terminal help: startexam help T25

@@ -1,8 +1,11 @@
-#### Use the agent chart in P13 to create release scout in tools. Change its image tag to 1.28 and roll back to the original release. Prove the final image and revision.
+Using the local Helm chart `~/cka-mock/release/agent`:
+- Install release `scout` in namespace `tools` using values file `~/cka-mock/release/lab.yaml`.
+- Upgrade `scout` in namespace `tools` to image tag `1.28`, then roll back to revision `1`.
+- Verify the final image and Helm revision history.
 
-Work from ~/cka-mock/release and preserve Helm history.
+Work from `~/cka-mock/release` and preserve Helm revision history.
 
-Select **Check** or run `verifyexam P8`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -82,4 +85,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help P8`
+Terminal help: startexam help P8

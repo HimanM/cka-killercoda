@@ -1,8 +1,8 @@
-#### Pod held in shop carries two scheduling gates. Remove only lab.example/approved. Preserve lab.example/capacity and explain why the Pod can still show SchedulingGated.
+Pod `held` in namespace `shop` carries two scheduling gates. Remove only `lab.example/approved`, preserve `lab.example/capacity`, and explain why the Pod can still show `SchedulingGated`.
 
-Pod held exists with both gates.
+Pod `held` in namespace `shop` already exists with both gates.
 
-Select **Check** or run `verifyexam D10`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -64,4 +64,4 @@ If the test operation fails, re-read the live list. An earlier update may have s
 
 </details>
 
-Terminal help: `startexam help D10`
+Terminal help: startexam help D10

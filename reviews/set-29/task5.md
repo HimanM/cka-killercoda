@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 13   /   After HTTPS succeeds, redirect HTTP clients permanently and retain their request path.
+After HTTPS succeeds, redirect HTTP clients permanently and retain their request path.
 
-#### Question
+### Question
 
 Give filter type and HTTP permanent redirect status supported by the v1 baseline
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L40a.answer`.
 
-`vi ~/L40a.answer`
-
-Select **Check** or run `verifyexam L40a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ Move the forwarding route to https first. Attach G6’s redirect-only route to h
 
 </details>
 
-Terminal help: `startexam help L40a`
+Terminal help: startexam help L40a

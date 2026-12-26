@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 43   /   A dev overlay should emit west-web in dev using nginx:1.29. It still emits shop and nginx:1.27.
+A `dev` overlay should emit `west-web` in `dev` using `nginx:1.29`. It still emits `shop` and `nginx:1.27`.
 
-#### Question
+### Question
 
 Give the desired namePrefix, namespace and newTag
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L23a.answer`.
 
-`vi ~/L23a.answer`
-
-Select **Check** or run `verifyexam L23a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -54,4 +52,4 @@ A kubeconfig namespace is a client default. Set the Kustomization namespace when
 
 </details>
 
-Terminal help: `startexam help L23a`
+Terminal help: startexam help L23a
