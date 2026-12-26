@@ -1,8 +1,8 @@
-#### Network 13   /   A LoadBalancer Service has a working ClusterIP but the external address remains Pending.
+Service `web` in namespace `drill` is a `LoadBalancer` Service with NodePort `30080` whose external address stays `Pending` without a cloud load balancer. Preserve the existing `LoadBalancer` Service `web` and save the successful HTTP response from its NodePort address to `~/response`.
 
-Adapted lab. The kind environment has no cloud load balancer. Preserve the existing LoadBalancer and demonstrate a working fallback by saving the NodePort response to ~/response. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+Use cluster context `kind-exam` (environment file `~/fault/env`) on single node `exam-control-plane`. Check `~/node-address` for the NodePort URL and keep Service `web` intact.
 
-Select **Check** or run `verifyexam L31a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +49,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help L31a`
+Terminal help: startexam help L31a

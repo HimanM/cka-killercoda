@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### At idle, a worker should consume no replicas. At least one signal must remain measurable when there are no Pods. Use the existing queue-worker Deployment in shop and an adapter exposing queue_messages_ready.
+Deployment `queue-worker` in namespace `shop` should scale down to `0` replicas when idle using an external metrics adapter exposing `queue_messages_ready`. Identify the metric name and minimum replica count required.
 
-#### Question
+### Question
 
 Choose External for a metric outside Kubernetes. Give the metric name and minimum replica count
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/W15.answer`.
 
-`vi ~/W15.answer`
-
-Select **Check** or run `verifyexam W15`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -90,4 +88,4 @@ Do not simulate idleness with a manual scale to zero. That can pause autoscaling
 
 </details>
 
-Terminal help: `startexam help W15`
+Terminal help: startexam help W15

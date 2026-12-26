@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   kubectl reports no matches for kind Issuer. The chart release exists. Decide whether the API is missing, still registering or being called with the wrong version.
+The cluster reports no matches for kind `Issuer`, even though the Helm release exists. Decide whether the API is missing, still registering, or being called with the wrong version.
 
-#### Question
+### Question
 
 Give the CRD condition and the kubectl command word to discover the served kind
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X13a.answer`.
 
-`vi ~/X13a.answer`
-
-Select **Check** or run `verifyexam X13a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X13a.answer`
 Established api-resources
 ```{{copy}}
 
-**Answer A   Check the contract**
+**Check the contract**
 
 ```bash
 alias k=kubectl
@@ -49,7 +47,7 @@ k wait --for=condition=Established crd/issuers.cert-manager.io \
 k explain issuer --api-version=cert-manager.io/v1
 ```{{copy}}
 
-If missing, install the matching CRDs through the ownership model in P9. If present, use a served version and verify the kind’s spelling. A failed wait calls for inspection of the CRD’s conditions.
+If missing, install the matching CRDs using the chart's CRD installation method. If present, use a served version and verify the kind’s spelling. A failed wait calls for inspection of the CRD’s conditions.
 
 **Check the served version and CRD establishment**
 
@@ -69,4 +67,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help X13a`
+Terminal help: startexam help X13a

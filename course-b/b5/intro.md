@@ -1,6 +1,6 @@
-#### The exam cluster still has a working network, but a newly exposed site cannot be reached through its Service. Identify the missing forwarding process and restore it without touching the existing application.
+On cluster context `kind-exam` (environment file `~/fault/env`), cluster Pod networking is working, but a newly exposed Service `site` in namespace `drill` cannot be reached on port `80`. Identify the missing Service-forwarding component on `exam-control-plane` and restore it without modifying the application.
 
-Restore kube-proxy placement. Prove drill/probe can reach the new Service site on port 80. Leave the application intact. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+This single-node `kind` cluster runs only `exam-control-plane` in context `kind-exam` (environment file `~/fault/env`). Restore `kube-proxy` placement on `exam-control-plane` and prove Pod `probe` in namespace `drill` can reach Service `site` on port `80` while leaving the application intact.
 
 ---
 

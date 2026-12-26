@@ -1,6 +1,6 @@
-#### A cache Pod in shop has role=cache. A new client must run on the same physical host as a matching cache. Do not hard-code the host. There may be several cache Pods.
+A Pod labeled `role=cache` runs in namespace `shop`. Create Pod `near-cache` in namespace `shop` using required Pod affinity (`kubernetes.io/hostname`) so it runs on the same host as a matching `role=cache` Pod without hard-coding a node name.
 
-The cache is prepared. Name the client near-cache.
+Pod `cache` in namespace `shop` is already prepared; name the new Pod `near-cache`.
 
 ---
 

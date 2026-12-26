@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The API can read existing objects but new writes intermittently fail. The API log contains “database space exceeded.” Host free disk space is ample. Diagnose the difference between a full backend quota and a full filesystem.
+The API server reads existing objects normally, but new writes intermittently fail with `database space exceeded` in the API server logs while host filesystem free space is ample.
+- Distinguish between a full `etcd` backend quota and a full host filesystem.
 
-#### Question
+### Question
 
 etcd alarm name for quota exhaustion, then the maintenance operation that returns unused space to the filesystem
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T14.answer`.
 
-`vi ~/T14.answer`
-
-Select **Check** or run `verifyexam T14`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -50,7 +49,7 @@ grep -E -- 'quota-backend-bytes|auto-compaction' \
   /etc/kubernetes/manifests/etcd.yaml
 ```{{copy}}
 
-Use T4’s credentials. Compare dbSize with dbSizeInUse and the configured quota. A large gap means reusable pages exist in the database file. If both approach the limit, inspect history growth and live data. An alarm on one member can affect writes cluster-wide.
+Use the etcdctl TLS credentials. Compare dbSize with dbSizeInUse and the configured quota. A large gap means reusable pages exist in the database file. If both approach the limit, inspect history growth and live data. An alarm on one member can affect writes cluster-wide.
 
 **Worked maintenance sequence**
 
@@ -76,4 +75,4 @@ Do not delete files under member/snap or member/wal to reclaim space. Database m
 
 </details>
 
-Terminal help: `startexam help T14`
+Terminal help: startexam help T14

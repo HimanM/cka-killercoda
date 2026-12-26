@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A developer sees books in the API but receives NXDOMAIN for its exact name. Another cluster returns a virtual IP for the same setup. Determine whether the first cluster has lost its DNS records or deliberately hides empty Services.
+A developer sees Service `books` in the API, but DNS queries for its exact FQDN return `NXDOMAIN` while another cluster returns a `ClusterIP` for the same setup.
+- Determine whether the first cluster lost its DNS records or is configured to hide empty Services.
 
-#### Question
+### Question
 
 CoreDNS kubernetes plugin option returning NXDOMAIN for Services with no ready endpoints
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J30.answer`.
 
-`vi ~/J30.answer`
-
-Select **Check** or run `verifyexam J30`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,7 +52,7 @@ Look inside the kubernetes block for ignore empty_service. Check any imported co
 
 **02   Compare two real CoreDNS 1.14.6 configurations**
 
-The lab used N27 and N28 with the same Kubernetes API, one resolver per configuration and direct absolute-name queries. Each result agreed over UDP and TCP.
+The lab tested both a normal Service and a headless Service with the same Kubernetes API, one resolver per configuration and direct absolute-name queries. Each result agreed over UDP and TCP.
 
 A record and state · Default plugin   /   with ignore empty_service  
 
@@ -77,4 +76,4 @@ A timeout means no timely answer. NXDOMAIN is an answer. Compare the exact queri
 
 </details>
 
-Terminal help: `startexam help J30`
+Terminal help: startexam help J30

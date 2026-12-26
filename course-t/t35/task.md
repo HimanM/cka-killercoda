@@ -1,6 +1,10 @@
-#### The API server on controlplane has become unhealthy after a manifest edit. Restore the original probe configuration and API readiness. Keep the existing data, certificates and API endpoint. The preserved manifests are under ~/cka-recovery.
+The API server on `controlplane` became unhealthy after a manifest edit:
+- Restore the original probe configuration and API server readiness.
+- Keep existing `etcd` data, certificates, and the API endpoint intact (preserved manifests are in `~/cka-recovery`).
 
-Select **Check** or run `verifyexam T35`.
+Inspect `kubelet` logs and container status on `controlplane` before updating `/etc/kubernetes/manifests/kube-apiserver.yaml`.
+
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -61,4 +65,4 @@ readinessProbe:
 
 </details>
 
-Terminal help: `startexam help T35`
+Terminal help: startexam help T35

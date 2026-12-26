@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 27   /   A backendRef uses the Pod port 8080 while the Service publishes 80. The route reports a reference problem.
+A `backendRef` uses Pod port `8080` while the Service publishes `80`. The route reports a reference problem.
 
-#### Question
+### Question
 
 Give the correct numeric route backend port
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L47a.answer`.
 
-`vi ~/L47a.answer`
-
-Select **Check** or run `verifyexam L47a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ Set the backendRef port to the published 80. The resolved slice port can remain 
 
 </details>
 
-Terminal help: `startexam help L47a`
+Terminal help: startexam help L47a

@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A single-member restore was meant to recover the May invoice batch. All health checks pass. The API still reports June. You have the verified May snapshot and a separate saved manifest. Find the wrong disk without discarding either directory.
+A single-member `etcd` restore was intended to recover the `may` invoice batch, and all health checks pass, yet the API server still serves `june`.
+- Given a verified `may` snapshot and a saved manifest, locate the wrong data directory mount without discarding either directory.
 
-#### Question
+### Question
 
 Expected invoice batch, then directory flag in the etcd command to trace through the mount
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T21.answer`.
 
-`vi ~/T21.answer`
-
-Select **Check** or run `verifyexam T21`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -64,7 +63,7 @@ Host directory · The running Pod still uses /var/lib/etcd. The intended recover
 
 **Switch only after confirming the recovery plan**
 
-Protect any newer writes before an authorized cutover. Quiesce writers and stop the components in T5 order. Reuse the verified restored directory if it is still pristine and matches this member. Stage the hostPath correction outside the watched directory and follow T6.
+Protect any newer writes before an authorized cutover. Quiesce writers and stop the components in dependency order. Reuse the verified restored directory if it is still pristine and matches this member. Stage the hostPath correction outside the watched directory and update the static Pod hostPath.
 
 ```bash
 kubectl --kubeconfig=/etc/kubernetes/admin.conf get --raw=/readyz
@@ -76,4 +75,4 @@ If the API points to another store, the local volume edit cannot fix that connec
 
 </details>
 
-Terminal help: `startexam help T21`
+Terminal help: startexam help T21

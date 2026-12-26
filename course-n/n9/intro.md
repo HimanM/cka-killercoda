@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway edge is in edge. HTTPRoute store is in shop. Its backend Service orders is in data. Identify which namespace must authorize each relationship.
+Gateway `edge` is in namespace `edge`, `HTTPRoute` `store` is in namespace `shop`, and backend Service `orders` is in namespace `data`. Identify which namespace controls route attachment and which namespace must host the `ReferenceGrant` for the backend Service.
 
-#### Question
+### Question
 
 Give the namespace that controls attachment, then the namespace hosting the required ReferenceGrant
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/N9.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N9.answer`.
 
 ---
 

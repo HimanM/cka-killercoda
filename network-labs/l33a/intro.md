@@ -1,6 +1,6 @@
-#### Network 16   /   No traffic reaches a route. The parent Gateway exists but the named listener has zero attached routes.
+In namespace `cka-gw`, HTTPRoute `shop` fails to attach to Gateway `edge` because its `parentRefs` references a non-existent listener. Repair only the `parentRefs` section of HTTPRoute `shop` so it attaches to listener `http` on Gateway `edge`.
 
-Repair only the parent section of cka-gw/shop to attach to edge/http. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
 ---
 

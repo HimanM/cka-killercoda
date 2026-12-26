@@ -1,4 +1,7 @@
-#### In studio, complete the staged ledger rollout. Both existing ordinals must run TRACK=blue. Keep two replicas, the original StatefulSet and automatic rolling updates for all ordinals. Do not directly delete the Pods.
+In namespace `studio`, complete the staged rollout of StatefulSet `ledger`:
+- Ensure both ordinals (`ledger-0` and `ledger-1`) run with `TRACK=blue`.
+- Keep `2` replicas, preserve StatefulSet `ledger`, and enable automatic `RollingUpdate` for all ordinals.
+- Do not delete Pods manually.
 
 ---
 

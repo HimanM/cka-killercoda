@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The only file labeled backup is a ConfigMap export. Reconstruct a reviewed input without replacing a working control plane. Use root on the correct node and a new protected directory.
+The only backup file available is an exported `kubeadm-config` ConfigMap. Reconstruct a valid kubeadm configuration file without replacing the running control plane, working as `root` in a protected directory.
 
-#### Question
+### Question
 
 Key inside data to extract, followed by the node-specific kubeadm kind to add
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A18.answer`.
 
-`vi ~/A18.answer`
-
-Select **Check** or run `verifyexam A18`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -91,4 +89,4 @@ networking:
 
 </details>
 
-Terminal help: `startexam help A18`
+Terminal help: startexam help A18

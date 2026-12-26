@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### In shop, web already exists and serves HTTP on 8080. Prepare five files without changing the cluster. Create a Service named front, a web HPA, a ConfigMap, a one-off Job and a standalone client Pod. Use a new directory to avoid overwriting prior answers.
+In namespace `shop`, Deployment `web` already exists and serves HTTP on port `8080`. Prepare five manifest files in a new directory without modifying the cluster: a Service named `front`, a HorizontalPodAutoscaler for `web`, a ConfigMap, a one-off Job, and a standalone client Pod.
 
-#### Question
+### Question
 
 Give the five Kubernetes kinds in the order requested, using full names
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/F10.answer`.
 
-`vi ~/F10.answer`
-
-Select **Check** or run `verifyexam F10`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -71,7 +69,7 @@ File · What should be true
 
 front.yaml · The selector matches web’s Pods. The Service listens on 80 and reaches the actual process on 8080.  
 
-scale.yaml · The target is Deployment web. CPU is 60 percent with bounds 2 to 6. W3 shows where to add behavior.  
+scale.yaml · The target is Deployment web. CPU is 60 percent with bounds 2 to 6. Add spec.behavior on the HorizontalPodAutoscaler when scaling policies are needed.  
 
 mode.yaml · The case-sensitive key MODE has value prod.  
 
@@ -86,4 +84,4 @@ Run the directory check only with these five files present. A client dry run can
 
 </details>
 
-Terminal help: `startexam help F10`
+Terminal help: startexam help F10

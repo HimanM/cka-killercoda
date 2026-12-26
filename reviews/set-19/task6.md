@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 40   /   The control plane moved. The API still calls the previous external etcd address. Preserve all member data.
+The control plane moved. The API still calls the previous external etcd address. Preserve all member data.
 
-#### Question
+### Question
 
 Name the API server argument that controls the datastore URLs
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L9b.answer`.
 
-`vi ~/L9b.answer`
-
-Select **Check** or run `verifyexam L9b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -50,4 +48,4 @@ Changing an API client address is distinct from changing the peer URLs of a voti
 
 </details>
 
-Terminal help: `startexam help L9b`
+Terminal help: startexam help L9b

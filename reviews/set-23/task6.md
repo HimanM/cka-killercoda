@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 38   /   Two classes are marked default. Future claims must use fast. A bound claim must keep its existing storage.
+Two classes are marked default. Future claims must use `fast`. A bound claim must keep its existing storage.
 
-#### Question
+### Question
 
 Which StorageClass annotation controls default selection?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L21b.answer`.
 
-`vi ~/L21b.answer`
-
-Select **Check** or run `verifyexam L21b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -52,4 +50,4 @@ An omitted storageClassName and an empty string differ. A classless prebound cla
 
 </details>
 
-Terminal help: `startexam help L21b`
+Terminal help: startexam help L21b

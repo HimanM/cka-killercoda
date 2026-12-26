@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### In an isolated directory, sign a one-day client certificate for jane in group developers. Verify both purpose and issuer. Do not use an existing cluster signing key or configure a real API to trust this exercise.
+In an isolated directory, create a disposable CA and sign a one-day client certificate for user `jane` in group `developers`. Verify both its client-authentication purpose and issuer without modifying cluster PKI.
 
-#### Question
+### Question
 
 OpenSSL verify purpose for client authentication and flag for the issuer file
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/A14.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A14.answer`.
 
 ---
 

@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A fresh kubeadm lab needs networking. Compare two supplied installation methods. Use the one named in the task. Never apply both to the same live lab.
+A fresh `kubeadm` cluster requires a primary Pod network plugin, with two different CNI installation options available. Determine how many independent primary Pod networks should be installed in the cluster.
 
-#### Question
+### Question
 
 How many independent primary Pod networks should be installed in this exercise? Give a digit
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/N20.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N20.answer`.
 
 ---
 

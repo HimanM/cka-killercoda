@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A previously joined worker named node01 needs to return after a control-plane recovery. Decide whether to repair discovery, resume kubelet registration or reset just this disposable worker. The cluster also has a schedulable control plane.
+A previously joined worker named `node01` must rejoin after control-plane recovery. Determine how Kubernetes distinguishes a replacement Node object with the same name from the previous registration.
 
-#### Question
+### Question
 
 Which Node identity field distinguishes replacement objects with the same name? Use dot notation
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A28.answer`.
 
-`vi ~/A28.answer`
-
-Select **Check** or run `verifyexam A28`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,13 +49,13 @@ k get pods -A --field-selector spec.nodeName=node01
 
 Evidence · Least disruptive next action  
 
-Forbidden on cluster-info · Use A15. A worker reset cannot grant access to that ConfigMap.  
+Forbidden on cluster-info · Inspect RBAC in kube-public and bootstrap-token phase output. A worker reset cannot grant access to that ConfigMap.  
 
-Obsolete endpoint or CA · Use A27. Compare the discovery document to the intended cluster.  
+Obsolete endpoint or CA · Compare the cluster-info discovery document to the intended endpoint and CA. Compare the discovery document to the intended cluster.  
 
-New CSR, missing Node · Check the subject, signer, usages and intended identity. Inspect kubelet logs. T15 covers client rotation.  
+New CSR, missing Node · Check the subject, signer, usages and intended identity. Inspect kubelet logs. Inspect kubelet client certificate rotation as well.  
 
-Node exists, CNI error · Inspect J2 before rejoining. Registration already succeeded.  
+Node exists, CNI error · Inspect CNI plugin binaries and configuration on the worker before rejoining. Registration already succeeded.  
 
 **02   Only for a confirmed stale worker that must be rebuilt**
 
@@ -100,4 +98,4 @@ discovery:
 
 </details>
 
-Terminal help: `startexam help A28`
+Terminal help: startexam help A28

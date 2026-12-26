@@ -1,6 +1,6 @@
-#### From tools/probe only api.shop resolves. Repair HEALTH_URL in tools/probe-client to use the full /health URL. Verify HTTP from probe. Keep CoreDNS unchanged.
+From Pod `probe` in namespace `tools`, only `api.shop` resolves. Repair `HEALTH_URL` in Deployment `probe-client` in namespace `tools` to use the full `/health` URL, verify HTTP from `probe`, and keep CoreDNS unchanged.
 
-Check the new Deployment template and make the HTTP call from probe. Wait for api, probe and probe-client. There is no api Service in tools. Read HEALTH_URL before editing.
+Read `HEALTH_URL` before editing, update Deployment `probe-client` in namespace `tools`, and test HTTP from Pod `probe`. Wait for `api`, `probe`, and `probe-client`.
 
 ---
 

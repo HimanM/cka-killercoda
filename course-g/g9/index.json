@@ -1,0 +1,21 @@
+{
+  "title": "G9 · Migrate an HTTPS Ingress to Gateway API",
+  "description": "Gateway exercise · G9",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node-4GB"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "G9 · Hands-on",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

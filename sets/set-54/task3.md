@@ -1,8 +1,9 @@
-#### Service track in trace-one should reach store on its named port http. The Pod has label app=catalog and port http is 80. The Service currently selects app=track and sends requests to 8080. Explain why Ready alone cannot prove the fix.
+In namespace `trace-one`, Service `track` must forward to Pod `store` on its named container port `http` (`80`). Currently, Pod `store` has label `app=catalog`, while Service `track` selects `app=track` and targets port `8080`.
+- Repair Service `track` in place and verify its EndpointSlice and connectivity from Pod `probe`.
 
-Repair track in place. The store Pod and a probe are provided.
+Keep Pod `store` and Pod `probe` in namespace `trace-one` intact, and preserve Service port `80` on `track`.
 
-Select **Check** or run `verifyexam J6`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -76,4 +77,4 @@ endpoints:
 
 </details>
 
-Terminal help: `startexam help J6`
+Terminal help: startexam help J6

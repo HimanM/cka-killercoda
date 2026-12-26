@@ -1,10 +1,11 @@
-#### Increase vault/data from 32Mi to 64Mi. Keep the original PVC, PV and running reader Pod. Save the original /data/record from the mounted volume to ~/record.txt after expansion. Wait for both objects to report the new capacity.
+Expand PersistentVolumeClaim `data` in namespace `vault` from `32Mi` to `64Mi` while preserving the original PVC, bound PersistentVolume, and running Pod `reader`.
+- Wait for both the PVC and PV to report the new capacity, then save the original `/data/record` from the mounted volume to `~/record.txt`.
 
-Select **Check** or run `verifyexam S15`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Use the hosted session. Setup installs a test CSI driver and resizer. Its reported capacity is a training value, not a physical disk quota.
+The lab installs a CSI driver and resizer for volume expansion; the reported capacity reflects the simulated volume size rather than a physical disk quota.
 
 </details>
 
@@ -61,4 +62,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help S15`
+Terminal help: startexam help S15

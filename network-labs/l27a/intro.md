@@ -1,6 +1,6 @@
-#### Network 06   /   The rollout succeeded. The Service selector includes track=old while the current Pod template has track=stable.
+Service `catalog` in namespace `shop` selects `track=old` while Pod `catalog` has label `track=stable`. Repair the existing Service `catalog` selector without recreating it and preserve port `80`.
 
-Repair the existing Service catalog in shop. Preserve port 80. Test from tools/probe.
+Verify connectivity to Service `catalog` in namespace `shop` from Pod `probe` in namespace `tools`.
 
 ---
 

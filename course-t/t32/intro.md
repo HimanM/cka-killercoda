@@ -1,4 +1,8 @@
-#### In dispatch, relay was deleted and recreated under the same name. The incident archive contains ~/relay-before.uid and ~/relay-before.log. Save the old and current Pod UIDs in that order, one per line, in ~/relay.ids. Save the original ERROR line in ~/relay.error. Leave the replacement running.
+In namespace `dispatch`, Pod `relay` was deleted and recreated under the same name, and the prior incident archive is stored in `~/relay-before.uid` and `~/relay-before.log`:
+- Save the old and current Pod UIDs in that order, one per line, in `~/relay.ids`.
+- Save the original `ERROR` log line from `~/relay-before.log` in `~/relay.error`.
+
+Leave the replacement Pod `relay` running.
 
 ---
 

@@ -1,6 +1,6 @@
 {
   "title": "T12 · Prove a Kubernetes object came back",
-  "description": "Native two-node lab · T12",
+  "description": "Two-node cluster lab · T12",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### In kustomize/overlays/miss the production overlay should set a 256Mi memory limit on nginx. Its CPU request must stay at 200m. The build and server dry run both succeed. Find the missing limit without editing the base.
+In `~/cka-mock/05/overlays/miss`, the Kustomize overlay should set a `256Mi` memory limit on container `nginx` while keeping its `200m` CPU request. Both the build and server dry-run succeed, yet the memory limit is absent from the output. Identify the container name, CPU request, and intended memory limit without editing `base`.
 
-#### Question
+### Question
 
 Name of the container to match, CPU request and final memory limit
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/P22.answer`.
 
-`vi ~/P22.answer`
-
-Select **Check** or run `verifyexam P22`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -89,4 +87,4 @@ Here the first patch adds resources and leaves limits absent. Check that nginx g
 
 </details>
 
-Terminal help: `startexam help P22`
+Terminal help: startexam help P22

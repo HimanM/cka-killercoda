@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Use class cka-eg to listen on port 80. Accept the host app.example.com and forward to web:80. Save these two resources together. The line with three dashes separates YAML documents.
+Configure a `Gateway` using `GatewayClass` `cka-eg` to listen on port `80` for host `app.example.com`, and a route resource in namespace `cka-gw` forwarding requests for `app.example.com` to Service `web` on port `80`.
 
-#### Question
+### Question
 
 Listener protocol and route kind
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/G2.answer`.
 
-`vi ~/G2.answer`
-
-Select **Check** or run `verifyexam G2`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -81,10 +79,10 @@ k -n cka-gw describe gateway edge
 k -n cka-gw describe httproute web-route
 ```{{copy}}
 
-The parent is in the same namespace. sectionName selects the listener. The route has no explicit match, so requests on this host default to the path prefix /. Verify status before moving to G3.
+The parent is in the same namespace. sectionName selects the listener. The route has no explicit match, so requests on this host default to the path prefix /. Verify the `Gateway` and `HTTPRoute` status before testing traffic through the proxy.
 
 Keep the baseline unchanged on disk. Reapply it to reset edited fields between independent drills. A separately added route can still compete, so inventory other routes before testing.
 
 </details>
 
-Terminal help: `startexam help G2`
+Terminal help: startexam help G2

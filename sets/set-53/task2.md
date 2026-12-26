@@ -1,8 +1,8 @@
-#### B   In tools, make the DNS name catalog point to catalog.shop.svc.cluster.local. Do not create a selector or a second virtual IP.
+In namespace `tools`, create DNS alias Service `catalog` pointing to `catalog.shop.svc.cluster.local`. Do not create a selector or a second virtual IP.
 
-Create the alias in tools.
+Create the `ExternalName` Service `catalog` in namespace `tools`.
 
-Select **Check** or run `verifyexam X16b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -24,7 +24,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-**Answer B   Create a DNS alias**
+**Create a DNS alias**
 
 ```bash
 alias k=kubectl
@@ -55,4 +55,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help X16b`
+Terminal help: startexam help X16b

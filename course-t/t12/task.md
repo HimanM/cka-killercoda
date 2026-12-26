@@ -1,8 +1,8 @@
-#### Native two-node lab. Restore /var/backups/cka/before.db into a new directory with revision bump and compaction. Use the real controlplane peer URL. Keep /var/lib/etcd. Recover the original shop/release with color=blue. Create post-check in shop with ok=yes after recovery.
+Restore `/var/backups/cka/before.db` into a new data directory (keeping `/var/lib/etcd` intact) using the `controlplane` peer URL, with revision bump and compaction, and recover ConfigMap `release` with `color=blue` in namespace `shop`. After recovery, create ConfigMap `post-check` with `ok=yes` in namespace `shop`.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Verify both the recovered ConfigMap `release` and the newly created ConfigMap `post-check` in namespace `shop`.
 
-Select **Check** or run `verifyexam T12`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -77,4 +77,4 @@ volumes:
 
 </details>
 
-Terminal help: `startexam help T12`
+Terminal help: startexam help T12

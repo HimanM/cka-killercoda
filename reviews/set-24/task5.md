@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Network 03   /   Agents are Ready. One worker cannot allocate any more addresses, although its Node object still lists a Pod CIDR.
+Agents are `Ready`. One worker cannot allocate any more addresses, although its Node object still lists a Pod CIDR.
 
-#### Question
+### Question
 
 Give the allocation subsystem acronym and Node spec field containing one assigned network range
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L25a.answer`.
 
-`vi ~/L25a.answer`
-
-Select **Check** or run `verifyexam L25a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ Identify the IPAM mode first. For cluster-pool IPAM inspect the CiliumNode alloc
 
 </details>
 
-Terminal help: `startexam help L25a`
+Terminal help: startexam help L25a

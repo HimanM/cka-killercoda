@@ -1,8 +1,8 @@
-#### Gateway 24   /   The route has generation 5 but its Accepted condition describes generation 3. It still says True.
+HTTPRoute `shop` in namespace `cka-gw` reports a stale `observedGeneration` in its `Accepted` condition after an update because the Envoy Gateway controller was scaled down. Restore the controller Deployment to `1` replica and verify current-generation conditions and traffic on HTTPRoute `shop`.
 
-Restore the original Envoy Gateway controller to one replica. Verify current-generation conditions and traffic on the new route. This lab reproduces a stalled controller by scaling it down. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
-Select **Check** or run `verifyexam L45b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -45,4 +45,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help L45b`
+Terminal help: startexam help L45b

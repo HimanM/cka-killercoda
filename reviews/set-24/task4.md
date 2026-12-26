@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Network 02   /   One worker fails CNI ADD with “failed to find plugin bridge”. Other workers are healthy.
+One worker fails CNI ADD with "failed to find plugin `bridge`". Other workers are healthy.
 
-#### Question
+### Question
 
 Give the missing plugin binary path in the standard CNI directory
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L24b.answer`.
 
-`vi ~/L24b.answer`
-
-Select **Check** or run `verifyexam L24b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -50,4 +48,4 @@ CNI configuration names a plugin type. The runtime must find a compatible execut
 
 </details>
 
-Terminal help: `startexam help L24b`
+Terminal help: startexam help L24b

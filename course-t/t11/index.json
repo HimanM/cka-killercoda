@@ -1,6 +1,6 @@
 {
   "title": "T11 · An API that answers but cannot serve",
-  "description": "Native two-node lab · T11",
+  "description": "Two-node cluster lab · T11",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

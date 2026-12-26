@@ -1,6 +1,6 @@
-#### B   Ingress shop/store matches /api but misses /api/orders. Match child segments while keeping /apix outside the rule.
+Ingress `store` in namespace `shop` matches `/api` but misses `/api/orders`. Match child segments while keeping `/apix` outside the rule.
 
-Preserve the class, host and backend. Only the routing definition is graded.
+Preserve the IngressClass, host, and backend on Ingress `store` in namespace `shop`. Only the routing definition is graded.
 
 ---
 

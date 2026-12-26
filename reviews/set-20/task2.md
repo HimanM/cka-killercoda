@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 16   /   The claim is Bound. The container remains in ContainerCreating with FailedMount.
+The claim is `Bound`. The container remains in `ContainerCreating` with `FailedMount`.
 
-#### Question
+### Question
 
 After binding, which node agent coordinates mounting through the storage interface? Give agent and interface acronym
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L10b.answer`.
 
-`vi ~/L10b.answer`
-
-Select **Check** or run `verifyexam L10b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ Differentiate FailedAttachVolume from FailedMount. Never detach an active writer
 
 </details>
 
-Terminal help: `startexam help L10b`
+Terminal help: startexam help L10b

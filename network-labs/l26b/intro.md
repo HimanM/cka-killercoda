@@ -1,6 +1,6 @@
-#### Network 19   /   Connecting a VPN diverts a Pod subnet. Traffic to that subnet fails, while another remote subnet works.
+Traffic from Pod `local` in namespace `drill` on `exam-control-plane` to Pod `remote` in namespace `drill` on `exam-worker` on port `80` is diverted by a conflicting route. Repair the routing table inside `exam-control-plane` while leaving Flannel and both original Pods intact.
 
-Inside exam-control-plane repair the accidental route to the worker backend Pod. Leave Flannel and both original Pods intact. Test from drill/local to the worker Pod IP on 80. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+Use cluster context `kind-exam` (environment file `~/fault/env`) with nodes `exam-control-plane` and `exam-worker`. Test connectivity from Pod `local` to the IP of Pod `remote` on port `80`.
 
 ---
 

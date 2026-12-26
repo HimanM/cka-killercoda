@@ -1,6 +1,6 @@
-#### Repair 42   /   An admission rejection names runAsNonRoot, capabilities and seccomp. No Pod exists to describe.
+Update `~/rejected.yaml` so Pod `safe` in namespace `shop` complies with `restricted` Pod Security Admission using non-root UID `1000`, then create Pod `safe` and verify it becomes `Ready`.
 
-Make ~/rejected.yaml comply with restricted admission. Create shop/safe and keep the namespace policy. Use non-root UID 1000.
+Preserve the `pod-security.kubernetes.io/enforce=restricted` policy on namespace `shop`.
 
 ---
 

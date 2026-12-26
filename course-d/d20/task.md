@@ -1,6 +1,8 @@
-#### In placement, install a second scheduler from ~/deployment.yaml and ~/scheduler.yaml. Use profile audit-scheduler, ConfigMap audit-scheduler with key config.yaml and Lease audit-lock in placement. Bind the original invoice Pod through that scheduler. Do not change the default scheduler. ServiceAccount and RBAC are prepared.
+In namespace `placement`, deploy a second scheduler using `~/deployment.yaml` and `~/scheduler.yaml`:
+- Configure `KubeSchedulerConfiguration` with profile `audit-scheduler` and leader election on Lease `audit-lock` in namespace `placement`, stored in ConfigMap `audit-scheduler` under key `config.yaml`.
+- Keep the existing `invoice` Pod in namespace `placement` scheduled by `audit-scheduler` without modifying the default scheduler or the prepared `ServiceAccount` and RBAC.
 
-Select **Check** or run `verifyexam D20`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -81,4 +83,4 @@ Read holderIdentity and compare renewTime on two reads. The invoice event should
 
 </details>
 
-Terminal help: `startexam help D20`
+Terminal help: startexam help D20

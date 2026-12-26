@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   Save the highest CPU-consuming Pod in shop as a single bare name in /tmp/hot. A second question asks which of its containers is responsible.
+Save the highest CPU-consuming Pod in namespace `shop` as a single bare name in `/tmp/hot`, and determine which of its containers is responsible.
 
-#### Question
+### Question
 
 Two kubectl top flags for sorting by CPU and omitting headers
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X3a.answer`.
 
-`vi ~/X3a.answer`
-
-Select **Check** or run `verifyexam X3a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X3a.answer`
 --sort-by=cpu --no-headers
 ```{{copy}}
 
-**Answer A   Rank and inspect the same sample**
+**Rank and inspect the same sample**
 
 ```bash
 alias k=kubectl
@@ -53,4 +51,4 @@ Use the Pod name in /tmp/hot instead of web-abcde. Check that the sample contain
 
 </details>
 
-Terminal help: `startexam help X3a`
+Terminal help: startexam help X3a

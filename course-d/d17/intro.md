@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Two workers in east and one in west match pool=general. The west worker is reserved for data jobs. A second ledger replica cannot use west and cannot fit in east. Keep the reservation and distribute only across usable zones.
+Two workers in zone `east` and one in zone `west` match `pool=general`, and the `west` worker carries a taint reserving it for data jobs. A second `ledger` replica cannot tolerate the `west` taint and cannot fit in `east` under `maxSkew` `1`. Identify the topology spread field and value that exclude untolerated tainted nodes while keeping the reservation.
 
-#### Question
+### Question
 
 Give the topology spread field and value that exclude untolerated taints
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/D17.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/D17.answer`.
 
 ---
 

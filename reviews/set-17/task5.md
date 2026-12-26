@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 04   /   Pod checkout restarts every few seconds after a command edit. The current log is empty.
+Pod `checkout` restarts every few seconds after a command edit. The current log is empty.
 
-#### Question
+### Question
 
 Flag to read the preceding container instance
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L3a.answer`.
 
-`vi ~/L3a.answer`
-
-Select **Check** or run `verifyexam L3a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ Compare lastState, exit code and the previous error. If the executable is valid 
 
 </details>
 
-Terminal help: `startexam help L3a`
+Terminal help: startexam help L3a

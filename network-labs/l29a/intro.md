@@ -1,6 +1,6 @@
-#### Network 09   /   After isolation, clients can resolve api.shop but connections time out. The backend listens on 8080.
+In namespace `tools`, Pod `probe` (label `role=client`) can resolve `api.shop`, but HTTP connections to Service `api` in namespace `shop` on TCP port `8080` time out. Update the egress NetworkPolicy in namespace `tools` to allow DNS (`UDP` and `TCP` port `53`) and HTTP to Pod `api` in namespace `shop` on TCP port `8080`, while denying direct HTTP to Pod `private` in namespace `shop`.
 
-Repair only policy in tools. Preserve isolation. Permit tools/probe (role=client) DNS on UDP/TCP 53 and HTTP to shop/api on TCP 8080. Deny direct HTTP to shop/private. Preserve the existing policies in shop.
+Edit NetworkPolicy rules in namespace `tools` only and preserve all existing NetworkPolicy objects in namespace `shop`.
 
 ---
 

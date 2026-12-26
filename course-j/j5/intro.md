@@ -1,14 +1,13 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A deny policy was accepted. An unauthorized client still gets HTTP 200. You see Flannel on each node. Decide whether the fault is a selector, another policy or missing enforcement.
+A deny `NetworkPolicy` was accepted, yet an unauthorized client still receives HTTP `200`, and `Flannel` is running on each node.
+- Determine whether the fault is a selector mismatch, another policy, or missing policy enforcement.
 
-#### Question
+### Question
 
 Does standalone Flannel enforce standard NetworkPolicy? Reply yes or no
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/J5.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J5.answer`.
 
 ---
 

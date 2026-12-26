@@ -1,20 +1,18 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A recovery checklist names phases but does not specify what to type. Match the confirmed missing output with its command. These are independent alternatives on the intended host. Never run the whole page as a sequence.
+Match a confirmed missing control-plane static Pod manifest with the exact kubeadm init phase arguments that regenerate only the API server manifest.
 
-#### Question
+### Question
 
 Two arguments after kubeadm init phase to rebuild only the API manifest
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A25.answer`.
 
-`vi ~/A25.answer`
-
-Select **Check** or run `verifyexam A25`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-A missing kubeadm-certs Secret can be normal. Check whether certificates were uploaded and whether the distribution window expired. See A22 and A23 for registration, discovery and remaining phases.
+A missing kubeadm-certs Secret can be normal. Check whether certificates were uploaded and whether the distribution window expired. Inspect node registration, discovery and remaining phases separately.
 
 </details>
 
@@ -83,8 +81,8 @@ kubectl -n kube-system get cm kubeadm-config kubelet-config
 kubectl -n kube-system get secret kubeadm-certs
 ```{{copy}}
 
-A missing kubeadm-certs Secret can be normal. Check whether certificates were uploaded and whether the distribution window expired. See A22 and A23 for registration, discovery and remaining phases.
+A missing kubeadm-certs Secret can be normal. Check whether certificates were uploaded and whether the distribution window expired. Inspect node registration, discovery and remaining phases separately.
 
 </details>
 
-Terminal help: `startexam help A25`
+Terminal help: startexam help A25

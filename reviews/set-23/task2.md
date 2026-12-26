@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 35   /   A high-priority Pod remains Pending. All matching workers are tainted and preemption is Never.
+A high-priority Pod remains `Pending`. All matching workers are tainted and preemption is `Never`.
 
-#### Question
+### Question
 
 Which Pod array permits matching taints? Does priority replace it? Give the field then yes/no
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L19b.answer`.
 
-`vi ~/L19b.answer`
-
-Select **Check** or run `verifyexam L19b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ A drain refusal protects running workloads. Force does not provide a spare repli
 
 </details>
 
-Terminal help: `startexam help L19b`
+Terminal help: startexam help L19b

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A new lab has no IngressClass. The assignment specifies Traefik and requests a non-default class. Confirm the chart accepts the intended values before installing. Reuse an existing controller on a managed cluster.
+A cluster has no `IngressClass`, and a Traefik Ingress controller is to be installed with a non-default `IngressClass`. Identify whether the `IngressClass` should be marked default and the `Ingress` spec field used to select a class.
 
-#### Question
+### Question
 
 Should the class be default? Give true or false followed by the Ingress spec field selecting a class
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N26.answer`.
 
-`vi ~/N26.answer`
-
-Select **Check** or run `verifyexam N26`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -77,10 +75,10 @@ k get ingressclass traefik -o yaml
 
 **03   Bind and test**
 
-Set spec.ingressClassName to traefik in the N7 example, matching the requested port and host. For TLS, create the Secret in the Ingress namespace, list the hostname in tls.hosts and reference its secretName. Check the controller’s frontend and the application’s Service separately.
+Set `spec.ingressClassName` to `traefik` in your `Ingress` resource, matching the requested port and host. For TLS, create the Secret in the Ingress namespace, list the hostname in tls.hosts and reference its secretName. Check the controller’s frontend and the application’s Service separately.
 
 Exact is case-sensitive. Prefix matches path elements. ImplementationSpecific delegates behavior to the controller. Verify /app, /app/orders and /apple. Presence of the Ingress API alone provides no HTTP proxy.
 
 </details>
 
-Terminal help: `startexam help N26`
+Terminal help: startexam help N26

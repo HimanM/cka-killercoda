@@ -1,16 +1,15 @@
 **T20 · When snapshot status hides damage**
 
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Two files have the same size, reported revision, key count and displayed hash. The backup directory contains a trusted checksum for the original. Which evidence can distinguish the files before a cutover?
+Two `etcd` snapshot files report the same size, revision, key count, and database hash, and the backup directory contains a trusted checksum for the original file.
+- Identify which verification method distinguishes the intact snapshot from the corrupted copy before cutover.
 
-#### Question
+### Question
 
 Command and flag to verify a saved SHA-256 checklist
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/T20.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T20.answer`.
 
 ---
 

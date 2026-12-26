@@ -1,6 +1,6 @@
 {
   "title": "L9a · The API points at the wrong database",
-  "description": "Native two-node lab · L9a",
+  "description": "Two-node cluster lab · L9a",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -1,6 +1,8 @@
-#### In ~/cka-mock/release, agent is the working chart. The bad copy changes both the selector and the template label to app=changed.
+Helm release `pilot` is already installed in namespace `flight` from `~/cka-mock/release/agent` (`2` replicas, `nginx:1.28`, selector `app=pilot`). Chart `~/cka-mock/release/bad` changes both the selector and Pod template label to `app=changed`.
+- Trigger the failed upgrade of `pilot` in namespace `flight` to image tag `1.29` using `~/cka-mock/release/bad`.
+- Keep the live Deployment on `nginx:1.28` with `2` replicas and its original UID and selector, and leave the failed revision in Helm history for inspection.
 
-The working release is already installed in flight. Use ~/cka-mock/release. Trigger the failed upgrade to 1.29 using bad. Keep the live Deployment on 1.28. Leave the failed revision for inspection.
+Work from `~/cka-mock/release` using charts `./agent` and `./bad` in namespace `flight`.
 
 ---
 

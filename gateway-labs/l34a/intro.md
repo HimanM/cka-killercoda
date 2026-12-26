@@ -1,6 +1,6 @@
-#### Gateway 01   /   Identify the Gateway kinds and controllers available on the current cluster. Leave it unchanged.
+Save the served `gateway.networking.k8s.io` API resource names (one per line) to `~/resources`, and save the `controllerName` of GatewayClass `cka-eg` to `~/controller` without modifying the cluster.
 
-Save the served gateway.networking.k8s.io resource names to ~/resources using kubectl api-resources -o name, and the cka-eg controllerName to ~/controller. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for reference details and leave all cluster objects unchanged.
 
 ---
 

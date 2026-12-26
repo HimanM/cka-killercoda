@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Use class cka-eg to listen on port 80. Accept the host app.example.com and forward to web:80. Save these two resources together. The line with three dashes separates YAML documents.
+Configure a `Gateway` using `GatewayClass` `cka-eg` to listen on port `80` for host `app.example.com`, and a route resource in namespace `cka-gw` forwarding requests for `app.example.com` to Service `web` on port `80`.
 
-#### Question
+### Question
 
 Listener protocol and route kind
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/G2.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/G2.answer`.
 
 ---
 

@@ -1,12 +1,12 @@
-#### From tools/probe only api.shop resolves. Repair HEALTH_URL in tools/probe-client to use the full /health URL. Verify HTTP from probe. Keep CoreDNS unchanged.
+From Pod `probe` in namespace `tools`, only `api.shop` resolves. Repair `HEALTH_URL` in Deployment `probe-client` in namespace `tools` to use the full `/health` URL, verify HTTP from `probe`, and keep CoreDNS unchanged.
 
-Check the new Deployment template and make the HTTP call from probe. Wait for api, probe and probe-client. There is no api Service in tools. Read HEALTH_URL before editing.
+Read `HEALTH_URL` before editing, update Deployment `probe-client` in namespace `tools`, and test HTTP from Pod `probe`. Wait for `api`, `probe`, and `probe-client`.
 
-Select **Check** or run `verifyexam m15`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-See M14 for the prerequisites. Cases 12 and 14 use evidence in the playground. Use the manual key to score each case.
+Cross-namespace Service resolution requires the `<service>.<namespace>` DNS name. Verify the updated `HEALTH_URL` inside the Deployment and test from `probe`.
 
 </details>
 
@@ -57,4 +57,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help m15`
+Terminal help: startexam help m15

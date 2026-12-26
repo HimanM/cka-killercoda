@@ -1,16 +1,14 @@
 **L35a · Create the listener and attach the route**
 
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 03   /   Create Gateway edge with exactly one HTTP listener, http on port 80 for app.example.com.
+Create Gateway `edge` with exactly one HTTP listener, `http` on port `80` for `app.example.com`.
 
-#### Question
+### Question
 
 Give listener name, protocol, port and hostname
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/L35a.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L35a.answer`.
 
 ---
 

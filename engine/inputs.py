@@ -56,6 +56,10 @@ need('B8 P1 P3 P8 P15 P16 P20 P21 X11a q16 q17 q18 q19 q20',
      'cka-mock/release/agent/values.yaml', 'cka-mock/release/lab.yaml')
 need('P20 P21', 'cka-mock/release/bad/Chart.yaml', 'cka-mock/release/bad/templates/deploy.yaml')
 need('q19', 'cka-mock/release/drill/base/app.yaml', 'cka-mock/release/drill/base/kustomization.yaml')
+need('T43', 'cka-recovery/kube-controller-manager.yaml', 'cka-recovery/kube-scheduler.yaml')
+need('T36', 'admin-lab.conf')
+need('N33', 'netpol-options/policy-a.yaml', 'netpol-options/policy-b.yaml', 'netpol-options/policy-c.yaml')
+need('A37', 'cri-dockerd.deb')
 DIRECTORIES['P13'] = 'cka-mock/release'
 for key in ('T4', 'T23', 'm2'):
     DIRECTORIES[key] = '/var/backups/cka'

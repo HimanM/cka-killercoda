@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Install cert-manager v1.22.0 on a fresh lab cluster with its CRDs. Render the release first and determine which values control CRD installation. Use the cert-manager namespace.
+Install `cert-manager` version `v1.22.0` into namespace `cert-manager` with its CRDs enabled. Render the chart first to determine which Helm values override enables CRD installation.
 
-#### Question
+### Question
 
 Give the cert-manager values override to enable CRD installation
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/P9.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/P9.answer`.
 
 ---
 

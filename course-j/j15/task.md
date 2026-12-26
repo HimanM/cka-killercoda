@@ -1,8 +1,11 @@
-#### The checkout client in tools gets a timeout after a policy rollout. The app in shop listens on 8080. Its Service api publishes port 80. Resolve the incident without deleting the isolation policies.
+Client Pod `probe` (label `role=client`) in namespace `tools` times out reaching Service `api` in namespace `shop` (port `80`, backend port `8080`). Repair the `NetworkPolicy` configuration in namespace `tools` while preserving isolation:
+- Allow `probe` (`role=client`) DNS queries on `UDP` and `TCP` port `53`.
+- Allow HTTP traffic from `probe` to `api` Pods in namespace `shop` on `TCP` port `8080`.
+- Deny direct HTTP traffic to Pod `private` in namespace `shop`.
 
-Repair only policy in tools. Preserve isolation. Permit tools/probe (role=client) DNS on UDP/TCP 53 and HTTP to shop/api on TCP 8080. Deny direct HTTP to shop/private. Preserve the existing policies in shop.
+Leave all existing `NetworkPolicy` objects in namespace `shop` unchanged, and verify connectivity from Pod `probe` in namespace `tools`.
 
-Select **Check** or run `verifyexam J15`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -64,4 +67,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help J15`
+Terminal help: startexam help J15

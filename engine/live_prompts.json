@@ -1,0 +1,617 @@
+{
+  "B1": {
+    "prompt": "Pod networking is down on `controlplane` and `node01`. Reinstall Helm release `cilium` in namespace `kube-system` using `~/network/cilium.tgz` and `~/network/values.yaml`. Keep both original nodes and Pod `probe` in namespace `drill` intact, restore both nodes to `Ready`, and verify DNS resolution of `kubernetes.default.svc.cluster.local` from `probe`.",
+    "note": "Work from `controlplane`. Cilium handles Service routing; keep `kube-proxy` absent and preserve the supplied settings."
+  },
+  "B2": {
+    "prompt": "A maintenance action removed the Flannel node-networking DaemonSet after baseline setup, though existing traffic may still work. Reapply `~/fault/flannel.yaml` on cluster context `kind-exam` (environment file `~/fault/env`) without rebuilding the cluster, create a BusyBox Pod named `fresh` in namespace `drill`, and verify DNS resolution from both `probe` and `fresh`.",
+    "note": "This single-node `kind` cluster runs only `exam-control-plane` in context `kind-exam` (environment file `~/fault/env`). Restore `kube-flannel-ds` in namespace `kube-flannel` using `~/fault/flannel.yaml`, create Pod `fresh` (image `busybox:1.36`) in namespace `drill`, and verify name resolution from both `probe` and `fresh`."
+  },
+  "B3": {
+    "prompt": "From Pod `probe` in namespace `drill`, restore name resolution for `kubernetes.default.svc.cluster.local` on cluster context `kind-exam` (environment file `~/fault/env`). Keep Pod `probe` and the existing DNS Service intact, and investigate the failure before editing.",
+    "note": "This single-node `kind` cluster runs only `exam-control-plane` in context `kind-exam` (environment file `~/fault/env`). Restore the original lookup path and verify the result from Pod `probe` in namespace `drill`."
+  },
+  "B4": {
+    "prompt": "On cluster context `kind-exam` (environment file `~/fault/env`), the API server exits after a manifest edit on `exam-control-plane`. Recover API readiness while preserving the original etcd data and PKI; a known-good copy of the manifest is at `/root/api.original` inside `exam-control-plane`.",
+    "note": "This single-node `kind` cluster runs only `exam-control-plane` in context `kind-exam` (environment file `~/fault/env`). Inspect the static Pod manifest and local etcd listener inside `exam-control-plane`, and keep the existing data and cluster identity."
+  },
+  "B5": {
+    "prompt": "On cluster context `kind-exam` (environment file `~/fault/env`), cluster Pod networking is working, but a newly exposed Service `site` in namespace `drill` cannot be reached on port `80`. Identify the missing Service-forwarding component on `exam-control-plane` and restore it without modifying the application.",
+    "note": "This single-node `kind` cluster runs only `exam-control-plane` in context `kind-exam` (environment file `~/fault/env`). Restore `kube-proxy` placement on `exam-control-plane` and prove Pod `probe` in namespace `drill` can reach Service `site` on port `80` while leaving the application intact."
+  },
+  "B6": {
+    "prompt": "On cluster context `kind-exam` (environment file `~/fault/env`), existing Pods continue running, but Pod `waiting` in namespace `drill` remains `Pending` with no node assigned. Restore the missing scheduler from its displaced manifest in `/root` inside `exam-control-plane` without manually assigning the Pod.",
+    "note": "This single-node `kind` cluster runs only `exam-control-plane` in context `kind-exam` (environment file `~/fault/env`). Recover scheduling from the displaced manifest in `/root` inside `exam-control-plane` so Pod `waiting` in namespace `drill` schedules normally."
+  },
+  "L1a": {
+    "prompt": "Deployment `web` in namespace `shop` has `3` desired replicas, each requesting `900m` CPU, and cannot create Pods under ResourceQuota `budget` (`2100m` total CPU requests). Adjust the CPU request per replica on Deployment `web` to the largest equal integer number of millicores that allows all `3` replicas to fit.",
+    "note": "Keep ResourceQuota `budget` at `2100m` in namespace `shop` and verify all `3` replicas become `Ready`."
+  },
+  "L1b": {
+    "prompt": "Deployment `web` in namespace `shop` is stalled mid-rollout under ResourceQuota `slots` (`3` Pods maximum). Complete the rollout to `3` updated replicas while keeping ResourceQuota `slots` unchanged and maintaining at least `2` available replicas during the update.",
+    "note": "Allow zero surge and at most one unavailable Pod in the rolling update strategy of Deployment `web` in namespace `shop`."
+  },
+  "L2a": {
+    "prompt": "Deployment `batch` in namespace `drill` is `Pending` because node `exam-worker` has label `disk=ssd` and taint `dedicated=batch:NoSchedule`. Add only a precise toleration to Deployment `batch` so it schedules on `exam-worker` while keeping the existing `nodeSelector` and node taint intact.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`) with nodes `exam-control-plane` and `exam-worker`. Keep label `disk=ssd` and taint `dedicated=batch:NoSchedule` unchanged."
+  },
+  "L2b": {
+    "prompt": "Pod `job` in namespace `shop` has two scheduling gates: `queue.example/approved` and `queue.example/security`. Remove only `queue.example/approved` while preserving `queue.example/security` and the original Pod UID.",
+    "note": "Keep `queue.example/security` in place so Pod `job` in namespace `shop` deliberately stays unscheduled."
+  },
+  "L3a": {
+    "prompt": "In namespace `shop`, container `app` in Deployment `checkout` restarted after a command edit. Save its previous container log to `~/previous.log`, then repair Deployment `checkout` so both containers (`app` and `sidecar`) become `Ready` while keeping their names and images (`busybox:1.36`).",
+    "note": "Capture the previous log into `~/previous.log` before replacing the failing Pod."
+  },
+  "L3b": {
+    "prompt": "Deployment `web` in namespace `shop` fails to pull its container image. Diagnose the failure and update Deployment `web` to use image `nginx:1.27` without adding registry credentials.",
+    "note": "Verify Deployment `web` in namespace `shop` rolls out cleanly with `nginx:1.27`."
+  },
+  "L4a": {
+    "prompt": "Service `catalog` in namespace `shop` has no endpoint addresses even though Pod `catalog` is `Ready`. Repair the existing Service `catalog` without recreating it, preserving port `80`, so Pod `probe` in namespace `tools` can reach it.",
+    "note": "Keep the original Service `catalog` UID and port `80` in namespace `shop`, and verify connectivity from Pod `probe` in namespace `tools`."
+  },
+  "L4b": {
+    "prompt": "Service `catalog` in namespace `shop` has endpoint addresses, but requests to Service port `80` fail while direct requests to Pod `catalog` on port `8080` succeed. Repair the existing Service `catalog` without recreating it, preserving Service port `80`.",
+    "note": "Keep the original Service `catalog` UID and port `80` in namespace `shop`, and verify connectivity from Pod `probe` in namespace `tools`."
+  },
+  "L5a": {
+    "prompt": "Deployment `probe-client` in namespace `tools` fails to reach Service `api` in namespace `shop` because its `HEALTH_URL` uses an unqualified name. Update `HEALTH_URL` on Deployment `probe-client` to `http://api.shop/` and confirm its logs report `ok`.",
+    "note": "Keep all clients and backends in their existing namespaces (`tools` and `shop`)."
+  },
+  "L5b": {
+    "prompt": "From Pod `probe` in namespace `drill`, name resolution for `kubernetes.default.svc.cluster.local` fails while direct access to the API server address works. Restore cluster DNS resolution while keeping Pod `probe` and the existing `kube-dns` Service intact.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`) on single node `exam-control-plane`. Investigate the cluster DNS Service and its backing endpoints before making changes, and verify lookups from Pod `probe`."
+  },
+  "L6a": {
+    "prompt": "Default-deny policies isolate namespaces `tools` and `shop`, preventing Pod `probe` (label `role=client`) in namespace `tools` from reaching Service `api` in namespace `shop` on TCP port `8080`. Configure NetworkPolicy rules in namespace `tools` only to allow DNS (`UDP` and `TCP` port `53`) and HTTP to Pod `api` in namespace `shop` on TCP port `8080`, while denying direct HTTP to Pod `private` in namespace `shop`.",
+    "note": "Preserve isolation in namespace `tools` and leave all existing NetworkPolicy objects in namespace `shop` unchanged."
+  },
+  "L6b": {
+    "prompt": "Inspect the node diagnostics in `~/events.txt` and repair the `nodeSelector` in `~/calico-node.yaml` so DaemonSet `calico-node` covers the affected Linux worker while preserving `kubernetes.io/os` selection.",
+    "note": "Validate `~/calico-node.yaml` locally only; do not install Calico onto this cluster."
+  },
+  "L7a": {
+    "prompt": "Worker node `node01` is `NotReady`. Connect to `node01` via SSH, diagnose why the node stopped reporting, and restore `node01` to `Ready` without resetting it so its lease renews and Pod `waiting` in namespace `cka-proof` becomes `Ready`.",
+    "note": "Keep the existing registration for `node01`, cluster data, and ConfigMap `original` in namespace `cka-proof` intact."
+  },
+  "L7b": {
+    "prompt": "Worker node `node01` is `NotReady` due to a container runtime failure. Connect to `node01` via SSH, restore the runtime service without resetting the node, and confirm `node01` returns to `Ready` with Pod `waiting` in namespace `cka-proof` running.",
+    "note": "Keep the existing registration for `node01`, its lease, and ConfigMap `original` in namespace `cka-proof` intact."
+  },
+  "L8a": {
+    "prompt": "On `controlplane`, the Kubernetes API server is unavailable (port `6443` refuses connections). Inspect `/etc/kubernetes/manifests` and `/root/cka-recovery`, and restore full API readiness without changing cluster data or the CA.",
+    "note": "Work on `controlplane` and preserve existing etcd data, PKI, and ConfigMap `original` in namespace `cka-proof`."
+  },
+  "L8b": {
+    "prompt": "Pod `waiting` in namespace `cka-proof` remains `Pending` with no scheduling events. On `controlplane`, inspect `/root/cka-recovery` and restore scheduling so Pod `waiting` starts without recreating the workload.",
+    "note": "Preserve Pod `waiting` and ConfigMap `original` in namespace `cka-proof`."
+  },
+  "L9a": {
+    "prompt": "On `controlplane`, the Kubernetes API server fails to connect to local etcd due to a TLS configuration mismatch. Compare `/etc/kubernetes/manifests` with `/root/cka-recovery` and restore full API readiness without changing data or the CA.",
+    "note": "Work on `controlplane` and preserve existing etcd data, PKI, and ConfigMap `original` in namespace `cka-proof`."
+  },
+  "L9b": {
+    "prompt": "On `controlplane`, the Kubernetes API server is unavailable because it points to the wrong etcd endpoint. Inspect `/etc/kubernetes/manifests` and `/root/cka-recovery`, and restore API connectivity to local etcd without changing data or the CA.",
+    "note": "Work on `controlplane` and preserve existing etcd data, PKI, and ConfigMap `original` in namespace `cka-proof`."
+  },
+  "L10a": {
+    "prompt": "In namespace `shop`, PersistentVolumeClaim `reports` uses a `WaitForFirstConsumer` StorageClass and remains `Pending` because Pod `reports` sets `nodeName` directly. Replace Pod `reports` using `~/reports.yaml` as a starting point with a `nodeSelector` for the worker hostname (`kubernetes.io/hostname`) instead of `nodeName`.",
+    "note": "Keep PersistentVolumeClaim `reports`, its StorageClass, and the volume mount at `/reports` unchanged."
+  },
+  "L10b": {
+    "prompt": "In namespace `shop`, PersistentVolumeClaim `reports` is `Bound`, but Pod `reports` is stuck in `ContainerCreating` due to a missing ConfigMap volume source. Restore the missing ConfigMap so Pod `reports` reads `prod` from `/config/mode` and becomes `Ready`.",
+    "note": "Keep the bound PersistentVolumeClaim `reports` and its mount at `/reports` unchanged."
+  },
+  "L11a": {
+    "prompt": "In namespace `shop`, ServiceAccount `audit` can get Pods but receives `Forbidden` when reading Pod logs. Repair Role `audit` to permit `get` on `pods/log` while keeping Pod read access and denying access to `secrets`.",
+    "note": "Keep the existing ServiceAccount `audit` and RoleBinding `audit` in namespace `shop`."
+  },
+  "L11b": {
+    "prompt": "Worker node `node01` is `NotReady`. Connect to `node01` via SSH and repair the broken kubelet client certificate symlink (displaced under `/root` with its target still valid) so `node01` returns to `Ready`, its lease renews, and Pod `waiting` in namespace `cka-proof` runs.",
+    "note": "Keep the existing registration for `node01`, certificates, and ConfigMap `original` in namespace `cka-proof` intact."
+  },
+  "L12a": {
+    "prompt": "In namespace `shop`, HorizontalPodAutoscaler `web` cannot compute CPU utilization because sidecar container `proxy` in Deployment `web` has no CPU request. Set a `50m` CPU request on container `proxy` while preserving container `app` (`100m`) and HorizontalPodAutoscaler `web`.",
+    "note": "This lab verifies container resource requests directly, even on hosts without Metrics Server."
+  },
+  "L12b": {
+    "prompt": "Update `~/queue.yaml` for Deployment `queue` in namespace `shop` to use an `External` metric named `queue_depth` and pass server dry-run validation. Set `minReplicas` to `1` since `HPAScaleToZero` is not enabled on this cluster.",
+    "note": "No external metrics adapter is installed; validate `~/queue.yaml` with server dry-run."
+  },
+  "L13a": {
+    "prompt": "Both `exam-control-plane` and `exam-worker` have label `pool=monitor`, but DaemonSet `agent` in namespace `drill` schedules on only one node. Update DaemonSet `agent` so it covers both nodes without modifying either node or removing its `nodeSelector`.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`) with nodes `exam-control-plane` and `exam-worker`. Retain the `pool=monitor` selector on DaemonSet `agent`."
+  },
+  "L13b": {
+    "prompt": "In namespace `shop`, Deployment `init-shop` is stuck in `Init:0/1` because init container `init` polls Service `db` on the wrong port. Update init container `init` to use the actual port exposed by Service `db` so the main container starts and becomes `Ready`.",
+    "note": "Inspect Service `db` and the logs of init container `init` in namespace `shop` before updating Deployment `init-shop`."
+  },
+  "L14a": {
+    "prompt": "In namespace `shop`, Deployment `worker` is failing after its memory limit was lowered. Diagnose the termination event, update Deployment `worker` to a `64Mi` memory limit while keeping its command, image, and `4Mi` memory request unchanged, and verify a healthy replacement Pod.",
+    "note": "Do not modify the container command or memory request on Deployment `worker` in namespace `shop`."
+  },
+  "L14b": {
+    "prompt": "In namespace `shop`, ConfigMap `settings` defines `MODE` as `prod`, while Deployment `web` still runs with `dev`. Reconcile Deployment `web` with ConfigMap `settings` without hardcoding `MODE` and verify `prod` inside the running Pod.",
+    "note": "Preserve the `envFrom` reference to ConfigMap `settings` on Deployment `web` in namespace `shop`."
+  },
+  "L15a": {
+    "prompt": "In namespace `shop`, repair Ingress `store` so host `store.lab` with path `/store` (`Prefix`) routes to Service `web` on port `80`, preserving the `other.lab` rule. Also repair the selector on Service `web` so it matches Pod `web`.",
+    "note": "This is an Ingress and Service backend exercise; no external Ingress controller is assumed."
+  },
+  "L15b": {
+    "prompt": "Gateway `edge` in namespace `cka-gw` serves a mismatched TLS certificate on listener `secure` for host `store.lab`. Update listener `secure` to reference the supplied Secret `shop-tls` while preserving listener `primary` for `app.example.com`.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L16a": {
+    "prompt": "HTTPRoute `orders` in namespace `shop` cannot attach to listener `http` on Gateway `edge` in namespace `edge`. Set `allowedRoutes` on listener `http` of Gateway `edge` to select namespaces labeled `gateway-access=allowed`, and label namespace `shop` accordingly.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation. Only explicitly labeled namespaces should attach."
+  },
+  "L16b": {
+    "prompt": "HTTPRoute `orders` in namespace `shop` targets listener `secure` on Gateway `edge` in namespace `edge`, but its hostname does not match `store.lab`. Update the hostname on HTTPRoute `orders` to `store.lab` and confirm HTTPS traffic using the supplied certificate.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L17a": {
+    "prompt": "Applying `~/widget.yaml` fails because its `apiVersion` does not match the installed CRD `widgets.training.example`. Use API discovery to repair `~/widget.yaml` and create Widget `blue` in namespace `shop` without modifying the CRD.",
+    "note": "Keep the installed CustomResourceDefinition `widgets.training.example` unchanged."
+  },
+  "L17b": {
+    "prompt": "In namespace `shop`, Certificate `site` is stored but Secret `site-tls` never appears. Diagnose Certificate `site` and update its `issuerRef` to the existing self-signed Issuer `local` until Secret `site-tls` is ready.",
+    "note": "`cert-manager` is installed on this cluster; inspect Certificate `site` and Issuer resources in namespace `shop`."
+  },
+  "L18a": {
+    "prompt": "Helm release `cd` in namespace `shop` was installed from `~/chart` with an unrecognized values key, leaving `1` server replica. Upgrade release `cd` using the chart's recognized key so `3` replicas of Deployment `server` are `Ready`.",
+    "note": "Inspect `~/chart/values.yaml` and `~/chart/templates` for the recognized replica key and verify the Helm release state."
+  },
+  "L18b": {
+    "prompt": "Render the Helm chart in `~/chart` as release `cd` in namespace `shop` to `~/render.yaml`, omitting the `CustomResourceDefinition` while retaining Deployment `server`.",
+    "note": "Inspect `~/chart/values.yaml` and `~/chart/templates` to omit the templated CRD during rendering."
+  },
+  "L19a": {
+    "prompt": "In namespace `shop`, PodDisruptionBudget `web` (`minAvailable: 2`) protects `app=web` across Deployments `primary` (`2` replicas) and `spare` (`1` replica), but Deployment `spare` cannot schedule so no disruptions are allowed. Recover Deployment `spare` so all `3` replicas are `Ready` and a disruption becomes possible.",
+    "note": "Keep the `3` total replicas across Deployments `primary` and `spare` and preserve PodDisruptionBudget `web`. Do not drain the node."
+  },
+  "L19b": {
+    "prompt": "Deployment `batch` in namespace `drill` uses PriorityClass `special` (`preemptionPolicy: Never`) and `nodeSelector` `disk=ssd`, yet stays `Pending` because node `exam-worker` has taint `dedicated=batch:NoSchedule`. Add only a precise toleration to Deployment `batch` so it schedules on `exam-worker`.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`) with nodes `exam-control-plane` and `exam-worker`. Keep label `disk=ssd`, taint `dedicated=batch:NoSchedule`, and existing scheduling requirements intact."
+  },
+  "L20a": {
+    "prompt": "In namespace `shop`, Deployment `logs` runs containers `writer` and `reader`, but `reader` prints nothing because each container mounts a separate `emptyDir` volume at `/log`. Update Deployment `logs` so both containers share the writer's `/log` volume while retaining their commands, and prove `reader` prints `invoice`.",
+    "note": "Keep both container commands unchanged on Deployment `logs` in namespace `shop`."
+  },
+  "L20b": {
+    "prompt": "Update `~/rejected.yaml` so Pod `safe` in namespace `shop` complies with `restricted` Pod Security Admission using non-root UID `1000`, then create Pod `safe` and verify it becomes `Ready`.",
+    "note": "Preserve the `pod-security.kubernetes.io/enforce=restricted` policy on namespace `shop`."
+  },
+  "L21a": {
+    "prompt": "PersistentVolumeClaim `reports` in namespace `shop` is `Pending` while PersistentVolume `exam-reports` (`Retain` reclaim policy) stays `Released` due to a stale `claimRef`. Rebind PersistentVolume `exam-reports` to PersistentVolumeClaim `reports` while preserving the PV identity and data.",
+    "note": "Do not recreate PersistentVolume `exam-reports` or mount any other volume."
+  },
+  "L21b": {
+    "prompt": "StorageClasses `fast` and `slow` are both marked default. Set `fast` as the sole default StorageClass while preserving StorageClass `slow` and keeping the bound PersistentVolumeClaim `history` in namespace `drill` attached to PersistentVolume `history`.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`) on single node `exam-control-plane`. Do not delete StorageClass `slow` or recreate PersistentVolumeClaim `history`."
+  },
+  "L22a": {
+    "prompt": "Using the training CA in `~/pki`, issue a new `~/pki/server.crt` covering IP SAN `10.0.0.12` with the existing `~/pki/server.key` while retaining `~/pki/ca.crt` and `~/pki/ca.key`.",
+    "note": "Modify only files in `~/pki` and do not change cluster PKI."
+  },
+  "L23a": {
+    "prompt": "Fix `~/west/kustomization.yaml` so Kustomize emits Deployment `west-web` in namespace `dev` using image `nginx:1.29` while preserving `~/base`.",
+    "note": "Keep all files in `~/base` unchanged and verify the rendered output from `~/west`."
+  },
+  "L24a": {
+    "prompt": "Node `exam-control-plane` is `NotReady` after bootstrap because no CNI plugin is installed. Install the supplied manifest `~/fault/flannel.yaml` and confirm node readiness, Pod networking, and DNS lookups from Pod `probe` in namespace `drill`.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`) on single node `exam-control-plane`. Do not rebuild the cluster."
+  },
+  "L24b": {
+    "prompt": "Pod `waiting` in namespace `drill` fails sandbox creation on `exam-worker` with a missing CNI plugin error. Inspect `/root` inside `exam-worker` for the misplaced plugin, restore `/opt/cni/bin`, and recover Pod `waiting` without deleting the cluster.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`) with nodes `exam-control-plane` and `exam-worker`. Confirm Pod `waiting` reaches `Ready` and resolves cluster DNS."
+  },
+  "L25a": {
+    "prompt": "Pod `waiting` in namespace `drill` cannot allocate an IP address on `exam-worker` even though the node lists a `podCIDR`. On `exam-worker`, repair `/etc/cni/net.d/10-flannel.conflist` using the original file under `/root` without clearing existing leases, and bring Pod `waiting` online.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`) with nodes `exam-control-plane` and `exam-worker`. Never clear existing IPAM leases."
+  },
+  "L25b": {
+    "prompt": "Pod `local` in namespace `drill` on `exam-control-plane` times out when connecting to Pod `remote` in namespace `drill` on `exam-worker` on port `80`. Inside `exam-control-plane`, remove the accidental route to Pod `remote` while leaving Flannel and both Pods intact.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`) with nodes `exam-control-plane` and `exam-worker`. Test connectivity from Pod `local` to the IP of Pod `remote` on port `80`."
+  },
+  "L26a": {
+    "prompt": "Inside `exam-worker`, interface `flannel.1` has an oversized MTU for IPv4 VXLAN encapsulation. Repair the MTU of interface `flannel.1` on `exam-worker` to the underlay `eth0` MTU minus `50` bytes.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`) with nodes `exam-control-plane` and `exam-worker`. Verify the corrected `flannel.1` MTU directly inside `exam-worker`."
+  },
+  "L26b": {
+    "prompt": "Traffic from Pod `local` in namespace `drill` on `exam-control-plane` to Pod `remote` in namespace `drill` on `exam-worker` on port `80` is diverted by a conflicting route. Repair the routing table inside `exam-control-plane` while leaving Flannel and both original Pods intact.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`) with nodes `exam-control-plane` and `exam-worker`. Test connectivity from Pod `local` to the IP of Pod `remote` on port `80`."
+  },
+  "L27a": {
+    "prompt": "Service `catalog` in namespace `shop` selects `track=old` while Pod `catalog` has label `track=stable`. Repair the existing Service `catalog` selector without recreating it and preserve port `80`.",
+    "note": "Verify connectivity to Service `catalog` in namespace `shop` from Pod `probe` in namespace `tools`."
+  },
+  "L27b": {
+    "prompt": "Service `catalog` in namespace `shop` targets named port `http`, while Pod `catalog` declares only port name `web` on `8080`. Repair the existing Service `catalog` to use named `targetPort` `web` and preserve port `80`.",
+    "note": "Keep a named `targetPort` on Service `catalog` in namespace `shop` and test from Pod `probe` in namespace `tools`."
+  },
+  "L28a": {
+    "prompt": "Pod `probe` in namespace `drill` on `exam-worker` cannot reach Service `site` in namespace `drill` on port `80`. Restore `kube-proxy` placement across both nodes while leaving the application intact.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`) with nodes `exam-control-plane` and `exam-worker`. Prove Pod `probe` reaches Service `site` on port `80`."
+  },
+  "L28b": {
+    "prompt": "Service `web` in namespace `drill` exposes NodePort `30080` with `externalTrafficPolicy` set to `Local`, causing external NodePort requests on `exam-control-plane` to fail when the backend runs on `exam-worker`. Update Service `web` so NodePort `30080` serves through either node while keeping a backend on `exam-worker`.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`) with nodes `exam-control-plane` and `exam-worker`. Test the `exam-control-plane` NodePort URL in `~/node-address` from the host."
+  },
+  "L29a": {
+    "prompt": "In namespace `tools`, Pod `probe` (label `role=client`) can resolve `api.shop`, but HTTP connections to Service `api` in namespace `shop` on TCP port `8080` time out. Update the egress NetworkPolicy in namespace `tools` to allow DNS (`UDP` and `TCP` port `53`) and HTTP to Pod `api` in namespace `shop` on TCP port `8080`, while denying direct HTTP to Pod `private` in namespace `shop`.",
+    "note": "Edit NetworkPolicy rules in namespace `tools` only and preserve all existing NetworkPolicy objects in namespace `shop`."
+  },
+  "L29b": {
+    "prompt": "In namespace `tools`, egress NetworkPolicy `out` permits Pod `probe` (label `role=client`) to reach Pod `api` in namespace `shop` on TCP port `8080`, but name lookups fail under default-deny NetworkPolicy `isolate`. Add DNS egress (`UDP` and `TCP` port `53`) in namespace `tools` while denying direct HTTP to Pod `private` in namespace `shop`.",
+    "note": "Edit NetworkPolicy rules in namespace `tools` only and preserve all existing NetworkPolicy objects in namespace `shop`."
+  },
+  "L30a": {
+    "prompt": "NetworkPolicy `allow` in namespace `shop` currently admits all Pods in `team-a` as well as `role=front` Pods in other namespaces. Edit NetworkPolicy `allow` in namespace `shop` to permit only Pods with label `role=front` in namespace `team-a` to reach Service `api` on TCP port `8080`.",
+    "note": "Preserve the original NetworkPolicy `allow` UID and test from Pod `good` and Pod `bad` in `team-a` and Pod `good` in `team-b`."
+  },
+  "L30b": {
+    "prompt": "The Flannel DaemonSet `kube-flannel-ds` in namespace `kube-flannel` is missing. Restore it using `~/fault/flannel.yaml`, create a new BusyBox Pod named `fresh` in namespace `drill`, and verify cluster DNS resolution from Pod `fresh`.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`) on single node `exam-control-plane`. Keep Pod `probe` in namespace `drill` intact."
+  },
+  "L31a": {
+    "prompt": "Service `web` in namespace `drill` is a `LoadBalancer` Service with NodePort `30080` whose external address stays `Pending` without a cloud load balancer. Preserve the existing `LoadBalancer` Service `web` and save the successful HTTP response from its NodePort address to `~/response`.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`) on single node `exam-control-plane`. Check `~/node-address` for the NodePort URL and keep Service `web` intact."
+  },
+  "L31b": {
+    "prompt": "In namespace `shop`, repair Ingress `store` so host `store.lab` with path `/store` (`Prefix`) routes to Service `web` on port `80`, preserving the `other.lab` rule. Also repair the selector on Service `web` so it matches Pod `web`.",
+    "note": "This is an Ingress and Service backend exercise; no external Ingress controller is assumed."
+  },
+  "L32a": {
+    "prompt": "From Pod `probe` in namespace `drill`, name resolution for `kubernetes.default.svc.cluster.local` fails while direct access to the API server address works. Investigate the cluster DNS workload and configuration in namespace `kube-system`, restore name resolution without replacing the cluster, and verify a fresh lookup from Pod `probe`.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`) on single node `exam-control-plane`. Keep Pod `probe` in namespace `drill` intact."
+  },
+  "L32b": {
+    "prompt": "Inspect `~/bootstrap.txt` and update `~/values.yaml` so Cilium uses direct API access instead of the Service VIP while keeping `kube-proxy` replacement enabled. Use unquoted keys and values.",
+    "note": "Edit `~/values.yaml` locally only and do not replace the cluster CNI."
+  },
+  "L33a": {
+    "prompt": "In namespace `cka-gw`, HTTPRoute `shop` fails to attach to Gateway `edge` because its `parentRefs` references a non-existent listener. Repair only the `parentRefs` section of HTTPRoute `shop` so it attaches to listener `http` on Gateway `edge`.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L33b": {
+    "prompt": "HTTPRoute `orders` in namespace `shop` attaches to Gateway `edge` in namespace `cka-gw`, but backend access to Service `orders` in namespace `data` is denied. Add a `ReferenceGrant` in namespace `data` authorizing only `HTTPRoute` resources from namespace `shop` to access Service `orders`, keeping route and Gateway unchanged.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L34a": {
+    "prompt": "Save the served `gateway.networking.k8s.io` API resource names (one per line) to `~/resources`, and save the `controllerName` of GatewayClass `cka-eg` to `~/controller` without modifying the cluster.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for reference details and leave all cluster objects unchanged."
+  },
+  "L34b": {
+    "prompt": "Create GatewayClass `cka-eg` for the installed Envoy Gateway controller and verify its current-generation `Accepted` condition is `True`.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names and allow time for controller reconciliation."
+  },
+  "L35a": {
+    "prompt": "Create Gateway `edge` in namespace `cka-gw` using GatewayClass `cka-eg` with exactly one listener named `http` (`HTTP`, port `80`, hostname `app.example.com`), and verify it becomes `Programmed`.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L35b": {
+    "prompt": "Create HTTPRoute `shop` in namespace `cka-gw` attached to listener `http` on Gateway `edge` for hostname `app.example.com`, routing requests to Service `web` on port `80`, and confirm `web` responds at `/`.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L36a": {
+    "prompt": "Edit HTTPRoute `shop` in namespace `cka-gw` so only exact path `/health` routes to Service `api` on port `80`, while all other requests fall back to Service `web` on port `80` without rewrites.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L36b": {
+    "prompt": "Edit HTTPRoute `shop` in namespace `cka-gw` so requests with header `X-Version` set to `beta` route to Service `canary` on port `80`, keeping Service `web` on port `80` as fallback.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L37a": {
+    "prompt": "Edit HTTPRoute `shop` in namespace `cka-gw` to split traffic between Service `web` and Service `canary` (both on port `80`) at an `80` to `20` ratio using backend weights, without changing replica counts.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L37b": {
+    "prompt": "In namespace `cka-gw`, Service `api` publishes port `8081` targeting container port `80`, while HTTPRoute `shop` references the wrong backend port. Repair the backend port on HTTPRoute `shop` to match Service `api` while keeping `targetPort` `80` on Service `api`.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L38a": {
+    "prompt": "In namespace `cka-gw`, create HTTPRoute `shop` attached to listener `http` on Gateway `edge` to migrate path `/app` for hostname `app.example.com` to Service `web` on port `80`, keeping Ingress `old` intact.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L38b": {
+    "prompt": "In namespace `cka-gw`, HTTPRoute `shop` on Gateway `edge` is healthy, yet requests without a matching `Host` header return `404`. Send a request through the Envoy proxy with `Host` header `app.example.com` and save the successful body from `/` to `~/response`.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port; the local proxy Service may remain `Pending` externally."
+  },
+  "L39a": {
+    "prompt": "In namespace `cka-gw`, HTTPRoute `shop` references listener `web`, while Gateway `edge` exposes only listener `http`. Repair only the `parentRefs` section of HTTPRoute `shop` to attach to listener `http` on Gateway `edge` while preserving the backend.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L39b": {
+    "prompt": "In namespace `cka-gw`, create TLS Secret `edge-tls` from `~/tls.crt` and `~/tls.key`, add HTTPS listener `secure` on port `443` for `app.example.com` on Gateway `edge` referencing Secret `edge-tls`, and attach HTTPRoute `shop` while keeping HTTP listener `http` active.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L40a": {
+    "prompt": "In namespace `cka-gw`, keep HTTPS routing on HTTPRoute `shop` to Service `web`, and add a separate HTTPRoute `redirect` attached to listener `http` on Gateway `edge` for `app.example.com` that returns a `301` redirect to `https` while preserving the original request path.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L40b": {
+    "prompt": "Update HTTPRoute `shop` in namespace `cka-gw` to match prefix `/app` and rewrite the path prefix to `/` on Service `web` (port `80`) without issuing a redirect.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L41a": {
+    "prompt": "HTTPRoute `shop` in namespace `apps` cannot attach to listener `http` on Gateway `edge` in namespace `cka-gw`. Configure `allowedRoutes` on listener `http` of Gateway `edge` to select namespaces labeled `gateway-access=allowed`, and label namespace `apps` accordingly.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation. Only explicitly labeled namespaces should attach."
+  },
+  "L41b": {
+    "prompt": "HTTPRoute `shop` in namespace `apps` attaches to Gateway `edge` in namespace `cka-gw`, but backend access to Service `web` in namespace `cka-gw` is denied. Create a `ReferenceGrant` in namespace `cka-gw` authorizing only `HTTPRoute` resources from namespace `apps` to access Service `web`, keeping route and Gateway unchanged.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L42a": {
+    "prompt": "In namespace `cka-gw`, HTTPRoute `shop` reports `BackendNotFound` because it references `web-typo`. Repair HTTPRoute `shop` to reference Service `web` on port `80` without creating another Service.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L42b": {
+    "prompt": "In namespace `cka-gw`, HTTPRoute `shop` targets Service `web`, but Service `web` selects `app=wrong` and has no healthy backend endpoints. Repair Service `web` in place while keeping HTTPRoute `shop` unchanged, and confirm a working response through the proxy.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L43a": {
+    "prompt": "In namespace `envoy-gateway-system`, the Envoy proxy Service for Gateway `edge` in namespace `cka-gw` has no external IP. Forward traffic locally to the proxy Service with `Host` header `app.example.com` without installing a load balancer and save the body from `/` to `~/response`.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port; the local proxy Service may remain `Pending` externally."
+  },
+  "L43b": {
+    "prompt": "GatewayClass `cka-eg` and its Gateway resources in namespace `cka-gw` have no current acceptance because the Envoy Gateway controller Deployment was scaled to `0`. Restore the controller Deployment in namespace `envoy-gateway-system` to `1` replica and verify current-generation status conditions and proxy traffic.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L44a": {
+    "prompt": "There is no Gateway controller in namespace `kube-system`. Locate the Envoy Gateway controller Deployment across all namespaces and save its namespace and Deployment name separated by a space to `~/controller` without modifying the cluster.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for reference details and make no changes to cluster resources."
+  },
+  "L44b": {
+    "prompt": "Gateway resources appear in discovery, yet GatewayClass `cka-eg` remains `Pending` and no proxy Service is created. Locate the stalled Envoy Gateway controller Deployment, restore it to `1` replica, and verify current-generation conditions and traffic on HTTPRoute `shop` in namespace `cka-gw`.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L45a": {
+    "prompt": "GatewayClass `unused` references `example.com/wrong`. Create a new GatewayClass `cka-eg` for the installed Envoy Gateway controller while preserving GatewayClass `unused`.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names and allow time for controller reconciliation."
+  },
+  "L45b": {
+    "prompt": "HTTPRoute `shop` in namespace `cka-gw` reports a stale `observedGeneration` in its `Accepted` condition after an update because the Envoy Gateway controller was scaled down. Restore the controller Deployment to `1` replica and verify current-generation conditions and traffic on HTTPRoute `shop`.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L46a": {
+    "prompt": "Gateways named `edge` exist in both namespace `cka-gw` and namespace `apps`. Write only the Envoy proxy Service name associated with Gateway `edge` in namespace `cka-gw` to `~/frontend`.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for the owning Gateway labels to match and ignore the second Gateway in namespace `apps`."
+  },
+  "L46b": {
+    "prompt": "HTTPRoute `shop` in namespace `cka-gw` still responds, while newly created HTTPRoute `new` receives no status because the Envoy Gateway controller was scaled down. Restore the controller Deployment to `1` replica and verify current-generation conditions on both routes and traffic on `shop`.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L47a": {
+    "prompt": "In namespace `cka-gw`, HTTPRoute `shop` uses port `8080` in `backendRefs` while Service `web` publishes port `80`. Repair HTTPRoute `shop` to reference Service `web` on port `80` while leaving Service `web` intact.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "L47b": {
+    "prompt": "The Envoy proxy Service in namespace `envoy-gateway-system` has no external address while local port forwarding works. Forward traffic to the proxy Service with `Host` header `app.example.com` and save the successful body from `/` to `~/response`.",
+    "note": "Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port; the local proxy Service may remain `Pending` externally."
+  },
+  "P2": {
+    "note": "Use the supplied chart archive `~/cka-mock/argo-cd-10.20.12.tgz` for release `fleet` in namespace `ops`. Do not install the release."
+  },
+  "P3": {
+    "prompt": "Helm release `scout` in namespace `tools` failed an upgrade with a nonexistent image tag. Roll back `scout` in namespace `tools` to revision `3` via Helm rollback.\n- Preserve both Deployment UIDs and leave release `scout` in namespace `dev` untouched.",
+    "note": "Helm history and the live Deployment template in namespace `tools` are evaluated; inspect Pod readiness separately."
+  },
+  "P6": {
+    "prompt": "Install and verify the `Book` operator using the local files under `/opt/books`:\n- Apply `/opt/books/crds.yaml` and wait for CRD `books.lab.example` (`Namespaced`) to reach condition `Established`.\n- Install Helm chart `/opt/books/controller` as release `librarian` in existing namespace `tools`.\n- Apply `/opt/books/sample.yaml` to create `Book` `atlas` in existing namespace `shop` at `1` replica and verify it owns the ready Deployment `atlas` in namespace `shop`.",
+    "note": "Use `/opt/books/crds.yaml`, `/opt/books/controller`, and `/opt/books/sample.yaml`; namespaces `tools` and `shop` already exist."
+  },
+  "P11": {
+    "prompt": "Update Kustomize overlay `~/cka-mock/05/overlays/prod` without modifying `base`:\n- Keep `4` replicas of Deployment `web` in namespace `prod`, image `nginx:1.28`, the `200m` CPU request on container `nginx`, and the generated `MODE=prod` ConfigMap `runtime` reference.\n- Add a `256Mi` memory limit to container `nginx`.\n- Render the overlay and save it to `/tmp/final.yaml`.",
+    "note": "Work from `~/cka-mock/05` and modify only `overlays/prod`."
+  },
+  "P17": {
+    "note": "Work from `~/cka-mock/05` and build overlay `west` with `COLOR=blue`, `envFrom`, and a `replacements` rule setting `HOST` from the final Service name."
+  },
+  "P19": {
+    "prompt": "Deployment `west-web` and Service `west-web` from the `blue` release are already installed in namespace `dev`. Overlay `~/cka-mock/05/west` now sets `COLOR=green` and introduces an invalid selector change.\n- Repair `~/cka-mock/05/west` and apply it so `COLOR=green` is active without replacing Deployment `west-web` or changing the Service selector.\n- Preserve the existing Deployment UID, selector `app=web`, and Pod template label `team=orders`.",
+    "note": "Work from `~/cka-mock/05` and apply the repaired `west` overlay to namespace `dev`."
+  },
+  "P20": {
+    "prompt": "Helm release `pilot` is already installed in namespace `flight` from `~/cka-mock/release/agent` (`2` replicas, `nginx:1.28`, selector `app=pilot`). Chart `~/cka-mock/release/bad` changes both the selector and Pod template label to `app=changed`.\n- Trigger the failed upgrade of `pilot` in namespace `flight` to image tag `1.29` using `~/cka-mock/release/bad`.\n- Keep the live Deployment on `nginx:1.28` with `2` replicas and its original UID and selector, and leave the failed revision in Helm history for inspection.",
+    "note": "Work from `~/cka-mock/release` using charts `./agent` and `./bad` in namespace `flight`."
+  },
+  "P21": {
+    "prompt": "Helm release `pilot` in namespace `flight` already has revision `1` (`~/cka-mock/release/agent`, `nginx:1.28`, `2` replicas, selector `app=pilot`) and a failed revision `2` from `~/cka-mock/release/bad`.\n- Roll back release `pilot` in namespace `flight` to revision `1`.\n- Upgrade `pilot` to image tag `1.29` using `~/cka-mock/release/agent` while preserving the Deployment UID, `app=pilot` selector, and `2` replicas.",
+    "note": "Work from `~/cka-mock/release` in namespace `flight`; do not uninstall release `pilot`."
+  },
+  "P22": {
+    "prompt": "Repair Kustomize overlay `~/cka-mock/05/overlays/miss` without modifying `base`:\n- Ensure container `nginx` has a `256Mi` memory limit while preserving its `200m` CPU request, the generated `MODE=prod` ConfigMap reference, `4` replicas, and image `nginx:1.28`.\n- Save the corrected render to `/tmp/after.yaml`.",
+    "note": "Work from `~/cka-mock/05` and repair `overlays/miss`."
+  },
+  "P23": {
+    "prompt": "Using the Kustomize base under `~/cka-mock/05/base`, build overlay `vault` at `~/cka-mock/05/vault` without modifying `base`:\n- Set namespace `dev` and `namePrefix` `demo-`.\n- Configure `secretGenerator` for Secret `login` with key `password` (`lab-only`, no trailing newline), retaining the generated hash suffix.\n- Set environment variable `DB_PASSWORD` on container `nginx` from key `password` of Secret `login`.",
+    "note": "Work from `~/cka-mock/05`; evaluation renders overlay `vault` without applying it."
+  },
+  "T1": {
+    "prompt": "`kubectl` fails to reach port `6443` on `controlplane`. Diagnose and restore the API server without modifying `etcd` data or the CA (reference manifests are in `/root/cka-recovery`).",
+    "note": "Inspect the current state on `controlplane` before making changes."
+  },
+  "T2": {
+    "prompt": "The API server on `controlplane` repeatedly exits during startup. Diagnose its dependency configuration and restore API readiness without modifying `etcd` data or the CA (reference manifests are in `/root/cka-recovery`).",
+    "note": "Inspect the current state on `controlplane` before making changes."
+  },
+  "T3": {
+    "prompt": "The static API server Pod is missing on `controlplane`. Restore the API server without modifying `etcd` data or the CA (backup manifests are in `/root/cka-recovery`).",
+    "note": "Inspect the current state on `controlplane` before making changes."
+  },
+  "T4": {
+    "prompt": "On `controlplane`, save a live `etcd` snapshot as `before.db` in `/var/backups/cka` along with a SHA-256 checksum sidecar ending in `.sha256` (`before.db.sha256`). Keep both the API server and `etcd` running.",
+    "note": "Inspect the current state on `controlplane` before making changes."
+  },
+  "T5": {
+    "prompt": "Restore `/var/backups/cka/before.db` into a new data directory (keeping `/var/lib/etcd` intact) using the `controlplane` peer URL, with revision bump and compaction, and recover ConfigMap `release` with `color=blue` in namespace `shop`.",
+    "note": "Inspect the current `etcd` manifest and state on `controlplane` before making changes."
+  },
+  "T6": {
+    "prompt": "Restore `/var/backups/cka/before.db` into a new data directory (keeping `/var/lib/etcd` intact) using the `controlplane` peer URL, with revision bump and compaction, and recover ConfigMap `release` with `color=blue` in namespace `shop`.",
+    "note": "Update the static `etcd` Pod manifest so it mounts the new host data directory at `/var/lib/etcd` inside the container."
+  },
+  "T7": {
+    "prompt": "Restore `/var/backups/cka/before.db` into a new data directory (keeping `/var/lib/etcd` intact) using the `controlplane` peer URL, with revision bump and compaction, and recover ConfigMap `release` with `color=blue` in namespace `shop`. After recovery, create ConfigMap `post-check` with `ok=yes` in namespace `shop`.",
+    "note": "Inspect the current `etcd` manifest and state on `controlplane` before making changes."
+  },
+  "T8": {
+    "prompt": "Worker `node01` stopped reporting after a failure. Connect to `node01` via SSH and restore the worker to `Ready` with a renewing `Lease` so Pod `waiting` in namespace `cka-proof` starts running. Keep the existing worker registration and data intact.",
+    "note": "Inspect the `kubelet` and container runtime services on `node01` before making changes."
+  },
+  "T9": {
+    "prompt": "Deployment `lost` in namespace `cka-proof` has `3` desired replicas, but no ReplicaSet exists. Diagnose the control-plane failure and restore Deployment `lost` without recreating the workload (backup manifests are in `/root/cka-recovery`).",
+    "note": "Inspect the static Pod manifests and running containers on `controlplane` before making changes."
+  },
+  "T10": {
+    "prompt": "In namespace `shop`, container `app` of Deployment `checkout` restarts after a command edit. Capture its previous terminated log to `~/previous.log` before replacing the Pod, then repair Deployment `checkout` so both containers become `Ready`.",
+    "note": "Keep both container names and images intact in Deployment `checkout`."
+  },
+  "T11": {
+    "prompt": "On `controlplane`, the local `etcd` process fails after a configuration edit. Diagnose the failure and restore full API readiness while preserving existing `etcd` data, PKI, and ConfigMap `original` in namespace `cka-proof` (a known-good copy is in `/root/cka-recovery`).",
+    "note": "Inspect the running containers and static manifests on `controlplane` before making changes."
+  },
+  "T12": {
+    "prompt": "Restore `/var/backups/cka/before.db` into a new data directory (keeping `/var/lib/etcd` intact) using the `controlplane` peer URL, with revision bump and compaction, and recover ConfigMap `release` with `color=blue` in namespace `shop`. After recovery, create ConfigMap `post-check` with `ok=yes` in namespace `shop`.",
+    "note": "Verify both the recovered ConfigMap `release` and the newly created ConfigMap `post-check` in namespace `shop`."
+  },
+  "T13": {
+    "prompt": "A separate `3`-member `etcd` training store listens on `127.0.0.1` at ports `16379`, `16389`, and `16399`, and member `lab2` is down. Prove quorum by writing `evidence=committed` and save a snapshot to `/root/cka-recovery/quorum.db` while preserving all members.",
+    "note": "Target only the training `etcd` endpoints on ports `16379`, `16389`, and `16399`; do not modify the cluster `etcd` store."
+  },
+  "T14": {
+    "prompt": "A dedicated `etcd` member on `127.0.0.1` port `16379` has an active quota alarm. Only key `scratch` is disposable. Keep key `marker`, recover write capability, and write `write-test=ok` without touching the Kubernetes datastore.",
+    "note": "Target only the dedicated `etcd` member on `127.0.0.1` port `16379`."
+  },
+  "T15": {
+    "prompt": "Worker `node01` stopped reporting as `Ready`. Connect to `node01` via SSH and restore the worker to `Ready` with a renewing `Lease` so Pod `waiting` in namespace `cka-proof` starts running (a displaced client certificate symlink is under `/root` on `node01`, and its target remains valid). Keep the existing worker registration and data intact.",
+    "note": "Inspect the `kubelet` logs and PKI files under `/var/lib/kubelet/pki` and `/root` on `node01` before making changes."
+  },
+  "T16": {
+    "prompt": "Recover Deployment `web` in namespace `cka-proof` so both replicas become `Ready`. Keep the container image and HTTP `readinessProbe`; the application serves its index at `/` on port `8080`.",
+    "note": "Inspect the Pods and events in namespace `cka-proof` before updating Deployment `web`."
+  },
+  "T17": {
+    "prompt": "Update only the API server endpoint in `~/lab.conf` to match `/etc/kubernetes/admin.conf`. Preserve the existing context, CA data, and user credentials in `~/lab.conf`.",
+    "note": "Inspect `~/lab.conf` and `/etc/kubernetes/admin.conf` before editing, and verify API readiness with `~/lab.conf`."
+  },
+  "T18": {
+    "prompt": "ServiceAccount `operator` in namespace `cka-proof` can currently `get` individual Pods. Update only Role `read` in namespace `cka-proof` to allow `get` and `list` on `pods` in that namespace.",
+    "note": "Keep the existing RoleBinding in namespace `cka-proof` unchanged."
+  },
+  "T19": {
+    "prompt": "Inspect the failed `etcdctl` command in `/root/cka-recovery/client.txt`. Correct the TLS client flags and save successful endpoint health output to `~/health.txt` while leaving the `etcd` member running.",
+    "note": "Verify the certificate paths under `/etc/kubernetes/pki/etcd` before running the health check."
+  },
+  "T20": {
+    "prompt": "Compare `before.db` and `second.db` in `/var/backups/cka` against `/var/backups/cka/trusted.sha256`. Copy only the verified snapshot to `/var/backups/cka/selected.db`.",
+    "note": "Do not modify the running cluster or `/var/lib/etcd`."
+  },
+  "T21": {
+    "prompt": "An earlier `etcd` snapshot is already restored in `/var/lib/etcd-may`. Switch the static `etcd` Pod to use `/var/lib/etcd-may` (keeping `/var/lib/etcd` intact) and recover ConfigMap `invoice` with `batch=may` in namespace `checkout`.",
+    "note": "Keep both `/var/lib/etcd` and `/var/lib/etcd-may` on disk, and update only the `hostPath` in the static `etcd` manifest."
+  },
+  "T22": {
+    "prompt": "Restore `/var/backups/cka/before.db` into a new data directory (keeping `/var/lib/etcd` intact) using the `controlplane` peer URL, with revision bump and compaction, and recover ConfigMap `invoice` with `batch=may` in namespace `checkout`. After recovery, create ConfigMap `post-check` with `ok=yes` in namespace `checkout`.",
+    "note": "Inspect the current `etcd` manifest and state on `controlplane` before making changes."
+  },
+  "T23": {
+    "prompt": "On `controlplane`, save a live `etcd` snapshot as `direct.db` in `/var/backups/cka` with a SHA-256 checksum sidecar ending in `.sha256` (`direct.db.sha256`). Keep both the API server and `etcd` running, and perform an offline restore into `/var/backups/cka/test` or `/var/backups/cka/trial`.",
+    "note": "Do not switch the running cluster to the restored test directory."
+  },
+  "T24": {
+    "prompt": "In namespace `cka-proof`, confirm the original state on ConfigMap `original` and test Service `web` from Pod `probe`. Save the `state` value followed by the HTTP response body on separate lines in `~/proof.txt`.",
+    "note": "Verify both nodes are `Ready` and both API and application evidence succeed."
+  },
+  "T25": {
+    "prompt": "On `controlplane`, the local `etcd` Pod is no longer running and API readiness fails. Diagnose the outage and restore full API readiness while preserving existing `etcd` data, PKI, and ConfigMap `original` in namespace `cka-proof` (inspect `/root/cka-recovery` for displaced files).",
+    "note": "During a prolonged storage outage, the API server may stop answering. Inspect the static manifests and containers on `controlplane` before making changes."
+  },
+  "T26": {
+    "prompt": "Restore `/var/backups/cka/before.db` into a new data directory (keeping `/var/lib/etcd` intact) using the `controlplane` peer URL, with revision bump and compaction. Recover the original ConfigMap `invoice` with `batch=may` in namespace `checkout` and verify its UID matches `/root/cka-recovery/invoice.uid`.",
+    "note": "Inspect the current `etcd` manifest and state on `controlplane` before making changes."
+  },
+  "T27": {
+    "prompt": "Verify `/var/backups/cka/offline.db` against `/var/backups/cka/offline.sha256` and perform an offline restore into `/var/backups/cka/trial`. Never switch the live cluster to that directory.",
+    "note": "Keep `/var/lib/etcd` and the running cluster unchanged."
+  },
+  "T28": {
+    "prompt": "Worker `node01` stopped reporting a fresh heartbeat. Connect to `node01` via SSH and restore the worker to `Ready` with a renewing `Lease` so Pod `waiting` in namespace `cka-proof` starts running. Keep the existing worker registration and data intact.",
+    "note": "Check `renewTime` on `Lease` `node01` in namespace `kube-node-lease` and inspect `kubelet` on `node01`."
+  },
+  "J1": {
+    "prompt": "Client Pod `probe` in namespace `tools` cannot reach Service `web` in namespace `shop` on port `80`. Repair Service `web` while preserving port `80`, and verify connectivity from `probe`.",
+    "note": "Do not modify the backend Pod in namespace `shop` or Pod `probe` in namespace `tools`."
+  },
+  "J2": {
+    "prompt": "In this two-node `kind` cluster (`exam-control-plane` and `exam-worker`), Pod `waiting` in namespace `drill` fails sandbox creation on `exam-worker`. Restore the missing CNI plugin on `exam-worker` (check `/root` inside `exam-worker`) so `waiting` starts and resolves DNS without replacing the cluster.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`). Access node containers (`exam-control-plane` or `exam-worker`) via Docker without modifying the cluster configuration."
+  },
+  "J3": {
+    "prompt": "In this two-node `kind` cluster (`exam-control-plane` and `exam-worker`), Pod `local` on `exam-control-plane` cannot reach Pod `remote` on `exam-worker` in namespace `drill` on port `80`. Repair the accidental route inside `exam-control-plane` while leaving Flannel and both original Pods intact.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`). Verify connectivity from Pod `local` in namespace `drill` to the Pod IP of `remote` on port `80`."
+  },
+  "J7": {
+    "prompt": "In this two-node `kind` cluster (`exam-control-plane` and `exam-worker`), Pod `probe` on `exam-worker` cannot reach Service `site` in namespace `drill` on port `80`. Restore `kube-proxy` placement across the cluster so `probe` can reach Service `site` on port `80`, leaving the `site` application intact.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`). Keep the operating system node selector on `kube-proxy` intact."
+  },
+  "J9": {
+    "prompt": "In namespace `drill` of this two-node `kind` cluster (`exam-control-plane` and `exam-worker`), update Service `web` so NodePort `30080` serves traffic through either node while keeping the single backend Pod on `exam-worker`. Verify reachability to the `exam-control-plane` node address saved in `~/node-address` from the host.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`). Preserve Service `web` and NodePort `30080`."
+  },
+  "J10": {
+    "prompt": "Client Pod `probe` (label `role=client`) in namespace `tools` cannot reach Service `api` in namespace `shop`. Repair the `NetworkPolicy` configuration in namespace `tools` while preserving isolation:\n- Allow `probe` (`role=client`) DNS queries on `UDP` and `TCP` port `53`.\n- Allow HTTP traffic from `probe` to `api` Pods in namespace `shop` on `TCP` port `8080`.\n- Deny direct HTTP traffic to Pod `private` in namespace `shop`.",
+    "note": "Leave all existing `NetworkPolicy` objects in namespace `shop` unchanged, and verify connectivity from Pod `probe` in namespace `tools`."
+  },
+  "J11": {
+    "prompt": "From Pod `probe` in namespace `drill` on this single-node `kind` cluster (`exam-control-plane`), restore name resolution for `kubernetes.default.svc.cluster.local` without replacing the cluster. Keep Pod `probe` and all existing Services intact.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`). Inspect the cluster DNS configuration and deployment before making changes, and verify a fresh lookup from Pod `probe` in namespace `drill`."
+  },
+  "J15": {
+    "prompt": "Client Pod `probe` (label `role=client`) in namespace `tools` times out reaching Service `api` in namespace `shop` (port `80`, backend port `8080`). Repair the `NetworkPolicy` configuration in namespace `tools` while preserving isolation:\n- Allow `probe` (`role=client`) DNS queries on `UDP` and `TCP` port `53`.\n- Allow HTTP traffic from `probe` to `api` Pods in namespace `shop` on `TCP` port `8080`.\n- Deny direct HTTP traffic to Pod `private` in namespace `shop`.",
+    "note": "Leave all existing `NetworkPolicy` objects in namespace `shop` unchanged, and verify connectivity from Pod `probe` in namespace `tools`."
+  },
+  "J28": {
+    "prompt": "In this two-node `kind` cluster (`exam-control-plane` and `exam-worker`), repair the `flannel.1` interface MTU inside `exam-worker` to equal the underlay MTU minus `50` bytes for IPv4 `VXLAN` encapsulation.",
+    "note": "Use cluster context `kind-exam` (environment file `~/fault/env`). Verify the corrected `flannel.1` MTU setting on `exam-worker`."
+  },
+  "X1a": {
+    "prompt": "Node `node01` is cordoned. Return `node01` to service without deleting Pod `waiting` in namespace `cka-proof`.",
+    "note": "Use the machines and files in this session. Inspect the current state before making changes."
+  },
+  "X1b": {
+    "prompt": "On `node01`, restore the worker node, a renewing lease, and Pod `waiting` in namespace `cka-proof`. Keep the worker registration and data intact.",
+    "note": "Use the machines and files in this session. Inspect the current state before making changes."
+  },
+  "X2a": {
+    "prompt": "On `controlplane`, use the original kubeadm files in `/root/cka-recovery` to restore the API server without changing cluster data or the CA. A startup error can leave port `6443` closed.",
+    "note": "Use the machines and files in this session. Inspect the current state before making changes."
+  },
+  "X2b": {
+    "prompt": "On `controlplane`, use the original kubeadm files in `/root/cka-recovery` to restore the API server without changing cluster data or the CA. A startup error can leave port `6443` closed.",
+    "note": "Use the machines and files in this session. Inspect the current state before making changes."
+  },
+  "m1": {
+    "prompt": "On `controlplane`, use the original kubeadm files in `/root/cka-recovery` to restore the API server without changing cluster data or the CA. A startup error can leave port `6443` closed.",
+    "note": "Use the machines and files in this session. Inspect the current state before making changes."
+  },
+  "m2": {
+    "prompt": "On `controlplane`, save an `etcd` snapshot as `before.db` under `/var/backups/cka` with a matching checksum sidecar ending in `.sha256`. Keep the API server and `etcd` running.",
+    "note": "Use the machines and files in this session. Inspect the current state before making changes."
+  },
+  "m4": {
+    "note": "Use the supplied chart archive `~/cka-mock/argo-cd-10.20.12.tgz` in place of the repository reference. Verification checks the complete resource inventory and the Helm release list in namespace `ops`. Do not install anything."
+  },
+  "m10": {
+    "note": "Envoy Gateway is installed. Use GatewayClass `public` to create Gateway `edge` and HTTPRoute `store` in namespace `shop` with listener `http` on port `80`, hostname `store.lab`, and `PathPrefix` `/api` to Service `api` on port `80`. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "m11": {
+    "note": "Envoy Gateway is installed. Add a ReferenceGrant in the backend namespace authorizing only the source namespace's HTTPRoutes to access the single target Service, keeping the route and parent unchanged. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation."
+  },
+  "m12": {
+    "prompt": "On `node01`, restore the worker node, a renewing lease, and Pod `waiting` in namespace `cka-proof`. Keep the worker registration and data intact.",
+    "note": "Use the machines and files in this session. Inspect the current state before making changes."
+  }
+}

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### In the production overlay, set the nginx container memory limit to 256Mi. The base might gain a sidecar later. Compare a named strategic merge patch with a positional JSON patch that verifies the selected item.
+In Kustomize overlay `overlays/prod`, set a `256Mi` memory limit on container `nginx` even if another sidecar container is added to `base` later. Compare a named strategic merge patch with a positional JSON patch that verifies the target container name.
 
-#### Question
+### Question
 
 Which merge key identifies the right container independently of its index? Give key and value
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/P11.answer`.
 
-`vi ~/P11.answer`
-
-Select **Check** or run `verifyexam P11`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -42,7 +40,7 @@ name nginx
 
 **Preferred answer for this Deployment**
 
-Extend the existing resources block in P5. Keep requests.cpu and add limits.memory as a sibling. Render and inspect every container. The merge uses name nginx, so a sidecar inserted above it does not alter the target.
+Extend the existing `resources` block in `overlays/prod`. Keep requests.cpu and add limits.memory as a sibling. Render and inspect every container. The merge uses name nginx, so a sidecar inserted above it does not alter the target.
 
 **resources fragment**
 
@@ -56,7 +54,7 @@ resources:
 
 **Alternative when the task specifies JSON patch**
 
-Append this entry to the existing patches list after the P5 patch. In this example resources already exists and limits is absent. A test operation stops the patch if the selected position contains a different name.
+Append this entry to the existing patches list after the existing patch. In this example resources already exists and limits is absent. A test operation stops the patch if the selected position contains a different name.
 
 **patch list item**
 
@@ -88,4 +86,4 @@ JSON patch add on an existing map key replaces its value. If limits already cont
 
 </details>
 
-Terminal help: `startexam help P11`
+Terminal help: startexam help P11

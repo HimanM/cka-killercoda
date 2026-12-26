@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Prepare a fresh Debian lab node for a supplied containerd installation. The lab CNI requires IPv4 forwarding and the kubelet uses systemd cgroups. Verify the CRI before joining.
+Prepare a Debian node for a `containerd` installation where the CNI requires IPv4 forwarding and kubelet uses `systemd` cgroups. Verify the CRI endpoint before joining the cluster.
 
-#### Question
+### Question
 
 IPv4 forwarding sysctl and containerd cgroup option for systemd
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A5.answer`.
 
-`vi ~/A5.answer`
-
-Select **Check** or run `verifyexam A5`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -87,4 +85,4 @@ cgroupDriver: systemd
 
 </details>
 
-Terminal help: `startexam help A5`
+Terminal help: startexam help A5

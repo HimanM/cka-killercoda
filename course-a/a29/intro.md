@@ -1,6 +1,6 @@
-#### The ServiceAccount reader already exists in ui. Permit it to list Pods in shop and read a known Pod’s log through the API. Do not grant get on Pods, read access elsewhere or access to Secrets. No prior grants exist.
+ServiceAccount `reader` exists in namespace `ui`. Grant it permission in namespace `shop` to `list` Pods and read Pod logs (`pods/log`). Do not grant `get` on Pods, access to Secrets, or any permissions in namespace `data` or other namespaces. Assume no prior grants exist.
 
-ServiceAccount ui/reader is ready. Keep the grant inside shop.
+Bind the permissions only within namespace `shop` for ServiceAccount `reader` in namespace `ui`.
 
 ---
 

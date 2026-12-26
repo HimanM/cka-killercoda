@@ -1,10 +1,10 @@
-**Namespace** `release-lab`
+**Namespace:** `release-lab`
 
-#### Create drill/audit using ../base. Set namespace audit, prefix audit- and three replicas. Render to /tmp/audit.yaml. Keep nginx:1.29. Do not create the overlay namespace or modify the live release.
+Create Kustomize overlay `drill/audit` using `../base`. Set namespace `audit`, name prefix `audit-`, and `3` replicas, and render to `/tmp/audit.yaml`. Keep image `nginx:1.29`, and do not create namespace `audit` or modify the live release.
 
-Work from ~/cka-mock/release. Use the starter chart there. Use a fresh lab for a new attempt.
+Work from `~/cka-mock/release` using the starter chart there. Use a fresh playground for a new attempt.
 
-`cd ~/cka-mock/release`
+Work in directory `~/cka-mock/release`.
 
 ---
 

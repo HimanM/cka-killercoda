@@ -1,6 +1,6 @@
 {
   "title": "T14 · Understand a NOSPACE alarm",
-  "description": "Native two-node lab · T14",
+  "description": "Two-node cluster lab · T14",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

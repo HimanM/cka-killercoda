@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   The application completes small DNS requests. Larger answers fail. UDP 53 is allowed and TCP 53 is denied. Prove the missing path before changing the rule.
+An application completes small DNS requests, while larger answers fail. UDP port `53` is allowed and TCP port `53` is denied. Prove the missing path before changing the rule.
 
-#### Question
+### Question
 
 Missing DNS transport and port
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X19b.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X19b.answer`.
 
 ---
 

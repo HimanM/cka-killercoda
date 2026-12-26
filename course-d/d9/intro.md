@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Place five frontend replicas across two eligible zones with a maximum skew of one. Prevent placement that would exceed the limit. Existing matching counts are east=2 and west=1.
+Distribute `5` frontend replicas across `2` eligible zones with `maxSkew` `1`, preventing placements that exceed the limit. Existing matching counts are `east=2` and `west=1`. Identify which zone can accept the next Pod and the final counts after `5` replicas.
 
-#### Question
+### Question
 
 Under strict skew one, which zone can accept the next Pod? Give zone and final counts after five, east first
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/D9.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/D9.answer`.
 
 ---
 

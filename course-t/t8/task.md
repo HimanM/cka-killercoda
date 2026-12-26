@@ -1,8 +1,8 @@
-#### Native two-node lab. Worker w2 is node01. Use ssh node01. Restore the original worker, a renewing lease and cka-proof/waiting. Keep the worker registration and data intact.
+Worker `node01` stopped reporting after a failure. Connect to `node01` via SSH and restore the worker to `Ready` with a renewing `Lease` so Pod `waiting` in namespace `cka-proof` starts running. Keep the existing worker registration and data intact.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Inspect the `kubelet` and container runtime services on `node01` before making changes.
 
-Select **Check** or run `verifyexam T8`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -55,4 +55,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help T8`
+Terminal help: startexam help T8

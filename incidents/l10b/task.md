@@ -1,8 +1,8 @@
-#### Repair 16   /   The claim is Bound. The container remains in ContainerCreating with FailedMount.
+In namespace `shop`, PersistentVolumeClaim `reports` is `Bound`, but Pod `reports` is stuck in `ContainerCreating` due to a missing ConfigMap volume source. Restore the missing ConfigMap so Pod `reports` reads `prod` from `/config/mode` and becomes `Ready`.
 
-Restore the missing config volume source in shop. Make the reports Pod read prod from /config/mode. Preserve the bound PVC and its mount.
+Keep the bound PersistentVolumeClaim `reports` and its mount at `/reports` unchanged.
 
-Select **Check** or run `verifyexam L10b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -46,4 +46,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help L10b`
+Terminal help: startexam help L10b

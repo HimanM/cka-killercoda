@@ -1,12 +1,15 @@
-#### In shop, scale web from 2 to 6 replicas at 60% CPU. Set the scale-down stabilization window to 300 seconds. Create the HPA if absent. Repair an existing one if its CPU reading is unknown.
+Create a `HorizontalPodAutoscaler` named `web` in namespace `shop` targeting Deployment `web`:
+- Set `minReplicas` to `2` and `maxReplicas` to `6`.
+- Target an average CPU utilization of `60%`.
+- Set the scale-down `stabilizationWindowSeconds` to `300`.
 
-Create HPA web. The initial Deployment has CPU requests. Metrics availability depends on this playground.
+Deployment `web` in namespace `shop` already defines CPU requests. Live metrics availability depends on whether Metrics Server is installed in the cluster.
 
-Select **Check** or run `verifyexam W3`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-If web already has an HPA, edit its actual name with k -n shop edit hpa web. Preserve other metrics and scaling policies. W13 shows how to repair missing CPU requests and W14 gives a local patch shortcut.
+If `web` already has an HPA, edit it in place with `kubectl -n shop edit hpa web` to preserve other metrics and scaling policies. Ensure every container in the target Deployment defines CPU requests so utilization can be calculated.
 
 </details>
 
@@ -70,8 +73,8 @@ k apply --dry-run=server -f scale.yaml && k apply -f scale.yaml
 k -n shop describe hpa web
 ```{{copy}}
 
-If web already has an HPA, edit its actual name with k -n shop edit hpa web. Preserve other metrics and scaling policies. W13 shows how to repair missing CPU requests and W14 gives a local patch shortcut.
+If `web` already has an HPA, edit it in place with `kubectl -n shop edit hpa web` and preserve any other metrics and scaling policies. Ensure every container in the target Deployment defines CPU requests.
 
 </details>
 
-Terminal help: `startexam help W3`
+Terminal help: startexam help W3

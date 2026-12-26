@@ -1,8 +1,8 @@
-#### Native two-node lab. Work on controlplane. Save before.db under /var/backups/cka with a sha256sum sidecar ending in .sha256. Keep the API and etcd running.
+On `controlplane`, save an `etcd` snapshot as `before.db` under `/var/backups/cka` with a matching checksum sidecar ending in `.sha256`. Keep the API server and `etcd` running.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 
-Select **Check** or run `verifyexam m2`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +51,4 @@ command:
 
 </details>
 
-Terminal help: `startexam help m2`
+Terminal help: startexam help m2

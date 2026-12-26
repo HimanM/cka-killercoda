@@ -45,34 +45,34 @@ def generate(selection,qs,folder,title,group):
         # The player prints the scenario and step titles above the Markdown.
         intro=''
         if mode=='decision':
-            intro+='**Written checkpoint.** No resources are provisioned.\n\n'
+            intro+='**Written checkpoint.** No cluster resources are provisioned.\n\n'
         if mode=='mock':
-            intro+='**Namespace** `'+exam.NS[exam.group(int(q[1:]))]+'`\n\n'
-        intro+='#### '+c['prompt']+'\n\n'
+            intro+='**Namespace:** `'+exam.NS[exam.group(int(q[1:]))]+'`\n\n'
+        intro+=c['prompt']+'\n\n'
         if c.get('note'):intro+=c['note']+'\n\n'
         if mode=='decision':
-            intro+='#### Question\n\n'+c['challenge']+'\n\nWrite only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.\n\n`vi ~/'+q+'.answer`\n\n'
+            intro+='### Question\n\n'+c['challenge']+'\n\nWrite only the requested values in order, separated by spaces with exact capitalization, and save them to `~/'+q+'.answer`.\n\n'
         elif mode=='fault':
-            intro+='Use only this nested cluster. In every terminal run `source ~/fault/env` and confirm `kubectl config current-context` returns `kind-exam` before working.\n\n'
-        elif q in ['q16','q17','q18','q19','q20']:intro+='`cd ~/cka-mock/release`\n\n'
+            intro+='Use cluster context `kind-exam` (environment file `~/fault/env`).\n\n'
+        elif q in ['q16','q17','q18','q19','q20']:intro+='Work in directory `~/cka-mock/release`.\n\n'
         if not i:
             label=('**'+q+' · '+c['title']+'**\n\n') if len(qs)>1 else ''
             first_question=label+intro.rstrip()
-        intro+='Select **Check** or run `verifyexam '+q+'`.\n'
+        intro+='Select **Check** when finished.\n'
         a=helpdata.get('review/'+q,helpdata[q]) if group=='reviews' else helpdata[q]
         intro+='\n<details><summary>Tip</summary>\n\n'+a['tip']+'\n\n</details>\n'
         intro+='\n<details><summary>Solution and commands</summary>\n\n'
         # Copy only. Never execute a repair by opening the answer.
         intro+=navigation.guidance(q)
         solution=re.sub(r'(?m)^```$', '```{{copy}}',a['solution'])
-        intro+=solution.strip()+(navigation.inspection(q) if group!="reviews" else "")+'\n\n</details>\n\nTerminal help: `startexam help '+q+'`\n'
+        intro+=solution.strip()+(navigation.inspection(q) if group!="reviews" else "")+'\n\n</details>\n\nTerminal help: startexam help '+q+'\n'
         write(d/task,intro)
-        write(d/verify,'#!/bin/bash\nexport PATH="$HOME/.local/bin:$PATH"\ntest -f "$HOME/.cka-start/ready" || exit 1\nexec verifyexam '+q)
+        write(d/verify,'#!/bin/bash\nexport PATH="$HOME/.local/bin:/usr/local/bin:$PATH"\ntest -f "$HOME/.cka-start/ready" || exit 1\nexec verifyexam '+q)
         step_title=q+' · '+(c['title'] if len(qs)>1 else ('Written checkpoint' if mode=='decision' else 'Hands-on'))
         steps.append({'title':step_title,'text':task,'verify':verify})
     backend='ubuntu-4GB' if mode=='kind' else 'kubernetes-kubeadm-1node-4GB' if mode=='gateway' else 'kubernetes-kubeadm-2nodes'
-    dump(d/'index.json',dict(title=title,description=('Written checkpoint · ' if mode=='decision' else 'Native two-node lab · ' if selection in practice.NATIVE else mode.capitalize()+' exercise · ')+', '.join(qs),backend=dict(imageid=backend),details=dict(intro=dict(text='intro.md',background='background.sh',foreground='foreground.sh'),steps=steps)))
-    warning=('**Disposable two-node cluster.** Setup interrupts a control-plane dependency. The API outage is intentional. Stay in this terminal. Ready means the incident has been confirmed.\n\n' if selection in ['T25','T11'] else '**Native two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.\n\n' if selection in practice.NATIVE else '**Written review on Kubernetes.** This step grades a short answer. It does not inject the incident.\n\n' if mode=='decision' else '')
+    dump(d/'index.json',dict(title=title,description=('Written checkpoint · ' if mode=='decision' else 'Two-node cluster lab · ' if selection in practice.NATIVE else mode.capitalize()+' exercise · ')+', '.join(qs),backend=dict(imageid=backend),details=dict(intro=dict(text='intro.md',background='background.sh',foreground='foreground.sh'),steps=steps)))
+    warning=('**Disposable two-node cluster.** Setup interrupts a control-plane dependency. The API outage is intentional. Stay in this terminal. Ready means the incident has been confirmed.\n\n' if selection in ['T25','T11'] else '**Two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.\n\n' if selection in practice.NATIVE else '**Written review on Kubernetes.** This step grades a short answer. It does not inject the incident.\n\n' if mode=='decision' else '')
     if selection=='B1':
         warning='**Disposable two-node lab.** Setup removes Cilium from this session. Ready means both nodes have reported a missing network plugin. The API remains available.\n\n'
     setup='Wait for **Ready** before working. Open the first step for **Check** and hints.'
@@ -82,8 +82,9 @@ def generate(selection,qs,folder,title,group):
     write(d/'background.sh','''#!/bin/bash
 set -eu
 umask 077
-export PATH="$HOME/.local/bin:$PATH"
-mkdir "$HOME/.cka-start"
+export PATH="$HOME/.local/bin:/usr/local/bin:$PATH"
+mkdir -p "$HOME/.cka-start"
+rm -f "$HOME/.cka-start/ready" "$HOME/.cka-start/failed"
 exec >"$HOME/.cka-start/setup.log" 2>&1
 trap 'touch "$HOME/.cka-start/failed"' EXIT
 for tool in python3 git curl openssl; do
@@ -93,14 +94,17 @@ for tool in python3 git curl openssl; do
         break
     fi
 done
+rm -rf "$HOME/cka-killercoda"
 git clone --depth 1 --branch main https://github.com/HimanM/cka-killercoda.git "$HOME/cka-killercoda"
 cd "$HOME/cka-killercoda"
 python3 exam.py install
-'''+('''for n in $(seq 1 60); do
-    if kubectl --request-timeout=3s get --raw=/readyz 2>/dev/null | grep -qx ok; then break; fi
+'''+('''ready=0
+for n in $(seq 1 90); do
+    if kubectl --request-timeout=3s get --raw=/readyz 2>/dev/null | grep -qx ok; then ready=1; break; fi
     sleep 2
 done
-''' if mode in ['mock','practical','cluster','gateway','decision'] else '')+'startexam '+selection+''' --yes
+test "$ready" -eq 1
+''' if mode in ('mock','practical','cluster','gateway') else '')+'startexam '+selection+''' --yes
 # Print the first task only. Leave launcher, hint and grading commands in the text file.
 test -s "$HOME/'''+qs[0]+'''.txt"
 sed -e '/^Fresh playground after install:/,$d' -e '/^Fresh playground after installation:/d' -e '/^Full set instead:/d' -e '/^Read: cat /d' -e '/^Verify: verifyexam /d' "$HOME/'''+qs[0]+'''.txt" > "$HOME/.cka-start/question"
@@ -110,9 +114,7 @@ trap - EXIT
 ''')
     # Killercoda types every foreground line in the learner's shell. Clear its
     # echo immediately, then clear the waiting message when the task is ready.
-    env = ''
-    if mode=='kind':
-        env = '. ~/fault/env && '
+    env = '. ~/fault/env && ' if mode=='kind' else 'alias k=kubectl && '
     write(d/'foreground.sh', 'clear; echo "Preparing the lab…"; '
           'for i in {1..600}; do [[ -f ~/.cka-start/ready || -f ~/.cka-start/failed ]] && break; sleep 2; done; '
           'unset i; clear; if [[ -f ~/.cka-start/ready ]]; then '+env+
@@ -138,11 +140,13 @@ for q in sorted(bank,key=order):
     generate(q,[q],path,q+' · '+c['title'],group)
     if q in advanced.IDS:
         image='Isolated kind' if c['mode']=='kind' else 'Two-node kubeadm'
-        matrix.append(f"| [{q}]({path}/task.md) | {image} | {c['prompt']} |")
-    if q in practice.CASES:
-        scope=c['prompt'] if q=='B1' else practice.NATIVE.get(q) or c['note'].split(' Use only kind-exam.')[0].split(' Envoy Gateway is installed.')[0]
+        matrix.append(f"| [{q}]({path}/task.md) | {image} | {c['prompt'].splitlines()[0]} |")
+    elif q in practice.CASES:
+        scope=c['prompt'].splitlines()[0] if q=='B1' else (practice.NATIVE.get(q) or c['note'].split(' Use context `kind-exam`')[0].split(' Envoy Gateway is installed.')[0]).splitlines()[0]
         image={'cluster':'Two-node kubeadm','kind':'Isolated kind','gateway':'Envoy Gateway'}[c['mode']]
         matrix.append(f"| [{q}]({path}/task.md) | {image} | {scope} |")
+    elif c['mode']=='gateway':
+        matrix.append(f"| [{q}]({path}/task.md) | Envoy Gateway | {c['prompt'].splitlines()[0]} |")
     table.append(f'| [{q}]({path}/task.md) | [Open]({launch(path)}) | '+c['title']+' | '+c['mode']+' | `startexam '+q+'` | `verifyexam '+q+'` |')
     if c['mode']=='decision':keys.extend(['## '+q+' · '+c['title'],c['challenge'],'`'+c['answers'][0]+'`',''])
 write(r/'ENVIRONMENTS.md','\n'.join(matrix))

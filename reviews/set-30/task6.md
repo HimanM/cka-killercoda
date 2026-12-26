@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 20   /   An existing class has no current acceptance. The authorized task says the controller Deployment was scaled to zero. Restore one replica.
+An existing class has no current acceptance. The authorized task says the controller Deployment was scaled to zero. Restore one replica.
 
-#### Question
+### Question
 
 Give the kubectl operation and the minimal positive target replica count
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L43b.answer`.
 
-`vi ~/L43b.answer`
-
-Select **Check** or run `verifyexam L43b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,4 +51,4 @@ Forwarding to the application Service bypasses the proxy. It cannot test hostnam
 
 </details>
 
-Terminal help: `startexam help L43b`
+Terminal help: startexam help L43b

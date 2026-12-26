@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 03   /   Only w2 has disk=ssd. Its taint reads dedicated=batch:NoSchedule. A matching Deployment still cannot schedule.
+Only `w2` has `disk=ssd`. Its taint reads `dedicated=batch:NoSchedule`. A matching Deployment still cannot schedule.
 
-#### Question
+### Question
 
 Give the matching taint string and exact toleration operator
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L2a.answer`.
 
-`vi ~/L2a.answer`
-
-Select **Check** or run `verifyexam L2a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ Keep nodeSelector.disk set to ssd. Add a toleration under spec.template.spec wit
 
 </details>
 
-Terminal help: `startexam help L2a`
+Terminal help: startexam help L2a

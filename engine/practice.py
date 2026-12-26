@@ -81,37 +81,23 @@ edge('L15b','Repair the certificate reference on the second HTTPS listener secur
 edge('m10','Use GatewayClass public. Create shop/edge and shop/store with listener http on 80, host store.lab and PathPrefix /api to api:80.')
 local('T25 T11','Native two-node Killercoda incident. Work as root on controlplane. Recover local etcd and full API readiness. Inspect /root/cka-recovery for displaced files. Preserve the original data, certificates and cka-proof/original. The API may stop answering even /version during a prolonged outage.')
 def enrich(bank):
+    live_prompts = json.loads((HERE / 'live_prompts.json').read_text(encoding='utf-8'))
     for q,ns in {'P2':'ops','m4':'ops','P4':'prod','P5':'prod','m5':'prod','P17':'dev','P18':'dev'}.items():
         bank[q]['spaces']=[ns]
-    for q in ('P2','m4'):
-        bank[q]['note']='Use the supplied ~/cka-mock/argo-cd-10.20.12.tgz in place of the repository reference. Check compares the complete resource inventory and the release list in ops. Do not install anything.'
-    bank['P17']['note']='Work from ~/cka-mock/05. Build west with COLOR=blue, envFrom and a replacement from the Service name to HOST. Check the complete render. The full overlay is in the solution.'
-    bank['P6']['prompt']='Install the Book operator from the local files on controlplane. Establish the namespaced books.lab.example CRD, deploy the controller, then create the atlas Book in shop.'
     for q,(mode,task) in CASES.items():
         item=bank[q]
         item['mode']=mode
         item['title']=item['title'].split('  /  ')[0]
         item['note']=task
         if q in NATIVE:
-            # Keep paper IPs, alternate hostnames and synthetic symptoms out of the live instructions.
             item['prompt']=task
-            item['note']='Use the machines and files in this session. Inspect the current state before making changes.'
-        if q in ('J11','L32a','L5b'):
-            item['prompt']='From drill/probe, restore access by name to kubernetes.default.svc.cluster.local. Keep the original client and Service. Investigate before making changes.'
-        if mode==K:
-            item['note']+=' Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.'
-        if mode==G:
-            item['note']+=' Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.'
-        if q in ('L4a','L4b','L27a','L27b','J1'):
-            item['note']='Repair the existing Service '+('web' if q=='J1' else 'catalog')+' in shop. Preserve port 80. Test from tools/probe.'+(' Keep a named target port.' if q=='L27b' else '')
-        if q=='L2b':item['note']+=' The remaining gate deliberately keeps this Pod unscheduled.'
-        if mode==K and q in ('L7b','m12'):item['note']+=' This variant stops containerd. Inspect service enablement before modifying any endpoint.'
-        if mode==K and q in ('L11b','L9b','L7a'):item['note']+=' The injected condition uses a local configuration or service failure. Trust the live evidence over the paper symptom.'
-        if q in ('T10','L3a'):
-            item['prompt']='In shop the app container of Deployment checkout restarts after a command edit. Capture its previous log before replacing the Pod.'
-        if q=='P20':item['prompt']='In ~/cka-mock/release, agent is the working chart. The bad copy changes both the selector and the template label to app=changed.'
-        if q=='P22':item['prompt']=item['prompt'].replace('kustomize/overlays/miss','~/cka-mock/05/overlays/miss')
-        if q in ('L6b','L32b','L15a','L31b','L26a','J28','L1a','L12b','L22a','L18b','L23a','L31a'):item['note']='Adapted lab. '+item['note']
+            item['note']='Inspect the current state before making changes.'
+    for q, fields in live_prompts.items():
+        item = bank[q]
+        if 'prompt' in fields:
+            item['prompt'] = fields['prompt']
+        if 'note' in fields:
+            item['note'] = fields['note']
 
 node('L11b','The worker has a bad kubelet client configuration. Restore the original kubelet.conf from /root on exam-worker. Keep the existing node identity and verify the worker lease.')
 node('L25b L26b J3','Inside exam-control-plane repair the accidental route to the worker backend Pod. Leave Flannel and both original Pods intact. Test from drill/local to the worker Pod IP on 80.')

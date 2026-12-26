@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   The route is Accepted but ResolvedRefs is false with RefNotPermitted. It points at Service orders in data. Another team asks you to relax allowedRoutes.
+An HTTPRoute is `Accepted` but `ResolvedRefs` is `False` with reason `RefNotPermitted`. It references Service `orders` in namespace `data`. Identify the proper cross-namespace authorization resource instead of relaxing `allowedRoutes`.
 
-#### Question
+### Question
 
 Permission kind and namespace authorizing the backend
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X17b.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X17b.answer`.
 
 ---
 

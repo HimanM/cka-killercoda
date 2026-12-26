@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 02   /   Envoy Gateway is already installed. Define cka-eg only if the lab needs a new class.
+Envoy Gateway is already installed. Define `cka-eg` only if the lab needs a new class.
 
-#### Question
+### Question
 
 Give the default Envoy Gateway controllerName for the new class
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L34b.answer`.
 
-`vi ~/L34b.answer`
-
-Select **Check** or run `verifyexam L34b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -54,4 +52,4 @@ These drills use the cka-gw practice environment in G1. Reset to the G2 baseline
 
 </details>
 
-Terminal help: `startexam help L34b`
+Terminal help: startexam help L34b

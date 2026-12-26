@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A stacked-etcd cluster was initialized with api.lab:6443. Add cp2 and cp3 through the existing TCP load balancer. Determine how many member failures a three-member store tolerates.
+A stacked-etcd cluster was initialized with control-plane endpoint `api.lab:6443`. Join two additional control-plane nodes through the existing TCP load balancer and determine how many member failures a three-member etcd cluster tolerates.
 
-#### Question
+### Question
 
 Voters needed for quorum, then simultaneous voter failures tolerated after both joins
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A7.answer`.
 
-`vi ~/A7.answer`
-
-Select **Check** or run `verifyexam A7`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -68,10 +66,10 @@ sudo kubeadm join api.lab:6443 --token TOKEN \
   --apiserver-advertise-address=10.0.0.12
 ```{{copy}}
 
-Verify readiness, local static Pods and the API through the balancer. With the T4 environment run etcdctl member list and etcdctl endpoint health --cluster. Add the healthy backend before repeating for cp3.
+Verify readiness, local static Pods and the API through the balancer. With the etcd TLS environment variables set, run etcdctl member list and etcdctl endpoint health --cluster. Add the healthy backend before repeating for the third control-plane node.
 
 External etcd has separate membership. Adding an API server there does not add an etcd voter. When quorum survives, follow the member replacement procedure for that topology.
 
 </details>
 
-Terminal help: `startexam help A7`
+Terminal help: startexam help A7

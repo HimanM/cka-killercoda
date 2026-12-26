@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A Deployment edit succeeds but the ReplicaSet reports FailedCreate. Determine whether quota, defaults or a security policy rejected its Pod. There is no application log yet.
+A `Deployment` update succeeds, but Pods fail admission before creation and no application logs exist. Identify the controller that records the admission rejection and the event reason to inspect.
 
-#### Question
+### Question
 
 Which controller reports the rejection and what event reason should you inspect?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/W17.answer`.
 
-`vi ~/W17.answer`
-
-Select **Check** or run `verifyexam W17`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -83,4 +81,4 @@ Read k -n shop describe pod NAME after creation. An admission error, a Pending s
 
 </details>
 
-Terminal help: `startexam help W17`
+Terminal help: startexam help W17

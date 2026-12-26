@@ -1,8 +1,8 @@
-#### Native two-node lab. The earlier state is already restored in /var/lib/etcd-may. Switch to it. Keep /var/lib/etcd. Recover the original checkout/invoice with batch=may.
+An earlier `etcd` snapshot is already restored in `/var/lib/etcd-may`. Switch the static `etcd` Pod to use `/var/lib/etcd-may` (keeping `/var/lib/etcd` intact) and recover ConfigMap `invoice` with `batch=may` in namespace `checkout`.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Keep both `/var/lib/etcd` and `/var/lib/etcd-may` on disk, and update only the `hostPath` in the static `etcd` manifest.
 
-Select **Check** or run `verifyexam T21`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -74,4 +74,4 @@ volumes:
 
 </details>
 
-Terminal help: `startexam help T21`
+Terminal help: startexam help T21

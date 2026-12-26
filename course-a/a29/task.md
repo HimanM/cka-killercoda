@@ -1,12 +1,12 @@
-#### The ServiceAccount reader already exists in ui. Permit it to list Pods in shop and read a known Pod’s log through the API. Do not grant get on Pods, read access elsewhere or access to Secrets. No prior grants exist.
+ServiceAccount `reader` exists in namespace `ui`. Grant it permission in namespace `shop` to `list` Pods and read Pod logs (`pods/log`). Do not grant `get` on Pods, access to Secrets, or any permissions in namespace `data` or other namespaces. Assume no prior grants exist.
 
-ServiceAccount ui/reader is ready. Keep the grant inside shop.
+Bind the permissions only within namespace `shop` for ServiceAccount `reader` in namespace `ui`.
 
-Select **Check** or run `verifyexam A29`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Use the actual Pod name. An interactive logs client may also read Pod metadata. If the requirement includes that operation, add get on pods as in A4. Check existing grants before interpreting a surprising yes.
+Use the actual Pod name. An interactive logs client may also read Pod metadata. If the requirement includes that operation, add get on pods. Check existing grants before interpreting a surprising yes.
 
 </details>
 
@@ -74,8 +74,8 @@ k --as=system:serviceaccount:ui:reader \
   get --raw='/api/v1/namespaces/shop/pods/web/log?container=nginx'
 ```{{copy}}
 
-Use the actual Pod name. An interactive logs client may also read Pod metadata. If the requirement includes that operation, add get on pods as in A4. Check existing grants before interpreting a surprising yes.
+Use the actual Pod name. An interactive logs client may also read Pod metadata. If the requirement includes that operation, add get on pods. Check existing grants before interpreting a surprising yes.
 
 </details>
 
-Terminal help: `startexam help A29`
+Terminal help: startexam help A29

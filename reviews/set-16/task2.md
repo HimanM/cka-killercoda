@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Two tools Pods with the same labels select the same policies. Only probe-b on w2 cannot resolve web.shop. The application IP works from both. CoreDNS has Ready replicas. Find the first different hop.
+Two Pods (`probe-a` and `probe-b`) in namespace `tools` share the same labels and policies, yet only `probe-b` on worker `node01` cannot resolve `web.shop`, while the application IP works from both and `CoreDNS` replicas are `Ready`.
+- Identify the first differing DNS hop.
 
-#### Question
+### Question
 
 The file listing resolvers in a Pod and the conventional DNS Service in kube-system
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J29.answer`.
 
-`vi ~/J29.answer`
-
-Select **Check** or run `verifyexam J29`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -63,13 +62,13 @@ k -n tools exec probe-b -- nslookup web.shop.svc.cluster.local. 10.244.1.7
 
 Evidence · Next decision  
 
-Only local address fails · Read the cache Pod’s events and logs on w2. Confirm its interface, listen address and upstream configuration.  
+Only local address fails · Read the cache Pod’s events and logs on node01. Confirm its interface, listen address and upstream configuration.  
 
 Local and VIP fail · In iptables mode the cache may listen on both. Compare with the direct endpoint before blaming the Service proxy.  
 
-All fail on w2 · Check J3 for node routing, J13 for policy and J12 for UDP versus TCP. Probe from the same labels and namespace.  
+All fail on node01 · Check node routing, NetworkPolicy isolation, and UDP versus TCP reachability. Probe from the same labels and namespace.  
 
-**03   Follow the actual Pod on w2**
+**03   Follow the actual Pod on node01**
 
 ```bash
 alias k=kubectl
@@ -81,4 +80,4 @@ Substitute the observed name. Use current logs if the container never restarted.
 
 </details>
 
-Terminal help: `startexam help J29`
+Terminal help: startexam help J29

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A single kubeadm lab has a current etcd snapshot. Its host disk is failing. Preserve the local files needed to use the snapshot on a replacement host. The node uses containerd and stacked etcd.
+A single-node kubeadm cluster has a current etcd snapshot while its host disk is failing. Back up the local files required to restore the cluster on a replacement host using `containerd` and stacked etcd.
 
-#### Question
+### Question
 
 Default kubeadm directory containing local signing keys and certificates
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A13.answer`.
 
-`vi ~/A13.answer`
-
-Select **Check** or run `verifyexam A13`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -70,7 +68,7 @@ find . -type f ! -name SHA256SUMS -print0 |
 sha256sum -c SHA256SUMS
 ```{{copy}}
 
-Store the backup in approved encrypted storage off the failing host. Test access and compare a trusted checksum. Keep PKI separate from public lab materials. Use T4 for the live database and the storage provider’s backup process for application volumes.
+Store the backup in approved encrypted storage off the failing host. Test access and compare a trusted checksum. Keep PKI separate from public lab materials. Take an etcd snapshot for the live database and the storage provider’s backup process for application volumes.
 
 A ConfigMap export is an API object. Extract its embedded ClusterConfiguration before using kubeadm --config. A worker’s private key belongs to that worker.
 
@@ -88,4 +86,4 @@ command:
 
 </details>
 
-Terminal help: `startexam help A13`
+Terminal help: startexam help A13

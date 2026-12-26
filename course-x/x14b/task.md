@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   A newly added sidecar fails with address already in use even though each container has a different name. Both processes bind 0.0.0.0:8080.
+A newly added sidecar container fails with address already in use even though each container has a different name. Both processes bind `0.0.0.0:8080`.
 
-#### Question
+### Question
 
 Can both processes independently bind that socket by default? Give yes/no and the conflicting port
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X14b.answer`.
 
-`vi ~/X14b.answer`
-
-Select **Check** or run `verifyexam X14b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X14b.answer`
 no 8080
 ```{{copy}}
 
-**Answer B   Fix the conflicting sockets**
+**Fix the conflicting sockets**
 
 ```bash
 alias k=kubectl
@@ -73,4 +71,4 @@ endpoints:
 
 </details>
 
-Terminal help: `startexam help X14b`
+Terminal help: startexam help X14b

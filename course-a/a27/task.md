@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### After restoring the database, anonymous discovery works. A new worker still receives an old endpoint. Verify what kubeadm publishes before issuing any more join commands. This lab requires standard signed token discovery.
+After restoring etcd, anonymous bootstrap discovery succeeds, but a new worker still receives an obsolete API endpoint. Identify where kubeadm publishes the discovery kubeconfig before issuing new join commands.
 
-#### Question
+### Question
 
 Discovery ConfigMap followed by its kubeconfig data key
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A27.answer`.
 
-`vi ~/A27.answer`
-
-Select **Check** or run `verifyexam A27`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -68,7 +66,7 @@ echo 'VALUE' | base64 -d | openssl x509 -noout -fingerprint -sha256
 
 **03   Correct the source before refreshing discovery**
 
-If admin.conf is stale, repair it first. This exercise assumes a verified admin.conf and reviewed configuration. Check the A15 dry run and obtain authorization for the bootstrap RBAC and token changes.
+If admin.conf is stale, repair it first. This exercise assumes a verified admin.conf and reviewed configuration. Preview the bootstrap-token phase with --dry-run and confirm the bootstrap RBAC and token changes.
 
 ```bash
 kubeadm init phase bootstrap-token --config /root/recovery.yaml \
@@ -92,4 +90,4 @@ discovery:
 
 </details>
 
-Terminal help: `startexam help A27`
+Terminal help: startexam help A27

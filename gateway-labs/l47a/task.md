@@ -1,8 +1,8 @@
-#### Gateway 27   /   A backendRef uses the Pod port 8080 while the Service publishes 80. The route reports a reference problem.
+In namespace `cka-gw`, HTTPRoute `shop` uses port `8080` in `backendRefs` while Service `web` publishes port `80`. Repair HTTPRoute `shop` to reference Service `web` on port `80` while leaving Service `web` intact.
 
-Repair cka-gw/shop to reference web on its published port 80. Leave the existing Service intact. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
-Select **Check** or run `verifyexam L47a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,4 +53,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help L47a`
+Terminal help: startexam help L47a

@@ -1,14 +1,13 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A user reports that DNS is broken. The DNS server replies immediately. Work out why the answer differs between a normal Service, a headless Service and a misspelled name.
+A user reports that DNS is broken, yet the DNS server replies immediately.
+- Determine why the response differs across a normal `ClusterIP` Service, a headless Service, and a misspelled name.
 
-#### Question
+### Question
 
 What DNS code indicates a nonexistent name? Which code indicates a server failure?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/J12.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J12.answer`.
 
 ---
 

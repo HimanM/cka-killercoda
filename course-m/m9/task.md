@@ -1,12 +1,12 @@
-#### The shop/api Service selects app=apis and targets 8081. Actual Pods use app=api and listen on 8080. Preserve port 80 and the ClusterIP. Prove /health works from shop/client.
+Service `api` in namespace `shop` selects `app=apis` and targets port `8081`, while actual Pods use `app=api` and listen on port `8080`. Preserve port `80` and the `clusterIP`, and prove `/health` works from Pod `client` in namespace `shop`.
 
-Use the existing api Service. Wait for api and client. Record the Service IP and UID. The backend has /health and the client includes wget.
+Use the existing Service `api` in namespace `shop` after recording its `clusterIP` and UID. Wait for Pods `api` and `client`.
 
-Select **Check** or run `verifyexam m9`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-See M14 for the prerequisites. Cases 12 and 14 use evidence in the playground. Use the manual key to score each case.
+Record the Service clusterIP before patching. Match the selector against Pod labels and targetPort against the container listening port.
 
 </details>
 
@@ -55,4 +55,4 @@ endpoints:
 
 </details>
 
-Terminal help: `startexam help m9`
+Terminal help: startexam help m9

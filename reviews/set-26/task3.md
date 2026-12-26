@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Network 11   /   An allow rule intended for role=front in team-a admits every Pod in team-a and matching Pods from elsewhere.
+An allow rule intended for `role=front` in `team-a` admits every Pod in `team-a` and matching Pods from elsewhere.
 
-#### Question
+### Question
 
 How many peer list entries should contain both the namespace and Pod selectors?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L30a.answer`.
 
-`vi ~/L30a.answer`
-
-Select **Check** or run `verifyexam L30a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ Put namespaceSelector and podSelector under the same from item. Remove the secon
 
 </details>
 
-Terminal help: `startexam help L30a`
+Terminal help: startexam help L30a

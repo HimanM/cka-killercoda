@@ -1,9 +1,9 @@
-#### Native two-node lab. The operator ServiceAccount in cka-proof can get individual Pods. Adjust only Role read to allow get and list on Pods in this namespace.
+ServiceAccount `operator` in namespace `cka-proof` can currently `get` individual Pods. Update only Role `read` in namespace `cka-proof` to allow `get` and `list` on `pods` in that namespace.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Keep the existing RoleBinding in namespace `cka-proof` unchanged.
 
 ---
 
-**Native two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.
+**Two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.
 
 Wait for **Ready** before working. Open the first step for **Check** and hints. If setup fails, inspect `~/.cka-start/setup.log`.

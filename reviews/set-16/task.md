@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A Flannel VXLAN cluster has a 1500-byte IPv4 underlay. A remote HTTP health check succeeds. A large response from the same server hangs. The same transfer works locally. Test the path before blaming DNS or changing the application.
+A `Flannel` `VXLAN` cluster has a `1500`-byte IPv4 underlay. A small HTTP health check to a remote Pod succeeds, while a large response from the same server stalls; both work locally.
+- Determine the expected inner MTU and ICMP probe payload size before blaming DNS or modifying the application.
 
-#### Question
+### Question
 
 Assuming 50 bytes VXLAN overhead, give the inner MTU then IPv4 ICMP payload size for a full-size probe
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J28.answer`.
 
-`vi ~/J28.answer`
-
-Select **Check** or run `verifyexam J28`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -71,4 +70,4 @@ Compare both nodes. Correct the verified MTU in the network provider’s configu
 
 </details>
 
-Terminal help: `startexam help J28`
+Terminal help: startexam help J28

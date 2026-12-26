@@ -1,17 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Make fast the only default StorageClass. Both fast and slow exist. Grow the fast-class shop/orders claim from 5Gi to 8Gi. Preserve the original claim, data and PV. Expansion is supported.
+Make StorageClass `fast` the only default StorageClass while both `fast` and `slow` exist. Grow PersistentVolumeClaim `orders` in namespace `shop` from `5Gi` to `8Gi`, preserving the original claim, data, and PersistentVolume.
 
-Evidence exercise only. Write your plan on this playground. Do not run host or storage changes here.
-Use an existing CSI training environment or plan this case on paper. Initially slow is the sole default, fast allows volume expansion, and shop/orders uses fast. The current 5Gi filesystem is mounted at /data on shop/orders-0. The driver supports online filesystem growth. Capture both UIDs and verify a known data marker first. Never change default classes on a shared cluster for this exercise.
+Evidence exercise only; write your answer on this playground without changing host or storage state.
+Initially `slow` is the sole default, `fast` allows volume expansion, and PersistentVolumeClaim `orders` in namespace `shop` uses `fast` with a `5Gi` filesystem mounted at `/data` on Pod `orders-0`. Never change default classes on a shared cluster for this exercise.
 
-#### Question
+### Question
 
 Give the new sole default class, target claim size and in-Pod command to check mounted capacity
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/m14.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/m14.answer`.
 
 ---
 

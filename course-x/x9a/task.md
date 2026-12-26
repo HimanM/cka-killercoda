@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   The first control plane has completed the planned minor upgrade. The second is still on the previous minor. Choose the correct phase on the second host and verify it.
+The first control-plane node has completed the planned minor upgrade, while the second is still on the previous minor version. Choose the correct upgrade command on the second control-plane node and verify it.
 
-#### Question
+### Question
 
 Give the three-word kubeadm command to run on the second control plane
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X9a.answer`.
 
-`vi ~/X9a.answer`
-
-Select **Check** or run `verifyexam X9a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X9a.answer`
 kubeadm upgrade node
 ```{{copy}}
 
-**Answer A   Upgrade the additional node**
+**Upgrade the additional node**
 
 ```bash
 kubectl get nodes
@@ -54,7 +52,7 @@ kubectl get --raw='/readyz?verbose'
 kubectl -n kube-system get pods -o wide
 ```{{copy}}
 
-Follow A8 for the drain, kubelet package change, daemon reload, restart, Ready check and uncordon. Complete one control plane at a time.
+Then drain the node, upgrade `kubelet`, reload systemd, restart `kubelet`, verify `Ready`, and uncordon it. Complete one control plane at a time.
 
 **Distinguish the shared endpoint from a node address**
 
@@ -70,4 +68,4 @@ networking:
 
 </details>
 
-Terminal help: `startexam help X9a`
+Terminal help: startexam help X9a

@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### After worker w2 was rebuilt, new Pods stay in ContainerCreating. Older Pods on w1 still serve requests. Events mention FailedCreatePodSandBox. Decide whether editing the Service can help.
+After worker `node01` was rebuilt, new Pods remain in `ContainerCreating` while older Pods on `controlplane` still serve requests, and events report `FailedCreatePodSandBox`.
+- Determine whether editing the Service can resolve this fault.
 
-#### Question
+### Question
 
 Which interface handles sandbox network setup, and which runtime handles it on a containerd worker?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J2.answer`.
 
-`vi ~/J2.answer`
-
-Select **Check** or run `verifyexam J2`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -43,17 +42,17 @@ CNI containerd
 ```bash
 alias k=kubectl
 k -n shop describe pod api-0
-k get pods -A -o wide --field-selector spec.nodeName=w2
-k describe node w2
+k get pods -A -o wide --field-selector spec.nodeName=node01
+k describe node node01
 k get daemonsets -A
 ```{{copy}}
 
-A bound Pod with a sandbox failure has passed scheduling. Read the entire runtime message. If the agent is missing on w2, compare its DaemonSet node selector, tolerations, init container logs and mounts with w1. A new label on w2 may have excluded it.
+A bound Pod with a sandbox failure has passed scheduling. Read the entire runtime message. If the agent is missing on node01, compare its DaemonSet node selector, tolerations, init container logs and mounts with controlplane. A new label on node01 may have excluded it.
 
 **Case B   A referenced executable is missing**
 
 ```bash
-ssh w2
+ssh node01
 sudo crictl info
 sudo journalctl -u kubelet -u containerd --since '10 min ago' | tail -80
 sudo ls -la /etc/cni/net.d /opt/cni/bin
@@ -67,7 +66,7 @@ Event detail · Next check
 
 NetworkPluginNotReady · Check CRI status, the configured directories, the agent and its installer.  
 
-Failed to assign an IP · Check the active address allocator and its pool. Continue at J4.  
+Failed to assign an IP · Check the active address allocator and its pool. Check IP address allocation and pool exhaustion next.  
 
 Failed to pull sandbox image · Check the runtime image, node DNS, registry and trust. Pod DNS is unavailable at this stage.  
 
@@ -75,4 +74,4 @@ The runtime handles CNI calls. An empty directory is evidence only after you con
 
 </details>
 
-Terminal help: `startexam help J2`
+Terminal help: startexam help J2

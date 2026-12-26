@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### An application owner sees 0/2 Ready and blames image pull. Decide whether the evidence supports that conclusion. Find the furthest successful stage in reconciliation.
+A Deployment shows `0/2` `Ready` and an application owner suspects an image pull failure.
+- Determine whether the evidence supports that conclusion and identify the furthest successful stage in reconciliation.
 
-#### Question
+### Question
 
 First child kind below a Deployment, then event reason when it cannot create Pods
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T16.answer`.
 
-`vi ~/T16.answer`
-
-Select **Check** or run `verifyexam T16`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,7 +50,7 @@ kubectl -n shop get pods -l app=web \
 
 **Observed on a control plane with selected controllers**
 
-The lab ran the Deployment and ReplicaSet controllers without a scheduler or workers. Applying F2 produced a ReplicaSet with two current replicas. Both Pods were Pending and their nodeName fields were empty.
+The lab ran the Deployment and ReplicaSet controllers without a scheduler or workers. Applying the Deployment manifest produced a ReplicaSet with two current replicas. Both Pods were Pending and their nodeName fields were empty.
 
 Evidence · Conclusion  
 
@@ -77,4 +76,4 @@ After repair expect an assigned node first. Image pulling, probes and endpoint r
 
 </details>
 
-Terminal help: `startexam help T16`
+Terminal help: startexam help T16

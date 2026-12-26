@@ -1,8 +1,8 @@
-#### Repair 32   /   The Tigera operator is Ready. New Pods still fail to obtain addresses on w2.
+Inspect the node diagnostics in `~/events.txt` and repair the `nodeSelector` in `~/calico-node.yaml` so DaemonSet `calico-node` covers the affected Linux worker while preserving `kubernetes.io/os` selection.
 
-Adapted lab. Offline Calico configuration case. Inspect ~/events.txt then fix node selection in ~/calico-node.yaml so the DaemonSet covers the listed worker. Validate locally. Do not install Calico.
+Validate `~/calico-node.yaml` locally only; do not install Calico onto this cluster.
 
-Select **Check** or run `verifyexam L6b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -47,4 +47,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help L6b`
+Terminal help: startexam help L6b

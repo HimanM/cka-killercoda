@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### After restoring the database, anonymous discovery works. A new worker still receives an old endpoint. Verify what kubeadm publishes before issuing any more join commands. This lab requires standard signed token discovery.
+After restoring etcd, anonymous bootstrap discovery succeeds, but a new worker still receives an obsolete API endpoint. Identify where kubeadm publishes the discovery kubeconfig before issuing new join commands.
 
-#### Question
+### Question
 
 Discovery ConfigMap followed by its kubeconfig data key
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/A27.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A27.answer`.
 
 ---
 

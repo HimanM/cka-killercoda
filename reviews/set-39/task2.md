@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### No API container appears in crictl ps -a. An operator moved files while editing the manifest. Recover the API server using the supplied original kubeadm configuration if needed.
+No API server container appears in the container runtime after an operator moved files while editing the static Pod manifest.
+- Identify how `kubelet` locates static Pod manifests and how to recover the API server using the supplied `kubeadm` configuration.
 
-#### Question
+### Question
 
 Kubelet config field controlling its watched static manifest directory
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T3.answer`.
 
-`vi ~/T3.answer`
-
-Select **Check** or run `verifyexam T3`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -71,4 +70,4 @@ Deleting a mirror Pod cannot repair the static Pod definition. Keep kubelet runn
 
 </details>
 
-Terminal help: `startexam help T3`
+Terminal help: startexam help T3

@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   The frontend Service exposes 80 and sends to 8080. An ingress policy permits only TCP 80 on the server Pods. Direct access to 8080 fails from an otherwise eligible Pod.
+The frontend Service exposes port `80` and forwards to `8080`, while an ingress NetworkPolicy permits only TCP port `80` on the server Pods. Direct access to `8080` fails from an otherwise eligible Pod.
 
-#### Question
+### Question
 
 Transport and port to allow at the server Pod
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X15b.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X15b.answer`.
 
 ---
 

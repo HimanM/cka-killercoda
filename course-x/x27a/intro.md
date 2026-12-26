@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   A Pod tries to mount a Bound raw Block claim as a filesystem directory. The task requires direct access to the device without formatting. The claim data/raw is already correct.
+A Pod attempts to mount a `Bound` raw `Block` PersistentVolumeClaim `raw` in namespace `data` as a filesystem directory, whereas the task requires direct unformatted device access.
 
-#### Question
+### Question
 
 Give the container array key and path key for raw block access
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X27a.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X27a.answer`.
 
 ---
 

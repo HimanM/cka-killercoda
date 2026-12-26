@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   A Pod named checkout has app and shipper containers. Save only lines containing literal [fatal] from the previous app instance into /tmp/last-fatal.
+Pod `checkout` has containers `app` and `shipper`. Save only lines containing literal `[fatal]` from the previous instance of container `app` into `/tmp/last-fatal`.
 
-#### Question
+### Question
 
 Give the log flag for the failed instance and the short grep flag for literal matching
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X4a.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X4a.answer`.
 
 ---
 

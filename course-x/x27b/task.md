@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   A retained 5Gi PV named db-old cannot bind to a replacement claim. The new PVC requests 8Gi. The former claim is gone. The application only requires 5Gi.
+A `Released` `5Gi` PersistentVolume named `db-old` cannot bind to a replacement PersistentVolumeClaim that requests `8Gi`. The former claim is gone and the application only requires `5Gi`.
 
-#### Question
+### Question
 
 Give the maximum compatible request and reclaim policy that protects this volume
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X27b.answer`.
 
-`vi ~/X27b.answer`
-
-Select **Check** or run `verifyexam X27b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X27b.answer`
 5Gi Retain
 ```{{copy}}
 
-**Answer B   Resolve the size mismatch first**
+**Resolve the size mismatch first**
 
 ```bash
 alias k=kubectl
@@ -47,7 +45,7 @@ k -n data describe pvc db-storage
 k -n data get pvc db-storage -o wide
 ```{{copy}}
 
-A 5Gi PV cannot satisfy an 8Gi request. Prepare the 5Gi prebound manifest in S3. If the replacement claim already exists, verify it is unbound, unused and authorized for replacement before recreating it. Preserve the original disk. Check the reservation, volumeMode and class, then match the new claim UID.
+A 5Gi PV cannot satisfy an 8Gi request. Prepare a `5Gi` PersistentVolumeClaim prebound to `db-old` and clear `claimRef` on the PV. If the replacement claim already exists, verify it is unbound, unused and authorized for replacement before recreating it. Preserve the original disk. Check the reservation, volumeMode and class, then match the new claim UID.
 
 A Bound claim proves the control plane paired two objects. Verify the device or expected application files from a real consumer before declaring recovery complete.
 
@@ -67,4 +65,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help X27b`
+Terminal help: startexam help X27b

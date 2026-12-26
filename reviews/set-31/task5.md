@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 25   /   Two namespaces have Gateways named edge. Identify only the Envoy frontend for cka-gw.
+Two namespaces have Gateways named `edge`. Identify only the Envoy frontend for `cka-gw`.
 
-#### Question
+### Question
 
 Give the owning Gateway namespace and name in that order
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L46a.answer`.
 
-`vi ~/L46a.answer`
-
-Select **Check** or run `verifyexam L46a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ Match the owning-gateway-namespace label to cka-gw as well as the name. Confirm 
 
 </details>
 
-Terminal help: `startexam help L46a`
+Terminal help: startexam help L46a

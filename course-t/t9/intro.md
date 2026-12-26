@@ -1,9 +1,9 @@
-#### Native two-node lab. The Deployment has no ReplicaSet. Recover Deployment lost with three replicas in cka-proof without recreating the workload. Inspect /root/cka-recovery.
+Deployment `lost` in namespace `cka-proof` has `3` desired replicas, but no ReplicaSet exists. Diagnose the control-plane failure and restore Deployment `lost` without recreating the workload (backup manifests are in `/root/cka-recovery`).
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Inspect the static Pod manifests and running containers on `controlplane` before making changes.
 
 ---
 
-**Native two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.
+**Two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.
 
 Wait for **Ready** before working. Open the first step for **Check** and hints. If setup fails, inspect `~/.cka-start/setup.log`.

@@ -1,8 +1,10 @@
-#### In the disposable namespace shop, deny unsolicited traffic in both directions. Allow worker Pods to reach TCP 443 only in the lower half of a documentation network. Replace example ranges before a real test.
+Create two `NetworkPolicy` resources in namespace `shop`:
+- `isolate-all`: select all Pods (`podSelector: {}`) and deny both `Ingress` and `Egress` by default.
+- `worker-out`: select Pods with label `app=worker` and allow `Egress` on `TCP` port `443` to CIDR `203.0.113.0/24` excluding `203.0.113.128/25`.
 
-Use isolate-all and worker-out. Select app=worker. Use 203.0.113.0/24 except its upper /25.
+Use the exact CIDR `203.0.113.0/24` and exception `203.0.113.128/25`.
 
-Select **Check** or run `verifyexam N25`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -77,4 +79,4 @@ Both ends must be numeric, ordered and supported by the plugin. Denying all egre
 
 </details>
 
-Terminal help: `startexam help N25`
+Terminal help: startexam help N25

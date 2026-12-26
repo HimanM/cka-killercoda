@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The lab provides a CSI driver named disk.lab.example. Create class fast with delayed binding, expansion and Retain. Make it the only default. Existing class slow is currently the default.
+A cluster provides CSI driver `disk.lab.example`. Define StorageClass `fast` with `WaitForFirstConsumer` binding, volume expansion enabled, and reclaim policy `Retain`, making it the only default StorageClass while existing class `slow` is currently the default.
 
-#### Question
+### Question
 
 Binding mode, expansion boolean and reclaim policy for fast
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/S1.answer`.
 
-`vi ~/S1.answer`
-
-Select **Check** or run `verifyexam S1`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -88,4 +86,4 @@ Apply default-test.yaml and inspect spec.storageClassName. Expect fast. A Pendin
 
 </details>
 
-Terminal help: `startexam help S1`
+Terminal help: startexam help S1

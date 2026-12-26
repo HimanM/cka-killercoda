@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 04   /   Route all matching requests through http to web on Service port 80.
+Route all matching requests through `http` to `web` on Service port `80`.
 
-#### Question
+### Question
 
 Give route kind, backend name and Service port
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L35b.answer`.
 
-`vi ~/L35b.answer`
-
-Select **Check** or run `verifyexam L35b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,4 +51,4 @@ Use the same hostname on the listener, route and test. A healthy proxy can rejec
 
 </details>
 
-Terminal help: `startexam help L35b`
+Terminal help: startexam help L35b

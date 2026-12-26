@@ -1,8 +1,8 @@
-#### A   The shop/checkout Deployment consumes several settings. Add only MODE from ConfigMap settings to container app. Do not import other keys.
+Deployment `checkout` in namespace `shop` consumes several settings. Add only key `MODE` from ConfigMap `settings` to container `app`. Do not import other keys.
 
-ConfigMap settings and Deployment checkout exist. Edit container app.
+ConfigMap `settings` and Deployment `checkout` exist in namespace `shop`. Edit container `app`.
 
-Select **Check** or run `verifyexam X21a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -24,7 +24,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-**Answer A   Select one key**
+**Select one key**
 
 ```bash
 alias k=kubectl
@@ -54,4 +54,4 @@ env:
 
 </details>
 
-Terminal help: `startexam help X21a`
+Terminal help: startexam help X21a

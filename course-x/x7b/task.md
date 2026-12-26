@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   A new host also has containerd. kubeadm reports multiple CRI endpoints. The task explicitly requires containerd. Select it without uninstalling the other runtime.
+A new host also has `containerd`, and kubeadm reports multiple CRI endpoints. Select `containerd` explicitly without uninstalling the other runtime.
 
-#### Question
+### Question
 
 Give the kubeadm endpoint selection flag and the absolute containerd socket URI
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X7b.answer`.
 
-`vi ~/X7b.answer`
-
-Select **Check** or run `verifyexam X7b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X7b.answer`
 --cri-socket unix:///run/containerd/containerd.sock
 ```{{copy}}
 
-**Answer B   Name the socket in join configuration**
+**Name the socket in join configuration**
 
 **fragment for a JoinConfiguration**
 
@@ -59,4 +57,4 @@ The crictl configuration affects that diagnostic client. It cannot change the ku
 
 </details>
 
-Terminal help: `startexam help X7b`
+Terminal help: startexam help X7b

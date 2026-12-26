@@ -1,8 +1,8 @@
-#### Repair 36   /   The queue controller has approved one of two scheduling gates. Let the job advance only past that gate.
+Pod `job` in namespace `shop` has two scheduling gates: `queue.example/approved` and `queue.example/security`. Remove only `queue.example/approved` while preserving `queue.example/security` and the original Pod UID.
 
-Remove only queue.example/approved on shop/job. Preserve queue.example/security and the Pod UID. The remaining gate deliberately keeps this Pod unscheduled.
+Keep `queue.example/security` in place so Pod `job` in namespace `shop` deliberately stays unscheduled.
 
-Select **Check** or run `verifyexam L2b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -41,4 +41,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help L2b`
+Terminal help: startexam help L2b

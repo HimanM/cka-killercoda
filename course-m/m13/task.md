@@ -1,12 +1,12 @@
-#### Create Pod shop/logger with two regular containers, writer and reader, both using busybox:1.36. On each start, writer must append a line containing tick to /var/log/app.log. Stream the file to reader’s standard output.
+Create Pod `logger` in namespace `shop` with two regular containers, `writer` and `reader`, both using image `busybox:1.36`. On each start, `writer` must append a line containing `tick` to `/var/log/app.log` and `reader` must stream the file to standard output.
 
-Mount one emptyDir named logs at /var/log in writer and /logs in reader. Confirm previous lines survive a writer restart within this Pod.
+Mount one `emptyDir` volume named `logs` at `/var/log` in container `writer` and `/logs` in container `reader`. Confirm previous lines survive a `writer` restart within this Pod.
 
-Select **Check** or run `verifyexam m13`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-See M14 for the prerequisites. Cases 12 and 14 use evidence in the playground. Use the manual key to score each case.
+Mount the same `emptyDir` volume in both containers and confirm the Pod UID stays unchanged when `writer` restarts.
 
 </details>
 
@@ -73,4 +73,4 @@ Expect the same UID and an additional tick. The reader follows the file by name.
 
 </details>
 
-Terminal help: `startexam help m13`
+Terminal help: startexam help m13

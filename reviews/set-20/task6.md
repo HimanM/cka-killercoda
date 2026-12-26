@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 39   /   A queue worker must wake from zero. A CPU-only HPA with minimum zero fails validation.
+A queue worker must wake from zero. A CPU-only HPA with minimum zero fails validation.
 
-#### Question
+### Question
 
 Two metric types permitting scale to zero with the feature enabled, alphabetical order
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L12b.answer`.
 
-`vi ~/L12b.answer`
-
-Select **Check** or run `verifyexam L12b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ Manual scaling to zero with a positive HPA minimum can deactivate scaling. Inspe
 
 </details>
 
-Terminal help: `startexam help L12b`
+Terminal help: startexam help L12b

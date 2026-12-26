@@ -1,10 +1,10 @@
-**Namespace** `release-lab`
+**Namespace:** `release-lab`
 
-#### Save the manifest from beacon revision 2 as drill/base/app.yaml using helm get manifest. Add a kustomization.yaml referencing only app.yaml. Preserve original content, apart from whitespace and comments.
+Save the Helm manifest output from release `beacon` revision `2` in namespace `release-lab` as `drill/base/app.yaml`. Add `drill/base/kustomization.yaml` referencing only `app.yaml`, preserving original content apart from whitespace and comments.
 
-Work from ~/cka-mock/release. Use the starter chart there. Use a fresh lab for a new attempt.
+Work from `~/cka-mock/release` using the starter chart there. Use a fresh playground for a new attempt.
 
-`cd ~/cka-mock/release`
+Work in directory `~/cka-mock/release`.
 
 ---
 

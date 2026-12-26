@@ -1,4 +1,4 @@
-#### Issue a client credential for iris with no groups. Use a new RSA key ~/iris.key and a certificates.k8s.io/v1 request named iris. Request one hour and only client auth. Save the signed PEM as ~/iris.crt. Do not grant any roles.
+Issue a Kubernetes client certificate for user `iris` with no groups. Generate a new RSA private key at `~/iris.key`, submit and approve a `certificates.k8s.io/v1` CertificateSigningRequest named `iris` with a `3600`-second (`1`-hour) lifetime and only `client auth` usage, and save the signed certificate PEM to `~/iris.crt`. Do not grant any RBAC roles.
 
 ---
 

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   Three control planes sit behind api.lab. Every third client request fails. Direct checks show cp2 failing readyz. Identify the failing dependency before taking another node down.
+Three control-plane nodes sit behind `api.lab`, and every third client request fails. Direct checks show `cp2` failing `readyz`. Identify the failing host and readiness path to query directly before taking another node down.
 
-#### Question
+### Question
 
 Give the failing host and the verbose readiness path to query directly
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X10a.answer`.
 
-`vi ~/X10a.answer`
-
-Select **Check** or run `verifyexam X10a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X10a.answer`
 cp2 /readyz?verbose
 ```{{copy}}
 
-**Answer A   Test endpoints individually**
+**Test endpoints individually**
 
 ```bash
 alias k=kubectl
@@ -51,4 +49,4 @@ This assumes those names appear on the respective serving certificates and are r
 
 </details>
 
-Terminal help: `startexam help X10a`
+Terminal help: startexam help X10a

@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Build a new lab explicitly designed to replace kube-proxy. The API advertises 10.0.0.11:6443 and a verified Cilium chart is available. Preserve a different, healthy proxy-based cluster unchanged.
+A new cluster is initialized without `kube-proxy`, and the API server advertises `10.0.0.11:6443`. Identify the Cilium Helm settings (`key=value`) for the direct API server host and port.
 
-#### Question
+### Question
 
 Cilium Helm settings for the direct API host and port, key=value form, host first
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/N21.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N21.answer`.
 
 ---
 

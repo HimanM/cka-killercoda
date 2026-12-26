@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 26   /   An old route still responds. A new route never gets status. Identify which workload to inspect.
+An old route still responds. A new route never gets status. Identify which workload to inspect.
 
-#### Question
+### Question
 
 Which component reconciles new routes, controller or proxy?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L46b.answer`.
 
-`vi ~/L46b.answer`
-
-Select **Check** or run `verifyexam L46b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,4 +51,4 @@ Inspect controller logs for reconciliation errors and proxy logs for individual 
 
 </details>
 
-Terminal help: `startexam help L46b`
+Terminal help: startexam help L46b

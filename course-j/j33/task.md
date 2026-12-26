@@ -1,6 +1,11 @@
-#### Orders stopped working by name from client in lookup. Restore orders.lookup.svc.cluster.local and kubernetes.default.svc.cluster.local, then prove the orders HTTP response is ok. Keep the client and Services. Work only in lookup. Leave kube-system alone.
+In namespace `lookup`, Pod `client` cannot reach Service `orders` by name:
+- Restore name resolution for `orders.lookup.svc.cluster.local` and `kubernetes.default.svc.cluster.local` from `client`.
+- Verify that an HTTP request from `client` to `orders.lookup.svc.cluster.local` returns `ok`.
+- Keep Pod `client` and all Services intact.
 
-Select **Check** or run `verifyexam J33`.
+Work only within namespace `lookup`; do not modify `kube-system`.
+
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -85,4 +90,4 @@ data:
 
 </details>
 
-Terminal help: `startexam help J33`
+Terminal help: startexam help J33

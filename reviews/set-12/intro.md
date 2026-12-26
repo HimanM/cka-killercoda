@@ -1,16 +1,14 @@
 **F10 · Draft five resources under time pressure**
 
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### In shop, web already exists and serves HTTP on 8080. Prepare five files without changing the cluster. Create a Service named front, a web HPA, a ConfigMap, a one-off Job and a standalone client Pod. Use a new directory to avoid overwriting prior answers.
+In namespace `shop`, Deployment `web` already exists and serves HTTP on port `8080`. Prepare five manifest files in a new directory without modifying the cluster: a Service named `front`, a HorizontalPodAutoscaler for `web`, a ConfigMap, a one-off Job, and a standalone client Pod.
 
-#### Question
+### Question
 
 Give the five Kubernetes kinds in the order requested, using full names
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/F10.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/F10.answer`.
 
 ---
 

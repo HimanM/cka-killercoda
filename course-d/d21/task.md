@@ -1,6 +1,8 @@
-#### In placement, record the complete current holder of audit-lock in ~/first-holder. Demonstrate a controlled handoff by replacing only the active audit-scheduler Pod. Restore two available replicas. Keep the original invoice Pod, Lease and default scheduler intact.
+In namespace `placement`, record the complete current `holderIdentity` of Lease `audit-lock` in `~/first-holder`.
+- Demonstrate a controlled handoff by replacing only the active `audit-scheduler` Pod, and restore `2` available replicas.
+- Keep the original `invoice` Pod, Lease `audit-lock`, and the default scheduler intact.
 
-Select **Check** or run `verifyexam D21`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -67,4 +69,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help D21`
+Terminal help: startexam help D21

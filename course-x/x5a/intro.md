@@ -1,6 +1,6 @@
-#### A   One of three app replicas listens on 8081 during a rolling upgrade. The other two listen on 8080. All three declare a container port named http. Prevent intermittent failures without splitting the Service.
+In namespace `shop`, `1` of `3` Pods backing Service `api` listens on port `8081` during a rolling upgrade while the other `2` listen on port `8080`. All `3` Pods declare container port name `http`. Prevent intermittent failures without splitting the Service.
 
-Namespace shop. Repair api in place. Check each numeric EndpointSlice port against the named container port.
+In namespace `shop`, repair Service `api` in place and check each numeric EndpointSlice port against the named container port.
 
 ---
 

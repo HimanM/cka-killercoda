@@ -1,16 +1,14 @@
 **L26a · A broken tunnel or an overlapping subnet**
 
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Network 05   /   Small replies work between nodes. Large transfers stall. Confirm whether the path can carry the interface MTU.
+Small replies work between nodes. Large transfers stall. Confirm whether the path can carry the interface MTU.
 
-#### Question
+### Question
 
 Interface property and IPv4 ping flag pair for prohibiting fragmentation
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/L26a.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L26a.answer`.
 
 ---
 

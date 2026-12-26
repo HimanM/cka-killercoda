@@ -1,8 +1,8 @@
-#### B   Ingress shop/store matches /api but misses /api/orders. Match child segments while keeping /apix outside the rule.
+Ingress `store` in namespace `shop` matches `/api` but misses `/api/orders`. Match child segments while keeping `/apix` outside the rule.
 
-Preserve the class, host and backend. Only the routing definition is graded.
+Preserve the IngressClass, host, and backend on Ingress `store` in namespace `shop`. Only the routing definition is graded.
 
-Select **Check** or run `verifyexam X18b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -24,7 +24,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-**Answer B   Preserve element boundaries**
+**Preserve element boundaries**
 
 ```bash
 alias k=kubectl
@@ -58,4 +58,4 @@ paths:
 
 </details>
 
-Terminal help: `startexam help X18b`
+Terminal help: startexam help X18b

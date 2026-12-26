@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Clients cannot resolve kubernetes.default.svc.cluster.local. A direct connection to the API address succeeds. Use the observations below to plan your investigation.
+Clients cannot resolve `kubernetes.default.svc.cluster.local`. A direct connection to the API address succeeds. Use the observations below to plan your investigation.
 
-#### Question
+### Question
 
 The configured nameserver has no usable backends. Which Deployment and namespace normally supply these endpoints on kubeadm?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L5b.answer`.
 
-`vi ~/L5b.answer`
-
-Select **Check** or run `verifyexam L5b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ A Service object can survive a complete loss of the Pods behind it. Inspect the 
 
 </details>
 
-Terminal help: `startexam help L5b`
+Terminal help: startexam help L5b

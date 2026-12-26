@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Your lab has one local member, an authenticated etcd client, a fresh checkout namespace and authorization for a recovery rehearsal. Show that a snapshot restores an earlier object and that the recovered API accepts a new write.
+In a lab with one local `etcd` member, an authenticated `etcd` client, and namespace `checkout`, outline how to prove that a snapshot restore recovers an earlier object and that the restored API server accepts a new write.
 
-#### Question
+### Question
 
 Name the object identity field to record before snapshot and after restore. Use dot notation
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T22.answer`.
 
-`vi ~/T22.answer`
-
-Select **Check** or run `verifyexam T22`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -40,7 +38,7 @@ metadata.uid
 
 **01   Establish two distinguishable states**
 
-Use the same root session and the verified TLS environment from T4. Store the files on an approved protected filesystem. Use fresh file paths.
+Use the same root session and the verified etcdctl TLS environment. Store the files on an approved protected filesystem. Use fresh file paths.
 
 ```bash
 export KUBECONFIG=/etc/kubernetes/admin.conf
@@ -55,7 +53,7 @@ kubectl -n checkout patch cm invoice --type=merge \
 kubectl -n checkout get cm invoice -o jsonpath='{.data.batch}{"\n"}'
 ```{{copy}}
 
-Expect june. Protect the checksum separately. Use T5-T6 for a kubeadm lab, substituting may.db and may.sha256 and the actual member identity. Keep the old state available. On the isolated test host the API and etcd were independent processes.
+Expect june. Protect the checksum separately. For a kubeadm lab, restore into a new directory and update the static Pod hostPath, substituting may.db and may.sha256 and the actual member identity. Keep the old state available. On the isolated test host the API and etcd were independent processes.
 
 **02   Measure before starting the API**
 
@@ -79,4 +77,4 @@ The observed answers were ok, may and after. The marker proved which state retur
 
 </details>
 
-Terminal help: `startexam help T22`
+Terminal help: startexam help T22

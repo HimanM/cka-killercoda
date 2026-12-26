@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   A new static claim must avoid all dynamic provisioning even though the cluster has a default class. What value goes into the PVC?
+A new static PersistentVolumeClaim must avoid all dynamic provisioning even though the cluster has a default StorageClass. Specify the `storageClassName` value to set on the PVC.
 
-#### Question
+### Question
 
 Give the storageClassName value as a double-quoted empty string
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X25b.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X25b.answer`.
 
 ---
 

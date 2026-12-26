@@ -3,7 +3,7 @@
   "pdf": "docs/CKA-Field-Guide-v21.pdf",
   "pages": 678,
   "pdf_sha256": "7c412761d21a48a248620912201cf1a00b510350af8046554533a59432f2f894",
-  "source_sha256": "e02b0f8d1ec02ce652e3fe2dd9e27fc29ffb58ba551404e9f23c57e565eaa5c7",
+  "source_sha256": "84439f4b10e0543e1c51f09416aa82d68f1b0a0ffaf834e27fb1adb05c4653f9",
   "questions": {
     "F1": {
       "page": 31,
@@ -3096,6 +3096,118 @@
     },
     "N30": {
       "page": 264,
+      "samples": []
+    },
+    "A36": {
+      "page": null,
+      "samples": []
+    },
+    "A37": {
+      "page": null,
+      "samples": []
+    },
+    "A38": {
+      "page": null,
+      "samples": []
+    },
+    "A39": {
+      "page": null,
+      "samples": []
+    },
+    "A40": {
+      "page": null,
+      "samples": []
+    },
+    "F16": {
+      "page": null,
+      "samples": []
+    },
+    "N31": {
+      "page": null,
+      "samples": []
+    },
+    "N32": {
+      "page": null,
+      "samples": []
+    },
+    "N33": {
+      "page": null,
+      "samples": []
+    },
+    "N34": {
+      "page": null,
+      "samples": []
+    },
+    "S18": {
+      "page": null,
+      "samples": []
+    },
+    "G9": {
+      "page": null,
+      "samples": []
+    },
+    "T36": {
+      "page": null,
+      "samples": []
+    },
+    "T37": {
+      "page": null,
+      "samples": []
+    },
+    "T38": {
+      "page": null,
+      "samples": []
+    },
+    "T39": {
+      "page": null,
+      "samples": []
+    },
+    "T40": {
+      "page": null,
+      "samples": []
+    },
+    "T41": {
+      "page": null,
+      "samples": []
+    },
+    "T42": {
+      "page": null,
+      "samples": []
+    },
+    "T43": {
+      "page": null,
+      "samples": []
+    },
+    "D24": {
+      "page": null,
+      "samples": []
+    },
+    "D25": {
+      "page": null,
+      "samples": []
+    },
+    "D26": {
+      "page": null,
+      "samples": []
+    },
+    "W36": {
+      "page": null,
+      "samples": []
+    },
+    "W37": {
+      "page": null,
+      "samples": []
+    },
+    "W38": {
+      "page": null,
+      "samples": []
+    },
+    "W39": {
+      "page": null,
+      "samples": []
+    },
+    "W40": {
+      "page": null,
       "samples": []
     }
   }

@@ -1,4 +1,7 @@
-#### In studio/site inspect the original Deployment history. Save the count of retained revisions and the image in revision 2 as count,image in ~/history.txt. Roll back to revision 2 and scale to three Ready replicas. Preserve the Deployment.
+In namespace `studio`, inspect the rollout history of Deployment `site`:
+- Save the count of retained revisions and the container image from revision `2` in `count,image` format to `~/history.txt`.
+- Roll back Deployment `site` to revision `2` and scale it to `3` Ready replicas.
+- Preserve Deployment `site`.
 
 ---
 

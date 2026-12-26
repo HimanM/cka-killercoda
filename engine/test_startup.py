@@ -20,10 +20,17 @@ def terminal(home, body):
                                    env={**os.environ, 'HOME': str(home), 'TERM': 'xterm'})
 
 
-def startup(folder, first, prompt, kind):
+def startup(folder, first, prompt, kind, mode=None):
     bg = (folder/'background.sh').read_text()
     fg = (folder/'foreground.sh').read_text()
     assert len(fg.splitlines()) == 1 and 'setup.log' in fg
+    assert any(line.startswith('git clone ') for line in bg.splitlines()), folder
+    if kind:
+        assert '. ~/fault/env' in fg, folder
+    else:
+        assert 'alias k=kubectl' in fg, folder
+    if mode == 'decision':
+        assert '/readyz' not in bg, folder
     assert bg.index('startexam ') < bg.index('test -s "$HOME/'+first+'.txt"') < bg.index('touch "$HOME/.cka-start/ready"')
     with TemporaryDirectory() as tmp:
         home = Path(tmp)
@@ -99,7 +106,7 @@ if __name__=='__main__':
             from unittest.mock import patch
             with patch.object(labs, 'BANK', bank):
                 prompt = labs.prompt(first)
-        startup(folder.parent, first, prompt, bank[first]['mode']=='kind')
+        startup(folder.parent, first, prompt, bank[first]['mode']=='kind', bank[first]['mode'])
         count += 1
-    assert count == 497
+    assert count == 525, count
     print(count, 'terminal handoffs on success and failure')

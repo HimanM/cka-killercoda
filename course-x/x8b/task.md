@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   The token is valid. Discovery tries an old load-balancer address. Find whether the stale value is in the command, published data or local client configuration.
+The join token is valid, but discovery tries an old load-balancer address. Determine whether the stale value is in the join command, published discovery data, or local client configuration.
 
-#### Question
+### Question
 
 Name the public discovery namespace and its ConfigMap
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X8b.answer`.
 
-`vi ~/X8b.answer`
-
-Select **Check** or run `verifyexam X8b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X8b.answer`
 kube-public cluster-info
 ```{{copy}}
 
-**Answer B   Compare three independent values**
+**Compare three independent values**
 
 ```bash
 kubectl -n kube-public get cm cluster-info \
@@ -66,4 +64,4 @@ discovery:
 
 </details>
 
-Terminal help: `startexam help X8b`
+Terminal help: startexam help X8b

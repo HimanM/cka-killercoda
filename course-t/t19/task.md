@@ -1,8 +1,8 @@
-#### Native two-node lab. Inspect the failed client in /root/cka-recovery/client.txt. Save successful endpoint health output to ~/health.txt. Leave the member running.
+Inspect the failed `etcdctl` command in `/root/cka-recovery/client.txt`. Correct the TLS client flags and save successful endpoint health output to `~/health.txt` while leaving the `etcd` member running.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Verify the certificate paths under `/etc/kubernetes/pki/etcd` before running the health check.
 
-Select **Check** or run `verifyexam T19`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +49,4 @@ command:
 
 </details>
 
-Terminal help: `startexam help T19`
+Terminal help: startexam help T19

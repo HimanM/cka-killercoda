@@ -1,8 +1,10 @@
-#### The supplied chart directory is ./agent. Render it to /tmp/agent.yaml for namespace tools using values from lab.yaml. Then install the release scout in tools and confirm which settings are live.
+Using the Helm chart in `~/cka-mock/release/agent` and values file `~/cka-mock/release/lab.yaml`:
+- Render the chart manifest for namespace `tools` using release name `scout` and save it to `/tmp/agent.yaml`.
+- Install release `scout` in namespace `tools` with those values and verify the deployed settings.
 
-Work from ~/cka-mock/release. Use the supplied chart and lab.yaml.
+Work from `~/cka-mock/release` using chart `./agent` and values file `lab.yaml`.
 
-Select **Check** or run `verifyexam P1`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -83,4 +85,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help P1`
+Terminal help: startexam help P1

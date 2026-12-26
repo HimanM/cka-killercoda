@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 24   /   The route has generation 5 but its Accepted condition describes generation 3. It still says True.
+The route has generation `5` but its `Accepted` condition describes generation `3`. It still says `True`.
 
-#### Question
+### Question
 
 Can this True condition be trusted? Give yes/no and the generation it must report
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L45b.answer`.
 
-`vi ~/L45b.answer`
-
-Select **Check** or run `verifyexam L45b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,4 +51,4 @@ Editing status fabricates evidence and cannot reconfigure the proxy. Repair the 
 
 </details>
 
-Terminal help: `startexam help L45b`
+Terminal help: startexam help L45b

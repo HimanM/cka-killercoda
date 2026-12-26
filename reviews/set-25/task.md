@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Network 05   /   Small replies work between nodes. Large transfers stall. Confirm whether the path can carry the interface MTU.
+Small replies work between nodes. Large transfers stall. Confirm whether the path can carry the interface MTU.
 
-#### Question
+### Question
 
 Interface property and IPv4 ping flag pair for prohibiting fragmentation
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L26a.answer`.
 
-`vi ~/L26a.answer`
-
-Select **Check** or run `verifyexam L26a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ On Linux with iputils, add 28 bytes for ordinary IPv4 and ICMP headers. These pr
 
 </details>
 
-Terminal help: `startexam help L26a`
+Terminal help: startexam help L26a

@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   A developer proves that port-forward works but a real client cannot reach the same app. Determine what that test skipped.
+Port-forwarding to a Pod succeeds, but a client Pod cannot reach the same application through its Service. Determine what that test skipped.
 
-#### Question
+### Question
 
 Does successful port-forward prove that Service IP forwarding and policy both work? Answer yes or no
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X5b.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X5b.answer`.
 
 ---
 

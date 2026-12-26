@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A worker has 192.168.1.12. A Pod has 10.244.2.8. A Service has 10.96.12.30. An engineer proposes using the entire 10.0.0.0/8 range as a new Pod pool. Determine why this is unsafe.
+In a cluster, a worker node has IP `192.168.1.12`, a Pod has IP `10.244.2.8`, and a Service has `clusterIP` `10.96.12.30`. Identify the Pod address and the virtual Service address.
 
-#### Question
+### Question
 
 Give the Pod address, then the virtual Service address
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N18.answer`.
 
-`vi ~/N18.answer`
-
-Select **Check** or run `verifyexam N18`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -76,4 +74,4 @@ A running Pod has a network namespace shared by its containers. A connection to 
 
 </details>
 
-Terminal help: `startexam help N18`
+Terminal help: startexam help N18

@@ -1,8 +1,8 @@
-#### A   An agent DaemonSet uses hostNetwork. Ordinary Pods resolve api.shop but this agent uses node DNS. Preserve host networking and enable cluster lookup.
+DaemonSet `agent` in namespace `ops` uses `hostNetwork`. Ordinary Pods resolve `api.shop`, but this agent uses node DNS. Preserve host networking and enable cluster lookup.
 
-Namespace ops. Update the agent DaemonSet template. Its selector intentionally has no matching nodes.
+Update the DaemonSet `agent` Pod template in namespace `ops`. Its selector intentionally has no matching nodes.
 
-Select **Check** or run `verifyexam X19a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -24,7 +24,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-**Answer A   Use the host-network DNS policy**
+**Use the host-network DNS policy**
 
 ```bash
 alias k=kubectl
@@ -50,4 +50,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help X19a`
+Terminal help: startexam help X19a

@@ -1,20 +1,18 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Migrate app.example.com/app from an Ingress. Terminate TLS on edge. Preserve the original Service and the old Ingress while testing. The example files contain the approved leaf chain, private key and trusted CA.
+Migrate `app.example.com` path `/app` from an existing `Ingress` to `Gateway` `edge` in namespace `cka-gw` by terminating TLS on the `Gateway` listener using `Secret` `edge-tls`, while preserving Service `web` and the original `Ingress`.
 
-#### Question
+### Question
 
 TLS listener mode and secret reference array key
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/G5.answer`.
 
-`vi ~/G5.answer`
-
-Select **Check** or run `verifyexam G5`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Check the upstream log for /app. The G1 marker only covers /. To test that marker over HTTPS, also attach web-route to https. Preserve an explicit HTTP plan for G6.
+Check the upstream log for `/app`. If the backend marker only covers `/`, also attach `web-route` to `https` to test it over HTTPS, while keeping an explicit HTTP route plan.
 
 </details>
 
@@ -65,7 +63,7 @@ k -n cka-gw edit gateway edge
 
 **02   Connect the route to the new listener**
 
-Use G2’s HTTPRoute as a starting point for app-route. Set sectionName to https. Match /app using PathPrefix and retain the original Service name and Service port. Leave the path unchanged unless the old configuration explicitly rewrote it.
+Use a baseline `HTTPRoute` targeting `edge` as a starting point for `app-route`. Set sectionName to https. Match /app using PathPrefix and retain the original Service name and Service port. Leave the path unchanged unless the old configuration explicitly rewrote it.
 
 **under spec.rules**
 
@@ -92,8 +90,8 @@ curl --resolve app.example.com:8443:127.0.0.1 --cacert ca.crt \
   https://app.example.com:8443/app
 ```{{copy}}
 
-Check the upstream log for /app. The G1 marker only covers /. To test that marker over HTTPS, also attach web-route to https. Preserve an explicit HTTP plan for G6.
+Check the upstream log for /app. If the backend marker only covers `/`, also attach `web-route` to `https` to test it over HTTPS, while keeping an explicit HTTP route plan.
 
 </details>
 
-Terminal help: `startexam help G5`
+Terminal help: startexam help G5

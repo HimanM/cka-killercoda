@@ -1,6 +1,6 @@
-#### From base, connect to the assigned host cp1. Save the names of Pods labelled tier=api in shop, sorted alphabetically, one per line without a header, in /tmp/api.names. Leave the cluster unchanged.
+On `controlplane`, list the Pods labeled `tier=api` in namespace `shop` and save their names sorted alphabetically (one per line, with no header) to `/tmp/api.names`. Leave the cluster unchanged.
 
-Stay on this control plane. It represents cp1. The sample Pods are ready to query.
+The sample Pods in namespace `shop` are already running.
 
 ---
 

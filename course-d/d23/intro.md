@@ -1,4 +1,5 @@
-#### Deployment studio/index must run on the worker. Repair the existing required hostname affinity in place with one In expression and the current worker hostname label. Do not change nodes, remove the hard rule or use nodeName.
+Deployment `index` in namespace `studio` must run on the worker node. Update its existing required `kubernetes.io/hostname` node affinity rule in place with a single `In` expression matching the current worker's `kubernetes.io/hostname` label.
+- Do not modify node labels, remove the hard rule, or set `nodeName`.
 
 ---
 

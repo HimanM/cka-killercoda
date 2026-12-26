@@ -1,4 +1,6 @@
-#### In studio repair access to the existing front Pod through Service front without editing the Service or replacing either object. Preserve track=live. Forward localhost:18080 to Service port 80 and save the exact HTTP body in ~/front.txt.
+In namespace `studio`, restore access to the existing Pod `front` through Service `front` without editing Service `front` or replacing either object:
+- Preserve label `track=live` on Pod `front`.
+- Forward `localhost:18080` to Service `front` port `80` and save the exact HTTP response body to `~/front.txt`.
 
 ---
 

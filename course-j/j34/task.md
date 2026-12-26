@@ -1,6 +1,11 @@
-#### An application in lookup has lost access to orders by name. Recover both orders.lookup.svc.cluster.local and kubernetes.default.svc.cluster.local from client. Verify HTTP returns ok. Keep both Services and the original client. Work only in lookup.
+In namespace `lookup`, Pod `client` times out when resolving Service `orders` by name:
+- Restore name resolution for `orders.lookup.svc.cluster.local` and `kubernetes.default.svc.cluster.local` from `client`.
+- Verify that an HTTP request from `client` to `orders.lookup.svc.cluster.local` returns `ok`.
+- Keep Pod `client` and both Services intact.
 
-Select **Check** or run `verifyexam J34`.
+Work only within namespace `lookup`; do not modify `kube-system`.
+
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -68,4 +73,4 @@ endpoints:
 
 </details>
 
-Terminal help: `startexam help J34`
+Terminal help: startexam help J34

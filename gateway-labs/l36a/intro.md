@@ -1,6 +1,6 @@
-#### Gateway 05   /   Send exactly /health to api and everything else to web. No rewrite is allowed.
+Edit HTTPRoute `shop` in namespace `cka-gw` so only exact path `/health` routes to Service `api` on port `80`, while all other requests fall back to Service `web` on port `80` without rewrites.
 
-Edit cka-gw/shop. Only exact /health goes to api. Keep the fallback to web. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
 ---
 

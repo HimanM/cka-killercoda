@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### No ConfigMap is reachable. Decide which values are sufficiently established to restore a missing manifest and which need more evidence. Keep surviving state untouched.
+When no ConfigMap backup is reachable and the API server is down, determine which cluster parameters can be established from host manifests and files before regenerating a missing static Pod manifest.
 
-#### Question
+### Question
 
 Name the API server flags for the Service CIDR and datastore endpoints
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A19.answer`.
 
-`vi ~/A19.answer`
-
-Select **Check** or run `verifyexam A19`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -77,4 +75,4 @@ A certificate may cover several addresses. A SAN establishes coverage, not which
 
 </details>
 
-Terminal help: `startexam help A19`
+Terminal help: startexam help A19

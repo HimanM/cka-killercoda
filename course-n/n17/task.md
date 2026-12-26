@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A fresh practice cluster has no Gateway API resources or controller. The exercise explicitly selects Envoy Gateway. Build a class named cka-eg and verify the controller takes ownership.
+A fresh cluster has Envoy Gateway installed for Gateway API support. Identify the default `controllerName` required when creating `GatewayClass` `cka-eg`.
 
-#### Question
+### Question
 
 Full controllerName for the default Envoy Gateway controller
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N17.answer`.
 
-`vi ~/N17.answer`
-
-Select **Check** or run `verifyexam N17`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -80,10 +78,10 @@ k wait --for=condition=Accepted gatewayclass/cka-eg --timeout=90s
 k get gatewayclass cka-eg -o yaml
 ```{{copy}}
 
-A GatewayClass is cluster-scoped. Use cka-eg as gatewayClassName in N8 for this lab. Check Gateway Programmed and the route’s parent status independently. A local cluster may lack a load-balancer implementation.
+A GatewayClass is cluster-scoped. Use `cka-eg` as `gatewayClassName` in a `Gateway` for this lab. Check Gateway Programmed and the route’s parent status independently. A local cluster may lack a load-balancer implementation.
 
 A CRD makes the object storable. A controller reconciles it. A data plane carries the request. Check all three, then confirm the route with the intended host, path and protocol.
 
 </details>
 
-Terminal help: `startexam help N17`
+Terminal help: startexam help N17

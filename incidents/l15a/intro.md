@@ -1,6 +1,6 @@
-#### Repair 23   /   The public IP returns a default page instead of the store. Preserve the other Ingress rules.
+In namespace `shop`, repair Ingress `store` so host `store.lab` with path `/store` (`Prefix`) routes to Service `web` on port `80`, preserving the `other.lab` rule. Also repair the selector on Service `web` so it matches Pod `web`.
 
-Adapted lab. Repair the Ingress shop/store for store.lab path /store (Prefix) to web:80. Preserve other.lab and restore the web Service selector. This is an object and backend exercise. No external ingress controller is assumed.
+This is an Ingress and Service backend exercise; no external Ingress controller is assumed.
 
 ---
 

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Network 08   /   Every backend accepts direct requests. The Service IP fails from clients on w2 only.
+Every backend accepts direct requests. The Service IP fails from clients on `w2` only.
 
-#### Question
+### Question
 
 Which agent should be checked on a kube-proxy-based node, and which node?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L28a.answer`.
 
-`vi ~/L28a.answer`
-
-Select **Check** or run `verifyexam L28a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ If internalTrafficPolicy is Local and w2 has no local ready backend, this is exp
 
 </details>
 
-Terminal help: `startexam help L28a`
+Terminal help: startexam help L28a

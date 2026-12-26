@@ -1,4 +1,5 @@
-#### Extend DaemonSet studio/agent to both nodes. Keep the control-plane taint and existing selector. Add an explicit Exists toleration for node-role.kubernetes.io/control-plane with effect NoSchedule. Keep the existing DaemonSet.
+Extend DaemonSet `agent` in namespace `studio` to run on both nodes without modifying its selector or the control-plane taint.
+- Add an `Exists` toleration for `node-role.kubernetes.io/control-plane` with effect `NoSchedule` to the existing DaemonSet.
 
 ---
 

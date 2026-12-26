@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Two clients use the DNS lab from N27 and N28. One resolves the Service name, the other discovers named ports through SRV records. Explain why the second client connects to a Pod hostname and what changes when the Pod is unready.
+In namespace `catalog`, one client resolves a Service name directly while another discovers named ports via `SRV` records.
+- Determine the `SRV` query owner name for headless Service `peers` and explain what changes when its backing Pod is unready.
 
-#### Question
+### Question
 
 Named port is http over TCP. Give the owner name for the peers SRV query in catalog, cluster domain cluster.local
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J31.answer`.
 
-`vi ~/J31.answer`
-
-Select **Check** or run `verifyexam J31`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -84,4 +83,4 @@ With early publication enabled in the lab, the endpoint’s A and SRV records re
 
 </details>
 
-Terminal help: `startexam help J31`
+Terminal help: startexam help J31

@@ -1,8 +1,8 @@
-**Namespace** `place`
+**Namespace:** `place`
 
-#### Add an Equal toleration to Deployment batch for dedicated=batch:NoSchedule. Do not create a taint.
+Add an `Equal` toleration to Deployment `batch` in namespace `place` for taint `dedicated=batch:NoSchedule`. Do not create a taint.
 
-Use Deployment Pod templates. Wait for cache to be scheduled before Q1. Do not change nodes.
+Use Deployment Pod templates in namespace `place`. Wait for Pod `cache` to be scheduled before starting. Do not change nodes.
 
 ---
 

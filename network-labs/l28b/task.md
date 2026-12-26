@@ -1,8 +1,8 @@
-#### Network 12   /   The same Service works in-cluster. External clients fail on a published NodePort.
+Service `web` in namespace `drill` exposes NodePort `30080` with `externalTrafficPolicy` set to `Local`, causing external NodePort requests on `exam-control-plane` to fail when the backend runs on `exam-worker`. Update Service `web` so NodePort `30080` serves through either node while keeping a backend on `exam-worker`.
 
-In drill, make the original NodePort 30080 serve through either node. Keep one backend on the worker. Test the control-plane node address from the Ubuntu host. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+Use cluster context `kind-exam` (environment file `~/fault/env`) with nodes `exam-control-plane` and `exam-worker`. Test the `exam-control-plane` NodePort URL in `~/node-address` from the host.
 
-Select **Check** or run `verifyexam L28b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -48,4 +48,4 @@ clusterCIDR: 10.244.0.0/16
 
 </details>
 
-Terminal help: `startexam help L28b`
+Terminal help: startexam help L28b

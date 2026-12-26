@@ -1,8 +1,8 @@
-#### Repair 43   /   A dev overlay should emit west-web in dev using nginx:1.29. It still emits shop and nginx:1.27.
+Fix `~/west/kustomization.yaml` so Kustomize emits Deployment `west-web` in namespace `dev` using image `nginx:1.29` while preserving `~/base`.
 
-Adapted lab. Fix ~/west so kubectl kustomize ~/west emits dev/west-web using nginx:1.29. Preserve ~/base.
+Keep all files in `~/base` unchanged and verify the rendered output from `~/west`.
 
-Select **Check** or run `verifyexam L23a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -44,4 +44,4 @@ images:
 
 </details>
 
-Terminal help: `startexam help L23a`
+Terminal help: startexam help L23a

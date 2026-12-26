@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Worker w2 returned after a restart. Someone ran kubectl wait and immediately saw Ready. The kubelet journal still shows connection errors. Decide whether the node has actually resumed reporting and which service to inspect next.
+Worker `node01` returned after a restart and immediately reported `Ready`, yet the `kubelet` journal still shows connection errors.
+- Determine whether the node has actually resumed reporting and which `Lease` field proves it.
 
-#### Question
+### Question
 
 Name the Lease spec field that must keep advancing after the restart
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T28.answer`.
 
-`vi ~/T28.answer`
-
-Select **Check** or run `verifyexam T28`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -42,10 +41,10 @@ renewTime
 
 ```bash
 alias k=kubectl
-k get node w2 -o wide
-k -n kube-node-lease get lease w2 -o yaml
-k describe node w2
-k -n kube-node-lease get lease w2 -w
+k get node node01 -o wide
+k -n kube-node-lease get lease node01 -o yaml
+k describe node node01
+k -n kube-node-lease get lease node01 -w
 ```{{copy}}
 
 Watch for changes, then press Ctrl+C and read spec.renewTime again. Compare with the current UTC time and the cluster’s configured heartbeat interval. A single wait can succeed against the condition already stored in the API.
@@ -62,7 +61,7 @@ False, advancing lease · Read the Ready message. Runtime or CNI problems can co
 
 Ready, advancing lease · Check cordon, taints and workload placement separately. A working heartbeat cannot prove a container started.  
 
-**03   On w2, follow the error that repeats**
+**03   On node01, follow the error that repeats**
 
 ```bash
 date -u
@@ -72,16 +71,16 @@ sudo grep 'server:' /etc/kubernetes/kubelet.conf
 sudo crictl info
 ```{{copy}}
 
-For a stopped runtime with the confirmed expected socket, use M9. For a client certificate error, verify time and trust before T15. Once reporting resumes, check the node and a real workload from the administration host.
+For a stopped runtime with the confirmed expected socket, start the runtime service. For a client certificate error, verify time and trust before repairing client certificate rotation. Once reporting resumes, check the node and a real workload from the administration host.
 
 ```bash
 alias k=kubectl
-k -n kube-node-lease get lease w2 -o jsonpath='{.spec.renewTime}{"\n"}'
-k get pods -A --field-selector spec.nodeName=w2 -o wide
+k -n kube-node-lease get lease node01 -o jsonpath='{.spec.renewTime}{"\n"}'
+k get pods -A --field-selector spec.nodeName=node01 -o wide
 ```{{copy}}
 
 A Lease is a lightweight heartbeat. Its timestamp and the node’s last condition transition describe different events. A stable Ready condition can legitimately have an old transition time.
 
 </details>
 
-Terminal help: `startexam help T28`
+Terminal help: startexam help T28

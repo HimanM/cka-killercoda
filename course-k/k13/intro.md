@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Publish one scenario per PDF ID with the task on the left and a Check button. Each numbered set presents one step at a time. For terminal-only practice use K1 and K18.
+Publish one interactive scenario per exercise with the task instructions on the left and a `Check` button, and each numbered set presenting one step at a time.
 
-#### Question
+### Question
 
 Which field of a scenario step names the script that drives the Check button?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/K13.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/K13.answer`.
 
 ---
 

@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A Route in apps needs to use the http listener on cka-gw/edge and the Service cka-gw/web. Only namespaces with gateway-access=allowed may attach. Confirm the served ReferenceGrant version before using this example.
+An `HTTPRoute` in namespace `apps` needs to attach to listener `http` on `Gateway` `edge` in namespace `cka-gw` and forward to Service `web` in namespace `cka-gw`. Only namespaces labeled `gateway-access=allowed` may attach. Identify the listener field controlling cross-namespace route attachment and the resource kind authorizing cross-namespace backend references.
 
-#### Question
+### Question
 
 Name the listener field enabling cross-namespace routes and the kind authorizing backend access
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/G7.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/G7.answer`.
 
 ---
 

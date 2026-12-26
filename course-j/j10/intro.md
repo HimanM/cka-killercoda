@@ -1,6 +1,9 @@
-#### Only clients in tools time out after a new policy. A direct Service IP works. A Pod in shop resolves the same name. Another worker uses a local resolver address. Decide whether to edit CoreDNS.
+Client Pod `probe` (label `role=client`) in namespace `tools` cannot reach Service `api` in namespace `shop`. Repair the `NetworkPolicy` configuration in namespace `tools` while preserving isolation:
+- Allow `probe` (`role=client`) DNS queries on `UDP` and `TCP` port `53`.
+- Allow HTTP traffic from `probe` to `api` Pods in namespace `shop` on `TCP` port `8080`.
+- Deny direct HTTP traffic to Pod `private` in namespace `shop`.
 
-Repair only policy in tools. Preserve isolation. Permit tools/probe (role=client) DNS on UDP/TCP 53 and HTTP to shop/api on TCP 8080. Deny direct HTTP to shop/private. Preserve the existing policies in shop.
+Leave all existing `NetworkPolicy` objects in namespace `shop` unchanged, and verify connectivity from Pod `probe` in namespace `tools`.
 
 ---
 

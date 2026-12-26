@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Reserve w2 for batch work in a disposable lab. Existing general Pods may remain. A new batch Pod must run only on a batch node. Verify the rule without evicting existing Pods.
+Reserve a worker node for `batch` workloads without evicting existing general Pods, and ensure new `batch` Pods run only on a dedicated `batch` node.
 
-#### Question
+### Question
 
 Give the taint and the additional Pod field for selecting a dedicated node by exact labels
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/D8.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/D8.answer`.
 
 ---
 

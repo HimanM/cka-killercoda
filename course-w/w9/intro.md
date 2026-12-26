@@ -1,6 +1,6 @@
-#### Three shop/web replicas share app=web. Ensure at least two remain available during voluntary eviction. Explain when a second eviction would be blocked.
+Deployment `web` in namespace `shop` runs `3` replicas matching label `app=web`. Create a `PodDisruptionBudget` named `web` in namespace `shop` that ensures at least `2` Pods remain available during voluntary disruptions.
 
-Create PDB web. Inspect the budget without draining a node.
+Inspect the `PodDisruptionBudget` status without draining any node.
 
 ---
 

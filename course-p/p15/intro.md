@@ -1,6 +1,8 @@
-#### Install the P13 chart as pilot in ops with two replicas and nginx:1.28. Upgrade only the image to nginx:1.29. The values file will be unavailable during the upgrade. Do not change the replica count.
+Using the local Helm chart `~/cka-mock/release/agent` and values file `~/cka-mock/release/lab.yaml`, install release `pilot` in namespace `ops` with `2` replicas and image `nginx:1.28`.
+- Upgrade release `pilot` in namespace `ops` to image `nginx:1.29` without referencing `lab.yaml` during the upgrade.
+- Preserve the `2` replicas.
 
-Use ~/cka-mock/release. Keep the same release through revision 2.
+Work from `~/cka-mock/release` and advance release `pilot` to revision `2`.
 
 ---
 

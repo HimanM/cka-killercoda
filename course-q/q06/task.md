@@ -1,14 +1,14 @@
-**Namespace** `repair`
+**Namespace:** `repair`
 
-#### Repair Service front in place. Keep its original cluster IP and type. Select only app=web and forward TCP 80 to numeric target 80. Test with a client.
+Repair Service `front` in namespace `repair` in place. Keep its original `clusterIP` and type `ClusterIP`, select only `app=web`, and forward TCP port `80` to numeric `targetPort` `80`. Test with a client Pod.
 
-Keep the original web Deployment and clients. Verify the intended behavior in addition to the object.
+Keep the original Deployment `web` and client Pods in namespace `repair`. Verify the intended behavior in addition to the object.
 
-Select **Check** or run `verifyexam q6`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Run each command separately. For the full set, grade with verifyexam cka-mock 2. See K17 for the answer key and check live behavior separately.
+Run each command separately. For the full set, grade with `verifyexam cka-mock 2` and check live behavior separately.
 
 </details>
 
@@ -26,7 +26,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-Answer B1   Preserve ClusterIP
+Preserve ClusterIP
 
 ```bash
 kubectl -n repair get svc front -o wide
@@ -37,7 +37,7 @@ kubectl -n repair patch svc front --type=json -p='[
 kubectl -n repair get endpointslice -l kubernetes.io/service-name=front
 ```{{copy}}
 
-The launcher supplies both clients. Wait for readiness and test both clients with K8 before applying the policy.
+The launcher supplies both clients. Wait for readiness and test both client Pods before applying the network policy.
 
 **Compare the EndpointSlice backend port and readiness**
 
@@ -55,4 +55,4 @@ endpoints:
 
 </details>
 
-Terminal help: `startexam help q6`
+Terminal help: startexam help q6

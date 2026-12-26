@@ -1,4 +1,7 @@
-#### Repair standalone Pod studio/tail. Container app must use busybox:1.36, start a shell and run tail -f /config/log.txt as its argument. Keep the read-only feed mount at /config from ConfigMap journal. Recreate only the Pod.
+Repair standalone Pod `tail` in namespace `studio`:
+- Recreate Pod `tail` with container `app` using image `busybox:1.36`, shell command `/bin/sh` `-c`, and argument `tail -f /config/log.txt`.
+- Keep volume `feed` from `ConfigMap` `journal` mounted read-only at `/config`.
+- Recreate only Pod `tail`.
 
 ---
 

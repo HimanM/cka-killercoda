@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A three-replica application has one Pending Pod. The scheduler reports one untolerated taint, one affinity mismatch and one node with insufficient memory. The cluster has 6Gi of unused memory overall.
+A `3`-replica application has one `Pending` Pod. Scheduler events report an untolerated taint on one node, an affinity mismatch on another, and insufficient memory on a third, even though `6Gi` of unused memory exists across the cluster. Identify whether the scheduler can pool memory across nodes and which Pod resource field it uses for fit.
 
-#### Question
+### Question
 
 Can the scheduler pool memory from different nodes? Give yes/no then the Pod resources field used for fit
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/D11.answer`.
 
-`vi ~/D11.answer`
-
-Select **Check** or run `verifyexam D11`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -45,21 +43,21 @@ kubectl -n shop get pods -o wide
 kubectl -n shop describe pod front-pending
 kubectl -n shop get deploy front -o yaml
 kubectl get nodes -L pool,disk,kubernetes.io/hostname
-kubectl describe node w3
+kubectl describe node node03
 kubectl -n shop get pvc
 ```{{copy}}
 
 Candidate · Why it fails  
 
-w1, 4Gi free · Has dedicated=system:NoSchedule. The workload has no authorization for system nodes.  
+node01, 4Gi free · Has dedicated=system:NoSchedule. The workload has no authorization for system nodes.  
 
-w2, 2Gi free · Has pool=slow. The hard nodeSelector requires pool=fast.  
+node02, 2Gi free · Has pool=slow. The hard nodeSelector requires pool=fast.  
 
-w3, 600Mi unrequested · Matches pool=fast. Existing requests leave too little for a 700Mi Pod even if top looks quiet.  
+node03, 600Mi unrequested · Matches pool=fast. Existing requests leave too little for a 700Mi Pod even if top looks quiet.  
 
 **Choose a repair that preserves the task**
 
-The Deployment was intended to request 500Mi for the main container and 50Mi for a logger. A typo sets the main request to 650Mi. Correct just that container. The revised 550Mi fits w3 if no additional scheduling constraint intervenes.
+The Deployment was intended to request 500Mi for the main container and 50Mi for a logger. A typo sets the main request to 650Mi. Correct just that container. The revised 550Mi fits node03 if no additional scheduling constraint intervenes.
 
 ```bash
 kubectl -n shop set resources deploy/front -c main --requests=memory=500Mi
@@ -86,4 +84,4 @@ resources:
 
 </details>
 
-Terminal help: `startexam help D11`
+Terminal help: startexam help D11

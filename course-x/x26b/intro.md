@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   The PV backing data/invoices uses Delete. The administrator wants that existing disk retained before any later claim removal. No removal is requested now.
+The PersistentVolume backing PersistentVolumeClaim `invoices` in namespace `data` uses reclaim policy `Delete`. Ensure that existing disk is retained before any later claim removal.
 
-#### Question
+### Question
 
 Give the PV spec field and replacement value
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X26b.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X26b.answer`.
 
 ---
 

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### In the practice pack’s helm directory, agent is the working P13 chart. The bad copy changes the selector and matching template label to app=changed. Reproduce a failed upgrade and identify what actually changed. Use a fresh practice namespace.
+Helm release `pilot` is installed in namespace `flight` using `~/cka-mock/release/agent` (`2` replicas, `nginx:1.28`, selector `app=pilot`). Chart `~/cka-mock/release/bad` changes both the selector and Pod template label to `app=changed`, causing an upgrade to `1.29` to fail. Identify the immutable Deployment field that blocks the upgrade.
 
-#### Question
+### Question
 
 Which Deployment field cannot be changed by the broken upgrade? Give its path beginning with spec
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/P20.answer`.
 
-`vi ~/P20.answer`
-
-Select **Check** or run `verifyexam P20`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -50,7 +48,7 @@ helm upgrade pilot ./bad -n flight --reuse-values \
   --set-string image.tag=1.29 --dry-run=client
 ```{{copy}}
 
-The preview renders two replicas and the requested image. Compare spec.selector.matchLabels to the live selector. A Deployment selector is immutable. In a real task stop here and fix the chart. The next command deliberately triggers the failure in this disposable exercise.
+The preview renders two replicas and the requested image. Compare spec.selector.matchLabels to the live selector. A Deployment selector is immutable. In a real task stop here and fix the chart. The next command deliberately triggers the failure in this exercise.
 
 **02   Find evidence on both sides of the failed upgrade**
 
@@ -74,4 +72,4 @@ Save time with helm history before reading values. A plausible manifest from the
 
 </details>
 
-Terminal help: `startexam help P20`
+Terminal help: startexam help P20

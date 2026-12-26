@@ -1,4 +1,6 @@
-#### The classless claim vault/ledger and its reader already exist. Create a 1Gi local filesystem PV named cka-ledger with ReadWriteOnce and Retain using the worker hostname and directory in ~/disk.txt. Restrict it to that worker. Preserve the claim and Pod. Confirm /data/record is readable.
+Classless PersistentVolumeClaim `ledger` and Pod `reader` already exist in namespace `vault`.
+- Create a `1Gi` local filesystem PersistentVolume named `cka-ledger` with `ReadWriteOnce` and `Retain` using the worker hostname and directory in `~/disk.txt`, with `nodeAffinity` restricting it to that worker.
+- Preserve PersistentVolumeClaim `ledger` and Pod `reader`, and confirm `/data/record` is readable.
 
 ---
 

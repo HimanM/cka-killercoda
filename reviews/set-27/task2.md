@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Network 20   /   A new kube-proxy-free cluster has no Service forwarding. Cilium tries the Kubernetes Service IP during startup.
+A new `kube-proxy`-free cluster has no Service forwarding. Cilium tries the Kubernetes Service IP during startup.
 
-#### Question
+### Question
 
 Which two Cilium Helm keys select a direct API endpoint, host first?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L32b.answer`.
 
-`vi ~/L32b.answer`
-
-Select **Check** or run `verifyexam L32b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -50,4 +48,4 @@ A working TCP connection does not verify the server certificate. Keep name valid
 
 </details>
 
-Terminal help: `startexam help L32b`
+Terminal help: startexam help L32b

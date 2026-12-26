@@ -1,16 +1,16 @@
-**Namespace** `release-lab`
+**Namespace:** `release-lab`
 
-#### Install ./agent as beacon using lab.yaml in release-lab. Override image.tag as the string 1.28. Confirm two replicas and nginx:1.28. Do not uninstall between questions.
+Install `./agent` as Helm release `beacon` using `lab.yaml` in namespace `release-lab`. Override `image.tag` as the string `1.28`. Confirm `2` replicas and image `nginx:1.28`, and do not uninstall between tasks.
 
-Work from ~/cka-mock/release. Use the starter chart there. Use a fresh lab for a new attempt.
+Work from `~/cka-mock/release` using the starter chart there. Use a fresh playground for a new attempt.
 
-`cd ~/cka-mock/release`
+Work in directory `~/cka-mock/release`.
 
-Select **Check** or run `verifyexam q16`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Run each command separately. For the full set, grade with verifyexam cka-mock 4. See K17 for the answer key and check live behavior separately.
+Run each command separately. For the full set, grade with `verifyexam cka-mock 4` and check live behavior separately.
 
 </details>
 
@@ -30,7 +30,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-01   Install and read what Helm stored
+Install and read what Helm stored
 
 ```bash
 helm install beacon ./agent -n release-lab -f lab.yaml \
@@ -57,4 +57,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help q16`
+Terminal help: startexam help q16

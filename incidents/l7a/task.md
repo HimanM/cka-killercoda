@@ -1,8 +1,8 @@
-#### Native two-node lab. Worker w2 is node01. Use ssh node01. Restore the original worker, a renewing lease and cka-proof/waiting. Keep the worker registration and data intact.
+Worker node `node01` is `NotReady`. Connect to `node01` via SSH, diagnose why the node stopped reporting, and restore `node01` to `Ready` without resetting it so its lease renews and Pod `waiting` in namespace `cka-proof` becomes `Ready`.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Keep the existing registration for `node01`, cluster data, and ConfigMap `original` in namespace `cka-proof` intact.
 
-Select **Check** or run `verifyexam L7a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -55,4 +55,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help L7a`
+Terminal help: startexam help L7a

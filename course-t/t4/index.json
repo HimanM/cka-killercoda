@@ -1,6 +1,6 @@
 {
   "title": "T4 · Make a verifiable etcd backup",
-  "description": "Native two-node lab · T4",
+  "description": "Two-node cluster lab · T4",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

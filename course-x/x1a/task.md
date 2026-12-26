@@ -1,8 +1,8 @@
-#### Native two-node lab. Node01 is cordoned. Return node01 to service without deleting the waiting Pod in cka-proof.
+Node `node01` is cordoned. Return `node01` to service without deleting Pod `waiting` in namespace `cka-proof`.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 
-Select **Check** or run `verifyexam X1a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -48,4 +48,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help X1a`
+Terminal help: startexam help X1a

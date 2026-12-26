@@ -1,6 +1,6 @@
 {
   "title": "T1 · When kubectl stops working",
-  "description": "Native two-node lab · T1",
+  "description": "Two-node cluster lab · T1",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

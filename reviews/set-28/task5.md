@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 07   /   Send about one fifth of traffic to canary and the rest to web. Leave replica counts unchanged.
+Send about one fifth of traffic to `canary` and the rest to `web`. Leave replica counts unchanged.
 
-#### Question
+### Question
 
 Give minimum integer weights for web then canary
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L37a.answer`.
 
-`vi ~/L37a.answer`
-
-Select **Check** or run `verifyexam L37a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ Set backendRefs for web:80 and canary:80 in a single rule. Assign weights 80 and
 
 </details>
 
-Terminal help: `startexam help L37a`
+Terminal help: startexam help L37a

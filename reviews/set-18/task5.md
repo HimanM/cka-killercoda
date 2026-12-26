@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 10   /   Default deny was applied to both namespaces. Adding an API ingress allow did not restore traffic.
+Default deny was applied to both namespaces. Adding an API ingress allow did not restore traffic.
 
-#### Question
+### Question
 
 Name the missing direction and the side on which it applies, client or server
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L6a.answer`.
 
-`vi ~/L6a.answer`
-
-Select **Check** or run `verifyexam L6a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ Identify all policies selecting each endpoint. If the source is egress-isolated 
 
 </details>
 
-Terminal help: `startexam help L6a`
+Terminal help: startexam help L6a

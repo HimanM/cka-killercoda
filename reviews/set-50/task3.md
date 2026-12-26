@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   A voluntary drain is blocked. Two replicas are healthy and the applicable budget requires two available. The task permits scaling to three temporarily.
+A voluntary node drain is blocked. Two replicas are healthy and the applicable PodDisruptionBudget requires `2` available. Temporarily scaling to `3` replicas is permitted.
 
-#### Question
+### Question
 
 Current allowed voluntary disruptions and temporary target replica count
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X23b.answer`.
 
-`vi ~/X23b.answer`
-
-Select **Check** or run `verifyexam X23b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X23b.answer`
 0 3
 ```{{copy}}
 
-**Answer B   Restore spare capacity**
+**Restore spare capacity**
 
 ```bash
 alias k=kubectl
@@ -55,4 +53,4 @@ The eviction budget applies to voluntary disruption. It cannot prevent an involu
 
 </details>
 
-Terminal help: `startexam help X23b`
+Terminal help: startexam help X23b

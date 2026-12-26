@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 08   /   An existing Service api publishes 8081 and targets container port 80. Traffic through the route fails.
+An existing Service `api` publishes `8081` and targets container port `80`. Traffic through the route fails.
 
-#### Question
+### Question
 
 Give the correct backend reference port
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L37b.answer`.
 
-`vi ~/L37b.answer`
-
-Select **Check** or run `verifyexam L37b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,4 +51,4 @@ Weights operate within one selected rule. Two competing routes with identical ma
 
 </details>
 
-Terminal help: `startexam help L37b`
+Terminal help: startexam help L37b

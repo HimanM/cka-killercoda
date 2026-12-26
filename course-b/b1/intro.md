@@ -1,6 +1,6 @@
-#### Pod networking is down on controlplane and node01. Reinstall the cilium Helm release in kube-system using ~/network/cilium.tgz and ~/network/values.yaml. Keep the original nodes and drill/probe. Restore both nodes to Ready and resolve kubernetes.default.svc.cluster.local from the probe.
+Pod networking is down on `controlplane` and `node01`. Reinstall Helm release `cilium` in namespace `kube-system` using `~/network/cilium.tgz` and `~/network/values.yaml`. Keep both original nodes and Pod `probe` in namespace `drill` intact, restore both nodes to `Ready`, and verify DNS resolution of `kubernetes.default.svc.cluster.local` from `probe`.
 
-Use the controlplane terminal. Cilium handles Service routing. Keep kube-proxy absent and preserve the supplied settings.
+Work from `controlplane`. Cilium handles Service routing; keep `kube-proxy` absent and preserve the supplied settings.
 
 ---
 

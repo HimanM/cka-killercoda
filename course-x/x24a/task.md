@@ -1,8 +1,8 @@
-#### A   Place shop/search on disk=ssd nodes only. Prefer different hosts for its replicas. Keep all replicas schedulable when only one SSD node remains.
+Place Deployment `search` in namespace `shop` only on nodes labeled `disk=ssd`. Prefer spreading replicas across different hostnames while keeping all replicas schedulable when only one SSD node remains.
 
-Use nodeSelector and preferred hostname anti-affinity for app=search. Real SSD labels are optional.
+Use `nodeSelector` and preferred `kubernetes.io/hostname` pod anti-affinity for `app=search` in namespace `shop`. Real SSD labels are optional.
 
-Select **Check** or run `verifyexam X24a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -24,7 +24,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-**Answer A   Combine a hard filter and a preference**
+**Combine a hard filter and a preference**
 
 ```bash
 alias k=kubectl
@@ -59,4 +59,4 @@ Only SSD nodes are eligible. The 100 weight gives the preference high importance
 
 </details>
 
-Terminal help: `startexam help X24a`
+Terminal help: startexam help X24a

@@ -1,16 +1,18 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Three identical Pods must share one node. Leave 10% of allocatable CPU and memory free. Other workloads request 600m and 1024Mi. Each new Pod includes a sidecar requesting 50m and 64Mi. Calculate the maximum whole-unit request per main container.
+Three identical Pods must share one node with `4000m` allocatable CPU and `8192Mi` allocatable memory:
+- Leave `10%` of allocatable CPU and memory free.
+- Other workloads on the node already request `600m` CPU and `1024Mi` memory.
+- Each new Pod includes a sidecar container requesting `50m` CPU and `64Mi` memory.
+Calculate the maximum whole-unit CPU and memory request per main container.
 
-#### Question
+### Question
 
 Allocatable is 4000m and 8192Mi. Give the CPU and memory per main container including units
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/W4.answer`.
 
-`vi ~/W4.answer`
-
-Select **Check** or run `verifyexam W4`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -41,10 +43,10 @@ Save this line in `~/W4.answer`
 **Read the denominator**
 
 ```bash
-kubectl describe node w2
-kubectl get node w2 \
+kubectl describe node node01
+kubectl get node node01 \
   -o jsonpath='{.status.allocatable.cpu}{" "}{.status.allocatable.memory}'
-kubectl get pods -A --field-selector spec.nodeName=w2
+kubectl get pods -A --field-selector spec.nodeName=node01
 ```{{copy}}
 
 In this exercise allocatable is 4000m and 8192Mi. Existing totals exclude the workload being resized. Assume no additional Pod overhead or larger init requirement. Use allocated requests from describe and check whether old replicas are already in those numbers.
@@ -89,4 +91,4 @@ resources:
 
 </details>
 
-Terminal help: `startexam help W4`
+Terminal help: startexam help W4

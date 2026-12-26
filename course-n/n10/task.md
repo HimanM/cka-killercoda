@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Move the Ingress from N7 to the shop Gateway in N8. Keep the path and certificate. Redirect HTTP clients to HTTPS. Preserve the original Ingress until both requests pass.
+Migrate an `Ingress` for `store.lab` path `/api` with TLS `Secret` `store-tls` to `Gateway` `edge` in namespace `shop`. Terminate TLS on the HTTPS listener and redirect HTTP clients to HTTPS while preserving the path and certificate.
 
-#### Question
+### Question
 
 TLS termination mode and Gateway API redirect filter
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N10.answer`.
 
-`vi ~/N10.answer`
-
-Select **Check** or run `verifyexam N10`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -91,4 +89,4 @@ Use the new proxy address. Check for 301 and the Location header, then verify th
 
 </details>
 
-Terminal help: `startexam help N10`
+Terminal help: startexam help N10

@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The recovered API now accepts writes. Determine which remaining phases are missing. Work from a root shell with the intended administrative kubeconfig. Restore any required snapshot first so it cannot roll back newly repaired objects.
+After restoring the API server to accept writes, determine which remaining kubeadm phases for discovery tokens and cluster add-ons must be checked or re-run.
 
-#### Question
+### Question
 
 Phase for bootstrap discovery tokens and phase group for DNS and proxy
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/A23.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A23.answer`.
 
 ---
 

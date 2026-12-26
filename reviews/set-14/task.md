@@ -1,16 +1,16 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Two Calico labs show different failures. One reports exhaustion during sandbox creation. In the other, Pods have IPs and local connections work, but a node reports BIRD is not ready.
+Two `Calico` labs show different failures:
+- One reports IP address exhaustion during Pod sandbox creation.
+- In the other, Pods have IPs and local connections succeed, but a node reports `BIRD` is not ready.
 
-#### Question
+### Question
 
 Address allocator acronym, then Linux command to list IPv4 routes
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J4.answer`.
 
-`vi ~/J4.answer`
-
-Select **Check** or run `verifyexam J4`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -50,7 +50,7 @@ k -n shop describe pod queue-0
 
 Use the discovered API group. On installations with a matching calicoctl and permissions, use calicoctl ipam show --show-blocks. Check whether the pool is disabled, depleted or restricted to another set of nodes. Compare the workload’s pool annotations and node labels with the intended allocation.
 
-If a recent node label change excluded w2 from the only eligible pool, restore the documented label after confirming the placement impact. Verify a fresh Pod obtains an address in the intended range. Avoid deleting allocation blocks by hand.
+If a recent node label change excluded node01 from the only eligible pool, restore the documented label after confirming the placement impact. Verify a fresh Pod obtains an address in the intended range. Avoid deleting allocation blocks by hand.
 
 **Case B   An expected BGP peer is down**
 
@@ -75,4 +75,4 @@ A VXLAN-only deployment can be healthy without a BGP mesh. Identify the chosen n
 
 </details>
 
-Terminal help: `startexam help J4`
+Terminal help: startexam help J4

@@ -1,8 +1,8 @@
-**Namespace** `repair`
+**Namespace:** `repair`
 
-#### Set CPU request 100m and memory limit 128Mi on the nginx container of web. Retain the previous MODE reference when doing the full set. Verify the rollout.
+In namespace `repair`, set CPU request `100m` and memory limit `128Mi` on container `nginx` of Deployment `web`. Retain the previous `MODE` reference when running the full set, and verify the rollout.
 
-Keep the original web Deployment and clients. Verify the intended behavior in addition to the object.
+Keep the original Deployment `web` and client Pods in namespace `repair`. Verify the intended behavior in addition to the object.
 
 ---
 

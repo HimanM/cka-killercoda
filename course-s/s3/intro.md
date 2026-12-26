@@ -1,6 +1,7 @@
-#### A former PVC was deleted. The database must reuse PV db-old with its original files. The PV is Released with reclaim policy Retain. No other workload is using the disk.
+PersistentVolume `db-old` is `Released` with reclaim policy `Retain` after its former claim was deleted, and no other workload is using the disk.
+- Reclaim and bind `db-old` to a `5Gi` `ReadWriteOnce` PersistentVolumeClaim named `db-storage` in namespace `data` using StorageClass `archive` so its original files are preserved.
 
-Use data/db-storage and a 5Gi archive-class RWO claim. Dummy CSI binding only. Never mount.
+Create PersistentVolumeClaim `db-storage` in namespace `data` and verify it binds to `db-old`; do not mount the volume.
 
 ---
 

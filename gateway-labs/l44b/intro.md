@@ -1,6 +1,6 @@
-#### Gateway 22   /   Gateway resources appear in discovery. Class status stays Pending and no proxy appears.
+Gateway resources appear in discovery, yet GatewayClass `cka-eg` remains `Pending` and no proxy Service is created. Locate the stalled Envoy Gateway controller Deployment, restore it to `1` replica, and verify current-generation conditions and traffic on HTTPRoute `shop` in namespace `cka-gw`.
 
-Restore the original Envoy Gateway controller to one replica. Verify current-generation conditions and traffic on the new route. This lab reproduces a stalled controller by scaling it down. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
 ---
 

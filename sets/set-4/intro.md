@@ -1,12 +1,12 @@
 **q16 · Release handoff**
 
-**Namespace** `release-lab`
+**Namespace:** `release-lab`
 
-#### Install ./agent as beacon using lab.yaml in release-lab. Override image.tag as the string 1.28. Confirm two replicas and nginx:1.28. Do not uninstall between questions.
+Install `./agent` as Helm release `beacon` using `lab.yaml` in namespace `release-lab`. Override `image.tag` as the string `1.28`. Confirm `2` replicas and image `nginx:1.28`, and do not uninstall between tasks.
 
-Work from ~/cka-mock/release. Use the starter chart there. Use a fresh lab for a new attempt.
+Work from `~/cka-mock/release` using the starter chart there. Use a fresh playground for a new attempt.
 
-`cd ~/cka-mock/release`
+Work in directory `~/cka-mock/release`.
 
 ---
 

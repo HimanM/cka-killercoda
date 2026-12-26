@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Network 12   /   The same Service works in-cluster. External clients fail on a published NodePort.
+The same Service works in-cluster. External clients fail on a published NodePort.
 
-#### Question
+### Question
 
 Give the Service spec field governing node-local external traffic
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L28b.answer`.
 
-`vi ~/L28b.answer`
-
-Select **Check** or run `verifyexam L28b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ An iptables or eBPF path can forward packets without a user process listening on
 
 </details>
 
-Terminal help: `startexam help L28b`
+Terminal help: startexam help L28b

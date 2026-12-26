@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   A worker shows 20% CPU in top, yet the scheduler rejects a new Pod requesting 900m. Allocatable CPU is 4 cores and existing requests total 3300m. Explain the rejection.
+A worker node shows `20%` CPU usage in top metrics, yet the scheduler rejects a new Pod requesting `900m`. Allocatable CPU is `4` cores and existing requests total `3300m`. Explain the rejection.
 
-#### Question
+### Question
 
 Give unused requested capacity then the deficit, in millicores with units
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X3b.answer`.
 
-`vi ~/X3b.answer`
-
-Select **Check** or run `verifyexam X3b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,12 +36,12 @@ Save this line in `~/X3b.answer`
 700m 200m
 ```{{copy}}
 
-**Answer B   Read the reservation ledger**
+**Read the reservation ledger**
 
 ```bash
 alias k=kubectl
-k top node w2
-k describe node w2 | sed -n '/Allocated resources:/,/Events:/p'
+k top node node01
+k describe node node01 | sed -n '/Allocated resources:/,/Events:/p'
 k -n shop describe pod queue-0
 ```{{copy}}
 
@@ -61,4 +59,4 @@ With top pod -A the first field is the namespace and the second is the Pod. Save
 
 </details>
 
-Terminal help: `startexam help X3b`
+Terminal help: startexam help X3b

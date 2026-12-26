@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### On a control-plane host, your assigned file lab.conf points to 127.0.0.1:18449 and fails. A trusted admin connection on this same host reaches 127.0.0.1:18443. Correct the stale endpoint only in lab.conf. Preserve its context, CA and user.
+On `controlplane`, kubeconfig file `~/lab.conf` points to `127.0.0.1` port `18449` and fails, while a trusted admin configuration on the same host reaches `127.0.0.1` port `18443`.
+- Update only the stale endpoint in `~/lab.conf`, preserving its context, CA, and user.
 
-#### Question
+### Question
 
 Which kubectl global flag isolates the repair to the assigned client file?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T17.answer`.
 
-`vi ~/T17.answer`
-
-Select **Check** or run `verifyexam T17`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -72,4 +71,4 @@ These are lab ports on one machine. The default secure API port is 6443. A remot
 
 </details>
 
-Terminal help: `startexam help T17`
+Terminal help: startexam help T17

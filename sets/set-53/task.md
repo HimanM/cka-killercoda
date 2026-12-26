@@ -1,8 +1,8 @@
-#### Create two replicas of a payments app in shop. Never place two payments Pods on the same host, even when that leaves a replica Pending. Assume one hostname label per physical worker.
+Create Deployment `payments` in namespace `shop` with `2` replicas labeled `app=payments`. Use required Pod anti-affinity on `kubernetes.io/hostname` so two `payments` Pods never share a host, even if a replica stays `Pending`.
 
-Use Deployment payments and app=payments with hostname topology.
+Use Deployment `payments`, label `app=payments`, and topology key `kubernetes.io/hostname`.
 
-Select **Check** or run `verifyexam D6`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -68,4 +68,4 @@ When the task says never, do not change required to preferred just to make the s
 
 </details>
 
-Terminal help: `startexam help D6`
+Terminal help: startexam help D6

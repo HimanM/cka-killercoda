@@ -1,16 +1,15 @@
 **T8 · Isolate a NotReady worker**
 
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Node w2 stopped reporting after a reboot. Other nodes are Ready. Determine whether the problem is a stopped kubelet, a dead runtime or networking. Recover w2 without resetting it.
+Worker `node01` stopped reporting after a reboot while other nodes remain `Ready`.
+- Determine whether the fault is a stopped `kubelet`, an inactive container runtime, or node networking, and recover `node01` without resetting it.
 
-#### Question
+### Question
 
 Namespace of the node heartbeat and advancing field within Lease spec
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/T8.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T8.answer`.
 
 ---
 

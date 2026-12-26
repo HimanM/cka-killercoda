@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 01   /   Identify the Gateway kinds and controllers available on the current cluster. Leave it unchanged.
+Identify the Gateway kinds and controllers available on the current cluster. Leave it unchanged.
 
-#### Question
+### Question
 
 Which kubectl command word lists API resources and which kind records the controller name?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L34a.answer`.
 
-`vi ~/L34a.answer`
-
-Select **Check** or run `verifyexam L34a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ Match each class’s spec.controllerName to the installed implementation. A CRD 
 
 </details>
 
-Terminal help: `startexam help L34a`
+Terminal help: startexam help L34a

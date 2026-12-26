@@ -1,8 +1,8 @@
-#### B   Update the nginx image to 1.28 and add MODE=blue. Trigger a single rollout after reviewing both changes. Assume the Deployment is initially healthy and unpaused.
+In namespace `shop`, update Deployment `web` container `nginx` to image `nginx:1.28` and add environment variable `MODE=blue`. Trigger a single rollout after reviewing both changes, assuming the Deployment is initially healthy and unpaused.
 
-Namespace shop. Edit Deployment web and resume the rollout.
+In namespace `shop`, edit Deployment `web` and ensure the rollout is resumed.
 
-Select **Check** or run `verifyexam X20b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -24,7 +24,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-**Answer B   Group two template edits**
+**Group two template edits**
 
 ```bash
 alias k=kubectl
@@ -55,4 +55,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help X20b`
+Terminal help: startexam help X20b

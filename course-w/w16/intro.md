@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A request says “reserve 10% of what remains after other workloads.” The node already runs replicas of the Deployment being resized. Decide which requests to subtract and how much the application container can receive.
+A node has `3900m` allocatable CPU and `7600Mi` allocatable memory. Existing Pod requests total `2400m` CPU and `4000Mi` memory, which already include `900m` CPU and `1200Mi` memory from the `3` current replicas of the Deployment being resized. Reserve `10%` of the capacity remaining after other workloads, with each replica also running a `20m` CPU and `40Mi` memory sidecar.
 
-Use 3900m and 7600Mi allocatable. Existing requests of 2400m and 4000Mi already include 900m and 1200Mi of this app.
+Calculate the maximum CPU and memory request for each main container.
 
-#### Question
+### Question
 
 3900m and 7600Mi total. Other apps request 1500m and 2800Mi. Three replicas each need a 20m and 40Mi sidecar. Give main-container budgets with units
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/W16.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/W16.answer`.
 
 ---
 

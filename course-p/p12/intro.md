@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The platform team supplies the W11 node-agent DaemonSet. Deploy it in ops with a lab-specific environment variable and a CPU request of 25m. Use Kustomize without editing the supplied component.
+Deploy the supplied `node-agent` `DaemonSet` into namespace `ops` using Kustomize without editing the base manifest. Add an environment variable and a `25m` CPU request to its container.
 
-#### Question
+### Question
 
 Which kubectl apply flag reads a Kustomization directory? Give its short form
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/P12.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/P12.answer`.
 
 ---
 

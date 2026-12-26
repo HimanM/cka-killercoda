@@ -1,6 +1,8 @@
-#### Create Job shop/audit-run. The task container must write complete to /out/log and exit successfully. A native sidecar named reader must start first and stream that log without preventing Job completion.
+Create `Job` `audit-run` in namespace `shop` using image `busybox:1.36` for both containers and `restartPolicy` `Never`:
+- Native sidecar (`initContainers` with `restartPolicy: Always`) named `reader`: mount `emptyDir` volume `reports` at `/out`, start first, and stream `/out/log` without blocking `Job` completion.
+- Main container `task`: mount `emptyDir` volume `reports` at `/out`, write `complete` to `/out/log`, and exit `0`.
 
-Use busybox:1.36 for both containers. Mount the shared emptyDir reports at /out. Do not restart the main task on failure.
+Confirm `Job` `audit-run` in namespace `shop` reaches `Complete` and container `reader` logs `complete`.
 
 ---
 

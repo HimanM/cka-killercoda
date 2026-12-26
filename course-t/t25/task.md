@@ -1,8 +1,8 @@
-#### Native two-node lab. Work on controlplane. Recover full API readiness. Inspect /root/cka-recovery and preserve the original data, PKI and cka-proof/original. The API can stop answering during a prolonged outage.
+On `controlplane`, the local `etcd` Pod is no longer running and API readiness fails. Diagnose the outage and restore full API readiness while preserving existing `etcd` data, PKI, and ConfigMap `original` in namespace `cka-proof` (inspect `/root/cka-recovery` for displaced files).
 
-Use the machines and files in this session. Inspect the current state before making changes.
+During a prolonged storage outage, the API server may stop answering. Inspect the static manifests and containers on `controlplane` before making changes.
 
-Select **Check** or run `verifyexam T25`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -69,4 +69,4 @@ command:
 
 </details>
 
-Terminal help: `startexam help T25`
+Terminal help: startexam help T25

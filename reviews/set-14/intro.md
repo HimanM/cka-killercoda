@@ -1,16 +1,16 @@
 **J4 · IP allocation or a broken route?**
 
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Two Calico labs show different failures. One reports exhaustion during sandbox creation. In the other, Pods have IPs and local connections work, but a node reports BIRD is not ready.
+Two `Calico` labs show different failures:
+- One reports IP address exhaustion during Pod sandbox creation.
+- In the other, Pods have IPs and local connections succeed, but a node reports `BIRD` is not ready.
 
-#### Question
+### Question
 
 Address allocator acronym, then Linux command to list IPv4 routes
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/J4.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J4.answer`.
 
 ---
 

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 16   /   That route now needs the Service web in cka-gw. The parent accepts it but backend access is denied.
+That route now needs Service `web` in `cka-gw`. The parent accepts it but backend access is denied.
 
-#### Question
+### Question
 
 Give the authorization kind, target namespace and source namespace
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L41b.answer`.
 
-`vi ~/L41b.answer`
-
-Select **Check** or run `verifyexam L41b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,4 +51,4 @@ Keep the grant’s target name. Omitting it would extend the permission to all S
 
 </details>
 
-Terminal help: `startexam help L41b`
+Terminal help: startexam help L41b

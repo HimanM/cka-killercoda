@@ -1,22 +1,20 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Run this circuit on prepared disposable Debian lab hosts. Each row opens the relevant worked lesson. Prepare the inputs before starting. The minutes are study targets.
+Work through a two-hour timed exam circuit on prepared disposable Debian lab hosts, preparing all inputs beforehand and reserving the final minutes for verification.
 
-Circuit order: F4, W16, W7, P2, P18, G5, J13, S3, A4, T2 and T12. Tasks finish at minute 110 of 120.
+Circuit order: `F4`, `W16`, `W7`, `P2`, `P18`, `G5`, `J13`, `S3`, `A4`, `T2`, and `T12`. Tasks finish at minute `110` of `120`.
 
-#### Question
+### Question
 
 Name the first drill, final drill and minutes reserved for review in the main circuit
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/F9.answer`.
 
-`vi ~/F9.answer`
-
-Select **Check** or run `verifyexam F9`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-In the real exam follow its displayed timer, tasks and allowed resources. This book and the GitHub exercises are preparation materials.
+In the real exam follow its displayed timer, tasks and allowed resources.
 
 </details>
 
@@ -46,10 +44,10 @@ Return to the assigned host. Compare file paths, object names, namespace, desire
 
 **Alternative sequence**
 
-Replace the packaging and traffic interval with A8, W9 and A6. Rehearse the upgrade order, PDB decision and worker join on a separate resettable cluster.
+You can substitute an upgrade, PodDisruptionBudget, and worker-join drill on a separate resettable cluster. Rehearse the upgrade order, PDB decision and worker join on a separate resettable cluster.
 
-In the real exam follow its displayed timer, tasks and allowed resources. This book and the GitHub exercises are preparation materials.
+In the real exam follow its displayed timer, tasks and allowed resources. In the real exam follow its displayed timer, tasks and allowed resources.
 
 </details>
 
-Terminal help: `startexam help F9`
+Terminal help: startexam help F9

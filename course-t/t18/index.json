@@ -1,6 +1,6 @@
 {
   "title": "T18 · Read one failure at a time",
-  "description": "Native two-node lab · T18",
+  "description": "Two-node cluster lab · T18",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

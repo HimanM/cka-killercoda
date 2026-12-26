@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Use mira.crt and mira.key from A3 with the RoleBinding in A4. Demonstrate actual authentication without impersonation. Leave the administrator’s default context unchanged.
+Using the issued client certificate `mira.crt` and key `mira.key` for user `mira`, build an isolated kubeconfig and verify the authenticated identity and namespace permissions without impersonation. Leave the administrator's default context unchanged.
 
-#### Question
+### Question
 
 Two kubectl words that reveal the authenticated identity
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A9.answer`.
 
-`vi ~/A9.answer`
-
-Select **Check** or run `verifyexam A9`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -79,4 +77,4 @@ The embedded kubeconfig now contains private key material. Protect it like mira.
 
 </details>
 
-Terminal help: `startexam help A9`
+Terminal help: startexam help A9

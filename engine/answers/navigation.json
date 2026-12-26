@@ -3587,5 +3587,207 @@
     "find": "matchLabels",
     "query": "replicaset",
     "why": "A DNS client needs the correct search target and a functioning resolver. Check the answer against the corresponding Service IP and distinguish it from the DNS server address."
+  },
+  "A36": {
+    "query": "custom resource definitions",
+    "title": "Extend the Kubernetes API with CustomResourceDefinitions",
+    "url": "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/",
+    "find": "kubectl explain",
+    "why": "CustomResourceDefinitions extend the Kubernetes API with new resource kinds whose OpenAPI schema is discoverable directly from the API server using kubectl get crd and kubectl explain."
+  },
+  "A37": {
+    "query": "container runtimes",
+    "title": "Container Runtimes",
+    "url": "https://kubernetes.io/docs/setup/production-environment/container-runtimes/",
+    "find": "net.ipv4.ip_forward",
+    "why": "Kubernetes node networking and CRI adapters require persistent sysctl forwarding and bridge settings in /etc/sysctl.d/ as well as an enabled and started runtime shim systemd service."
+  },
+  "A38": {
+    "query": "certificate management with kubeadm",
+    "title": "Certificate Management with kubeadm",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/",
+    "find": "kubeadm certs renew",
+    "why": "Renewing a certificate on disk with kubeadm does not automatically reload TLS files inside a running static Pod; you must also restart the kube-apiserver container and verify the served serial."
+  },
+  "A39": {
+    "query": "safely drain a node",
+    "title": "Safely Drain a Node",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/",
+    "find": "--ignore-daemonsets",
+    "why": "Draining marks a node unschedulable and evicts eligible Pods; workloads using emptyDir or DaemonSets require explicit flags so eviction proceeds cleanly without leaving DaemonSets broken."
+  },
+  "A40": {
+    "query": "using rbac authorization",
+    "title": "Using RBAC Authorization",
+    "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+    "find": "RoleBinding",
+    "why": "Binding a ClusterRole with a namespaced RoleBinding reuses common RBAC rules while restricting authorization to the binding's namespace, which you can confirm directly with kubectl auth can-i."
+  },
+  "F16": {
+    "query": "kubectl top pod",
+    "title": "kubectl top pod",
+    "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_top/kubectl_top_pod/",
+    "find": "--sort-by",
+    "why": "The kubectl top pod command queries the Metrics API and supports label selectors and --sort-by=cpu so you can isolate a target workload group before ranking live resource consumption."
+  },
+  "N31": {
+    "query": "dns for services and pods",
+    "title": "DNS for Services and Pods",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/",
+    "find": "pod.cluster.local",
+    "why": "CoreDNS publishes A records for both ClusterIP Services and individual Pods under distinct suffixes. Verify the resolved IP against the Service ClusterIP or Pod IP rather than the DNS server address."
+  },
+  "N32": {
+    "query": "ingress",
+    "title": "Ingress",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+    "find": "pathType",
+    "why": "Named targetPorts decouple Service definitions from numeric Pod ports, but the Pod template must declare the matching port name. NodePort Services expose fixed cluster-wide node ports across node IPs."
+  },
+  "N33": {
+    "query": "network policies",
+    "title": "Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "find": "namespaceSelector",
+    "why": "In NetworkPolicy peer lists, multiple entries under from act as OR, whereas combining namespaceSelector and podSelector in a single entry acts as AND. Always test allowed and denied clients across namespaces."
+  },
+  "N34": {
+    "query": "configmaps",
+    "title": "ConfigMaps",
+    "url": "https://kubernetes.io/docs/concepts/configuration/configmap/",
+    "find": "subPath",
+    "why": "ConfigMaps mounted with subPath do not receive automatic kubelet updates when the ConfigMap changes. Roll out the Deployment to reload nginx with TLSv1.3 only, then verify both accepted and rejected TLS versions."
+  },
+  "S18": {
+    "query": "change the default storageclass",
+    "title": "Change the default StorageClass",
+    "url": "https://kubernetes.io/docs/tasks/administer-cluster/change-default-storage-class/",
+    "find": "is-default-class",
+    "why": "Kubernetes evaluates both v1 and beta default StorageClass annotations when binding claims without an explicit storageClassName. Exactly one StorageClass should carry the true annotation to keep provisioning deterministic."
+  },
+  "G9": {
+    "query": "gateway API",
+    "title": "Gateway API",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/",
+    "find": "HTTPRoute",
+    "why": "Migrating an HTTPS Ingress requires mapping its TLS Secret and hostname to a Gateway HTTPS listener and its path rules to an HTTPRoute. Confirm Programmed, Accepted, and ResolvedRefs conditions on current generations and test live TLS traffic.",
+    "references": [
+      {
+        "title": "Migrating from Ingress",
+        "url": "https://gateway-api.sigs.k8s.io/guides/getting-started/migrating-from-ingress/"
+      }
+    ]
+  },
+  "T36": {
+    "query": "configure access multiple clusters",
+    "title": "Configure Access to Multiple Clusters",
+    "url": "https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/",
+    "find": "set-cluster",
+    "why": "When a single kubeconfig fails against a healthy API server, inspect both the server endpoint and the embedded certificate authority data before touching cluster PKI or disabling TLS verification."
+  },
+  "T37": {
+    "query": "resource management pods containers",
+    "title": "Resource Management for Pods and Containers",
+    "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+    "find": "requests",
+    "why": "Scheduler Insufficient memory events compare Pod container requests against node allocatable capacity rather than live usage, so sizing requests realistically resolves scheduling blocks without altering node capacity."
+  },
+  "T38": {
+    "query": "assigning pods to nodes",
+    "title": "Assigning Pods to Nodes",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+    "find": "nodeSelector",
+    "why": "FailedScheduling events showing node affinity or nodeSelector mismatches mean no Ready node satisfies every required label. Compare the Pod template labels against node labels before deciding whether to label a node."
+  },
+  "T39": {
+    "query": "persistent volumes",
+    "title": "Persistent Volumes",
+    "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "find": "storageClassName",
+    "why": "A Pending PersistentVolumeClaim blocks any Pod mounting it from scheduling. Because storageClassName is immutable once created, inspect the claim events and available StorageClasses, then recreate the claim using the default class."
+  },
+  "T40": {
+    "query": "configure a pod to use a configmap",
+    "title": "Configure a Pod to Use a ConfigMap",
+    "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/",
+    "find": "items",
+    "why": "CrashLoopBackOff indicates the container process starts and exits with a non-zero code. Always check container logs and compare the expected file path against the mounted ConfigMap keys before modifying commands."
+  },
+  "T41": {
+    "query": "using rbac authorization",
+    "title": "Using RBAC Authorization",
+    "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+    "find": "RoleBinding",
+    "why": "HTTP 403 responses in Pod logs identify an RBAC authorization denial for the Pod's ServiceAccount. Inspect the target namespace, API group, resource, and verb, then bind a minimal namespaced Role and verify with kubectl auth can-i."
+  },
+  "T42": {
+    "query": "kubeadm kubelet systemd",
+    "title": "Configuring each kubelet in your cluster using kubeadm",
+    "url": "https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/kubelet-integration/",
+    "find": "10-kubeadm.conf",
+    "why": "When a node becomes NotReady and Pods stay Pending, inspect kubelet service status, systemd unit drop-in files, and journal logs on that host to verify the flags and configuration paths passed to the kubelet binary."
+  },
+  "T43": {
+    "query": "static pods",
+    "title": "Create static Pods",
+    "url": "https://kubernetes.io/docs/tasks/configure-pod-container/static-pod/",
+    "find": "/etc/kubernetes/manifests",
+    "why": "When Deployments create no ReplicaSets or new Pods stay Pending cluster-wide, inspect kube-controller-manager and kube-scheduler containers on the control plane via crictl and verify their static Pod manifests and /healthz endpoints."
+  },
+  "D24": {
+    "query": "pod priority preemption",
+    "title": "Pod Priority and Preemption",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/",
+    "find": "PriorityClass",
+    "why": "Compare existing user-defined PriorityClass integers while excluding system-* classes before assigning priorityClassName on the Deployment template so the scheduler binds the Pod at the exact computed priority."
+  },
+  "D25": {
+    "query": "resource management pods containers",
+    "title": "Resource Management for Pods and Containers",
+    "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+    "find": "allocatable",
+    "why": "Inspect node allocatable CPU and memory rather than raw capacity, reserve node overhead, and size sequential init containers and main containers evenly across replicas to avoid unschedulable Pods."
+  },
+  "D26": {
+    "query": "taints and tolerations",
+    "title": "Taints and Tolerations",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/",
+    "find": "toleration",
+    "why": "Match the taint key, value, and effect with an Equal toleration while pairing it with a worker nodeSelector so the scheduler binds the Pod specifically to the tainted worker rather than another node."
+  },
+  "W36": {
+    "query": "cronjob",
+    "title": "CronJob",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/",
+    "find": "concurrencyPolicy",
+    "why": "Separate CronJob controller settings such as concurrencyPolicy and startingDeadlineSeconds from per-Job settings like activeDeadlineSeconds inside jobTemplate, then validate the template with a manual Job."
+  },
+  "W37": {
+    "query": "init containers",
+    "title": "Init Containers",
+    "url": "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/",
+    "find": "initContainers",
+    "why": "Use initContainers with a shared emptyDir volume to prepare content on disk before the main application container starts, ensuring the main container mounts the same volume at its expected serving path."
+  },
+  "W38": {
+    "query": "static pods",
+    "title": "Create static Pods",
+    "url": "https://kubernetes.io/docs/tasks/configure-pod-container/static-pod/",
+    "find": "staticPodPath",
+    "why": "Check kubelet's configured staticPodPath on the target worker node rather than assuming a path, place a valid Pod manifest there, and confirm kubelet registers the corresponding mirror Pod in the API."
+  },
+  "W39": {
+    "query": "limit ranges",
+    "title": "Limit Ranges",
+    "url": "https://kubernetes.io/docs/concepts/policy/limit-range/",
+    "find": "defaultRequest",
+    "why": "Understand that LimitRange admission applies default requests and limits only when a Pod is created without explicit resources, and pair it with an immutable ConfigMap mounted cleanly inside the container."
+  },
+  "W40": {
+    "query": "security context",
+    "title": "Configure a Security Context for a Pod or Container",
+    "url": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/",
+    "find": "readOnlyRootFilesystem",
+    "why": "Combine non-root execution, capability dropping, privilege escalation blocking, and a read-only root filesystem with an emptyDir mount for writable scratch paths plus a preStop hook for graceful termination."
   }
 }

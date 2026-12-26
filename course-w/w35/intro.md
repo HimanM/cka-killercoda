@@ -1,4 +1,7 @@
-#### Deployment studio/cache has no current replicas. Restore three Ready replicas, then upgrade app to nginx:1.28 with RollingUpdate, 25% maxUnavailable and 50% maxSurge. Preserve the Deployment and use the literal percentage settings.
+Deployment `cache` in namespace `studio` currently has `0` replicas:
+- Scale Deployment `cache` to `3` Ready replicas.
+- Set the `RollingUpdate` strategy with literal percentage values `maxUnavailable` `25%` and `maxSurge` `50%`.
+- Upgrade container `app` to image `nginx:1.28` and preserve Deployment `cache`.
 
 ---
 

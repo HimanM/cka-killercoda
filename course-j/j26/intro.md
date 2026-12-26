@@ -1,14 +1,13 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A change to upstream DNS broke only names outside the cluster. Preserve internal records and diagnose the forwarding path. This excerpt is an example, never a drop-in replacement for your cluster.
+A change to upstream DNS broke resolution only for names outside the cluster.
+- Preserve internal cluster records and diagnose the upstream forwarding path.
 
-#### Question
+### Question
 
 Corefile plugin for internal discovery followed by the upstream forwarding plugin
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/J26.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J26.answer`.
 
 ---
 

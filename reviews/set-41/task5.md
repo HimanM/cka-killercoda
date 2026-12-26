@@ -1,20 +1,19 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The front door is reachable, but the operator cannot list Pods. Determine which of these reports calls for a storage check, a credential repair or an RBAC change. Keep the same context throughout.
+The API server is reachable, but user `operator` cannot list Pods.
+- Determine which HTTP status codes and error reports indicate a storage check, a credential repair, or an RBAC change while keeping the same context.
 
-#### Question
+### Question
 
 Give HTTP status numbers for missing authentication and denied authorization, in order
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T18.answer`.
 
-`vi ~/T18.answer`
-
-Select **Check** or run `verifyexam T18`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-A connection refusal reaches no HTTP authorization decision. Start at T17 or T2. An authorization denial is already an HTTP response. Read the identity in it before changing certificates.
+A connection refusal reaches no HTTP authorization decision. Check the client endpoint and API server readiness first. An authorization denial is already an HTTP response. Read the identity in it before changing certificates.
 
 </details>
 
@@ -53,11 +52,11 @@ Access to health endpoints or self-reviews can itself be restricted. Compare the
 
 Observed response · Interpretation and repair  
 
-readyz fails on etcd · The API responded. Inspect the etcd client endpoint and certificates in T19. Confirm the actual dependency failure before changing storage.  
+readyz fails on etcd · The API responded. Inspect the etcd client endpoint and certificates directly. Confirm the actual dependency failure before changing storage.  
 
 401 Unauthorized · The server did not accept the presented credentials. Check the selected identity, credential source and expiry. Restore the intended credentials.  
 
-403 Forbidden naming mira · Read the denied verb, group, resource and namespace. If mira should have access, repair the narrow binding in shop using A4.  
+403 Forbidden naming mira · Read the denied verb, group, resource and namespace. If mira should have access, repair the narrow Role and RoleBinding in shop.  
 
 403 naming anonymous · Confirm the credential was sent and the request can authenticate. Granting permissions to an anonymous user can hide a missing client credential.  
 
@@ -72,8 +71,8 @@ sudo crictl logs CONTAINER_ID 2>&1 | tail -40
 
 Replace CONTAINER_ID with the most relevant container. The isolated test returned ok for the individual etcd check after recovery. Repeat the complete readyz request before testing the original Pod list again.
 
-A connection refusal reaches no HTTP authorization decision. Start at T17 or T2. An authorization denial is already an HTTP response. Read the identity in it before changing certificates.
+A connection refusal reaches no HTTP authorization decision. Check the client endpoint and API server readiness first. An authorization denial is already an HTTP response. Read the identity in it before changing certificates.
 
 </details>
 
-Terminal help: `startexam help T18`
+Terminal help: startexam help T18

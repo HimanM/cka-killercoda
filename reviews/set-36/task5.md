@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A command copied from an older lab returns unknown flag: --all. Locate release pilot4 in any namespace, inspect its history and show both user-set values and effective chart values.
+A Helm list command returns `unknown flag: --all`. Locate release `pilot4` across all namespaces, inspect its revision history, and display both user-set values and effective chart values.
 
-#### Question
+### Question
 
 Give the short Helm flag for searching all namespaces and the command word used for revision records
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/P14.answer`.
 
-`vi ~/P14.answer`
-
-Select **Check** or run `verifyexam P14`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -79,4 +77,4 @@ Check the installed client instead of memorizing a version assumption. A flag ca
 
 </details>
 
-Terminal help: `startexam help P14`
+Terminal help: startexam help P14

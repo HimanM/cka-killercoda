@@ -1,6 +1,6 @@
 {
   "title": "T28 · A Ready node has an old heartbeat",
-  "description": "Native two-node lab · T28",
+  "description": "Two-node cluster lab · T28",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Upgrade the first control plane from 1.36 to the lab’s 1.37 patch on Debian. Keep packages pinned. Explain how the next worker differs.
+Upgrade the first control-plane node from Kubernetes `1.36` to the target `1.37` patch release on Debian while keeping packages pinned, and identify how upgrading a worker node differs.
 
-#### Question
+### Question
 
 Give the kubeadm upgrade subcommands for first control plane and worker, in order
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A8.answer`.
 
-`vi ~/A8.answer`
-
-Select **Check** or run `verifyexam A8`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -59,7 +57,7 @@ apt-mark hold kubeadm
 kubeadm version
 kubeadm upgrade plan
 kubeadm upgrade apply v1.37.0
-kubectl drain cp1 --ignore-daemonsets
+kubectl drain controlplane --ignore-daemonsets
 ```{{copy}}
 
 **Upgrade the local kubelet after drain**
@@ -70,8 +68,8 @@ apt-get install -y kubelet=1.37.0-1.1 kubectl=1.37.0-1.1
 apt-mark hold kubelet kubectl
 systemctl daemon-reload
 systemctl restart kubelet
-kubectl wait node/cp1 --for=condition=Ready --timeout=180s
-kubectl uncordon cp1
+kubectl wait node/controlplane --for=condition=Ready --timeout=180s
+kubectl uncordon controlplane
 kubectl get nodes -o wide
 ```{{copy}}
 
@@ -93,4 +91,4 @@ networking:
 
 </details>
 
-Terminal help: `startexam help A8`
+Terminal help: startexam help A8

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Network 15   /   The controller returns 404 for one host and 503 for another. Neither reaches the application.
+The controller returns `404` for one host and `503` for another. Neither reaches the application.
 
-#### Question
+### Question
 
 Which status suggests route mismatch then which suggests upstream unavailability?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L31b.answer`.
 
-`vi ~/L31b.answer`
-
-Select **Check** or run `verifyexam L31b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ Status codes are clues. An application can generate the same code as the edge pr
 
 </details>
 
-Terminal help: `startexam help L31b`
+Terminal help: startexam help L31b

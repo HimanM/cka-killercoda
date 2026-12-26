@@ -1,6 +1,6 @@
-#### The external tester reaches w1:30080 but fails on w2. From w1, localhost:30080 also fails. Determine which result matters and how to repair the affected external path.
+In namespace `drill` of this two-node `kind` cluster (`exam-control-plane` and `exam-worker`), update Service `web` so NodePort `30080` serves traffic through either node while keeping the single backend Pod on `exam-worker`. Verify reachability to the `exam-control-plane` node address saved in `~/node-address` from the host.
 
-In drill, make the original NodePort 30080 serve through either node. Keep one backend on the worker. Test the control-plane node address from the Ubuntu host. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+Use cluster context `kind-exam` (environment file `~/fault/env`). Preserve Service `web` and NodePort `30080`.
 
 ---
 

@@ -1,8 +1,8 @@
-#### Native two-node lab. Use controlplane and the original kubeadm files in /root/cka-recovery. Restore the API without changing the data or CA. This is a fresh incident. A startup error can leave port 6443 closed.
+The API server on `controlplane` repeatedly exits during startup. Diagnose its dependency configuration and restore API readiness without modifying `etcd` data or the CA (reference manifests are in `/root/cka-recovery`).
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Inspect the current state on `controlplane` before making changes.
 
-Select **Check** or run `verifyexam T2`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -52,4 +52,4 @@ command:
 
 </details>
 
-Terminal help: `startexam help T2`
+Terminal help: startexam help T2

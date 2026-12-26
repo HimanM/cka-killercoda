@@ -1,10 +1,10 @@
-**Namespace** `release-lab`
+**Namespace:** `release-lab`
 
-#### Upgrade beacon to nginx:1.29 using ./agent. Retain two replicas without passing lab.yaml again. Confirm that release revision two is deployed.
+Upgrade Helm release `beacon` in namespace `release-lab` to image `nginx:1.29` using `./agent`. Retain `2` replicas without passing `lab.yaml` again, and confirm release revision `2` is deployed.
 
-Work from ~/cka-mock/release. Use the starter chart there. Use a fresh lab for a new attempt.
+Work from `~/cka-mock/release` using the starter chart there. Use a fresh playground for a new attempt.
 
-`cd ~/cka-mock/release`
+Work in directory `~/cka-mock/release`.
 
 ---
 

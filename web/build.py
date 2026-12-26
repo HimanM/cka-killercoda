@@ -161,7 +161,7 @@ def block(lang, value):
 
 
 def markdown(text):
-    """The course uses paragraphs, inline spans and code fences. Never evaluate HTML."""
+    """The course uses paragraphs, headings, lists, inline spans and code fences. Never evaluate HTML."""
     parts = re.split(r"(?ms)^\x60{3}(\w+)\n(.*?)^\x60{3}[ \t]*$", text)
     out = []
     for n in range(0, len(parts), 3):
@@ -170,7 +170,23 @@ def markdown(text):
         if n:
             out.append(block(parts[n - 2], parts[n - 1]))
         for paragraph in parts[n].strip().split("\n\n"):
-            if paragraph:
+            if not paragraph:
+                continue
+            lines = paragraph.splitlines()
+            if len(lines) == 1 and lines[0].startswith("### "):
+                out.append(f"<h3>{inline(lines[0][4:].strip())}</h3>")
+            elif all(re.match(r"^- ", line) for line in lines):
+                items = "".join(f"<li>{inline(line[2:].strip())}</li>" for line in lines)
+                out.append(f"<ul>{items}</ul>")
+            elif all(re.match(r"^\d+\.\s+", line) for line in lines):
+                items = "".join(f"<li>{inline(re.sub(r'^\d+\.\s+', '', line).strip())}</li>" for line in lines)
+                out.append(f"<ol>{items}</ol>")
+            elif len(lines) > 1 and lines[0].endswith(":") and all(re.match(r"^(- |\d+\.\s+)", line) for line in lines[1:]):
+                ordered = bool(re.match(r"^\d+\.\s+", lines[1]))
+                tag = "ol" if ordered else "ul"
+                items = "".join(f"<li>{inline(re.sub(r'^(- |\d+\.\s+)', '', line).strip())}</li>" for line in lines[1:])
+                out.append(f"<p>{inline(lines[0])}</p><{tag}>{items}</{tag}>")
+            else:
                 tag = "h3" if re.fullmatch(r"\*\*[^*\n]+\*\*", paragraph) else "p"
                 out.append(f'<{tag}>{inline(paragraph).replace(chr(10), "<br>")}</{tag}>')
     return "".join(out)
@@ -295,7 +311,7 @@ class Site:
                                f"({identifiers}) on Killercoda with hints and worked solutions.")
             else:
                 lab = self.exercises[key]
-                prompt = lab["steps"][0]["data"]["prompt"]
+                prompt = " ".join(re.sub(r"[`*]", "", lab["steps"][0]["data"]["prompt"]).split())
                 description = f"CKA {mode(lab).lower()} exercise {key} · {self.groups[lab['group']]}. {prompt}"
         description = textwrap.shorten(description, 160, placeholder="…")
         title += " · CKA Practice"
@@ -455,8 +471,8 @@ class Site:
                      f'<a href="@ROOT@?topic={topic}">{esc(self.groups[topic])}</a>')
             key_text = key
             title = lab["steps"][0]["data"]["title"]
-            page = int(self.guide["questions"][key]["page"])
-            subtitle = external(f"@ROOT@guide.pdf#page={page}", f"Guide p. {page}")
+            page = self.guide["questions"][key].get("page")
+            subtitle = external(f"@ROOT@guide.pdf#page={int(page)}", f"Guide p. {int(page)}") if page is not None else "Standalone lab"
         body = (f'<article><div class="crumb">{crumb}{icon("right")}{key_text}</div>'
                 f'<h1>{esc(title)}</h1><div class="metadata">{label(mode(lab))}'
                 f'<span>{esc(lab["host"])}</span><span>{subtitle}</span>{"" if is_set else save(key)}</div>')

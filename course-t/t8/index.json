@@ -1,6 +1,6 @@
 {
   "title": "T8 · Isolate a NotReady worker",
-  "description": "Native two-node lab · T8",
+  "description": "Two-node cluster lab · T8",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

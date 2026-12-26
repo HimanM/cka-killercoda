@@ -1,8 +1,11 @@
-#### Build the agent chart used in P1, P8 and X11. Save the four files shown below. Use this small chart to practice without downloading an external example.
+Create a local Helm chart named `agent` under `~/cka-mock/release/agent` along with a values override file `~/cka-mock/release/lab.yaml`:
+- Configure `agent` as version `0.1.0` (`appVersion` `1.27`) with a `Deployment` template whose metadata name and `app` label use the release name.
+- Default to `1` replica, container `app`, image `nginx:1.27`, and container port `80`.
+- In `~/cka-mock/release/lab.yaml`, set `replicas` to `2`.
 
-Work from ~/cka-mock/release. Create an application chart agent version 0.1.0 with image nginx:1.27, release-based names and lab.yaml setting replicas to two.
+Work from `~/cka-mock/release` and create `agent/Chart.yaml`, `agent/values.yaml`, `agent/templates/deploy.yaml`, and `lab.yaml`.
 
-Select **Check** or run `verifyexam P13`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -92,4 +95,4 @@ Save the final block as agent/templates/deploy.yaml. From the parent directory, 
 
 </details>
 
-Terminal help: `startexam help P13`
+Terminal help: startexam help P13

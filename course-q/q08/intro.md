@@ -1,8 +1,8 @@
-**Namespace** `repair`
+**Namespace:** `repair`
 
-#### Create Role observe with one rule for get and list on core Pods only. Bind it to ServiceAccount audit via RoleBinding audit-read. Confirm Pod list and denied Secret read.
+In namespace `repair`, create Role `observe` with one rule for `get` and `list` on core `pods` only. Bind it to ServiceAccount `audit` via RoleBinding `audit-read`, and confirm Pod listing is allowed and Secret reading is denied.
 
-Keep the original web Deployment and clients. Verify the intended behavior in addition to the object.
+Keep the original Deployment `web` and client Pods in namespace `repair`. Verify the intended behavior in addition to the object.
 
 ---
 

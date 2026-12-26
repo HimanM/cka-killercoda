@@ -1,16 +1,16 @@
-**Namespace** `release-lab`
+**Namespace:** `release-lab`
 
-#### Upgrade beacon to nginx:1.29 using ./agent. Retain two replicas without passing lab.yaml again. Confirm that release revision two is deployed.
+Upgrade Helm release `beacon` in namespace `release-lab` to image `nginx:1.29` using `./agent`. Retain `2` replicas without passing `lab.yaml` again, and confirm release revision `2` is deployed.
 
-Work from ~/cka-mock/release. Use the starter chart there. Use a fresh lab for a new attempt.
+Work from `~/cka-mock/release` using the starter chart there. Use a fresh playground for a new attempt.
 
-`cd ~/cka-mock/release`
+Work in directory `~/cka-mock/release`.
 
-Select **Check** or run `verifyexam q17`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Run each command separately. For the full set, grade with verifyexam cka-mock 4. See K17 for the answer key and check live behavior separately.
+Run each command separately. For the full set, grade with `verifyexam cka-mock 4` and check live behavior separately.
 
 </details>
 
@@ -30,7 +30,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-02   Reuse the earlier override
+Reuse the earlier override
 
 ```bash
 helm upgrade beacon ./agent -n release-lab --reuse-values \
@@ -59,4 +59,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help q17`
+Terminal help: startexam help q17

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Create a non-preempting PriorityClass for indexers. Its value must be one less than the highest existing non-system class. The current user-defined values are 1000 and 9000. Apply the class to shop/indexer.
+A non-preempting `PriorityClass` is needed for Deployment `indexer` in namespace `shop`. Its priority value must be one less than the highest existing non-system `PriorityClass`, where the current user-defined values are `1000` and `9000`.
 
-#### Question
+### Question
 
 Required priority value and preemptionPolicy
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/W8.answer`.
 
-`vi ~/W8.answer`
-
-Select **Check** or run `verifyexam W8`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -81,4 +79,4 @@ Existing Pods retain their admitted priority. Look at newly created replicas. A 
 
 </details>
 
-Terminal help: `startexam help W8`
+Terminal help: startexam help W8

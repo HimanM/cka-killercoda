@@ -1,16 +1,16 @@
-**Namespace** `release-lab`
+**Namespace:** `release-lab`
 
-#### Save an autoscaling/v2 HPA for Deployment beacon as /tmp/beacon-hpa.yaml. Name it beacon in release-lab. Use 2 to 7 replicas, CPU utilization 65% and scale-down stabilization 120 seconds. Validate without installing. Explain the missing CPU request.
+Save an `autoscaling/v2` HorizontalPodAutoscaler for Deployment `beacon` in namespace `release-lab` as `/tmp/beacon-hpa.yaml`. Name it `beacon`, use `2` to `7` replicas, `65%` average CPU utilization, and scale-down stabilization `120` seconds. Validate without installing, and explain the missing CPU request.
 
-Work from ~/cka-mock/release. Use the starter chart there. Use a fresh lab for a new attempt.
+Work from `~/cka-mock/release` using the starter chart there. Use a fresh playground for a new attempt.
 
-`cd ~/cka-mock/release`
+Work in directory `~/cka-mock/release`.
 
-Select **Check** or run `verifyexam q20`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Run each command separately. For the full set, grade with verifyexam cka-mock 4. See K17 for the answer key and check live behavior separately.
+Run each command separately. For the full set, grade with `verifyexam cka-mock 4` and check live behavior separately.
 
 </details>
 
@@ -28,7 +28,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-05   Generate, edit and stop
+Generate, edit and stop
 
 ```bash
 alias k=kubectl
@@ -54,10 +54,10 @@ k -n release-lab get hpa
 k -n release-lab get deploy beacon -o yaml
 ```{{copy}}
 
-The tested draft passed server validation. The namespace still contained no HPA. P13’s chart lacks a CPU request. A working utilization-based policy needs appropriate CPU requests on the relevant containers and working metrics.
+The tested draft passed server validation. The namespace still contained no HPA. The starter chart lacks a CPU request. A working utilization-based policy needs appropriate CPU requests on the relevant containers and working metrics.
 
-> **Tip** For D4 score the rendered output and unchanged base. For D5 score the validated file and proof that it remains unapplied. Full marks across K15-K16 are ten. Do not install the overlay or modify the chart to earn extra points.
+> **Tip** Do not apply `/tmp/beacon-hpa.yaml` to the cluster or modify the starter chart.
 
 </details>
 
-Terminal help: `startexam help q20`
+Terminal help: startexam help q20

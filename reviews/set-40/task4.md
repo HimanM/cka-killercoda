@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A client reaches port 6443. kubectl returns InternalError for /readyz. The first two lines say ping and log are OK. Is this an authorization failure, a dead endpoint or an unhealthy dependency?
+A client reaches port `6443`, and `kubectl` returns `InternalError` for `/readyz` while reporting `ping` and `log` as `ok`.
+- Determine whether this indicates an authorization failure, a dead endpoint, or an unhealthy dependency.
 
-#### Question
+### Question
 
 Full verbose API readiness path including query string
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T11.answer`.
 
-`vi ~/T11.answer`
-
-Select **Check** or run `verifyexam T11`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -76,4 +75,4 @@ An HTTP 500 can include “reason withheld.” Consult the API container log and
 
 </details>
 
-Terminal help: `startexam help T11`
+Terminal help: startexam help T11

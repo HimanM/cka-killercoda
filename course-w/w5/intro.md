@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A service needs up to 90 seconds to start. Stop routing to it when its dependency is down. Restart the process only when its own health endpoint fails repeatedly.
+A container needs up to `90` seconds to start, must stop receiving Service traffic when a dependency is unavailable, and must restart only when its own health endpoint fails repeatedly. Identify the three Kubernetes probe types required.
 
-#### Question
+### Question
 
 Give the three probe keys in order for slow boot, traffic eligibility and restarting a stuck process
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/W5.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/W5.answer`.
 
 ---
 

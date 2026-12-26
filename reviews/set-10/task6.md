@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### One index replica runs in east. A second stays Pending although two approved workers are Ready. Preserve a maximum skew of one across at least two zones. Worker three in west has just been approved, and this task authorizes applying its missing label.
+One `index` replica runs in zone `east`, while a second stays `Pending` even though two approved workers are `Ready`. Preserve `maxSkew` `1` across at least `2` zones (`minDomains` `2`). Worker `three` in zone `west` has just been approved and is missing its `approved=yes` label. Identify the global minimum count when only one zone is eligible and the newly approved node name.
 
-#### Question
+### Question
 
 Give the global minimum with only one eligible zone and the newly approved node name
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/D16.answer`.
 
-`vi ~/D16.answer`
-
-Select **Check** or run `verifyexam D16`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -83,4 +81,4 @@ A zone label describes physical topology. Preserve that fact. Without authorizat
 
 </details>
 
-Terminal help: `startexam help D16`
+Terminal help: startexam help D16

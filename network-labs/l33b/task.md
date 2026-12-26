@@ -1,8 +1,8 @@
-#### Network 17   /   The same route now attaches, but ResolvedRefs is false with RefNotPermitted. It targets a Service in data.
+HTTPRoute `orders` in namespace `shop` attaches to Gateway `edge` in namespace `cka-gw`, but backend access to Service `orders` in namespace `data` is denied. Add a `ReferenceGrant` in namespace `data` authorizing only `HTTPRoute` resources from namespace `shop` to access Service `orders`, keeping route and Gateway unchanged.
 
-Add a ReferenceGrant in the backend namespace. Authorize only the source namespace’s HTTPRoutes to access the single target Service. Keep route and parent unchanged. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
-Select **Check** or run `verifyexam L33b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -52,4 +52,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help L33b`
+Terminal help: startexam help L33b

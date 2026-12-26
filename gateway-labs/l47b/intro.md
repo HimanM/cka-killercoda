@@ -1,6 +1,6 @@
-#### Gateway 28   /   Port forwarding through the proxy works. The public address still times out.
+The Envoy proxy Service in namespace `envoy-gateway-system` has no external address while local port forwarding works. Forward traffic to the proxy Service with `Host` header `app.example.com` and save the successful body from `/` to `~/response`.
 
-Demonstrate proxy access with the correct Host header. Save the successful body from / to ~/response. The local proxy Service can remain Pending externally. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port; the local proxy Service may remain `Pending` externally.
 
 ---
 

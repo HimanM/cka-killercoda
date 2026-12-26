@@ -1,16 +1,16 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### On cp1, kubectl returns “connection refused” for port 6443. Identify whether the problem is local configuration, the API process or its dependency on etcd. Preserve all data.
+On `controlplane`, `kubectl` returns a connection-refused error on port `6443`.
+- Determine whether the fault is in the local client configuration, the API server process, or its `etcd` dependency.
+- Preserve all cluster data.
 
-#### Question
+### Question
 
 Local runtime CLI for failed API containers, then API readiness endpoint
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T1.answer`.
 
-`vi ~/T1.answer`
-
-Select **Check** or run `verifyexam T1`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -73,4 +73,4 @@ A successful /livez means the configured liveness checks passed. A successful /r
 
 </details>
 
-Terminal help: `startexam help T1`
+Terminal help: startexam help T1

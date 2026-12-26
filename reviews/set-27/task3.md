@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Network 16   /   No traffic reaches a route. The parent Gateway exists but the named listener has zero attached routes.
+No traffic reaches a route. The parent Gateway exists but the named listener has zero attached routes.
 
-#### Question
+### Question
 
 Name the parent reference field selecting a listener and listener field authorizing namespaces
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L33a.answer`.
 
-`vi ~/L33a.answer`
-
-Select **Check** or run `verifyexam L33a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -50,4 +48,4 @@ Inspect the intended parent, listener name, accepted protocol, hostname overlap 
 
 </details>
 
-Terminal help: `startexam help L33a`
+Terminal help: startexam help L33a

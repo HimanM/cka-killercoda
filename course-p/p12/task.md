@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The platform team supplies the W11 node-agent DaemonSet. Deploy it in ops with a lab-specific environment variable and a CPU request of 25m. Use Kustomize without editing the supplied component.
+Deploy the supplied `node-agent` `DaemonSet` into namespace `ops` using Kustomize without editing the base manifest. Add an environment variable and a `25m` CPU request to its container.
 
-#### Question
+### Question
 
 Which kubectl apply flag reads a Kustomization directory? Give its short form
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/P12.answer`.
 
-`vi ~/P12.answer`
-
-Select **Check** or run `verifyexam P12`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -42,7 +40,7 @@ Save this line in `~/P12.answer`
 
 **Prepare the component directory**
 
-Create a directory named component and save the W11 manifest as node-agent.yaml inside it. Add the two files below and ensure namespace ops exists.
+Create a directory named component and save the DaemonSet manifest as node-agent.yaml inside it. Add the two files below and ensure namespace ops exists.
 
 **component/kustomization.yaml**
 
@@ -90,4 +88,4 @@ Verify the same container retained its image and command while gaining the varia
 
 </details>
 
-Terminal help: `startexam help P12`
+Terminal help: startexam help P12

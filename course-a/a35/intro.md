@@ -1,4 +1,4 @@
-#### Use source ~/fault/env on the host. Upgrade exam-control-plane in kind-exam from v1.37.0 to v1.37.1. Use the verified kubeadm.next, kubelet.next and kubectl.next binaries under /root inside that node. Keep the worker at its original version and return both nodes Ready and schedulable.
+Using cluster context `kind-exam` (environment file `~/fault/env`), upgrade control-plane node `exam-control-plane` from `v1.37.0` to `v1.37.1` using the binaries `kubeadm.next`, `kubelet.next`, and `kubectl.next` under `/root` inside that node. Keep `exam-worker` at `v1.37.0`, and ensure both nodes are `Ready` and schedulable.
 
 ---
 

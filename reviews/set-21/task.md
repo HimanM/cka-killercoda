@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 19   /   A DaemonSet has a lower desired count than expected. One labeled worker has no agent.
+A DaemonSet has a lower desired count than expected. One labeled worker has no agent.
 
-#### Question
+### Question
 
 Give the DaemonSet status field for desired coverage
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L13a.answer`.
 
-`vi ~/L13a.answer`
-
-Select **Check** or run `verifyexam L13a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ Separate eligibility from readiness. Compare the template selector and required 
 
 </details>
 
-Terminal help: `startexam help L13a`
+Terminal help: startexam help L13a

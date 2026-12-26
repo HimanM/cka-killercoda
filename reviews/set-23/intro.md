@@ -1,16 +1,14 @@
 **L19a · Drain blocked and high priority waiting**
 
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 27   /   A drain reports a disruption budget violation. Two of three desired replicas are Ready and minAvailable is two.
+A drain reports a disruption budget violation. Two of three desired replicas are `Ready` and `minAvailable` is two.
 
-#### Question
+### Question
 
 How many disruptions are allowed and how many Ready replicas allow one eviction?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/L19a.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L19a.answer`.
 
 ---
 

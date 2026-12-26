@@ -1,14 +1,14 @@
-**Namespace** `repair`
+**Namespace:** `repair`
 
-#### Set CPU request 100m and memory limit 128Mi on the nginx container of web. Retain the previous MODE reference when doing the full set. Verify the rollout.
+In namespace `repair`, set CPU request `100m` and memory limit `128Mi` on container `nginx` of Deployment `web`. Retain the previous `MODE` reference when running the full set, and verify the rollout.
 
-Keep the original web Deployment and clients. Verify the intended behavior in addition to the object.
+Keep the original Deployment `web` and client Pods in namespace `repair`. Verify the intended behavior in addition to the object.
 
-Select **Check** or run `verifyexam q10`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Run each command separately. For the full set, grade with verifyexam cka-mock 2. See K17 for the answer key and check live behavior separately.
+Run each command separately. For the full set, grade with `verifyexam cka-mock 2` and check live behavior separately.
 
 </details>
 
@@ -26,7 +26,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-Answer B5   Preserve the earlier environment
+Preserve the earlier environment
 
 ```bash
 kubectl -n repair set resources deployment/web -c nginx \
@@ -36,7 +36,7 @@ kubectl -n repair exec deploy/web -- printenv MODE
 kubectl -n repair get deployment web -o yaml
 ```{{copy}}
 
-> **Tip** Check HTTP, prod, denied Secret read, policy behavior and resources. In a standalone q10 attempt, skip the MODE check because q7 was never assigned.
+> **Tip** Check HTTP, prod, denied Secret read, policy behavior and resources. In a standalone attempt of this task, skip the `MODE` check if the ConfigMap environment variable task was not run.
 
 **Compare requests and limits in the same container**
 
@@ -53,4 +53,4 @@ resources:
 
 </details>
 
-Terminal help: `startexam help q10`
+Terminal help: startexam help q10

@@ -1,6 +1,6 @@
 {
   "title": "T22 · Prove a full Kubernetes restore",
-  "description": "Native two-node lab · T22",
+  "description": "Two-node cluster lab · T22",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

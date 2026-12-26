@@ -1,4 +1,4 @@
-#### Create ServiceAccount reviewer in studio. In review create Role catalog and RoleBinding catalog for that account. Grant only get and list on Pods and Services in review. The account must have no corresponding access in studio and no Secret access.
+Create ServiceAccount `reviewer` in namespace `studio`. In namespace `review`, create Role `catalog` and RoleBinding `catalog` granting `reviewer` only `get` and `list` on `pods` and `services` in `review`. Ensure `reviewer` has no Pod or Service access in `studio` and no access to Secrets.
 
 ---
 

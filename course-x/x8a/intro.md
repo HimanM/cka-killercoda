@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   A prepared worker needs a fresh short-lived join command. The previous token expired. Preserve the current discovery CA verification.
+A prepared worker node needs a fresh short-lived join command because the previous token expired. Preserve the current discovery CA verification.
 
-#### Question
+### Question
 
 Give the kubeadm token create flag to emit a complete join command
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X8a.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X8a.answer`.
 
 ---
 
