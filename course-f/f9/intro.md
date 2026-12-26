@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Run this circuit on prepared disposable Debian lab hosts. Each row opens the relevant worked lesson. Prepare the inputs before starting. The minutes are study targets.
+Work through a two-hour timed exam circuit on prepared disposable Debian lab hosts, preparing all inputs beforehand and reserving the final minutes for verification.
 
-Circuit order: F4, W16, W7, P2, P18, G5, J13, S3, A4, T2 and T12. Tasks finish at minute 110 of 120.
+Circuit order: `F4`, `W16`, `W7`, `P2`, `P18`, `G5`, `J13`, `S3`, `A4`, `T2`, and `T12`. Tasks finish at minute `110` of `120`.
 
-#### Question
+### Question
 
 Name the first drill, final drill and minutes reserved for review in the main circuit
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/F9.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/F9.answer`.
 
 ---
 

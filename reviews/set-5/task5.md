@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Build a new lab control plane on 10.0.0.11. Use api.lab:6443 as the stable endpoint and the supplied CNI manifest configured for 10.244.0.0/16. Join one worker.
+Initialize a new control-plane node on `10.0.0.11` using `api.lab:6443` as the stable endpoint and a Pod network CIDR of `10.244.0.0/16` with the supplied CNI manifest, then join one worker node.
 
-#### Question
+### Question
 
 Name the two long kubeadm init flags for the stable address and Pod network
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A6.answer`.
 
-`vi ~/A6.answer`
-
-Select **Check** or run `verifyexam A6`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -40,7 +38,7 @@ Save this line in `~/A6.answer`
 
 **Initialize the designated new host**
 
-Assume compatible kubeadm, kubelet, kubectl and a working CRI. Verify the endpoint resolves and forwards to this API node. Run the following as root on cp1 only, never as a repair of an existing cluster.
+Assume compatible kubeadm, kubelet, kubectl and a working CRI. Verify the endpoint resolves and forwards to this API node. Run the following as root on controlplane only, never as a repair of an existing cluster.
 
 ```bash
 kubeadm init --apiserver-advertise-address=10.0.0.11 \
@@ -54,21 +52,21 @@ kubectl -n kube-system get pods -o wide
 kubeadm token create --ttl 30m --print-join-command
 ```{{copy}}
 
-**Join w2**
+**Join node01**
 
 Run the generated join command as root on the worker. Preserve the token and discovery CA hash exactly. If multiple runtimes exist, append the intended --cri-socket. Keep the token out of shared logs. Return to the admin host for verification.
 
 ```bash
-kubectl wait node/w2 --for=condition=Ready --timeout=180s
+kubectl wait node/node01 --for=condition=Ready --timeout=180s
 kubectl -n kube-system rollout status deployment/coredns
 kubectl get nodes -o wide
 kubectl get pods -A -o wide
 ```{{copy}}
 
-If the join times out, test DNS and TCP 6443 from w2. A bad discovery hash points to incorrect trust material. A node that registers but stays NotReady needs kubelet and CNI diagnostics.
+If the join times out, test DNS and TCP 6443 from node01. A bad discovery hash points to incorrect trust material. A node that registers but stays NotReady needs kubelet and CNI diagnostics.
 
 Install one suitable Pod network. Installing two overlays to fix an empty /etc/cni/net.d can leave conflicting configurations. A working kubeadm init does not prove cross-node reachability.
 
 </details>
 
-Terminal help: `startexam help A6`
+Terminal help: startexam help A6

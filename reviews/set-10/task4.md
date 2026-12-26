@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A standalone Pod named api-near requires a Pod with app=batch on the same hostname. The matching batch Pod runs on three, which has team=etl:NoSchedule. Add only the approved exception. Leave the other pending Pod untouched.
+Pod `api-near` requires co-location on the same hostname as a Pod labeled `app=batch`. The matching `batch` Pod runs on node `three`, which carries taint `team=etl:NoSchedule`. Identify the taint to tolerate and the exact toleration operator required.
 
-#### Question
+### Question
 
 Give the one taint to tolerate and the precise toleration operator
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/D14.answer`.
 
-`vi ~/D14.answer`
-
-Select **Check** or run `verifyexam D14`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -85,4 +83,4 @@ The scheduler assigned api-near to three after the patch. The batch Pod without 
 
 </details>
 
-Terminal help: `startexam help D14`
+Terminal help: startexam help D14

@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### From w2, every ready backend works by Pod IP but the numeric ClusterIP times out. The same Service works from w1. Both clients have the same labels. Find the proxy responsible for the failing path.
+From worker `node01`, every `Ready` backend responds directly by Pod IP, while the Service `ClusterIP` times out. The same Service works from `controlplane`, and both clients carry identical labels.
+- Identify the node proxy component responsible for the failing path.
 
-#### Question
+### Question
 
 In a conventional kubeadm cluster which node agent installs Service forwarding rules?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J7.answer`.
 
-`vi ~/J7.answer`
-
-Select **Check** or run `verifyexam J7`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -46,10 +45,10 @@ k -n shop get svc web -o yaml
 k -n shop get endpointslice -l kubernetes.io/service-name=web -o yaml
 k -n kube-system get ds kube-proxy -o wide
 k -n kube-system get pods -l k8s-app=kube-proxy -o wide \
-  --field-selector spec.nodeName=w2
+  --field-selector spec.nodeName=node01
 ```{{copy}}
 
-With internalTrafficPolicy Local, no eligible local endpoint can explain this symptom. If the design uses a proxy replacement, go to J8. Otherwise inspect the actual proxy on w2. A random DaemonSet Pod may be on w1.
+With internalTrafficPolicy Local, no eligible local endpoint can explain this symptom. If the design uses a proxy replacement, inspect that proxy replacement's DaemonSet and agent maps. Otherwise inspect the actual proxy on node01. A random DaemonSet Pod may be on controlplane.
 
 **02   Compare desired mode with startup logs**
 
@@ -71,10 +70,10 @@ sudo ipvsadm -Ln | grep -F 10.96.12.30
 
 **Worked outcome**
 
-The w2 log says the proxy cannot reach the API after a node firewall change. Restore its approved API path, watch for successful synchronization and repeat the original ClusterIP request. A healthy process alone cannot prove this particular frontend exists.
+The node01 log says the proxy cannot reach the API after a node firewall change. Restore its approved API path, watch for successful synchronization and repeat the original ClusterIP request. A healthy process alone cannot prove this particular frontend exists.
 
 Kubernetes 1.37 defaults to iptables on Linux when no mode is chosen. IPVS is deprecated. Discover the actual mode before comparing rules. Never flush shared rules to test a theory.
 
 </details>
 
-Terminal help: `startexam help J7`
+Terminal help: startexam help J7

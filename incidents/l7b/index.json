@@ -1,6 +1,6 @@
 {
   "title": "L7b · Read the host before changing the node",
-  "description": "Native two-node lab · L7b",
+  "description": "Two-node cluster lab · L7b",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

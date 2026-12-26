@@ -1,8 +1,8 @@
-#### Repair 30   /   Attachment is permitted but the route still misses listener secure. The HTTPS listener only serves store.lab.
+HTTPRoute `orders` in namespace `shop` targets listener `secure` on Gateway `edge` in namespace `edge`, but its hostname does not match `store.lab`. Update the hostname on HTTPRoute `orders` to `store.lab` and confirm HTTPS traffic using the supplied certificate.
 
-Repair the hostname of shop/orders so it matches listener secure on edge/edge. Confirm HTTPS using the supplied certificate. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
-Select **Check** or run `verifyexam L16b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -54,4 +54,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help L16b`
+Terminal help: startexam help L16b

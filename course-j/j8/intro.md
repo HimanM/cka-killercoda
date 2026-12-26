@@ -1,14 +1,13 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The cluster has no kube-proxy Pods. Services work on w1. A client on w2 cannot reach a ClusterIP even though the target is healthy. Check whether Cilium intentionally handles forwarding.
+The cluster has no `kube-proxy` Pods. Services work on `controlplane`, while a client on worker `node01` cannot reach a `ClusterIP` even though the backend is healthy.
+- Determine how to verify whether `Cilium` handles Service forwarding.
 
-#### Question
+### Question
 
 With Cilium proxy replacement, which DaemonSet should you inspect instead?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/J8.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J8.answer`.
 
 ---
 

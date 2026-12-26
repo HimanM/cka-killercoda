@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Requests to a local Pod work. The same server on w2 works from w2 but times out from w1. A second test succeeds for small responses and stalls for large ones. Investigate the two symptoms separately.
+Requests to a local Pod succeed, while requests to the same server on worker `node01` succeed from `node01` but time out from `controlplane`. In a second test, small responses succeed while large responses stall.
+- Investigate the two symptoms separately.
 
-#### Question
+### Question
 
 Which interface parameter should you compare if only large transfers stall?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J3.answer`.
 
-`vi ~/J3.answer`
-
-Select **Check** or run `verifyexam J3`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -45,7 +44,7 @@ alias k=kubectl
 k get pods -A -o wide | grep -i flannel
 k -n kube-flannel get ds,cm
 k -n kube-flannel get cm kube-flannel-cfg -o yaml
-k get node w2 -o yaml | grep -E 'flannel|podCIDR'
+k get node node01 -o yaml | grep -E 'flannel|podCIDR'
 ```{{copy}}
 
 Substitute the discovered namespace and names. In a Kubernetes subnet-manager installation compare the cluster network, node subnet, advertised IP and actual route to the peer. On both affected hosts, run the following with the remote addresses.
@@ -74,4 +73,4 @@ Do not assume every remote flow uses the tunnel. DirectRouting can bypass encaps
 
 </details>
 
-Terminal help: `startexam help J3`
+Terminal help: startexam help J3

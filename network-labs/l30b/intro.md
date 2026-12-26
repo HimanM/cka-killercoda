@@ -1,6 +1,6 @@
-#### Network 18   /   A planned migration removed the Flannel DaemonSet. New sandbox errors still mention flannel.
+The Flannel DaemonSet `kube-flannel-ds` in namespace `kube-flannel` is missing. Restore it using `~/fault/flannel.yaml`, create a new BusyBox Pod named `fresh` in namespace `drill`, and verify cluster DNS resolution from Pod `fresh`.
 
-Restore the missing Flannel agent with ~/fault/flannel.yaml. Create another BusyBox Pod named fresh in drill and verify DNS from it. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+Use cluster context `kind-exam` (environment file `~/fault/env`) on single node `exam-control-plane`. Keep Pod `probe` in namespace `drill` intact.
 
 ---
 

@@ -1,6 +1,6 @@
-#### In this disposable lab only, generate a fresh admin.conf in /root/issued using ~/cluster.yaml. Install it as learner’s default kubectl configuration. Keep the system admin.conf and the existing CA intact. Prove administrative access from learner’s login shell.
+Using `~/cluster.yaml`, generate a fresh `admin.conf` in `/root/issued` and install it as the default kubeconfig for Linux user `learner`. Keep `/etc/kubernetes/admin.conf` and the existing cluster CA intact, and verify administrative cluster access from `learner`'s login shell.
 
-Select **Check** or run `verifyexam A32`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -57,7 +57,7 @@ kubectl auth can-i create namespaces
 exit
 ```{{copy}}
 
-Expect yes. This credential is privileged. Use it only for the specifically authorized administrator in this disposable exercise. For ordinary users, issue restricted credentials as in A31.
+Expect yes. This credential is privileged. Use it only for the specifically authorized administrator in this disposable exercise. For ordinary users, issue restricted credentials with a minimal Role and RoleBinding.
 
 **Check the active context and its user**
 
@@ -75,4 +75,4 @@ contexts:
 
 </details>
 
-Terminal help: `startexam help A32`
+Terminal help: startexam help A32

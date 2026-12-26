@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   A claim named scratch in dev uses a StorageClass with WaitForFirstConsumer. It remains Pending with no Pods using it. Create a consumer without bypassing the scheduler.
+PersistentVolumeClaim `scratch` in namespace `dev` uses a StorageClass with `WaitForFirstConsumer` and remains `Pending` with no Pods using it. Create a consuming Pod without bypassing the scheduler.
 
-#### Question
+### Question
 
 Which exact Pod spec field bypasses scheduling and must be avoided?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X25a.answer`.
 
-`vi ~/X25a.answer`
-
-Select **Check** or run `verifyexam X25a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X25a.answer`
 nodeName
 ```{{copy}}
 
-**Answer A   Generate the Pod and add a mount**
+**Generate the Pod and add a mount**
 
 ```bash
 alias k=kubectl
@@ -76,4 +74,4 @@ If Pending persists, inspect both the Pod and claim events. Use nodeSelector whe
 
 </details>
 
-Terminal help: `startexam help X25a`
+Terminal help: startexam help X25a

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 18   /   The name is now correct but web selects app=wrong. No healthy backend receives the request.
+The name is now correct but `web` selects `app=wrong`. No healthy backend receives the request.
 
-#### Question
+### Question
 
 The backend Pods have app=web. Give the repaired selector in key=value form
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L42b.answer`.
 
-`vi ~/L42b.answer`
-
-Select **Check** or run `verifyexam L42b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,4 +51,4 @@ A reference can resolve to an existing Service with zero ready endpoints. Inspec
 
 </details>
 
-Terminal help: `startexam help L42b`
+Terminal help: startexam help L42b

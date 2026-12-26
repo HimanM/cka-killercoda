@@ -1,6 +1,11 @@
-#### A separate three-voter store runs on 127.0.0.1 at ports 16379, 16389 and 16399. Transfer leadership to a different healthy voter. Preserve all members and marker=before. Commit handoff=done after the transfer. Never use the kubeadm store on 2379.
+A separate `3`-voter `etcd` store listens on `127.0.0.1` at ports `16379`, `16389`, and `16399`:
+- Transfer leadership to a different healthy voting member.
+- Preserve all existing members and keep `marker=before`.
+- Commit `handoff=done` after the transfer.
 
-Select **Check** or run `verifyexam T29`.
+Do not use or modify the `kubeadm` `etcd` store on port `2379`.
+
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -60,4 +65,4 @@ command:
 
 </details>
 
-Terminal help: `startexam help T29`
+Terminal help: startexam help T29

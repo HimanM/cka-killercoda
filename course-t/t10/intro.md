@@ -1,6 +1,6 @@
-#### In shop the app container of Deployment checkout restarts after a command edit. Capture its previous log before replacing the Pod.
+In namespace `shop`, container `app` of Deployment `checkout` restarts after a command edit. Capture its previous terminated log to `~/previous.log` before replacing the Pod, then repair Deployment `checkout` so both containers become `Ready`.
 
-Save that log to ~/previous.log. Restore both containers to Ready. Keep their names and images.
+Keep both container names and images intact in Deployment `checkout`.
 
 ---
 

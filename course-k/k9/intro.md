@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A second attempt starts with AlreadyExists errors. Another attempt shows an empty endpoint list and a third gives a perfect configuration score with failed requests. Recover the practice workflow safely.
+A repeated attempt reports `AlreadyExists` errors, another shows an empty Endpoints list, and a third passes configuration checks while live requests fail. Decide how to reset to a pristine lab environment.
 
-#### Question
+### Question
 
 Safest way to obtain a pristine attempt, reuse or fresh?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/K9.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/K9.answer`.
 
 ---
 

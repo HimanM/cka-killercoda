@@ -1,10 +1,10 @@
 **q1 · Placement**
 
-**Namespace** `place`
+**Namespace:** `place`
 
-#### Find the node running Pod cache and its hostname label. Add a nodeSelector for that hostname to Deployment index. Do not set nodeName or edit nodes.
+Find the node running Pod `cache` in namespace `place` and read its `kubernetes.io/hostname` label. Add a `nodeSelector` for that hostname to Deployment `index` in namespace `place`. Do not set `nodeName` or edit nodes.
 
-Use Deployment Pod templates. Wait for cache to be scheduled before Q1. Do not change nodes.
+Use Deployment Pod templates in namespace `place`. Wait for Pod `cache` to be scheduled before starting. Do not change nodes.
 
 ---
 

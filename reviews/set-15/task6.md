@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### All ready backends respond directly but one node misses the Service. Identify the active forwarding mechanism before reading a packet table. Use the affected node for the local checks.
+All `Ready` backend Pods respond directly by Pod IP, but one node fails to forward traffic to the Service `ClusterIP`.
+- Identify the active forwarding mechanism before inspecting packet-forwarding rules on the affected node.
 
-#### Question
+### Question
 
 Which kube-system DaemonSet should be checked first in standard kubeadm, then which common eBPF replacement?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J27.answer`.
 
-`vi ~/J27.answer`
-
-Select **Check** or run `verifyexam J27`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -58,7 +57,7 @@ nftables · Read nft list ruleset. Native kube-proxy nftables became stable in v
 
 IPVS · Inspect the virtual server and real servers with ipvsadm -Ln where installed. Also inspect supporting iptables rules. This mode has been deprecated since v1.35.  
 
-eBPF replacement · Use the implementation’s status and Service maps on the affected agent. J8 shows the Cilium commands. Do not infer missing connectivity from absent iptables chains.  
+eBPF replacement · Use the implementation’s status and Service maps on the affected agent. Inspect the Cilium agent status and Service list directly. Do not infer missing connectivity from absent iptables chains.  
 
 **02   Compare the same backend inventory**
 
@@ -75,4 +74,4 @@ Reading rules is diagnostic. Flushing rules or forcing a different proxy mode ca
 
 </details>
 
-Terminal help: `startexam help J27`
+Terminal help: startexam help J27

@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Client probe in tools cannot open web.shop on TCP 80. Decide what to inspect in the first two minutes. Assume the client image has wget and nslookup. Run each test from that client.
+Pod `probe` in namespace `tools` cannot reach `web.shop` on `TCP` port `80`.
+- Determine what to inspect first using `wget` and `nslookup` from `probe`.
 
-#### Question
+### Question
 
 Backend listens on 8080. Give the two numeric ports to test, direct Pod then Service
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J1.answer`.
 
-`vi ~/J1.answer`
-
-Select **Check** or run `verifyexam J1`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -48,7 +47,7 @@ k -n tools describe pod probe
 k get ds -A
 ```{{copy}}
 
-For FailedCreatePodSandBox, inspect the affected node and its agent logs. On that host use sudo journalctl -u kubelet -n 60 and sudo ls -l /etc/cni/net.d. For an unreachable API, start with T1 and crictl on the correct control plane.
+For FailedCreatePodSandBox, inspect the affected node and its agent logs. On that host use sudo journalctl -u kubelet -n 60 and sudo ls -l /etc/cni/net.d. For an unreachable API, check the control-plane runtime with crictl.
 
 **02   Pod IP, Service IP and port**
 
@@ -80,4 +79,4 @@ Use the cluster’s actual domain. A default-deny egress rule can block DNS as w
 
 </details>
 
-Terminal help: `startexam help J1`
+Terminal help: startexam help J1

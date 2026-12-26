@@ -1,6 +1,6 @@
-#### On the public GatewayClass, build shop/edge and an HTTPRoute for store.lab/api. The backend is shop/api on Service port 80. Preserve the URL and demonstrate a successful response.
+On GatewayClass `public`, build Gateway `edge` and an HTTPRoute in namespace `shop` for `store.lab` path `/api` targeting Service `api` in namespace `shop` on port `80`. Preserve the URL path and demonstrate a successful response.
 
-Use GatewayClass public. Create shop/edge and shop/store with listener http on 80, host store.lab and PathPrefix /api to api:80. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Use GatewayClass `public` to create Gateway `edge` and HTTPRoute `store` in namespace `shop` with listener `http` on port `80`, hostname `store.lab`, and `PathPrefix` `/api` to Service `api` on port `80`. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
 ---
 

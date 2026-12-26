@@ -1,16 +1,15 @@
 **T26 · Two identical names, two different objects**
 
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The restored checkout namespace contains invoice with batch=may. A replacement created after the snapshot also carried that value. Prove that the original object returned. This exercise uses a fresh disposable cluster with one local member.
+In namespace `checkout`, a restored ConfigMap `invoice` contains `batch=may`, and a replacement object created after the snapshot also had `batch=may`.
+- Identify the immutable metadata field that proves the original object returned.
 
-#### Question
+### Question
 
 Immutable metadata field that distinguishes the two objects
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/T26.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T26.answer`.
 
 ---
 

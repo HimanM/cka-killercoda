@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 34   /   A log reader is running but silent. The writer reports successful writes.
+A log reader is running but silent. The writer reports successful writes.
 
-#### Question
+### Question
 
 Name the shared ephemeral volume type and the container field mapping paths
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L20a.answer`.
 
-`vi ~/L20a.answer`
-
-Select **Check** or run `verifyexam L20a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ Compare volume names and filenames. Both containers need the same volume. Mount 
 
 </details>
 
-Terminal help: `startexam help L20a`
+Terminal help: startexam help L20a

@@ -1,8 +1,8 @@
-**Namespace** `place`
+**Namespace:** `place`
 
-#### Give Deployment near required Pod affinity for role=cache in its own namespace, using matchLabels and hostname topology. Do not hard-code a node.
+Give Deployment `near` in namespace `place` required Pod affinity for `role=cache` in its own namespace using `matchLabels` and `kubernetes.io/hostname` topology. Do not hard-code a node.
 
-Use Deployment Pod templates. Wait for cache to be scheduled before Q1. Do not change nodes.
+Use Deployment Pod templates in namespace `place`. Wait for Pod `cache` to be scheduled before starting. Do not change nodes.
 
 ---
 

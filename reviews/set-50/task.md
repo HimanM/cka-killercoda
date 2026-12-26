@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   The shop/web Deployment switched to a missing tag. Roll it back to the verified second revision. Preserve configuration changes outside the Pod template.
+Deployment `web` in namespace `shop` switched to a missing image tag. Roll it back to revision `2` while preserving configuration changes outside the Pod template.
 
-#### Question
+### Question
 
 Give the rollout undo flag for the requested revision
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X20a.answer`.
 
-`vi ~/X20a.answer`
-
-Select **Check** or run `verifyexam X20a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X20a.answer`
 --to-revision=2
 ```{{copy}}
 
-**Answer A   Inspect the revision before undoing it**
+**Inspect the revision before undoing it**
 
 ```bash
 alias k=kubectl
@@ -54,4 +52,4 @@ Verify the image and application response. A rollback restores a Pod template. I
 
 </details>
 
-Terminal help: `startexam help X20a`
+Terminal help: startexam help X20a

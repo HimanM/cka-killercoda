@@ -1,8 +1,8 @@
-#### Repair 02   /   Three old replicas occupy all three slots. An update permits one extra Pod and zero unavailable. Finish while keeping two healthy replicas.
+Deployment `web` in namespace `shop` is stalled mid-rollout under ResourceQuota `slots` (`3` Pods maximum). Complete the rollout to `3` updated replicas while keeping ResourceQuota `slots` unchanged and maintaining at least `2` available replicas during the update.
 
-In shop, finish the web rollout with three updated replicas. Keep the three-slot quota. Allow zero surge and at most one unavailable.
+Allow zero surge and at most one unavailable Pod in the rolling update strategy of Deployment `web` in namespace `shop`.
 
-Select **Check** or run `verifyexam L1b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -45,4 +45,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help L1b`
+Terminal help: startexam help L1b

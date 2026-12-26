@@ -1,8 +1,8 @@
-#### Repair 22   /   The ConfigMap contains MODE=prod but the process still prints dev.
+In namespace `shop`, ConfigMap `settings` defines `MODE` as `prod`, while Deployment `web` still runs with `dev`. Reconcile Deployment `web` with ConfigMap `settings` without hardcoding `MODE` and verify `prod` inside the running Pod.
 
-Reconcile shop/web with its ConfigMap without hardcoding MODE. Verify prod inside the running Pod.
+Preserve the `envFrom` reference to ConfigMap `settings` on Deployment `web` in namespace `shop`.
 
-Select **Check** or run `verifyexam L14b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -45,4 +45,4 @@ env:
 
 </details>
 
-Terminal help: `startexam help L14b`
+Terminal help: startexam help L14b

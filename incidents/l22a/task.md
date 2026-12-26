@@ -1,8 +1,8 @@
-#### Repair 41   /   The API moved to 10.0.0.12. Its leaf certificate covers only 10.0.0.11. Retain the original CA.
+Using the training CA in `~/pki`, issue a new `~/pki/server.crt` covering IP SAN `10.0.0.12` with the existing `~/pki/server.key` while retaining `~/pki/ca.crt` and `~/pki/ca.key`.
 
-Adapted lab. Use the training CA in ~/pki to issue server.crt for 10.0.0.12 with the existing server.key. Do not modify cluster PKI.
+Modify only files in `~/pki` and do not change cluster PKI.
 
-Select **Check** or run `verifyexam L22a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -45,4 +45,4 @@ command:
 
 </details>
 
-Terminal help: `startexam help L22a`
+Terminal help: startexam help L22a

@@ -1,0 +1,21 @@
+{
+  "title": "T40 · Fix CrashLoopBackOff from a ConfigMap mount mismatch",
+  "description": "Cluster exercise · T40",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "T40 · Hands-on",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ]
+  }
+}

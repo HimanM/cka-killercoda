@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 22   /   Gateway resources appear in discovery. Class status stays Pending and no proxy appears.
+Gateway resources appear in discovery. Class status stays `Pending` and no proxy appears.
 
-#### Question
+### Question
 
 Which GatewayClass spec field must match the running implementation?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L44b.answer`.
 
-`vi ~/L44b.answer`
-
-Select **Check** or run `verifyexam L44b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,4 +51,4 @@ Installing definitions registers types. Installing and configuring a controller 
 
 </details>
 
-Terminal help: `startexam help L44b`
+Terminal help: startexam help L44b

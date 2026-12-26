@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   Bind an existing ClusterRole named reports-view to the audit ServiceAccount from tools. Grant access in reports only. Prove that it can read Pods in reports and cannot do so in shop.
+Bind existing ClusterRole `reports-view` to ServiceAccount `audit` from namespace `tools`. Grant access in namespace `reports` only. Confirm it can read Pods in namespace `reports` and cannot do so in namespace `shop`.
 
-#### Question
+### Question
 
 Give the binding kind, binding namespace and subject namespace
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X6a.answer`.
 
-`vi ~/X6a.answer`
-
-Select **Check** or run `verifyexam X6a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X6a.answer`
 RoleBinding reports tools
 ```{{copy}}
 
-**Answer A   Bind in the destination**
+**Bind in the destination**
 
 ```bash
 alias k=kubectl
@@ -65,4 +63,4 @@ rules:
 
 </details>
 
-Terminal help: `startexam help X6a`
+Terminal help: startexam help X6a

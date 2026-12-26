@@ -1,6 +1,9 @@
-#### In the production overlay, set the nginx container memory limit to 256Mi. The base might gain a sidecar later. Compare a named strategic merge patch with a positional JSON patch that verifies the selected item.
+Update Kustomize overlay `~/cka-mock/05/overlays/prod` without modifying `base`:
+- Keep `4` replicas of Deployment `web` in namespace `prod`, image `nginx:1.28`, the `200m` CPU request on container `nginx`, and the generated `MODE=prod` ConfigMap `runtime` reference.
+- Add a `256Mi` memory limit to container `nginx`.
+- Render the overlay and save it to `/tmp/final.yaml`.
 
-Use ~/cka-mock/05. Update overlays/prod only. Keep the CPU request, generated MODE, four replicas and image. Render to /tmp/final.yaml.
+Work from `~/cka-mock/05` and modify only `overlays/prod`.
 
 ---
 

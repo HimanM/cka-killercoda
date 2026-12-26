@@ -1,9 +1,9 @@
-#### Native two-node lab. This lab stages a scheduling outage. Recover Pod waiting in cka-proof without recreating the workload. Inspect /root/cka-recovery.
+Pod `waiting` in namespace `cka-proof` remains `Pending` with no scheduling events. On `controlplane`, inspect `/root/cka-recovery` and restore scheduling so Pod `waiting` starts without recreating the workload.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Preserve Pod `waiting` and ConfigMap `original` in namespace `cka-proof`.
 
 ---
 
-**Native two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.
+**Two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.
 
 Wait for **Ready** before working. Open the first step for **Check** and hints. If setup fails, inspect `~/.cka-start/setup.log`.

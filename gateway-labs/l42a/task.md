@@ -1,8 +1,8 @@
-#### Gateway 17   /   The route names web-typo. Resolve BackendNotFound without creating another Service.
+In namespace `cka-gw`, HTTPRoute `shop` reports `BackendNotFound` because it references `web-typo`. Repair HTTPRoute `shop` to reference Service `web` on port `80` without creating another Service.
 
-Repair cka-gw/shop to reference web on its published port 80. Leave the existing Service intact. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
-Select **Check** or run `verifyexam L42a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,4 +53,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help L42a`
+Terminal help: startexam help L42a

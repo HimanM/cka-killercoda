@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Reserve w2 for batch work in a disposable lab. Existing general Pods may remain. A new batch Pod must run only on a batch node. Verify the rule without evicting existing Pods.
+Reserve a worker node for `batch` workloads without evicting existing general Pods, and ensure new `batch` Pods run only on a dedicated `batch` node.
 
-#### Question
+### Question
 
 Give the taint and the additional Pod field for selecting a dedicated node by exact labels
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/D8.answer`.
 
-`vi ~/D8.answer`
-
-Select **Check** or run `verifyexam D8`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -41,9 +39,9 @@ dedicated=batch:NoSchedule nodeSelector
 **Apply the two halves deliberately**
 
 ```bash
-kubectl describe node w2 | grep -A3 Taints
-kubectl label node w2 pool=batch
-kubectl taint node w2 dedicated=batch:NoSchedule
+kubectl describe node node01 | grep -A 3 Taints
+kubectl label node node01 pool=batch
+kubectl taint node node01 dedicated=batch:NoSchedule
 ```{{copy}}
 
 **dedicated.yaml**
@@ -82,12 +80,12 @@ NoExecute · New placements are blocked and existing non-tolerating Pods can be 
 kubectl apply -f dedicated.yaml
 kubectl -n shop get pod dedicated -o wide
 # After the exercise, only if you added both entries
-kubectl taint node w2 dedicated=batch:NoSchedule-
-kubectl label node w2 pool-
+kubectl taint node node01 dedicated=batch:NoSchedule-
+kubectl label node node01 pool-
 ```{{copy}}
 
 Exists ignores the value and must omit value. Equal must match the requested value. A toleration cannot override another unmatched taint or force the scheduler to select a particular node.
 
 </details>
 
-Terminal help: `startexam help D8`
+Terminal help: startexam help D8

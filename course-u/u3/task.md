@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The question asks you to save a Service manifest, change a live Deployment and record its first error. Decide which verbs are safe for each part before entering commands.
+A task asks you to save a Service manifest without applying it, update an existing Deployment, and capture its previous container error log. Choose the appropriate kubectl flag and subcommands before running anything.
 
-#### Question
+### Question
 
 Flag for local output only, verb for changing an existing resource in an editor, verb for reading output
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/U3.answer`.
 
-`vi ~/U3.answer`
-
-Select **Check** or run `verifyexam U3`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -97,4 +95,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help U3`
+Terminal help: startexam help U3

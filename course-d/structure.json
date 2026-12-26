@@ -1,6 +1,6 @@
 {
   "title": "Scheduling",
-  "description": "23 scenarios",
+  "description": "26 scenarios",
   "items": [
     {
       "path": "d1"
@@ -70,6 +70,15 @@
     },
     {
       "path": "d23"
+    },
+    {
+      "path": "d24"
+    },
+    {
+      "path": "d25"
+    },
+    {
+      "path": "d26"
     }
   ]
 }

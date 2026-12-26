@@ -1,8 +1,8 @@
-#### Repair 19   /   A DaemonSet has a lower desired count than expected. One labeled worker has no agent.
+Both `exam-control-plane` and `exam-worker` have label `pool=monitor`, but DaemonSet `agent` in namespace `drill` schedules on only one node. Update DaemonSet `agent` so it covers both nodes without modifying either node or removing its `nodeSelector`.
 
-Two nodes have pool=monitor. Make the agent DaemonSet cover both without changing either node. Retain its selector. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+Use cluster context `kind-exam` (environment file `~/fault/env`) with nodes `exam-control-plane` and `exam-worker`. Retain the `pool=monitor` selector on DaemonSet `agent`.
 
-Select **Check** or run `verifyexam L13a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -43,4 +43,4 @@ tolerations:
 
 </details>
 
-Terminal help: `startexam help L13a`
+Terminal help: startexam help L13a

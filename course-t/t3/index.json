@@ -1,6 +1,6 @@
 {
   "title": "T3 · A static Pod never starts",
-  "description": "Native two-node lab · T3",
+  "description": "Two-node cluster lab · T3",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

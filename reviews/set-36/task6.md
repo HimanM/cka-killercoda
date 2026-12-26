@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Install the P18 overlay on a disposable cluster. Change COLOR to green. A second edit sets includeSelectors to true and the Deployment update fails. Keep the original Deployment UID and preserve team=orders on its Pods.
+The `blue` release from overlay `~/cka-mock/05/west` is already installed in namespace `dev` (`west-web` with Pod template label `team=orders`). Updating `COLOR` to `green` and setting `includeSelectors` to `true` causes the Deployment update to fail. Identify which Deployment field rejects the new selector while preserving the Deployment UID and label `team=orders`.
 
-#### Question
+### Question
 
 Which field makes the existing Deployment reject a new selector? Give its path beginning with spec
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/P19.answer`.
 
-`vi ~/P19.answer`
-
-Select **Check** or run `verifyexam P19`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -81,4 +79,4 @@ A multi-object apply can partially succeed. Check the Service selector as well a
 
 </details>
 
-Terminal help: `startexam help P19`
+Terminal help: startexam help P19

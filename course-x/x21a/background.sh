@@ -1,8 +1,9 @@
 #!/bin/bash
 set -eu
 umask 077
-export PATH="$HOME/.local/bin:$PATH"
-mkdir "$HOME/.cka-start"
+export PATH="$HOME/.local/bin:/usr/local/bin:$PATH"
+mkdir -p "$HOME/.cka-start"
+rm -f "$HOME/.cka-start/ready" "$HOME/.cka-start/failed"
 exec >"$HOME/.cka-start/setup.log" 2>&1
 trap 'touch "$HOME/.cka-start/failed"' EXIT
 for tool in python3 git curl openssl; do
@@ -12,13 +13,16 @@ for tool in python3 git curl openssl; do
         break
     fi
 done
+rm -rf "$HOME/cka-killercoda"
 git clone --depth 1 --branch main https://github.com/HimanM/cka-killercoda.git "$HOME/cka-killercoda"
 cd "$HOME/cka-killercoda"
 python3 exam.py install
-for n in $(seq 1 60); do
-    if kubectl --request-timeout=3s get --raw=/readyz 2>/dev/null | grep -qx ok; then break; fi
+ready=0
+for n in $(seq 1 90); do
+    if kubectl --request-timeout=3s get --raw=/readyz 2>/dev/null | grep -qx ok; then ready=1; break; fi
     sleep 2
 done
+test "$ready" -eq 1
 startexam X21a --yes
 # Print the first task only. Leave launcher, hint and grading commands in the text file.
 test -s "$HOME/X21a.txt"

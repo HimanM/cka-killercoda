@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### An interrupted kubeadm initialization left a healthy local etcd and static API Pod. Determine how far initialization reached. A second host has lost its CA keys and all etcd data. Explain why the two cases need different decisions.
+An interrupted kubeadm initialization left a healthy local etcd and static API server Pod; determine how far initialization progressed. On a second host that lost both its CA keys and etcd data, determine why a different recovery decision is required.
 
-#### Question
+### Question
 
 Endpoint for API readiness, then the ConfigMap confirming cluster config upload
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/A16.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A16.answer`.
 
 ---
 

@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   A retained 5Gi PV named db-old cannot bind to a replacement claim. The new PVC requests 8Gi. The former claim is gone. The application only requires 5Gi.
+A `Released` `5Gi` PersistentVolume named `db-old` cannot bind to a replacement PersistentVolumeClaim that requests `8Gi`. The former claim is gone and the application only requires `5Gi`.
 
-#### Question
+### Question
 
 Give the maximum compatible request and reclaim policy that protects this volume
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X27b.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X27b.answer`.
 
 ---
 

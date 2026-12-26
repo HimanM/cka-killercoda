@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Upgrade the first control plane from 1.36 to the lab’s 1.37 patch on Debian. Keep packages pinned. Explain how the next worker differs.
+Upgrade the first control-plane node from Kubernetes `1.36` to the target `1.37` patch release on Debian while keeping packages pinned, and identify how upgrading a worker node differs.
 
-#### Question
+### Question
 
 Give the kubeadm upgrade subcommands for first control plane and worker, in order
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/A8.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A8.answer`.
 
 ---
 

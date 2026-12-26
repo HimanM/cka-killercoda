@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A lab owner wants to replace Flannel. A separate production team asks whether the same steps apply while preserving workloads. Separate teardown, installation and migration.
+When decommissioning or replacing a CNI plugin such as Flannel on a Kubernetes node, identify the standard node directory containing the CNI configuration files.
 
-#### Question
+### Question
 
 Which standard node directory contains the old CNI configuration files?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N22.answer`.
 
-`vi ~/N22.answer`
-
-Select **Check** or run `verifyexam N22`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -79,4 +77,4 @@ Keep the rollback copy. Never flush a node’s entire firewall, remove all plugi
 
 </details>
 
-Terminal help: `startexam help N22`
+Terminal help: startexam help N22

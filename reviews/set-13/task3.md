@@ -1,18 +1,16 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The API accepted the route file. No request reaches the backend. Interpret the following abbreviated status and identify the next command before editing anything.
+An `HTTPRoute` was accepted by the API server, but no requests reach the backend. Its status reports `Accepted=True` and `ResolvedRefs=False` with reason `BackendNotFound` for `Service` `web`. Identify the backend kind and name to inspect.
 
-The intended parent reports Accepted=True and ResolvedRefs=False, reason BackendNotFound for Service web.
+Parent status reports `Accepted=True` and `ResolvedRefs=False` with reason `BackendNotFound` for `Service` `web`.
 
-#### Question
+### Question
 
 Accepted=True and ResolvedRefs=False with BackendNotFound for web. Which backend kind and name should be checked?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/G8.answer`.
 
-`vi ~/G8.answer`
-
-Select **Check** or run `verifyexam G8`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -80,7 +78,7 @@ Signal · Interpretation
 
 BackendNotFound · Confirm the referenced kind, namespace, name and Service port. Fix the typo, then check the updated condition.  
 
-RefNotPermitted · Ask the target namespace owner for the specific permission in G7.  
+RefNotPermitted · Create or request a `ReferenceGrant` in the target namespace permitting the route's namespace.  
 
 No fresh conditions · Read the class, controller replica count, image, watch scope and logs. Check whether the implementation owns this route.  
 
@@ -90,4 +88,4 @@ Do not edit status. After a spec edit, match observedGeneration to the new gener
 
 </details>
 
-Terminal help: `startexam help G8`
+Terminal help: startexam help G8

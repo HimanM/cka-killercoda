@@ -1,6 +1,6 @@
 {
   "title": "X1b · A worker stops accepting Pods",
-  "description": "Native two-node lab · X1b",
+  "description": "Two-node cluster lab · X1b",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

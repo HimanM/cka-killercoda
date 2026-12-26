@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 15   /   Allow attachment to listener http only from namespaces labeled gateway-access=allowed. The route is in apps.
+Allow attachment to listener `http` only from namespaces labeled `gateway-access=allowed`. The route is in `apps`.
 
-#### Question
+### Question
 
 Give the allowedRoutes namespaces.from value and label in key=value form
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L41a.answer`.
 
-`vi ~/L41a.answer`
-
-Select **Check** or run `verifyexam L41a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ Apply the label only when delegated that permission. Use the listener selector i
 
 </details>
 
-Terminal help: `startexam help L41a`
+Terminal help: startexam help L41a

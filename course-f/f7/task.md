@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### On the assigned host, find all Running Pods on w2 that have app=web and a tier of frontend or api. Save the names in shop one per line. Preserve the original context.
+Find all `Running` Pods on node `w2` in namespace `shop` with labels `app=web` and `tier` set to `frontend` or `api`, and save their names one per line. Preserve the current context.
 
-#### Question
+### Question
 
 Two field selector terms in order, node then phase, separated by a comma
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/F7.answer`.
 
-`vi ~/F7.answer`
-
-Select **Check** or run `verifyexam F7`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -97,4 +95,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help F7`
+Terminal help: startexam help F7

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   A Pod named checkout has app and shipper containers. Save only lines containing literal [fatal] from the previous app instance into /tmp/last-fatal.
+Pod `checkout` has containers `app` and `shipper`. Save only lines containing literal `[fatal]` from the previous instance of container `app` into `/tmp/last-fatal`.
 
-#### Question
+### Question
 
 Give the log flag for the failed instance and the short grep flag for literal matching
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X4a.answer`.
 
-`vi ~/X4a.answer`
-
-Select **Check** or run `verifyexam X4a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X4a.answer`
 --previous -F
 ```{{copy}}
 
-**Answer A   Pin both the container and the instance**
+**Pin both the container and the instance**
 
 ```bash
 alias k=kubectl
@@ -67,4 +65,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help X4a`
+Terminal help: startexam help X4a

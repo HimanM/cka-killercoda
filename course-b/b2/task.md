@@ -1,8 +1,8 @@
-#### A maintenance action removed the node networking DaemonSet after a successful baseline. Existing traffic may still work. Recover the missing component from the supplied manifest without rebuilding the cluster.
+A maintenance action removed the Flannel node-networking DaemonSet after baseline setup, though existing traffic may still work. Reapply `~/fault/flannel.yaml` on cluster context `kind-exam` (environment file `~/fault/env`) without rebuilding the cluster, create a BusyBox Pod named `fresh` in namespace `drill`, and verify DNS resolution from both `probe` and `fresh`.
 
-Restore the missing Flannel agent with ~/fault/flannel.yaml. Create another BusyBox Pod named fresh in drill and verify DNS from it. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+This single-node `kind` cluster runs only `exam-control-plane` in context `kind-exam` (environment file `~/fault/env`). Restore `kube-flannel-ds` in namespace `kube-flannel` using `~/fault/flannel.yaml`, create Pod `fresh` (image `busybox:1.36`) in namespace `drill`, and verify name resolution from both `probe` and `fresh`.
 
-Select **Check** or run `verifyexam B2`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -24,9 +24,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-Only in the dedicated lab. Run `source ~/fault/env` and confirm `kind-exam` first.
-
-
+Only in the dedicated lab. Source `~/fault/env` and confirm context `kind-exam` first.
 
 ```bash
 kubectl apply -f ~/fault/flannel.yaml
@@ -56,4 +54,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help B2`
+Terminal help: startexam help B2

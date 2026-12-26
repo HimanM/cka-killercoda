@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 03   /   Create Gateway edge with exactly one HTTP listener, http on port 80 for app.example.com.
+Create Gateway `edge` with exactly one HTTP listener, `http` on port `80` for `app.example.com`.
 
-#### Question
+### Question
 
 Give listener name, protocol, port and hostname
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L35a.answer`.
 
-`vi ~/L35a.answer`
-
-Select **Check** or run `verifyexam L35a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ Use the first G2 document. Check gatewayClassName, listener name, hostname and p
 
 </details>
 
-Terminal help: `startexam help L35a`
+Terminal help: startexam help L35a

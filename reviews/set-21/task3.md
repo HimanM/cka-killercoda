@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 21   /   A worker was terminated after its memory limit dropped. Decide whether the event was a container OOM or node eviction.
+A worker was terminated after its memory limit dropped. Decide whether the event was a container OOM or node eviction.
 
-#### Question
+### Question
 
 Name the container termination reason for an OOM then the Pod-level eviction reason
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L14a.answer`.
 
-`vi ~/L14a.answer`
-
-Select **Check** or run `verifyexam L14a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ Check lastState.terminated.reason, current limits and node pressure. If the last
 
 </details>
 
-Terminal help: `startexam help L14a`
+Terminal help: startexam help L14a

@@ -1,6 +1,6 @@
-#### Repair 15   /   Claim reports is Pending. Its class delays binding and a consumer names a node directly.
+In namespace `shop`, PersistentVolumeClaim `reports` uses a `WaitForFirstConsumer` StorageClass and remains `Pending` because Pod `reports` sets `nodeName` directly. Replace Pod `reports` using `~/reports.yaml` as a starting point with a `nodeSelector` for the worker hostname (`kubernetes.io/hostname`) instead of `nodeName`.
 
-In shop replace the reports Pod using nodeSelector for the worker hostname. Keep PVC reports, its class and the mount at /reports. Use ~/reports.yaml as a starting point.
+Keep PersistentVolumeClaim `reports`, its StorageClass, and the volume mount at `/reports` unchanged.
 
 ---
 

@@ -14,11 +14,11 @@ def prompt(key):
     c=BANK[key]
     out=[key+'   /   '+c['title'],c['prompt'],c.get('note','')]
     if c['mode']=='decision':
-        out.insert(1, 'Written checkpoint. Scenario files and resources are not provisioned. Do not change the cluster.')
+        out.insert(1, 'Written checkpoint. No cluster resources are provisioned. Do not change the cluster.')
         out+=[
-              c['challenge'],f'Write only the requested words in order, separated by spaces. Use vi ~/{key}.answer']
+              c['challenge'],f'Write only the requested values in order, separated by spaces with exact capitalization, to ~/{key}.answer']
     elif c['mode']=='fault':
-        out+=['Use only the dedicated kind cluster. Run source ~/fault/env in this terminal before working.']
+        out+=['Use cluster context kind-exam (environment file ~/fault/env).']
     else:
         out+=['Check object names and namespaces. Allow workloads time to start. Prove runtime behavior separately.']
     out+=[f'Fresh playground after install: startexam {key}\nRead: cat ~/{key}.txt\nVerify: verifyexam {key}\nHint: startexam tip {key}    Solution: startexam help {key}']

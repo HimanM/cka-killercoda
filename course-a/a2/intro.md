@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### On a kubeadm lab node, the serving certificate expired. In a second exercise, the pair is missing but the original CA and saved cluster configuration are intact. Repair only the affected files.
+On a kubeadm node, the API server serving certificate has expired. In a second scenario, the serving certificate pair is missing while the original CA and saved cluster configuration remain intact. Repair only the affected files.
 
-#### Question
+### Question
 
 kubeadm certs subcommand for an expired intact pair, then init phase group for a missing pair
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/A2.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A2.answer`.
 
 ---
 

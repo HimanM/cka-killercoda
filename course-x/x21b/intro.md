@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   Create a new Secret named invoice using the exact contents of /opt/lab/token as the key api-token. Prove the key exists without displaying the secret.
+Create a new Secret named `invoice` using the exact contents of `/opt/lab/token` as key `api-token`, and prove the key exists without displaying the secret value.
 
-#### Question
+### Question
 
 Give the kubectl create secret file flag, including the explicit key and path
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X21b.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X21b.answer`.
 
 ---
 

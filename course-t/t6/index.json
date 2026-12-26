@@ -1,6 +1,6 @@
 {
   "title": "T6 · Switch storage and prove recovery",
-  "description": "Native two-node lab · T6",
+  "description": "Two-node cluster lab · T6",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

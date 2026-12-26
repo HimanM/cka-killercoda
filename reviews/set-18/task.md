@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 06   /   Service catalog has an IP but its slices contain no addresses. The intended Pods are Ready and carry app=catalog.
+Service `catalog` has an IP but its slices contain no addresses. The intended Pods are `Ready` and carry `app=catalog`.
 
-#### Question
+### Question
 
 Give the required selector in key=value form
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L4a.answer`.
 
-`vi ~/L4a.answer`
-
-Select **Check** or run `verifyexam L4a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ Compare every selector requirement with the Pod labels. Correct the wrong value 
 
 </details>
 
-Terminal help: `startexam help L4a`
+Terminal help: startexam help L4a

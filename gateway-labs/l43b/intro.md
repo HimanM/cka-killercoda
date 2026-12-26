@@ -1,6 +1,6 @@
-#### Gateway 20   /   An existing class has no current acceptance. The authorized task says the controller Deployment was scaled to zero. Restore one replica.
+GatewayClass `cka-eg` and its Gateway resources in namespace `cka-gw` have no current acceptance because the Envoy Gateway controller Deployment was scaled to `0`. Restore the controller Deployment in namespace `envoy-gateway-system` to `1` replica and verify current-generation status conditions and proxy traffic.
 
-Restore the original Envoy Gateway controller to one replica. Verify current-generation conditions and traffic on the new route. This lab reproduces a stalled controller by scaling it down. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
 ---
 

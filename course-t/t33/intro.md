@@ -1,4 +1,8 @@
-#### The invoice Pod in one of ops-blue and ops-green cannot start. Record its namespace, name and Warning event reason on one line in ~/mount.txt, separated by spaces. Restore the missing input so the affected Pod reads prod from /etc/billing/mode. Keep both Pod UIDs and the healthy environment intact.
+Pod `invoice` in one of namespaces `ops-blue` or `ops-green` cannot start:
+- Record `<namespace> <pod> <reason>` for its `Warning` event as a single space-separated line in `~/mount.txt`.
+- Restore the missing configuration source so the affected Pod reads `prod` from `/etc/billing/mode`.
+
+Keep both Pod UIDs and the healthy namespace unchanged.
 
 ---
 

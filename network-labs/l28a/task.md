@@ -1,8 +1,8 @@
-#### Network 08   /   Every backend accepts direct requests. The Service IP fails from clients on w2 only.
+Pod `probe` in namespace `drill` on `exam-worker` cannot reach Service `site` in namespace `drill` on port `80`. Restore `kube-proxy` placement across both nodes while leaving the application intact.
 
-Restore kube-proxy placement. Prove drill/probe can reach the new Service site on port 80. Leave the application intact. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+Use cluster context `kind-exam` (environment file `~/fault/env`) with nodes `exam-control-plane` and `exam-worker`. Prove Pod `probe` reaches Service `site` on port `80`.
 
-Select **Check** or run `verifyexam L28a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +49,4 @@ clusterCIDR: 10.244.0.0/16
 
 </details>
 
-Terminal help: `startexam help L28a`
+Terminal help: startexam help L28a

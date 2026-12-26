@@ -1,20 +1,19 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The restored checkout namespace contains invoice with batch=may. A replacement created after the snapshot also carried that value. Prove that the original object returned. This exercise uses a fresh disposable cluster with one local member.
+In namespace `checkout`, a restored ConfigMap `invoice` contains `batch=may`, and a replacement object created after the snapshot also had `batch=may`.
+- Identify the immutable metadata field that proves the original object returned.
 
-#### Question
+### Question
 
 Immutable metadata field that distinguishes the two objects
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T26.answer`.
 
-`vi ~/T26.answer`
-
-Select **Check** or run `verifyexam T26`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-An empty diff with exit code 0 proves that the recorded UID returned. A UID survives ordinary edits. If the object was edited in place, use a changed field as in T22. Check fresh writes separately.
+An empty diff with exit code 0 proves that the recorded UID returned. A UID survives ordinary edits. If the object was edited in place, use a changed field to verify object state. Check fresh writes separately.
 
 </details>
 
@@ -40,7 +39,7 @@ metadata.uid
 
 **01   Record a durable comparison outside the cluster**
 
-Use T4 to verify TLS and the snapshot directory. In this independent drill invoice is a throwaway ConfigMap. Work as root on the lab server with a valid administrator kubeconfig. Choose unused paths.
+Verify etcdctl TLS and the snapshot directory first. In this independent drill invoice is a throwaway ConfigMap. Work as root on the lab server with a valid administrator kubeconfig. Choose unused paths.
 
 ```bash
 cd /var/backups/cka
@@ -63,7 +62,7 @@ kubectl -n checkout get cm invoice \
 cat original.uid
 ```{{copy}}
 
-The first UID began c0831acf in our test. Its replacement began 7ab98c0e. Both said may. Compare the full values on your cluster. Verify the checksum, then perform T5 and T6 with identity.db, the original member details and a fresh destination.
+The first UID began c0831acf in our test. Its replacement began 7ab98c0e. Both said may. Compare the full values on your cluster. Verify the checksum, then perform the offline restore into a new directory and hostPath cutover with identity.db, the original member details and a fresh destination.
 
 **03   After bringing back etcd and the API**
 
@@ -75,8 +74,8 @@ kubectl -n checkout get cm invoice \
 diff -u original.uid recovered.uid
 ```{{copy}}
 
-An empty diff with exit code 0 proves that the recorded UID returned. A UID survives ordinary edits. If the object was edited in place, use a changed field as in T22. Check fresh writes separately.
+An empty diff with exit code 0 proves that the recorded UID returned. A UID survives ordinary edits. If the object was edited in place, use a changed field to verify object state. Check fresh writes separately.
 
 </details>
 
-Terminal help: `startexam help T26`
+Terminal help: startexam help T26

@@ -1,8 +1,8 @@
-#### Gateway 19   /   An Envoy proxy Service exists with no external IP. Show a local request without installing a load balancer.
+In namespace `envoy-gateway-system`, the Envoy proxy Service for Gateway `edge` in namespace `cka-gw` has no external IP. Forward traffic locally to the proxy Service with `Host` header `app.example.com` without installing a load balancer and save the body from `/` to `~/response`.
 
-Demonstrate proxy access with the correct Host header. Save the successful body from / to ~/response. The local proxy Service can remain Pending externally. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port; the local proxy Service may remain `Pending` externally.
 
-Select **Check** or run `verifyexam L43a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -54,4 +54,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help L43a`
+Terminal help: startexam help L43a

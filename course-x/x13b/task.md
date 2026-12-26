@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   Issuer lab is accepted in shop. Certificate site in data cannot resolve it. The operator and webhook are healthy. Keep the issuer namespaced.
+Issuer `lab` is accepted in namespace `shop`, but Certificate `site` in namespace `data` cannot resolve it. The operator and webhook are healthy. Keep the issuer namespaced.
 
-#### Question
+### Question
 
 Name the issuer kind and the namespace in which to make it available for this Certificate
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X13b.answer`.
 
-`vi ~/X13b.answer`
-
-Select **Check** or run `verifyexam X13b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X13b.answer`
 Issuer data
 ```{{copy}}
 
-**Answer B   Check reference scope**
+**Check reference scope**
 
 ```bash
 alias k=kubectl
@@ -77,4 +75,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help X13b`
+Terminal help: startexam help X13b

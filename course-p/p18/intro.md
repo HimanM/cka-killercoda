@@ -1,6 +1,10 @@
-#### Use the supplied base, west/service.yaml and west/env.yaml in ~/cka-mock/05. Render west-web and its Service in dev. Add team=orders to the Pod template. Keep the base and both selectors unchanged.
+Using `~/cka-mock/05/base` along with `west/service.yaml` and `west/env.yaml` in `~/cka-mock/05/west`:
+- Configure `west/kustomization.yaml` to render Deployment `west-web` and Service `west-web` in namespace `dev`, leaving `base` and both `app=web` selectors unchanged.
+- Add label `team=orders` to the Pod template.
+- Generate ConfigMap `flags` with `COLOR=blue` and populate `HOST` from the final Service name via replacement.
+- Save the rendered manifest to `/tmp/blue.yaml`.
 
-Generate ConfigMap flags with COLOR=blue. Populate HOST from the final Service name by replacement. Save the render to /tmp/blue.yaml.
+Work from `~/cka-mock/05` and save the complete output of overlay `west` to `/tmp/blue.yaml`.
 
 ---
 

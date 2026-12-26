@@ -1,6 +1,6 @@
 {
   "title": "L8b · Static files and a silent scheduler",
-  "description": "Native two-node lab · L8b",
+  "description": "Two-node cluster lab · L8b",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

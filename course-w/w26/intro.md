@@ -1,4 +1,6 @@
-#### The studio/edge process needs 12 seconds to initialize. Allow roughly 40 seconds for startup using /health on port 8080, a 4 second interval and 1 second timeout. Preserve the fast steady-state checks and the container command.
+Container `app` in Deployment `edge` in namespace `studio` requires `12` seconds to initialize:
+- Add a `startupProbe` checking HTTP `/health` on port `8080` with `periodSeconds` `4`, `timeoutSeconds` `1`, and `failureThreshold` `10` (allowing `40` seconds for startup).
+- Preserve the existing `readinessProbe`, `livenessProbe`, and container command.
 
 ---
 

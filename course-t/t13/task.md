@@ -1,8 +1,8 @@
-#### Native two-node lab. A separate three-member training store listens at 127.0.0.1 on ports 16379, 16389 and 16399. Member lab2 is down. Prove quorum by writing evidence=committed and save quorum.db in /root/cka-recovery. Preserve all members.
+A separate `3`-member `etcd` training store listens on `127.0.0.1` at ports `16379`, `16389`, and `16399`, and member `lab2` is down. Prove quorum by writing `evidence=committed` and save a snapshot to `/root/cka-recovery/quorum.db` while preserving all members.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Target only the training `etcd` endpoints on ports `16379`, `16389`, and `16399`; do not modify the cluster `etcd` store.
 
-Select **Check** or run `verifyexam T13`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +49,4 @@ command:
 
 </details>
 
-Terminal help: `startexam help T13`
+Terminal help: startexam help T13

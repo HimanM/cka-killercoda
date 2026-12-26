@@ -1,8 +1,9 @@
-#### An upgrade of scout in tools selected a nonexistent image tag. Restore the known good revision 3 and preserve the release. A similarly named release exists in dev.
+Helm release `scout` in namespace `tools` failed an upgrade with a nonexistent image tag. Roll back `scout` in namespace `tools` to revision `3` via Helm rollback.
+- Preserve both Deployment UIDs and leave release `scout` in namespace `dev` untouched.
 
-In tools, restore scout revision 3 via Helm rollback. Preserve both Deployment UIDs and the untouched dev release. Check grades Helm history and the live template. Inspect Pod readiness separately.
+Helm history and the live Deployment template in namespace `tools` are evaluated; inspect Pod readiness separately.
 
-Select **Check** or run `verifyexam P3`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,4 +54,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help P3`
+Terminal help: startexam help P3

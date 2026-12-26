@@ -1,6 +1,8 @@
-#### In ~/cka-mock/05/overlays/miss the production overlay should set a 256Mi memory limit on nginx. Its CPU request must stay at 200m. The build and server dry run both succeed. Find the missing limit without editing the base.
+Repair Kustomize overlay `~/cka-mock/05/overlays/miss` without modifying `base`:
+- Ensure container `nginx` has a `256Mi` memory limit while preserving its `200m` CPU request, the generated `MODE=prod` ConfigMap reference, `4` replicas, and image `nginx:1.28`.
+- Save the corrected render to `/tmp/after.yaml`.
 
-Use ~/cka-mock/05. Repair overlays/miss. Preserve the existing ConfigMap reference, replicas and image. Save the corrected render in /tmp/after.yaml.
+Work from `~/cka-mock/05` and repair `overlays/miss`.
 
 ---
 

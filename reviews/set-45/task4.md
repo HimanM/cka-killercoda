@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   Local port 6443 refuses connections. The API container exits with an unknown flag. A known-good copy of the same host’s manifest exists in /root/known. Prove which line changed and repair only that line.
+Local port `6443` refuses connections and the API server container exits with an unknown flag. A known-good copy of the manifest exists in `/root/known`. Prove which line changed and repair only that line.
 
-#### Question
+### Question
 
 Local runtime command to list all containers and the readiness path after repair
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X2a.answer`.
 
-`vi ~/X2a.answer`
-
-Select **Check** or run `verifyexam X2a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X2a.answer`
 crictl ps -a /readyz
 ```{{copy}}
 
-**Answer A   Recover the process**
+**Recover the process**
 
 ```bash
 sudo -i
@@ -63,4 +61,4 @@ kubectl get --raw='/readyz?verbose'
 
 </details>
 
-Terminal help: `startexam help X2a`
+Terminal help: startexam help X2a

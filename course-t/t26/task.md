@@ -1,8 +1,8 @@
-#### Native two-node lab. Restore /var/backups/cka/before.db into a new directory with revision bump and compaction. Use the real controlplane peer URL. Keep /var/lib/etcd. Recover the original checkout/invoice with batch=may. Compare /root/cka-recovery/invoice.uid.
+Restore `/var/backups/cka/before.db` into a new data directory (keeping `/var/lib/etcd` intact) using the `controlplane` peer URL, with revision bump and compaction. Recover the original ConfigMap `invoice` with `batch=may` in namespace `checkout` and verify its UID matches `/root/cka-recovery/invoice.uid`.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Inspect the current `etcd` manifest and state on `controlplane` before making changes.
 
-Select **Check** or run `verifyexam T26`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -78,4 +78,4 @@ volumes:
 
 </details>
 
-Terminal help: `startexam help T26`
+Terminal help: startexam help T26

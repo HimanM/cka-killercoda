@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The scheduler’s client file is gone. API health is good. Keep the signing CA and avoid replacing any working files. Use the matching node configuration and the intended control-plane host.
+The scheduler client kubeconfig is missing while the API server is healthy. Regenerate only that missing client configuration using the existing CA and node configuration without overwriting working files.
 
-#### Question
+### Question
 
 Two arguments after kubeadm init phase for just the missing client
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A21.answer`.
 
-`vi ~/A21.answer`
-
-Select **Check** or run `verifyexam A21`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -58,7 +56,7 @@ kubeadm init phase kubeconfig scheduler --config /root/recovery.yaml
 kubectl --kubeconfig=scheduler.conf config view --minify
 ```{{copy}}
 
-For other missing files the matching subphases are admin, controller-manager and kubelet. On a remote worker use T15. The admin kubeconfig copied to a previous user directory can still hold an older certificate.
+For other missing files the matching subphases are admin, controller-manager and kubelet. On a remote worker, inspect and repair the worker kubelet client configuration directly. The admin kubeconfig copied to a previous user directory can still hold an older certificate.
 
 **03   Reload a static scheduler and confirm a new identity**
 
@@ -92,4 +90,4 @@ command:
 
 </details>
 
-Terminal help: `startexam help A21`
+Terminal help: startexam help A21

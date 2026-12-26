@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Choose a volume for several readers, one node with several writers, or exactly one writer Pod. Then explain how deleting the claim affects data.
+Select the Kubernetes volume access mode abbreviations for three workloads: multiple concurrent readers, multiple writers on a single node, and exactly one writer Pod across the cluster.
 
-#### Question
+### Question
 
 Access mode abbreviations for many readers, one node with writers and a single writer Pod
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/S7.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/S7.answer`.
 
 ---
 

@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### An Available PV named archive has 10Gi, ReadWriteOnce, Filesystem and no storage class. Bind it to shop/history without provisioning a new disk. Mount it at /history in a reader Pod.
+An `Available` PersistentVolume named `archive` has capacity `10Gi`, access mode `ReadWriteOnce`, volumeMode `Filesystem`, and no `storageClassName`. Bind it to PersistentVolumeClaim `history` in namespace `shop` without provisioning a new disk, and mount it at `/history` in a reader Pod.
 
-#### Question
+### Question
 
 Which PVC spec key explicitly selects the PV and what is its value here?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/S2.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/S2.answer`.
 
 ---
 

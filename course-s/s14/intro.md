@@ -1,4 +1,8 @@
-#### Create StorageClass cka-manual with no provisioner, Immediate binding, Retain and expansion allowed. Create 1Gi RWO Retain PV cka-disk using hostPath /var/local/cka-disk with DirectoryOrCreate. Bind vault/disk for 512Mi. Run vault/reader with app using busybox:1.36 and files at /data on the hostname in ~/worker.txt. Copy ~/value.txt to /data/record.
+Build the static storage stack in namespace `vault`:
+- Create StorageClass `cka-manual` (`kubernetes.io/no-provisioner`, `Immediate` binding, `Retain` reclaim policy, `allowVolumeExpansion: true`).
+- Create a `1Gi` `ReadWriteOnce` `Retain` PersistentVolume `cka-disk` in StorageClass `cka-manual` using `hostPath` `/var/local/cka-disk` (`DirectoryOrCreate`).
+- Create a `512Mi` `ReadWriteOnce` PersistentVolumeClaim `disk` in namespace `vault` using StorageClass `cka-manual`.
+- Run Pod `reader` in namespace `vault` scheduled to the hostname in `~/worker.txt`, with container `app` (`busybox:1.36`) mounting claim `disk` as volume `files` at `/data`, and copy `~/value.txt` to `/data/record`.
 
 ---
 

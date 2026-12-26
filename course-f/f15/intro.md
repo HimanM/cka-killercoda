@@ -1,4 +1,4 @@
-#### In studio expose Deployment web through ClusterIP Service web on TCP 80 targeting 8080. Save only its three Pod IPv4 addresses in numeric order in ~/ips.txt. Use IP_ADDRESS as the first line.
+In namespace `studio`, expose Deployment `web` via ClusterIP Service `web` on TCP port `80` targeting port `8080`. Save the three `web` Pod IPv4 addresses in numeric order to `~/ips.txt`, with `IP_ADDRESS` as the first line.
 
 ---
 

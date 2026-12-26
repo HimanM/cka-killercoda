@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A three-replica application has one Pending Pod. The scheduler reports one untolerated taint, one affinity mismatch and one node with insufficient memory. The cluster has 6Gi of unused memory overall.
+A `3`-replica application has one `Pending` Pod. Scheduler events report an untolerated taint on one node, an affinity mismatch on another, and insufficient memory on a third, even though `6Gi` of unused memory exists across the cluster. Identify whether the scheduler can pool memory across nodes and which Pod resource field it uses for fit.
 
-#### Question
+### Question
 
 Can the scheduler pool memory from different nodes? Give yes/no then the Pod resources field used for fit
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/D11.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/D11.answer`.
 
 ---
 

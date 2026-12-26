@@ -1,8 +1,8 @@
-#### Rebind Released PV db-old to data/db-storage. The old claim is gone. The 5Gi archive-class volume has Retain and ReadWriteOnce. Preserve the disk and its files.
+Rebind `Released` PersistentVolume `db-old` to PersistentVolumeClaim `db-storage` in namespace `data`. The old claim is gone; the `5Gi` `archive`-class volume uses `Retain` and `ReadWriteOnce`. Preserve the disk and its files.
 
-Only the binding is graded. Do not mount the dummy disk. Wait for Released. The example.invalid CSI driver is fictional. Never mount this PV. Check binding only and describe data checks separately.
+Only the binding is graded. Wait for `Released`, and never mount `db-old` because the `example.invalid` CSI driver is fictional.
 
-Select **Check** or run `verifyexam m8`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -56,8 +56,8 @@ kubectl get pv db-old -o jsonpath='{.spec.claimRef.uid}{"\n"}'
 kubectl -n data get pvc db-storage -o jsonpath='{.metadata.uid}{"\n"}'
 ```{{copy}}
 
-Match both UIDs. S8 covers old events. Inspect the original files on a real lab disk.
+Match both UIDs. Inspect the original files on a real lab disk.
 
 </details>
 
-Terminal help: `startexam help m8`
+Terminal help: startexam help m8

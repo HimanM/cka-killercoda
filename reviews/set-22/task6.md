@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 29   /   Render the chart with existing CRDs managed separately. A previous render still contains a CustomResourceDefinition.
+Render the chart with existing CRDs managed separately. A previous render still contains a `CustomResourceDefinition`.
 
-#### Question
+### Question
 
 Give the Argo CD value to prevent installing templated CRDs
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L18b.answer`.
 
-`vi ~/L18b.answer`
-
-Select **Check** or run `verifyexam L18b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,4 +51,4 @@ A Helm release can succeed while its controllers remain unavailable. Prove the d
 
 </details>
 
-Terminal help: `startexam help L18b`
+Terminal help: startexam help L18b

@@ -1,6 +1,7 @@
-#### Update the nginx container of shop/web to nginx:1.28. Keep at least two ready replicas during the rollout. If the release fails, restore revision 2. Assume two healthy replicas, a working readiness probe and room for one extra Pod.
+Update the `nginx` container image of Deployment `web` in namespace `shop` to `nginx:1.28`.
+- Configure the `RollingUpdate` strategy with `maxUnavailable` `0` and `maxSurge` `1` so at least `2` replicas remain ready during the rollout.
 
-Perform the successful upgrade with zero unavailable and one surge on web. Rehearse the rollback decision separately.
+Keep `2` replicas on Deployment `web` in namespace `shop`. Ensure the rollout completes and both replicas are Ready.
 
 ---
 

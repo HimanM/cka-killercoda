@@ -1,8 +1,8 @@
-#### Repair 38   /   Two classes are marked default. Future claims must use fast. A bound claim must keep its existing storage.
+StorageClasses `fast` and `slow` are both marked default. Set `fast` as the sole default StorageClass while preserving StorageClass `slow` and keeping the bound PersistentVolumeClaim `history` in namespace `drill` attached to PersistentVolume `history`.
 
-Set fast as the only default StorageClass. Preserve slow and the original bound drill/history claim and volume. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+Use cluster context `kind-exam` (environment file `~/fault/env`) on single node `exam-control-plane`. Do not delete StorageClass `slow` or recreate PersistentVolumeClaim `history`.
 
-Select **Check** or run `verifyexam L21b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -48,4 +48,4 @@ allowVolumeExpansion: true
 
 </details>
 
-Terminal help: `startexam help L21b`
+Terminal help: startexam help L21b

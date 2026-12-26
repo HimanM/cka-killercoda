@@ -1,6 +1,9 @@
-#### Allow only Pods labelled role=client in namespace tools to reach shop Pods labelled app=api on TCP 8080. Leave other destination Pods unchanged. Assume no competing allows and unrestricted client egress.
+Create a `NetworkPolicy` named `allow-client` in namespace `shop`:
+- Apply to Pods with label `app=api` in namespace `shop` (`policyTypes: ["Ingress"]`).
+- Allow ingress on `TCP` port `8080` only from Pods with label `role=client` in namespace `tools`.
+- Leave other Pods in namespace `shop` unaffected.
 
-Use NetworkPolicy allow-client. Test tools/good, tools/wrong and shop/local.
+Verify connectivity from Pod `good` and Pod `wrong` in namespace `tools`, and from Pod `local` in namespace `shop`.
 
 ---
 

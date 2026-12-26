@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   Bind an existing ClusterRole named reports-view to the audit ServiceAccount from tools. Grant access in reports only. Prove that it can read Pods in reports and cannot do so in shop.
+Bind existing ClusterRole `reports-view` to ServiceAccount `audit` from namespace `tools`. Grant access in namespace `reports` only. Confirm it can read Pods in namespace `reports` and cannot do so in namespace `shop`.
 
-#### Question
+### Question
 
 Give the binding kind, binding namespace and subject namespace
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X6a.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X6a.answer`.
 
 ---
 

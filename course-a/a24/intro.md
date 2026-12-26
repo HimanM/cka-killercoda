@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### You have a data snapshot. The control-plane disk is gone. Decide what can be restored before generating certificates or starting a replacement host.
+Given an etcd data snapshot after losing the control-plane disk, determine what can and cannot be recovered from the snapshot before generating new certificates or rebuilding.
 
-#### Question
+### Question
 
 Can the snapshot alone recover the original CA private key? Give yes/no and the standard key filename
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/A24.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A24.answer`.
 
 ---
 

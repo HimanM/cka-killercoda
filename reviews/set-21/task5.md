@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 23   /   The public IP returns a default page instead of the store. Preserve the other Ingress rules.
+The public IP returns a default page instead of the store. Preserve the other Ingress rules.
 
-#### Question
+### Question
 
 Which HTTP header and URL component identify the virtual route?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L15a.answer`.
 
-`vi ~/L15a.answer`
-
-Select **Check** or run `verifyexam L15a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ Inspect the selected class and controller address. Match the host, path type and
 
 </details>
 
-Terminal help: `startexam help L15a`
+Terminal help: startexam help L15a

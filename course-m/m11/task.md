@@ -1,12 +1,12 @@
-#### Route shop/store targets data/orders. Its attachment succeeds but status reports RefNotPermitted. Authorize HTTPRoutes from shop to reference only that Service in data.
+HTTPRoute `store` in namespace `shop` targets Service `orders` in namespace `data`. Attachment succeeds, but status reports `RefNotPermitted`. Authorize HTTPRoutes from namespace `shop` to reference only Service `orders` in namespace `data`.
 
-Add a ReferenceGrant in the backend namespace. Authorize only the source namespace’s HTTPRoutes to access the single target Service. Keep route and parent unchanged. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Add a ReferenceGrant in the backend namespace authorizing only the source namespace's HTTPRoutes to access the single target Service, keeping the route and parent unchanged. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
-Select **Check** or run `verifyexam m11`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Inspect current generations and parent conditions. Use cat ~/gateway.txt for exact names.
+Inspect current generations and parent conditions. Check ~/gateway.txt for exact names.
 
 </details>
 
@@ -52,4 +52,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help m11`
+Terminal help: startexam help m11

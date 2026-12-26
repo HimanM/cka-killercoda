@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Network 18   /   A planned migration removed the Flannel DaemonSet. New sandbox errors still mention flannel.
+A planned migration removed the Flannel DaemonSet. New sandbox errors still mention `flannel`.
 
-#### Question
+### Question
 
 Give the standard path containing old CNI config and the previous plugin name
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L30b.answer`.
 
-`vi ~/L30b.answer`
-
-Select **Check** or run `verifyexam L30b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -50,4 +48,4 @@ An old attachment can keep working after the installer disappears. Test a newly 
 
 </details>
 
-Terminal help: `startexam help L30b`
+Terminal help: startexam help L30b

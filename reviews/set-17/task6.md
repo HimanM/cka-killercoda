@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 05   /   An update stalls before a container starts. Decide whether to repair an image tag or registry credentials.
+An update stalls before a container starts. Decide whether to repair an image tag or registry credentials.
 
-#### Question
+### Question
 
 Which Pod section records registry pull failures before logs exist?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L3b.answer`.
 
-`vi ~/L3b.answer`
-
-Select **Check** or run `verifyexam L3b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ Do not print registry credentials. A registry hostname lookup failure calls for 
 
 </details>
 
-Terminal help: `startexam help L3b`
+Terminal help: startexam help L3b

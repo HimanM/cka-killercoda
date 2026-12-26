@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 28   /   Port forwarding through the proxy works. The public address still times out.
+Port forwarding through the proxy works. The public address still times out.
 
-#### Question
+### Question
 
 Which path remains unverified, internal or external?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L47b.answer`.
 
-`vi ~/L47b.answer`
-
-Select **Check** or run `verifyexam L47b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,4 +51,4 @@ A local tunnel bypasses the external network. Verify the restored path from the 
 
 </details>
 
-Terminal help: `startexam help L47b`
+Terminal help: startexam help L47b

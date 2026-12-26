@@ -1,19 +1,17 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The kubelet cannot contact the configured containerd endpoint after boot. The service is disabled. Restore the intended service and verify node readiness from the administration host.
+After boot, `kubelet` cannot contact the configured `containerd` endpoint because the service is disabled. Restore the intended service and verify node readiness from the administration host.
 
-Evidence exercise only. Write your plan on this playground. Do not run host or storage changes here.
-Offline evidence or prepared w2 only. The host uses containerd and the kubelet points to unix:///run/containerd/containerd.sock. The socket is missing. The service is inactive and disabled, with no current configuration error. An administrator can query the Node and Lease separately. Do not stop a working runtime.
+Evidence exercise only; write your answer on this playground without changing host or storage state.
+The host uses `containerd` and `kubelet` points to `unix:///run/containerd/containerd.sock`. The socket is missing and the service is inactive and disabled with no configuration error. Do not stop a working runtime.
 
-#### Question
+### Question
 
 Give the systemctl command to start the runtime now and at future boots
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/m12.answer`.
 
-`vi ~/m12.answer`
-
-Select **Check** or run `verifyexam m12`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -43,7 +41,7 @@ systemctl enable --now containerd
 
 **12   Restore the configured runtime**
 
-Case 12 is evidence only on Killercoda. On a prepared w2, confirm the kubelet endpoint and intended boot configuration. If the runtime fails to start, inspect its journal.
+This case is evidence-only in written review. On `node01`, confirm the kubelet endpoint and intended boot configuration. If the runtime fails to start, inspect its journal.
 
 ```bash
 sudo systemctl status containerd kubelet --no-pager
@@ -55,13 +53,13 @@ sudo journalctl -u kubelet -n 25 --no-pager
 Back on the authorized administration host, verify the node and its Pods.
 
 ```bash
-kubectl wait node/w2 --for=condition=Ready --timeout=120s
-kubectl -n kube-node-lease get lease w2 -o yaml
-kubectl get pods -A --field-selector spec.nodeName=w2
+kubectl wait node/node01 --for=condition=Ready --timeout=120s
+kubectl -n kube-node-lease get lease node01 -o yaml
+kubectl get pods -A --field-selector spec.nodeName=node01
 ```{{copy}}
 
 After the runtime is healthy kubelet may reconnect without a restart. A stale lease or NetworkPluginNotReady condition calls for a different next check.
 
 </details>
 
-Terminal help: `startexam help m12`
+Terminal help: startexam help m12

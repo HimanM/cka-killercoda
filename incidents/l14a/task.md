@@ -1,8 +1,8 @@
-#### Repair 21   /   A worker was terminated after its memory limit dropped. Decide whether the event was a container OOM or node eviction.
+In namespace `shop`, Deployment `worker` is failing after its memory limit was lowered. Diagnose the termination event, update Deployment `worker` to a `64Mi` memory limit while keeping its command, image, and `4Mi` memory request unchanged, and verify a healthy replacement Pod.
 
-In shop diagnose Deployment worker. Give it a 64Mi memory limit and keep the command, image and memory request unchanged. Verify a healthy replacement.
+Do not modify the container command or memory request on Deployment `worker` in namespace `shop`.
 
-Select **Check** or run `verifyexam L14a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -44,4 +44,4 @@ resources:
 
 </details>
 
-Terminal help: `startexam help L14a`
+Terminal help: startexam help L14a

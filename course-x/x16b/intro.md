@@ -1,6 +1,6 @@
-#### B   In tools, make the DNS name catalog point to catalog.shop.svc.cluster.local. Do not create a selector or a second virtual IP.
+In namespace `tools`, create DNS alias Service `catalog` pointing to `catalog.shop.svc.cluster.local`. Do not create a selector or a second virtual IP.
 
-Create the alias in tools.
+Create the `ExternalName` Service `catalog` in namespace `tools`.
 
 ---
 

@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Continue T5. The static Pod mounts host /var/lib/etcd at /var/lib/etcd inside the container. Start from the restored database, then verify a ConfigMap that existed at snapshot time.
+After restoring an `etcd` snapshot into a new host directory, update the static `etcd` Pod that mounts `/var/lib/etcd` from the host at `/var/lib/etcd` inside the container.
+- Start from the restored database and verify a ConfigMap that existed at snapshot time.
 
-#### Question
+### Question
 
 Which volume field points to the restored directory on the host? Use dot notation starting with hostPath
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T6.answer`.
 
-`vi ~/T6.answer`
-
-Select **Check** or run `verifyexam T6`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -83,4 +82,4 @@ A revision bump must exceed the possible gap since backup. One billion is an exa
 
 </details>
 
-Terminal help: `startexam help T6`
+Terminal help: startexam help T6

@@ -1,6 +1,6 @@
-#### Gateway 11   /   The route names listener web but Gateway edge exposes only http. Preserve the backend.
+In namespace `cka-gw`, HTTPRoute `shop` references listener `web`, while Gateway `edge` exposes only listener `http`. Repair only the `parentRefs` section of HTTPRoute `shop` to attach to listener `http` on Gateway `edge` while preserving the backend.
 
-Repair only the parent section of cka-gw/shop to attach to edge/http. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
 ---
 

@@ -1,6 +1,9 @@
-#### Set MODE=prod from a ConfigMap and API_TOKEN from a file-backed Secret in container app of shop/checkout. Rotate the configuration later without printing the token.
+Configure container `app` in Deployment `checkout` in namespace `shop` with environment variables from a `ConfigMap` and a `Secret`:
+- Create `ConfigMap` `settings` in namespace `shop` with key `MODE` set to `prod`, and map it to environment variable `MODE`.
+- Create `Secret` `api-key` in namespace `shop` with key `API_TOKEN` populated from `~/token`, and map it to environment variable `API_TOKEN`.
+- Use individual `configMapKeyRef` and `secretKeyRef` references rather than `envFrom`.
 
-Setup provides ~/token. Create settings and api-key. Check the initial prod state before rotating.
+File `~/token` is provided on disk. Verify `MODE` is `prod` in the running Pod without printing the Secret value.
 
 ---
 

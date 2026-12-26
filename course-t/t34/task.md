@@ -1,6 +1,11 @@
-#### On controlplane restore the original kubelet configuration and service. Keep the API and etcd containers running. Save /var/backups/cka/direct.db and direct.db.sha256 there. Restore an offline copy into trial there. Capture both output streams of save and restore in ~/save.log and ~/restore.log respectively.
+On `controlplane`, restore the original `kubelet` configuration and service (preserved files are in `~/cka-recovery`) while keeping the API server and `etcd` containers running:
+- Save a live `etcd` snapshot to `/var/backups/cka/direct.db` with a SHA-256 checksum sidecar at `/var/backups/cka/direct.db.sha256`.
+- Perform an offline restore of `/var/backups/cka/direct.db` into `/var/backups/cka/trial`.
+- Capture both stdout and stderr of the snapshot save command in `~/save.log` and of the restore command in `~/restore.log`.
 
-Select **Check** or run `verifyexam T34`.
+Do not overwrite `/var/lib/etcd` or point the static `etcd` Pod at `/var/backups/cka/trial`.
+
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -89,4 +94,4 @@ authentication:
 
 </details>
 
-Terminal help: `startexam help T34`
+Terminal help: startexam help T34

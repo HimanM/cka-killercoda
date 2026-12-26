@@ -1,6 +1,6 @@
-#### A   Ingress shop/store has been admitted but is missing its intended public class. Keep the existing host, path and backend.
+Ingress `store` in namespace `shop` has been admitted but is missing its intended IngressClass `public`. Keep the existing host, path, and backend.
 
-Repair the Ingress in place. Only the routing definition is graded.
+Repair Ingress `store` in namespace `shop` in place. Only the routing definition is graded.
 
 ---
 

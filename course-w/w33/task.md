@@ -1,6 +1,9 @@
-#### In studio repair CronJob pulse to run every minute and reach Service beacon. Keep its shell and wget flags, changing only the URL to http://beacon. Preserve the Service selector and the existing Pod’s team label. Run Job confirm from the corrected template and verify its output.
+In namespace `studio`, repair `CronJob` `pulse` and Service `beacon` endpoint connectivity:
+- Update `CronJob` `pulse` schedule to `* * * * *` and change only the target URL in its wget command to `http://beacon` while keeping the shell and wget flags.
+- Ensure Pod `beacon` matches the Service `beacon` selector while preserving the Pod's `team` label and the Service's selector.
+- Create a manual `Job` named `confirm` from `CronJob` `pulse` and verify it completes with output.
 
-Select **Check** or run `verifyexam W33`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -60,4 +63,4 @@ Wait for the endpoint to appear before the test. The output must be the session 
 
 </details>
 
-Terminal help: `startexam help W33`
+Terminal help: startexam help W33

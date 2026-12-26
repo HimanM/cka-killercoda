@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A fresh kubeadm lab needs networking. Compare two supplied installation methods. Use the one named in the task. Never apply both to the same live lab.
+A fresh `kubeadm` cluster requires a primary Pod network plugin, with two different CNI installation options available. Determine how many independent primary Pod networks should be installed in the cluster.
 
-#### Question
+### Question
 
 How many independent primary Pod networks should be installed in this exercise? Give a digit
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N20.answer`.
 
-`vi ~/N20.answer`
-
-Select **Check** or run `verifyexam N20`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -63,7 +61,7 @@ k -n kube-flannel get ds,pods -o wide
 k get nodes -o wide
 ```{{copy}}
 
-Compare Network with the cluster’s intended Pod range and check per-node allocations. Flannel alone provides networking without Kubernetes NetworkPolicy enforcement. J13 tests this distinction.
+Compare Network with the cluster’s intended Pod range and check per-node allocations. Flannel alone provides networking without Kubernetes NetworkPolicy enforcement.
 
 **03   Calico with a supplied operator bundle**
 
@@ -83,4 +81,4 @@ Wait for CRDs to establish before creating their instances. Review pool CIDR, en
 
 </details>
 
-Terminal help: `startexam help N20`
+Terminal help: startexam help N20

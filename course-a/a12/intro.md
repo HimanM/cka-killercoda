@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A host still has its original CA, etcd data and confirmed configuration. Only kube-controller-manager.yaml is absent. Restore that manifest and explain which other phases could be dangerous here.
+A control-plane node retains its original CA, etcd data, and confirmed kubeadm configuration, but `/etc/kubernetes/manifests/kube-controller-manager.yaml` is missing. Regenerate only that manifest and identify why broader phases are unsafe here.
 
-#### Question
+### Question
 
 After kubeadm init phase, which two words regenerate only the controller manager?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/A12.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A12.answer`.
 
 ---
 

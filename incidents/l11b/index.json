@@ -1,6 +1,6 @@
 {
   "title": "L11b · Access denied and kubelet identity",
-  "description": "Native two-node lab · L11b",
+  "description": "Two-node cluster lab · L11b",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

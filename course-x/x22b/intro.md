@@ -1,6 +1,6 @@
-#### B   A different cluster already has an HPA called storefront targeting web. Keep its memory metric and behavior rules. Change the CPU utilization target to 55 and the upper bound to 10.
+In namespace `shop`, update existing HorizontalPodAutoscaler `storefront` targeting Deployment `web`. Keep its memory metric and scaling behavior rules, and change the CPU utilization target to `55%` and maximum replicas to `10`.
 
-Namespace shop. The existing autoscaler has a memory target of 70% and two stabilization windows. Preserve them.
+In namespace `shop`, preserve the existing `70%` memory target and both stabilization windows on HorizontalPodAutoscaler `storefront`.
 
 ---
 

@@ -1,8 +1,8 @@
-#### After worker w2 was rebuilt, new Pods stay in ContainerCreating. Older Pods on w1 still serve requests. Events mention FailedCreatePodSandBox. Decide whether editing the Service can help.
+In this two-node `kind` cluster (`exam-control-plane` and `exam-worker`), Pod `waiting` in namespace `drill` fails sandbox creation on `exam-worker`. Restore the missing CNI plugin on `exam-worker` (check `/root` inside `exam-worker`) so `waiting` starts and resolves DNS without replacing the cluster.
 
-Recover CNI ADD on exam-worker. A misplaced plugin is under /root on that node. Recover drill/waiting without deleting the cluster. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+Use cluster context `kind-exam` (environment file `~/fault/env`). Access node containers (`exam-control-plane` or `exam-worker`) via Docker without modifying the cluster configuration.
 
-Select **Check** or run `verifyexam J2`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +51,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help J2`
+Terminal help: startexam help J2

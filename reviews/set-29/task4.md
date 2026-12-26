@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 12   /   Add HTTPS for app.example.com with the supplied files. Use Secret edge-tls in the Gateway namespace.
+Add HTTPS for `app.example.com` with the supplied files. Use Secret `edge-tls` in the Gateway namespace.
 
-#### Question
+### Question
 
 Give listener TLS mode and certificate Secret name
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L39b.answer`.
 
-`vi ~/L39b.answer`
-
-Select **Check** or run `verifyexam L39b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -53,4 +51,4 @@ Changing only the listener protocol leaves the route attached to its previous na
 
 </details>
 
-Terminal help: `startexam help L39b`
+Terminal help: startexam help L39b

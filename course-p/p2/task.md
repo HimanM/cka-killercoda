@@ -1,8 +1,10 @@
-#### Existing Argo CD CRDs are managed by another team. Render argo/argo-cd chart 10.20.12 as fleet in ops at /tmp/fleet.yaml. Exclude all CRDs. Do not install the release.
+Existing Argo CD CRDs are managed by another team. Render the local Helm chart archive `~/cka-mock/argo-cd-10.20.12.tgz` as release `fleet` in namespace `ops` and save the output to `/tmp/fleet.yaml`.
+- Exclude all `CustomResourceDefinition` objects from the rendered manifest.
+- Do not install the release.
 
-Use the supplied ~/cka-mock/argo-cd-10.20.12.tgz in place of the repository reference. Check compares the complete resource inventory and the release list in ops. Do not install anything.
+Use the supplied chart archive `~/cka-mock/argo-cd-10.20.12.tgz` for release `fleet` in namespace `ops`. Do not install the release.
 
-Select **Check** or run `verifyexam P2`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -29,7 +31,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 ```bash
 cd ~/cka-mock
 helm list -n ops
-helm show values argo-cd-10.20.12.tgz | grep -A5 '^crds:'
+helm show values argo-cd-10.20.12.tgz | grep -A 5 '^crds:'
 helm template fleet argo-cd-10.20.12.tgz -n ops --kube-version 1.37.0 --set crds.install=false > /tmp/fleet.yaml
 grep -c '^kind:' /tmp/fleet.yaml
 grep -c '^kind: CustomResourceDefinition' /tmp/fleet.yaml
@@ -56,4 +58,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help P2`
+Terminal help: startexam help P2

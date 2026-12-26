@@ -1,6 +1,8 @@
-#### Deployment studio/report cannot start. Restore its existing app container using the existing ConfigMap settings and Secret login. DB_HOST must use address and DB_PASS must use password. Preserve TZ, both source objects and the Deployment.
+Deployment `report` in namespace `studio` fails to start its Pod:
+- Update container `app` to reference key `address` from `ConfigMap` `settings` for `DB_HOST`, and key `password` from `Secret` `login` for `DB_PASS`.
+- Preserve `TZ`, `ConfigMap` `settings`, `Secret` `login`, and Deployment `report`.
 
-Select **Check** or run `verifyexam W27`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -57,4 +59,4 @@ Expect db.studio and a successful nonempty password test. Avoid dumping the full
 
 </details>
 
-Terminal help: `startexam help W27`
+Terminal help: startexam help W27

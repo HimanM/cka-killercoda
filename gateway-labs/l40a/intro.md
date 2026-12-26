@@ -1,6 +1,6 @@
-#### Gateway 13   /   After HTTPS succeeds, redirect HTTP clients permanently and retain their request path.
+In namespace `cka-gw`, keep HTTPS routing on HTTPRoute `shop` to Service `web`, and add a separate HTTPRoute `redirect` attached to listener `http` on Gateway `edge` for `app.example.com` that returns a `301` redirect to `https` while preserving the original request path.
 
-Keep HTTPS routing to web. Add a separate route redirect on http for app.example.com, returning 301 to HTTPS with the original path. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
 ---
 

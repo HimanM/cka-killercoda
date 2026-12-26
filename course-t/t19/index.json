@@ -1,6 +1,6 @@
 {
   "title": "T19 · Diagnose an unhealthy etcd TLS client",
-  "description": "Native two-node lab · T19",
+  "description": "Two-node cluster lab · T19",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

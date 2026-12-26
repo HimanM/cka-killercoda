@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   The application completes small DNS requests. Larger answers fail. UDP 53 is allowed and TCP 53 is denied. Prove the missing path before changing the rule.
+An application completes small DNS requests, while larger answers fail. UDP port `53` is allowed and TCP port `53` is denied. Prove the missing path before changing the rule.
 
-#### Question
+### Question
 
 Missing DNS transport and port
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X19b.answer`.
 
-`vi ~/X19b.answer`
-
-Select **Check** or run `verifyexam X19b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X19b.answer`
 TCP 53
 ```{{copy}}
 
-**Answer B   Hold the client and query constant**
+**Hold the client and query constant**
 
 ```bash
 alias k=kubectl
@@ -47,7 +45,7 @@ k -n tools exec dnsutils -- dig +tcp api.shop.svc.cluster.local. A
 k -n tools get netpol -o yaml
 ```{{copy}}
 
-Check the actual resolver from the client. For direct CoreDNS access add TCP 53 alongside UDP 53 in the same restricted DNS rule as in N6. Retest both queries and the original large response.
+Check the actual resolver from the client. For direct CoreDNS access add TCP 53 alongside UDP 53 in the restricted DNS egress rule. Retest both queries and the original large response.
 
 **When this test is inconclusive**
 
@@ -57,4 +55,4 @@ An ordinary nslookup demonstrates one successful query. It cannot prove that TCP
 
 </details>
 
-Terminal help: `startexam help X19b`
+Terminal help: startexam help X19b

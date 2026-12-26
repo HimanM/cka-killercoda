@@ -1,8 +1,8 @@
-#### Native two-node lab. Recover the two web replicas in cka-proof. Keep the image and the HTTP readiness probe. The application serves its index on port 8080.
+Recover Deployment `web` in namespace `cka-proof` so both replicas become `Ready`. Keep the container image and HTTP `readinessProbe`; the application serves its index at `/` on port `8080`.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Inspect the Pods and events in namespace `cka-proof` before updating Deployment `web`.
 
-Select **Check** or run `verifyexam T16`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -50,4 +50,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help T16`
+Terminal help: startexam help T16

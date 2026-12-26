@@ -1,6 +1,7 @@
-#### In placement, activate four replicas of reader. Use a hard hostname spread with maximum skew 1 and matchLabels app=reader. Preserve the prepared toleration and both node taints. Verify a 2 plus 2 distribution.
+In namespace `placement`, scale Deployment `reader` to `4` replicas using a hard `topologySpreadConstraints` rule (`whenUnsatisfiable` `DoNotSchedule`, `topologyKey` `kubernetes.io/hostname`, `maxSkew` `1`, `matchLabels` `app=reader`).
+- Preserve the prepared toleration and both node taints, and verify a `2` + `2` distribution across both hosts.
 
-Select **Check** or run `verifyexam D19`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -59,4 +60,4 @@ Four matching Pods on two eligible hosts can split 2 and 2. A 3 and 1 split give
 
 </details>
 
-Terminal help: `startexam help D19`
+Terminal help: startexam help D19

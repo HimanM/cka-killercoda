@@ -1,8 +1,8 @@
-#### Render chart argo/argo-cd version 10.20.12 for release fleet in ops. Save /tmp/fleet.yaml. No CRDs may appear. Leave the release list unchanged.
+Render Helm chart `argo/argo-cd` version `10.20.12` for release `fleet` in namespace `ops` and save to `/tmp/fleet.yaml`. No CRDs may appear, and leave the release list unchanged.
 
-Use the supplied ~/cka-mock/argo-cd-10.20.12.tgz in place of the repository reference. Check compares the complete resource inventory and the release list in ops. Do not install anything.
+Use the supplied chart archive `~/cka-mock/argo-cd-10.20.12.tgz` in place of the repository reference. Verification checks the complete resource inventory and the Helm release list in namespace `ops`. Do not install anything.
 
-Select **Check** or run `verifyexam m4`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -56,4 +56,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help m4`
+Terminal help: startexam help m4

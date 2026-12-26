@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 25   /   A newly installed kind reports no matches even though a CRD with that plural exists.
+A newly installed kind reports no matches even though a CRD with that plural exists.
 
-#### Question
+### Question
 
 Which boolean in each CRD version determines whether clients can call it?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L17a.answer`.
 
-`vi ~/L17a.answer`
-
-Select **Check** or run `verifyexam L17a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ Check Established, group, kind, served versions and scope. Select a served versi
 
 </details>
 
-Terminal help: `startexam help L17a`
+Terminal help: startexam help L17a

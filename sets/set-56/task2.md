@@ -1,8 +1,10 @@
-#### In catalog, create Services books for a stable virtual IP and peers for direct endpoint discovery. Both select app=books. Compare their DNS records before any backend is present.
+In namespace `catalog`, create two Services selecting `app=books`:
+- Service `books` with a standard virtual IP (`ClusterIP`), port name `http`, port `80`, and `targetPort` `web`.
+- Headless Service `peers` (`clusterIP: None`) for direct endpoint discovery, port name `http`, port `80`, and `targetPort` `web`.
 
-Expose port http on 80 targeting web. The lab supplies tools/probe. N28 is a separate session with a backend task.
+Pod `probe` in namespace `tools` is provided for testing DNS lookups.
 
-Select **Check** or run `verifyexam N27`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -70,10 +72,10 @@ k -n tools exec probe -- nslookup books.catalog
 k -n tools exec probe -- nslookup peers.catalog
 ```{{copy}}
 
-Use the supplied BusyBox client in tools. Under the default CoreDNS Kubernetes plugin, books can have an address even with no backends. A headless peers has no virtual IP to publish. J30 explains the alternate behavior when the plugin hides empty Services.
+Use the supplied BusyBox client in tools. Under the default CoreDNS Kubernetes plugin, books can have an address even with no backends. A headless peers has no virtual IP to publish. Some CoreDNS configurations omit headless DNS records until ready endpoints exist.
 
 The Service port name http is the DNS SRV label. The targetPort name web must match the container port. They perform different jobs and need not be identical.
 
 </details>
 
-Terminal help: `startexam help N27`
+Terminal help: startexam help N27

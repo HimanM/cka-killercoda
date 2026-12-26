@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Network 01   /   All nodes are NotReady after init. The runtime reports NetworkPluginNotReady. Decide whether to install a plugin.
+All nodes are `NotReady` after init. The runtime reports `NetworkPluginNotReady`. Decide whether to install a plugin.
 
-#### Question
+### Question
 
 Which standard directory should be checked for primary network configuration before installing another plugin?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L24a.answer`.
 
-`vi ~/L24a.answer`
-
-Select **Check** or run `verifyexam L24a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ Check the intended networking design. If no primary plugin is installed, verify 
 
 </details>
 
-Terminal help: `startexam help L24a`
+Terminal help: startexam help L24a

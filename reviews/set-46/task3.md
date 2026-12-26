@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   Across all Pods with app=checkout, find which replica’s shipper reported a retry during the past ten minutes. Include source names and timestamps.
+Across all Pods with label `app=checkout`, find which replica's container `shipper` reported `retry` during the past `10` minutes. Include source names and timestamps.
 
-#### Question
+### Question
 
 Give the three kubectl logs flags for source labels, timestamps and the requested interval
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X4b.answer`.
 
-`vi ~/X4b.answer`
-
-Select **Check** or run `verifyexam X4b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X4b.answer`
 --prefix --timestamps --since=10m
 ```{{copy}}
 
-**Answer B   Preserve provenance**
+**Preserve provenance**
 
 ```bash
 alias k=kubectl
@@ -52,10 +50,10 @@ A selector can default to a short tail. Explicitly requesting the available line
 
 **When the file contains no lines**
 
-Inspect the container command and mounted volume. If the app writes only to a shared file and the sidecar streams it to standard output, use the sidecar for that file. W7 shows how to verify both mounts.
+Inspect the container command and mounted volume. If the app writes only to a shared file and the sidecar streams it to standard output, use the sidecar for that file. Verify that both containers mount the same shared `emptyDir` volume.
 
 Use --previous for the last terminated instance of one container in the same Pod. A replacement Pod from a rollout has a different history.
 
 </details>
 
-Terminal help: `startexam help X4b`
+Terminal help: startexam help X4b

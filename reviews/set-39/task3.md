@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### On cp1, save a live snapshot at /var/backups/cka/before.db. Record a checksum and inspect the revision. The cluster has one local etcd member and uses kubeadm certificates.
+On `controlplane`, save a live `etcd` snapshot at `/var/backups/cka/before.db` using the local `etcd` member and `kubeadm` certificates.
+- Record a SHA-256 checksum and inspect the snapshot revision.
 
-#### Question
+### Question
 
 Give the two three-word commands for online capture and offline status in etcd 3.6
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T4.answer`.
 
-`vi ~/T4.answer`
-
-Select **Check** or run `verifyexam T4`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -72,4 +71,4 @@ An etcd snapshot holds API data, including Secrets. Preserve host PKI, static ma
 
 </details>
 
-Terminal help: `startexam help T4`
+Terminal help: startexam help T4

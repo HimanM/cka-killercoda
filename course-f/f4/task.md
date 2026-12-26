@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Write only the CRD names in API group cert-manager.io to /tmp/types. Sort them alphabetically, one per line. Exclude the separate acme.cert-manager.io group, even though it ends in the same text.
+List the CustomResourceDefinition names in API group `cert-manager.io` sorted alphabetically, one per line, and save them to `/tmp/types`. Exclude CRDs in `acme.cert-manager.io`.
 
-#### Question
+### Question
 
 Give the exact CRD spec field used for equality filtering and the requested group
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/F4.answer`.
 
-`vi ~/F4.answer`
-
-Select **Check** or run `verifyexam F4`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -64,7 +62,7 @@ clusterissuers.cert-manager.io
 issuers.cert-manager.io
 ```{{copy}}
 
-The two excluded objects were orders.acme.cert-manager.io and challenges.acme.cert-manager.io. In P6 a broad suffix search intentionally finds both groups. Here, matching the same suffix would produce two extra lines.
+The two excluded objects were orders.acme.cert-manager.io and challenges.acme.cert-manager.io. A broad suffix search would find both groups. Here, matching the same suffix would produce two extra lines.
 
 **Check a field definition**
 
@@ -94,4 +92,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help F4`
+Terminal help: startexam help F4

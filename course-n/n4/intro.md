@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### From tools/probe, a BusyBox Pod, api fails to resolve. The backend is in shop. Determine whether to change the caller, DNS policy or CoreDNS.
+From Pod `probe` in namespace `tools`, looking up the short name `api` fails when Service `api` is in namespace `shop`. Identify the shortest namespace-qualified DNS name that resolves from namespace `tools` using the default cluster search path.
 
-#### Question
+### Question
 
 Shortest namespace-qualified name that works from tools with the standard search path
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/N4.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N4.answer`.
 
 ---
 

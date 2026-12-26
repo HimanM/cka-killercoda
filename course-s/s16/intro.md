@@ -1,4 +1,7 @@
-#### The bound claim vault/data is local to the tainted control plane. Recreate Pending Pod vault/reader there with the required toleration. Keep app and its command. Add audit using busybox:1.36 and sleep 3600. Mount files at /data in both containers, writable for app and read-only for audit. Keep the node taint and disk.
+Bound PersistentVolumeClaim `data` in namespace `vault` is pinned to the tainted control-plane node.
+- Recreate `Pending` Pod `reader` in namespace `vault` with the required toleration while keeping container `app`, its command, and the node taint and disk.
+- Add container `audit` using `busybox:1.36` with command `["sleep", "3600"]`.
+- Mount volume `files` at `/data` in both containers: writable for `app` and read-only for `audit`.
 
 ---
 

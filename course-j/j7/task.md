@@ -1,8 +1,8 @@
-#### From w2, every ready backend works by Pod IP but the numeric ClusterIP times out. The same Service works from w1. Both clients have the same labels. Find the proxy responsible for the failing path.
+In this two-node `kind` cluster (`exam-control-plane` and `exam-worker`), Pod `probe` on `exam-worker` cannot reach Service `site` in namespace `drill` on port `80`. Restore `kube-proxy` placement across the cluster so `probe` can reach Service `site` on port `80`, leaving the `site` application intact.
 
-Restore kube-proxy placement. Prove drill/probe can reach the new Service site on port 80. Leave the application intact. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+Use cluster context `kind-exam` (environment file `~/fault/env`). Keep the operating system node selector on `kube-proxy` intact.
 
-Select **Check** or run `verifyexam J7`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +49,4 @@ clusterCIDR: 10.244.0.0/16
 
 </details>
 
-Terminal help: `startexam help J7`
+Terminal help: startexam help J7

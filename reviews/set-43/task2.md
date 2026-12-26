@@ -1,20 +1,19 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The only available backup is a documented offline copy of member/snap/db from a stopped single-member lab. The operator has authorized a recovery rehearsal. The usual restore says the snapshot is missing its hash. Decide whether this file is usable.
+The only available backup is a documented offline copy of `member/snap/db` from a stopped single-member `etcd` lab, and a standard restore fails reporting a missing integrity hash.
+- Determine whether this file is usable for an authorized recovery rehearsal.
 
-#### Question
+### Question
 
 Restore flag required for an authorized raw backend copy with no appended integrity hash
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T27.answer`.
 
-`vi ~/T27.answer`
-
-Select **Check** or run `verifyexam T27`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-The isolated member started at revision 1000000214 and contained the expected marker key. The source checksum stayed unchanged. For a real switch use T6, then test content and writes with T22.
+The isolated member started at revision 1000000214 and contained the expected marker key. The source checksum stayed unchanged. For a real cutover, update the static Pod hostPath and verify object state and writes.
 
 </details>
 
@@ -54,7 +53,7 @@ Use new paths. In the test, status printed revision 214 and a database hash. The
 
 Evidence · Decision  
 
-A normal snapshot fails · Stop. Check the trusted external checksum and retrieve another verified copy. Follow T20.  
+A normal snapshot fails · Stop. Check the trusted external checksum and retrieve another verified copy. Verify the external checksum first.  
 
 The origin is unknown · Preserve all evidence. Establish how it was copied. No flag can make uncertain input trustworthy.  
 
@@ -62,19 +61,19 @@ Confirmed offline raw db · A last-resort restore may be possible. Committed upd
 
 **03   Rehearse away from all running members**
 
-The following is a separate loopback-only exercise. Use a new directory. Substitute the real member details and TLS peer URL from T5 for a kubeadm recovery. Size the revision bump above the possible gap.
+The following is a separate loopback-only exercise. Use a new directory. Substitute the real member details and TLS peer URL from the etcd manifest for a kubeadm recovery. Size the revision bump above the possible gap.
 
 ```bash
-etcdutl snapshot restore db --data-dir trial --name cp1 \
-  --initial-cluster cp1=http://127.0.0.1:30980 \
+etcdutl snapshot restore db --data-dir trial --name controlplane \
+  --initial-cluster controlplane=http://127.0.0.1:30980 \
   --initial-advertise-peer-urls http://127.0.0.1:30980 \
   --initial-cluster-token trial8 --skip-hash-check \
   --bump-revision 1000000000 --mark-compacted
 sha256sum -c db.sha256
 ```{{copy}}
 
-The isolated member started at revision 1000000214 and contained the expected marker key. The source checksum stayed unchanged. For a real switch use T6, then test content and writes with T22.
+The isolated member started at revision 1000000214 and contained the expected marker key. The source checksum stayed unchanged. For a real cutover, update the static Pod hostPath and verify object state and writes.
 
 </details>
 
-Terminal help: `startexam help T27`
+Terminal help: startexam help T27

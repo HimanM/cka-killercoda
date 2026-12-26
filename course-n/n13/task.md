@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A new kubeadm cluster keeps kube-proxy. Render Cilium chart 1.20.6 using cluster-pool IPAM with IPv4 pool 10.244.0.0/16 and per-node /24 blocks. Confirm the effective values before installing.
+A new `kubeadm` cluster keeps `kube-proxy`. When configuring Cilium chart `1.20.6` with `cluster-pool` IPAM, IPv4 pool `10.244.0.0/16`, and per-node `/24` blocks, identify the required `kubeProxyReplacement` value and numeric per-node IPv4 prefix length.
 
-#### Question
+### Question
 
 Give the kubeProxyReplacement value and the per-node numeric IPv4 prefix length
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N13.answer`.
 
-`vi ~/N13.answer`
-
-Select **Check** or run `verifyexam N13`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -83,4 +81,4 @@ Use CiliumNode allocations for this IPAM mode. If kube-proxy is deliberately abs
 
 </details>
 
-Terminal help: `startexam help N13`
+Terminal help: startexam help N13

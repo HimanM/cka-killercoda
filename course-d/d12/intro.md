@@ -1,6 +1,8 @@
-#### A namespace must default new containers to a 100m CPU request and 256Mi memory limit. Cap total CPU requests at two cores and total Pods at 12. Explain why a Deployment can be created while its Pods are rejected.
+Configure admission controls in namespace `dev`:
+- Create LimitRange `container-defaults` setting default container requests to `100m` CPU and `64Mi` memory, and default container limits to `500m` CPU and `256Mi` memory.
+- Create ResourceQuota `team-cap` capping total CPU requests at `2` and total Pods at `12`.
 
-Create container-defaults and team-cap in dev.
+Create `container-defaults` and `team-cap` in namespace `dev`.
 
 ---
 

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Direct Pod requests work. Traffic through one NodePort fails only when sent to a node with no local backend. Determine whether this is expected and retain the client source address if required.
+Direct Pod requests succeed, but `NodePort` traffic fails only when sent to a node with no local backend Pod. Identify the Service `externalTrafficPolicy` value that restricts forwarding to node-local endpoints.
 
-#### Question
+### Question
 
 Give the externalTrafficPolicy value that excludes remote endpoints
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N14.answer`.
 
-`vi ~/N14.answer`
-
-Select **Check** or run `verifyexam N14`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -74,4 +72,4 @@ Retest from the original external client. A successful in-cluster curl or port-f
 
 </details>
 
-Terminal help: `startexam help N14`
+Terminal help: startexam help N14

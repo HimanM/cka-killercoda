@@ -1,16 +1,14 @@
 **X26a · One node, one Pod and one retained disk**
 
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A   Two Pods on the same worker mount a ReadWriteOnce claim. The task needs a single writer Pod cluster-wide. Explain the observation and choose a suitable mode for a new claim.
+Two Pods on the same worker node mount a `ReadWriteOnce` PersistentVolumeClaim, while the task requires a single writer Pod cluster-wide. Explain the observation and choose a suitable access mode for a new claim.
 
-#### Question
+### Question
 
 Current and desired Kubernetes access modes, in full
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/X26a.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X26a.answer`.
 
 ---
 

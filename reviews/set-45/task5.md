@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### B   The API now listens. The only failing readiness check names etcd. The storage process is healthy and a recent edit changed --etcd-servers to the peer port 2380.
+The API server now listens, and the only failing readiness check names `etcd`. The storage process is healthy, and a recent edit changed `--etcd-servers` to the peer port `2380`.
 
-#### Question
+### Question
 
 Give the default etcd client and peer port numbers in order
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/X2b.answer`.
 
-`vi ~/X2b.answer`
-
-Select **Check** or run `verifyexam X2b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -38,7 +36,7 @@ Save this line in `~/X2b.answer`
 2379 2380
 ```{{copy}}
 
-**Answer B   Correct the client URL**
+**Correct the client URL**
 
 ```bash
 grep -- '--etcd-servers' /etc/kubernetes/manifests/kube-apiserver.yaml
@@ -51,4 +49,4 @@ Use the advertised, certificate-valid client endpoint, typically https://127.0.0
 
 </details>
 
-Terminal help: `startexam help X2b`
+Terminal help: startexam help X2b

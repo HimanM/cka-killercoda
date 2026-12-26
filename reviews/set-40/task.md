@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Node w2 stopped reporting after a reboot. Other nodes are Ready. Determine whether the problem is a stopped kubelet, a dead runtime or networking. Recover w2 without resetting it.
+Worker `node01` stopped reporting after a reboot while other nodes remain `Ready`.
+- Determine whether the fault is a stopped `kubelet`, an inactive container runtime, or node networking, and recover `node01` without resetting it.
 
-#### Question
+### Question
 
 Namespace of the node heartbeat and advancing field within Lease spec
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T8.answer`.
 
-`vi ~/T8.answer`
-
-Select **Check** or run `verifyexam T8`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -41,12 +40,12 @@ kube-node-lease renewTime
 **Start from the working API**
 
 ```bash
-kubectl describe node w2
-kubectl -n kube-node-lease get lease w2 -o yaml
-kubectl get pods -A --field-selector spec.nodeName=w2 -o wide
+kubectl describe node node01
+kubectl -n kube-node-lease get lease node01 -o yaml
+kubectl get pods -A --field-selector spec.nodeName=node01 -o wide
 ```{{copy}}
 
-Ready=Unknown with an old lease suggests the node stopped reporting. Ready=False with a fresh lease means kubelet can still describe a problem. Record the condition message. Connect to w2 from base for the next checks.
+Ready=Unknown with an old lease suggests the node stopped reporting. Ready=False with a fresh lease means kubelet can still describe a problem. Record the condition message. Connect to node01 from controlplane for the next checks.
 
 ```bash
 sudo -i
@@ -73,12 +72,12 @@ Unauthorized · Inspect kubelet.conf, its referenced client certificate and cloc
 This node had a disabled containerd service and the configured socket did not exist. Start it with systemctl enable --now containerd if it is meant to start at boot. Confirm crictl info succeeds and check the node from the administration host.
 
 ```bash
-kubectl wait node/w2 --for=condition=Ready --timeout=120s
-kubectl get pods -A --field-selector spec.nodeName=w2
+kubectl wait node/node01 --for=condition=Ready --timeout=120s
+kubectl get pods -A --field-selector spec.nodeName=node01
 ```{{copy}}
 
 A node can be Ready and still be cordoned. Check spec.unschedulable and the maintenance plan before changing its scheduling state.
 
 </details>
 
-Terminal help: `startexam help T8`
+Terminal help: startexam help T8

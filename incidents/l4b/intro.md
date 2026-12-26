@@ -1,6 +1,6 @@
-#### Repair 07   /   Slice addresses now exist. Requests to Service port 80 fail while a direct connection to Pod port 8080 succeeds.
+Service `catalog` in namespace `shop` has endpoint addresses, but requests to Service port `80` fail while direct requests to Pod `catalog` on port `8080` succeed. Repair the existing Service `catalog` without recreating it, preserving Service port `80`.
 
-Repair the existing Service catalog in shop. Preserve port 80. Test from tools/probe.
+Keep the original Service `catalog` UID and port `80` in namespace `shop`, and verify connectivity from Pod `probe` in namespace `tools`.
 
 ---
 

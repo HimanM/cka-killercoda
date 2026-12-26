@@ -1,8 +1,8 @@
-#### In shop the app container of Deployment checkout restarts after a command edit. Capture its previous log before replacing the Pod.
+In namespace `shop`, container `app` in Deployment `checkout` restarted after a command edit. Save its previous container log to `~/previous.log`, then repair Deployment `checkout` so both containers (`app` and `sidecar`) become `Ready` while keeping their names and images (`busybox:1.36`).
 
-Save that log to ~/previous.log. Restore both containers to Ready. Keep their names and images.
+Capture the previous log into `~/previous.log` before replacing the failing Pod.
 
-Select **Check** or run `verifyexam L3a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -57,4 +57,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help L3a`
+Terminal help: startexam help L3a

@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Save /var/backups/cka/direct.db from the local TLS endpoint. Do not stop the API server. A previous command reported “conflicting environment variable”. Finish with a checksum and an offline restore test in a new directory.
+Save `/var/backups/cka/direct.db` from the local TLS `etcd` endpoint without stopping the API server after a prior command reported a conflicting environment variable.
+- Finish with a SHA-256 checksum and an offline restore test into a new directory.
 
-#### Question
+### Question
 
 Environment variable conflicting with an explicit etcdctl --endpoints flag
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T23.answer`.
 
-`vi ~/T23.answer`
-
-Select **Check** or run `verifyexam T23`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -47,7 +46,7 @@ cd /etc/kubernetes/pki/etcd
 ls ca.crt healthcheck-client.crt healthcheck-client.key
 ```{{copy}}
 
-Use the actual client URL and credentials from your lab. If T4’s four exports are still active in this practice shell, clear them before passing the same options explicitly.
+Use the actual client URL and credentials from your lab. If the four ETCDCTL exports are still active in this practice shell, clear them before passing the same options explicitly.
 
 ```bash
 unset ETCDCTL_ENDPOINTS ETCDCTL_CACERT ETCDCTL_CERT ETCDCTL_KEY
@@ -80,10 +79,10 @@ etcdutl snapshot restore direct.db --data-dir /var/backups/cka/trial
 ls -lh /var/backups/cka/trial/member/snap/db
 ```{{copy}}
 
-The trial writes sensitive data to a new, private directory. It never starts a member. For an actual single-member cutover use T5-T6 with the correct peer URLs, membership, revision handling and manifest paths. Keep the trusted checksum separately.
+The trial writes sensitive data to a new, private directory. It never starts a member. For an actual single-member cutover use an offline restore into a new directory and update the static Pod hostPath with the correct peer URLs, membership, revision handling and manifest paths. Keep the trusted checksum separately.
 
 Both etcdctl 3.6.5 and 3.7.0 rejected an explicit endpoint when ETCDCTL_ENDPOINTS was set to that same value. That error occurs before a network request. Changing certificates or restarting etcd cannot fix it.
 
 </details>
 
-Terminal help: `startexam help T23`
+Terminal help: startexam help T23

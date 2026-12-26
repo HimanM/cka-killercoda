@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 30   /   Attachment is permitted but the route still misses listener secure. The HTTPS listener only serves store.lab.
+Attachment is permitted but the route still misses listener `secure`. The HTTPS listener only serves `store.lab`.
 
-#### Question
+### Question
 
 Give the required sectionName and matching hostname
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L16b.answer`.
 
-`vi ~/L16b.answer`
-
-Select **Check** or run `verifyexam L16b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -52,4 +50,4 @@ Granting backend permission does not select a listener. Listener policy, route a
 
 </details>
 
-Terminal help: `startexam help L16b`
+Terminal help: startexam help L16b

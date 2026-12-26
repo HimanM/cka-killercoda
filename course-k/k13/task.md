@@ -1,20 +1,18 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Publish one scenario per PDF ID with the task on the left and a Check button. Each numbered set presents one step at a time. For terminal-only practice use K1 and K18.
+Publish one interactive scenario per exercise with the task instructions on the left and a `Check` button, and each numbered set presenting one step at a time.
 
-#### Question
+### Question
 
 Which field of a scenario step names the script that drives the Check button?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/K13.answer`.
 
-`vi ~/K13.answer`
-
-Select **Check** or run `verifyexam K13`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Creator Scenarios lists the synced exercises. The generic playground keeps its original left panel. Select a scenario by its ID in your creator area to get step-specific Check buttons.
+Select a scenario by its ID to get step-specific Check buttons.
 
 </details>
 
@@ -38,27 +36,23 @@ Save this line in `~/K13.answer`
 verify
 ```{{copy}}
 
-**01   Connect the repository**
+**01   Scenario structure**
 
-The himan-cka profile imports the killercoda branch of HimanM/cka-killercoda. GitHub Actions publishes only the scenario files after checks pass on main. The website, PDF and runner stay on main. For your own profile use a read-only deploy key and a push webhook with JSON content. Keep the secret private.
-
-The root structure.json groups exercises by subject. Each index.json names the task and its verifier. The background script fetches the runner from main and checks the starter files. Wait for Ready and the first question.
+The root structure.json groups exercises by subject. Each scenario's index.json names the task steps and their verify scripts. The background script prepares the starter files before creating ~/.cka-start/ready. Wait for Ready and the first question.
 
 **02   Test a complete launch**
 
-Open Q15, DNS egress. Wait for the question. Skip cloning and installation. Inspect the prepared Service and policies before any edit.
+Open a network-policy scenario such as DNS egress. Wait for the question. Skip cloning and installation. Inspect the prepared Service and policies before any edit.
 
 ```bash
-cat ~/q15.txt
 k -n pathlab get svc entry
 k -n pathlab get netpol
 k -n pathlab describe netpol probe-out
 ```{{copy}}
 
-Expect isolate, echo-in and probe-out. The application rule is present. Complete the DNS rule in K12. Use Check or the terminal verifier, then prove the client behavior.
+Expect isolate, echo-in and probe-out. The application rule is present. Complete the DNS rule. Use Check or the terminal verifier, then prove the client behavior.
 
 ```bash
-verifyexam cka-mock q15
 k -n pathlab exec probe -- nslookup entry.pathlab
 k -n pathlab exec probe -- wget -T 3 -O- http://entry/
 k -n pathlab exec outsider -- wget -T 3 -O- http://entry/
@@ -72,7 +66,7 @@ Read the setup log and inspect the creator debug view. If an image pull is still
 tail -30 ~/.cka-start/setup.log
 ```{{copy}}
 
-Creator Scenarios lists the synced exercises. The generic playground keeps its original left panel. Select a scenario by its ID in your creator area to get step-specific Check buttons.
+Select a scenario by its ID to get step-specific Check buttons.
 
 **Check the active context and its user**
 
@@ -90,4 +84,4 @@ contexts:
 
 </details>
 
-Terminal help: `startexam help K13`
+Terminal help: startexam help K13

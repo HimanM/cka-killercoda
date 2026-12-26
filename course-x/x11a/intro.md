@@ -1,6 +1,6 @@
-#### A   Render the P13 agent chart as metrics in ops. Use lab.yaml but override replicas to three and use image tag 1.29. Save the manifest. Do not install a release.
+Render the Helm chart `~/cka-mock/release/agent` using values file `~/cka-mock/release/lab.yaml` for release `metrics` in namespace `ops`. Override replicas to `3` and set image tag `1.29`. Save the rendered manifest to `/tmp/metrics.yaml` and do not install a release.
 
-Use ~/cka-mock/release and save /tmp/metrics.yaml.
+Work with `~/cka-mock/release` and save the rendered manifest to `/tmp/metrics.yaml`. Verify namespace `ops`, `3` replicas, and image `nginx:1.29`.
 
 ---
 

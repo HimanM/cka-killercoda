@@ -1,6 +1,8 @@
-#### Stabilize Deployment edge in studio. Use TCP 8080 to detect a dead process every 9 seconds with timeout 2 and failure threshold 4. Keep its original traffic check, image and command.
+Stabilize Deployment `edge` in namespace `studio`:
+- Update the `livenessProbe` on container `app` to check TCP port `8080` every `9` seconds with a `2` second timeout and `failureThreshold` of `4`.
+- Preserve the existing `readinessProbe`, container image, and command.
 
-Select **Check** or run `verifyexam W25`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -58,4 +60,4 @@ Follow the new Pod name through at least four checks and stop the watch with Ctr
 
 </details>
 
-Terminal help: `startexam help W25`
+Terminal help: startexam help W25

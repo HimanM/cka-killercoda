@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A recovered member answers health checks. How can you distinguish the original state, an empty member and the requested snapshot? Design a test with a known value before and after the backup.
+A recovered `etcd` member passes endpoint health checks.
+- Determine how to distinguish the original pre-failure state, an empty member, and the intended snapshot using a known object value from before and after the backup.
 
-#### Question
+### Question
 
 Choose the stronger proof of restored state, endpoint health or a pre-snapshot marker. Reply health or marker
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T7.answer`.
 
-`vi ~/T7.answer`
-
-Select **Check** or run `verifyexam T7`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -54,8 +53,8 @@ etcdctl get /lab/marker
 Stop the test process. Use an unused fresh directory and the original lab peer address. Restart the member with the restored directory and the same client and peer listeners.
 
 ```bash
-etcdutl snapshot restore before.db --name cp1 --data-dir fresh \
-  --initial-cluster cp1=http://127.0.0.1:24791 \
+etcdutl snapshot restore before.db --name controlplane --data-dir fresh \
+  --initial-cluster controlplane=http://127.0.0.1:24791 \
   --initial-advertise-peer-urls http://127.0.0.1:24791 \
   --bump-revision 1000000000 --mark-compacted
 # After restart
@@ -76,4 +75,4 @@ Use a known Kubernetes object for a real cluster check. A new logical cluster ca
 
 </details>
 
-Terminal help: `startexam help T7`
+Terminal help: startexam help T7

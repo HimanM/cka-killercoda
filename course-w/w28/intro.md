@@ -1,4 +1,8 @@
-#### Fix ~/queue.yaml and deploy it in dispatch. Keep the name, labels and web container. Use nginx:1.27 with CPU and memory requests of 50m and 64Mi. Keep limits at 100m and 128Mi. Create the target namespace if absent. Leave the corrected file in place.
+Repair `~/queue.yaml` and deploy Deployment `queue` in namespace `dispatch`:
+- Create namespace `dispatch` if it does not exist.
+- Preserve Deployment name `queue`, labels, and container name `web`.
+- Set the image to `nginx:1.27`, resource requests to `50m` CPU and `64Mi` memory, and resource limits to `100m` CPU and `128Mi` memory.
+- Leave the corrected `~/queue.yaml` file in place and ensure Deployment `queue` is rolled out.
 
 ---
 

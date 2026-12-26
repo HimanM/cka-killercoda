@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 11   /   The route names listener web but Gateway edge exposes only http. Preserve the backend.
+The route names listener `web` but Gateway `edge` exposes only `http`. Preserve the backend.
 
-#### Question
+### Question
 
 Give the parent field and corrected listener
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L39a.answer`.
 
-`vi ~/L39a.answer`
-
-Select **Check** or run `verifyexam L39a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ Change parentRefs[0].sectionName to http for the intended parent. Verify the cur
 
 </details>
 
-Terminal help: `startexam help L39a`
+Terminal help: startexam help L39a

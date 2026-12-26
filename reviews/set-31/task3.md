@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 23   /   An unused class points to example.com/wrong. The task authorizes a new Envoy class. Keep existing traffic intact.
+An unused class points to `example.com/wrong`. The task authorizes a new Envoy class. Keep existing traffic intact.
 
-#### Question
+### Question
 
 Give the standard Envoy Gateway controllerName for the replacement
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L45a.answer`.
 
-`vi ~/L45a.answer`
-
-Select **Check** or run `verifyexam L45a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ Use the verified controllerName in N17. This field is immutable on an existing c
 
 </details>
 
-Terminal help: `startexam help L45a`
+Terminal help: startexam help L45a

@@ -1,6 +1,6 @@
 {
   "title": "m2 · Timed case 02",
-  "description": "Native two-node lab · m2",
+  "description": "Two-node cluster lab · m2",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

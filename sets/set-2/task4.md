@@ -1,14 +1,14 @@
-**Namespace** `repair`
+**Namespace:** `repair`
 
-#### Create NetworkPolicy web-in for app=web. Permit ingress only from role=client Pods in this namespace on TCP 80. Use matchLabels. Leave egress untouched. Test good and bad clients.
+In namespace `repair`, create NetworkPolicy `web-in` for `app=web`. Permit ingress only from Pods with `role=client` in the same namespace on TCP port `80`. Use `matchLabels`, leave egress untouched, and test both allowed and denied client Pods.
 
-Keep the original web Deployment and clients. Verify the intended behavior in addition to the object.
+Keep the original Deployment `web` and client Pods in namespace `repair`. Verify the intended behavior in addition to the object.
 
-Select **Check** or run `verifyexam q9`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Run each command separately. For the full set, grade with verifyexam cka-mock 2. See K17 for the answer key and check live behavior separately.
+Run each command separately. For the full set, grade with `verifyexam cka-mock 2` and check live behavior separately.
 
 </details>
 
@@ -26,7 +26,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-Answer B4   Run the tests before and after applying
+Run the tests before and after applying
 
 **web-in.yaml**
 
@@ -65,4 +65,4 @@ Before applying the policy both should work. After enforcement, good should retu
 
 </details>
 
-Terminal help: `startexam help q9`
+Terminal help: startexam help q9

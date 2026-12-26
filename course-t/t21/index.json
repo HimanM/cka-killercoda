@@ -1,6 +1,6 @@
 {
   "title": "T21 · A healthy member serves the wrong state",
-  "description": "Native two-node lab · T21",
+  "description": "Two-node cluster lab · T21",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

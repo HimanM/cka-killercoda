@@ -1,6 +1,6 @@
-#### From the current studio/events Pod save the complete log to ~/all.log, INFO and ERROR entries to ~/alerts.log and ERROR entries alone to ~/errors.log. Preserve original order, duplicates and spacing. The first word is the severity.
+From Pod `events` in namespace `studio`, save the complete log to `~/all.log`, `INFO` and `ERROR` lines to `~/alerts.log`, and `ERROR` lines only to `~/errors.log`. Preserve original line order, duplicates, and spacing (the first word on each line is the severity).
 
-Select **Check** or run `verifyexam F14`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -56,4 +56,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help F14`
+Terminal help: startexam help F14

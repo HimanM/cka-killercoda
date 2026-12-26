@@ -1,8 +1,8 @@
-**Namespace** `repair`
+**Namespace:** `repair`
 
-#### Change mode ConfigMap key MODE to prod. Inject only that key as MODE into the nginx container of Deployment web via configMapKeyRef. No literal values. Verify the new environment.
+Change ConfigMap `mode` key `MODE` to `prod` in namespace `repair`. Inject only that key as `MODE` into container `nginx` of Deployment `web` via `configMapKeyRef`, with no literal values, and verify the new environment.
 
-Keep the original web Deployment and clients. Verify the intended behavior in addition to the object.
+Keep the original Deployment `web` and client Pods in namespace `repair`. Verify the intended behavior in addition to the object.
 
 ---
 

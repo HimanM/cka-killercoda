@@ -1,16 +1,15 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The API now answers. A colleague asks whether the restore is complete. Collect evidence for the node, database contents, controllers, network and persistent application state. Do not declare success solely from a green health endpoint.
+The API server now responds after an `etcd` restore.
+- Collect verification evidence across the node, database contents, controllers, DNS, and persistent application state instead of relying solely on a green health endpoint.
 
-#### Question
+### Question
 
 Give the readiness endpoint and the DNS Service name to verify after recovery
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T24.answer`.
 
-`vi ~/T24.answer`
-
-Select **Check** or run `verifyexam T24`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -47,7 +46,7 @@ sudo kubeadm certs check-expiration
 curl -fsS http://127.0.0.1:10248/healthz
 ```{{copy}}
 
-Use the actual runtime. A kubelet health listener can be disabled or moved. If enabled, it shows local liveness. Confirm etcd endpoint health and membership with T4 before interpreting API checks.
+Use the actual runtime. A kubelet health listener can be disabled or moved. If enabled, it shows local liveness. Confirm etcd endpoint health and membership before interpreting API checks.
 
 **02   With the intended administrative client**
 
@@ -64,7 +63,7 @@ k get pvc -A
 k get events -A --sort-by=.metadata.creationTimestamp
 ```{{copy}}
 
-Compare actual and desired counts, node labels, taints, CNI agents, DNS and the chosen proxy implementation. A controller that cannot write may leave old Pods running. Read a unique marker from before the snapshot and confirm a permitted fresh write as in T22.
+Compare actual and desired counts, node labels, taints, CNI agents, DNS and the chosen proxy implementation. A controller that cannot write may leave old Pods running. Read a unique marker from before the snapshot and confirm a permitted fresh write.
 
 **03   From an existing, suitable client**
 
@@ -81,4 +80,4 @@ Keep preserved host files, the old data directory and rollback material until th
 
 </details>
 
-Terminal help: `startexam help T24`
+Terminal help: startexam help T24

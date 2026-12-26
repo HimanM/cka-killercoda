@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A new cluster must coexist with host network 10.0.0.0/16. The proposed Pod range is 10.0.16.0/20 and Service range is 10.96.0.0/12. Find the overlap and propose a safer alternative.
+A new cluster must coexist with host network `10.0.0.0/16`. The proposed Pod CIDR is `10.0.16.0/20` and the proposed Service CIDR is `10.96.0.0/12`. Identify which proposed CIDR overlaps the host network.
 
-#### Question
+### Question
 
 Which proposed CIDR is inside the host network?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N12.answer`.
 
-`vi ~/N12.answer`
-
-Select **Check** or run `verifyexam N12`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -74,4 +72,4 @@ These are defaults for diagnosis. Read the actual flags and Service ports. A tro
 
 </details>
 
-Terminal help: `startexam help N12`
+Terminal help: startexam help N12

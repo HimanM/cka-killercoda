@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 06   /   Start again from G2. Only requests with X-Version set to beta should reach canary.
+Start again from G2. Only requests with `X-Version` set to `beta` should reach `canary`.
 
-#### Question
+### Question
 
 Give the HTTPRoute match list key, header name and value
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L36b.answer`.
 
-`vi ~/L36b.answer`
-
-Select **Check** or run `verifyexam L36b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ A single match can combine a path and a header. Separate matches in the same rul
 
 </details>
 
-Terminal help: `startexam help L36b`
+Terminal help: startexam help L36b

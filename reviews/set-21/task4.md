@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 22   /   The ConfigMap contains MODE=prod but the process still prints dev.
+The ConfigMap contains `MODE=prod` but the process still prints `dev`.
 
-#### Question
+### Question
 
 Which two-word kubectl operation refreshes env-based configuration in Deployment Pods?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L14b.answer`.
 
-`vi ~/L14b.answer`
-
-Select **Check** or run `verifyexam L14b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ An updated file can leave application behavior unchanged until the process reloa
 
 </details>
 
-Terminal help: `startexam help L14b`
+Terminal help: startexam help L14b

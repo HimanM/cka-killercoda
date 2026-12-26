@@ -1,8 +1,8 @@
-#### Repair 10   /   Default deny was applied to both namespaces. Adding an API ingress allow did not restore traffic.
+Default-deny policies isolate namespaces `tools` and `shop`, preventing Pod `probe` (label `role=client`) in namespace `tools` from reaching Service `api` in namespace `shop` on TCP port `8080`. Configure NetworkPolicy rules in namespace `tools` only to allow DNS (`UDP` and `TCP` port `53`) and HTTP to Pod `api` in namespace `shop` on TCP port `8080`, while denying direct HTTP to Pod `private` in namespace `shop`.
 
-Repair only policy in tools. Preserve isolation. Permit tools/probe (role=client) DNS on UDP/TCP 53 and HTTP to shop/api on TCP 8080. Deny direct HTTP to shop/private. Preserve the existing policies in shop.
+Preserve isolation in namespace `tools` and leave all existing NetworkPolicy objects in namespace `shop` unchanged.
 
-Select **Check** or run `verifyexam L6a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -64,4 +64,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help L6a`
+Terminal help: startexam help L6a

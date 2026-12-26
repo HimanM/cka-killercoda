@@ -1,6 +1,6 @@
-#### Gateway 14   /   On the original HTTP baseline, forward /app to / on web. The browser must keep its URL.
+Update HTTPRoute `shop` in namespace `cka-gw` to match prefix `/app` and rewrite the path prefix to `/` on Service `web` (port `80`) without issuing a redirect.
 
-Change cka-gw/shop to rewrite prefix /app to / on web without a redirect. Envoy Gateway is installed. Run `cat ~/gateway.txt` for the exact names, host and port. Allow time for proxy reconciliation.
+Envoy Gateway is installed. Check `~/gateway.txt` for exact names, host, and port, and allow time for proxy reconciliation.
 
 ---
 

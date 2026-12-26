@@ -66,7 +66,7 @@ def check():
     samples = examples()
     assert set(samples) <= set(questions)
     for q, item in meta['questions'].items():
-        assert 0 < item['page'] <= meta['pages']
+        assert item.get('page') is None or (0 < item['page'] <= meta['pages']), (q, item)
         assert item['samples'] == samples.get(q, []), q
         assert item['samples'] or '```yaml' in helpdata[q]['solution'], q
         n = notes[q]

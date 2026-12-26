@@ -1,8 +1,10 @@
-#### In shop, Pods carry app=api and listen on 8080. Service api selects app=apis and maps 80 to 8000. Preserve its ClusterIP and repair both faults.
+In namespace `shop`, Pod `api` carries label `app=api` and listens on port `8080`, while Service `api` has a mismatched selector and `targetPort`.
+- Repair Service `api` so it selects `app=api` and sets `targetPort` to `8080` on Service port `80`.
+- Preserve Service `api` and its existing `clusterIP`.
 
-Keep api and its IP. The server exposes /health. Test from client.
+Backend Pod `api` exposes `/health`. Verify Service connectivity from Pod `client` in namespace `shop`.
 
-Select **Check** or run `verifyexam N2`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -66,4 +68,4 @@ Clients use the Service port. The receiving process listens on the target port. 
 
 </details>
 
-Terminal help: `startexam help N2`
+Terminal help: startexam help N2

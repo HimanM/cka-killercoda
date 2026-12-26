@@ -36,6 +36,9 @@ def cert(n,name,host,create_secret=True):
     call('openssl','req','-new','-x509','-newkey','rsa:2048','-nodes','-days','2','-subj','/CN='+host,'-addext','subjectAltName=DNS:'+host,'-keyout',key,'-out',crt)
     if create_secret:k('-n',n,'create','secret','tls',name,'--key',key,'--cert',crt)
 def setup(q,s):
+    if q=='G9':
+        import scenarios_net_storage
+        return scenarios_net_storage.g9_setup(s)
     n,rn,bn,r,h=plan(q)
     names=list(dict.fromkeys([n,rn,bn]+(['apps'] if q=='L46a' else [])))
     ns_init(s,*names)
@@ -102,6 +105,9 @@ def probe(n,h,path='/',header=None,tls=False,redirect=False):
         return call('curl','--noproxy','*','--max-time','5','-fsS','--resolve',f'{h}:{port}:127.0.0.1','-H','Host: '+h, *(['-H',header] if header else []), *(['--cacert',str(HOME/'tls.crt')] if tls and not (HOME/'shop-tls.crt').exists() else ['--cacert',str(HOME/'shop-tls.crt')] if tls else []), *(['-o','/dev/null','-w','%{http_code} %{redirect_url}'] if redirect else []),('https' if tls else 'http')+f'://{h}:{port}'+path)
     finally:proc.terminate();proc.wait(timeout=3)
 def check(q,s):
+    if q=='G9':
+        import scenarios_net_storage
+        return scenarios_net_storage.g9_check(s)
     n,rn,bn,r,h=plan(q)
     def answer(f):return (HOME/f).read_text().strip()
     cls='public' if q.startswith('m') else 'cka-eg'

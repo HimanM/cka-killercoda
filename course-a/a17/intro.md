@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A teammate edited a kubeconfig and restarted kubelet, yet scheduler authentication still fails. Locate the client file, the process that consumes it and the evidence that proves a reload.
+An administrator edited a kubeconfig file and restarted `kubelet`, yet scheduler authentication still fails. Identify the static manifest, the client kubeconfig it consumes, and how to confirm a reload.
 
-#### Question
+### Question
 
 Static manifest filename and default client filename for the scheduler
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/A17.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A17.answer`.
 
 ---
 

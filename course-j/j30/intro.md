@@ -1,14 +1,13 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A developer sees books in the API but receives NXDOMAIN for its exact name. Another cluster returns a virtual IP for the same setup. Determine whether the first cluster has lost its DNS records or deliberately hides empty Services.
+A developer sees Service `books` in the API, but DNS queries for its exact FQDN return `NXDOMAIN` while another cluster returns a `ClusterIP` for the same setup.
+- Determine whether the first cluster lost its DNS records or is configured to hide empty Services.
 
-#### Question
+### Question
 
 CoreDNS kubernetes plugin option returning NXDOMAIN for Services with no ready endpoints
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/J30.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/J30.answer`.
 
 ---
 

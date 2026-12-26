@@ -1,8 +1,8 @@
-#### A   Ingress shop/store has been admitted but is missing its intended public class. Keep the existing host, path and backend.
+Ingress `store` in namespace `shop` has been admitted but is missing its intended IngressClass `public`. Keep the existing host, path, and backend.
 
-Repair the Ingress in place. Only the routing definition is graded.
+Repair Ingress `store` in namespace `shop` in place. Only the routing definition is graded.
 
-Select **Check** or run `verifyexam X18a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -24,7 +24,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-**Answer A   Confirm the class and set it explicitly**
+**Confirm the class and set it explicitly**
 
 ```bash
 alias k=kubectl
@@ -53,4 +53,4 @@ paths:
 
 </details>
 
-Terminal help: `startexam help X18a`
+Terminal help: startexam help X18a

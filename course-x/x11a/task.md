@@ -1,8 +1,8 @@
-#### A   Render the P13 agent chart as metrics in ops. Use lab.yaml but override replicas to three and use image tag 1.29. Save the manifest. Do not install a release.
+Render the Helm chart `~/cka-mock/release/agent` using values file `~/cka-mock/release/lab.yaml` for release `metrics` in namespace `ops`. Override replicas to `3` and set image tag `1.29`. Save the rendered manifest to `/tmp/metrics.yaml` and do not install a release.
 
-Use ~/cka-mock/release and save /tmp/metrics.yaml.
+Work with `~/cka-mock/release` and save the rendered manifest to `/tmp/metrics.yaml`. Verify namespace `ops`, `3` replicas, and image `nginx:1.29`.
 
-Select **Check** or run `verifyexam X11a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -26,9 +26,10 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-**Answer A   Apply values in order**
+**Apply values in order**
 
 ```bash
+cd ~/cka-mock/release
 helm lint ./agent -f lab.yaml
 helm template metrics ./agent -n ops -f lab.yaml \
   --set replicas=3 --set-string image.tag=1.29 > /tmp/metrics.yaml
@@ -36,7 +37,7 @@ grep -E 'namespace:|replicas:|image:' /tmp/metrics.yaml
 kubectl apply --dry-run=server -f /tmp/metrics.yaml
 ```{{copy}}
 
-Expect ops, three replicas and nginx:1.29. A chart can ignore a value it never references. Always inspect the rendered object.
+Expect `ops`, three replicas, and `nginx:1.29`. A chart can ignore a value it never references. Always inspect the rendered object.
 
 **Compare the rendered Deployment with release history**
 
@@ -54,4 +55,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help X11a`
+Terminal help: startexam help X11a

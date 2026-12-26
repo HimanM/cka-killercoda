@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Network 19   /   Connecting a VPN diverts a Pod subnet. Traffic to that subnet fails, while another remote subnet works.
+Connecting a VPN diverts a Pod subnet. Traffic to that subnet fails, while another remote subnet works.
 
-#### Question
+### Question
 
 Which three command words reveal the winning route to the Pod?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L26b.answer`.
 
-`vi ~/L26b.answer`
-
-Select **Check** or run `verifyexam L26b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -50,4 +48,4 @@ ICMP may be filtered. A failed ping by itself cannot prove an MTU problem.
 
 </details>
 
-Terminal help: `startexam help L26b`
+Terminal help: startexam help L26b

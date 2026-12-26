@@ -1,6 +1,8 @@
-#### Existing Argo CD CRDs are managed by another team. Render argo/argo-cd chart 10.20.12 as fleet in ops at /tmp/fleet.yaml. Exclude all CRDs. Do not install the release.
+Existing Argo CD CRDs are managed by another team. Render the local Helm chart archive `~/cka-mock/argo-cd-10.20.12.tgz` as release `fleet` in namespace `ops` and save the output to `/tmp/fleet.yaml`.
+- Exclude all `CustomResourceDefinition` objects from the rendered manifest.
+- Do not install the release.
 
-Use the supplied ~/cka-mock/argo-cd-10.20.12.tgz in place of the repository reference. Check compares the complete resource inventory and the release list in ops. Do not install anything.
+Use the supplied chart archive `~/cka-mock/argo-cd-10.20.12.tgz` for release `fleet` in namespace `ops`. Do not install the release.
 
 ---
 

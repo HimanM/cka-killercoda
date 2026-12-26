@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The API accepted the route file. No request reaches the backend. Interpret the following abbreviated status and identify the next command before editing anything.
+An `HTTPRoute` was accepted by the API server, but no requests reach the backend. Its status reports `Accepted=True` and `ResolvedRefs=False` with reason `BackendNotFound` for `Service` `web`. Identify the backend kind and name to inspect.
 
-The intended parent reports Accepted=True and ResolvedRefs=False, reason BackendNotFound for Service web.
+Parent status reports `Accepted=True` and `ResolvedRefs=False` with reason `BackendNotFound` for `Service` `web`.
 
-#### Question
+### Question
 
 Accepted=True and ResolvedRefs=False with BackendNotFound for web. Which backend kind and name should be checked?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/G8.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/G8.answer`.
 
 ---
 

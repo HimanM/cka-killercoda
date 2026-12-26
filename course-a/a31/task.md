@@ -1,6 +1,6 @@
-#### Use the signed reporter credential and endpoint under /root/access. Give the Linux user learner a self-contained default kubeconfig. Use context reports and namespace reports. Verify Pod list works and Secret list is denied. Leave root’s access intact.
+Using the signed `reporter` client credentials and API endpoint under `/root/access`, configure a self-contained default kubeconfig for Linux user `learner` with context `reports` and default namespace `reports`. Verify that `learner` can list Pods in `reports` and cannot list Secrets, while leaving `root`'s kubeconfig intact.
 
-Select **Check** or run `verifyexam A31`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -85,4 +85,4 @@ contexts:
 
 </details>
 
-Terminal help: `startexam help A31`
+Terminal help: startexam help A31

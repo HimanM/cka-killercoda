@@ -1,6 +1,6 @@
 {
   "title": "T15 · A broken kubelet client rotation",
-  "description": "Native two-node lab · T15",
+  "description": "Two-node cluster lab · T15",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

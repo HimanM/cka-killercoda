@@ -1,8 +1,8 @@
-**Namespace** `repair`
+**Namespace:** `repair`
 
-#### Repair Service front in place. Keep its original cluster IP and type. Select only app=web and forward TCP 80 to numeric target 80. Test with a client.
+Repair Service `front` in namespace `repair` in place. Keep its original `clusterIP` and type `ClusterIP`, select only `app=web`, and forward TCP port `80` to numeric `targetPort` `80`. Test with a client Pod.
 
-Keep the original web Deployment and clients. Verify the intended behavior in addition to the object.
+Keep the original Deployment `web` and client Pods in namespace `repair`. Verify the intended behavior in addition to the object.
 
 ---
 

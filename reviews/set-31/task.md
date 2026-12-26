@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Gateway 21   /   There is no Gateway controller in kube-system. Locate it without modifying the cluster.
+There is no Gateway controller in `kube-system`. Locate it without modifying the cluster.
 
-#### Question
+### Question
 
 Give the short kubectl flag for listing objects across all namespaces
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L44a.answer`.
 
-`vi ~/L44a.answer`
-
-Select **Check** or run `verifyexam L44a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ Read the controllerName and trace the matching implementation’s images and arg
 
 </details>
 
-Terminal help: `startexam help L44a`
+Terminal help: startexam help L44a

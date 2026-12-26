@@ -1,4 +1,4 @@
-#### In studio save Pod shop’s application label to ~/app.txt and the first targetPort of Service shop to ~/port.txt. Use JSONPath. Return only the values and leave both objects intact.
+In namespace `studio`, save the `application` label value of Pod `shop` to `~/app.txt` and the first `targetPort` of Service `shop` to `~/port.txt` using JSONPath. Write only the values and leave both objects intact.
 
 ---
 

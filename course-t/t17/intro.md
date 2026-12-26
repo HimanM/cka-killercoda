@@ -1,9 +1,9 @@
-#### Native two-node lab. Use ~/lab.conf and the actual trusted API endpoint from /etc/kubernetes/admin.conf. Change only the assigned server. The displayed paper ports are examples.
+Update only the API server endpoint in `~/lab.conf` to match `/etc/kubernetes/admin.conf`. Preserve the existing context, CA data, and user credentials in `~/lab.conf`.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Inspect `~/lab.conf` and `/etc/kubernetes/admin.conf` before editing, and verify API readiness with `~/lab.conf`.
 
 ---
 
-**Native two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.
+**Two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.
 
 Wait for **Ready** before working. Open the first step for **Check** and hints. If setup fails, inspect `~/.cka-start/setup.log`.

@@ -1,8 +1,8 @@
-#### In 05, use the supplied base directory to create overlays/prod for prod with four replicas and nginx:1.28. Render to /tmp/prod.yaml. Keep the base intact.
+In `~/cka-mock/05`, use the supplied `base` directory to create `overlays/prod` for namespace `prod` with `4` replicas and image `nginx:1.28`. Render to `/tmp/prod.yaml` and keep `base` intact.
 
-Work from ~/cka-mock/05. Leave the supplied base unchanged. Use cd ~/cka-mock/05 and record checksums of both base files before editing.
+Work from `~/cka-mock/05`, leave `base` unchanged, and record checksums of both files in `base` before editing.
 
-Select **Check** or run `verifyexam m5`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -63,4 +63,4 @@ sha256sum -c /tmp/base.sha256
 
 </details>
 
-Terminal help: `startexam help m5`
+Terminal help: startexam help m5

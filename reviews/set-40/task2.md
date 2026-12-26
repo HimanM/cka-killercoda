@@ -1,16 +1,17 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A Deployment requests three replicas. In case A no ReplicaSet exists. In case B three Pods exist but none has a node. Locate the failed stage and select a repair.
+A Deployment requests `3` replicas:
+- Case A: no ReplicaSet exists.
+- Case B: `3` Pods exist, but none is assigned to a node.
+Locate the failing control-plane stage for each case and select the appropriate repair.
 
-#### Question
+### Question
 
 Component to inspect for absent ReplicaSets, then for unassigned Pods with no scheduler events
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T9.answer`.
 
-`vi ~/T9.answer`
-
-Select **Check** or run `verifyexam T9`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -74,4 +75,4 @@ A Pending Pod with no scheduler events across many unrelated namespaces deserves
 
 </details>
 
-Terminal help: `startexam help T9`
+Terminal help: startexam help T9

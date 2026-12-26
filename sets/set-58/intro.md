@@ -1,8 +1,8 @@
 **D10 · Remove one scheduling gate safely**
 
-#### Pod held in shop carries two scheduling gates. Remove only lab.example/approved. Preserve lab.example/capacity and explain why the Pod can still show SchedulingGated.
+Pod `held` in namespace `shop` carries two scheduling gates. Remove only `lab.example/approved`, preserve `lab.example/capacity`, and explain why the Pod can still show `SchedulingGated`.
 
-Pod held exists with both gates.
+Pod `held` in namespace `shop` already exists with both gates.
 
 ---
 

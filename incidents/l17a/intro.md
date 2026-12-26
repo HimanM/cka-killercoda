@@ -1,6 +1,6 @@
-#### Repair 25   /   A newly installed kind reports no matches even though a CRD with that plural exists.
+Applying `~/widget.yaml` fails because its `apiVersion` does not match the installed CRD `widgets.training.example`. Use API discovery to repair `~/widget.yaml` and create Widget `blue` in namespace `shop` without modifying the CRD.
 
-Repair ~/widget.yaml using discovery and create shop/blue. Keep the installed CRD.
+Keep the installed CustomResourceDefinition `widgets.training.example` unchanged.
 
 ---
 

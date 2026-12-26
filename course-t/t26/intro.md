@@ -1,9 +1,9 @@
-#### Native two-node lab. Restore /var/backups/cka/before.db into a new directory with revision bump and compaction. Use the real controlplane peer URL. Keep /var/lib/etcd. Recover the original checkout/invoice with batch=may. Compare /root/cka-recovery/invoice.uid.
+Restore `/var/backups/cka/before.db` into a new data directory (keeping `/var/lib/etcd` intact) using the `controlplane` peer URL, with revision bump and compaction. Recover the original ConfigMap `invoice` with `batch=may` in namespace `checkout` and verify its UID matches `/root/cka-recovery/invoice.uid`.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Inspect the current `etcd` manifest and state on `controlplane` before making changes.
 
 ---
 
-**Native two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.
+**Two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.
 
 Wait for **Ready** before working. Open the first step for **Check** and hints. If setup fails, inspect `~/.cka-start/setup.log`.

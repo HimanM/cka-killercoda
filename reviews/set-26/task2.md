@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Network 10   /   The client still reaches a known Pod IP. A newly added default-deny egress policy broke all name lookups.
+The client still reaches a known Pod IP. A newly added default-deny egress policy broke all name lookups.
 
-#### Question
+### Question
 
 Give protocol names and destination port needed for normal DNS, UDP first
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L29b.answer`.
 
-`vi ~/L29b.answer`
-
-Select **Check** or run `verifyexam L29b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ A successful DNS lookup says nothing about the backend port. Retest the complete
 
 </details>
 
-Terminal help: `startexam help L29b`
+Terminal help: startexam help L29b

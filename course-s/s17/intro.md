@@ -1,4 +1,6 @@
-#### Restore vault/reader using existing PV cka-vault. Replace only the empty, never-bound claim vault/backup with a classless 1Gi RWO claim for that volume. Keep app using busybox:1.36 and files mounted at /data. You may recreate the Pod. Preserve the original record.
+Restore Pod `reader` in namespace `vault` using existing PersistentVolume `cka-vault`.
+- Replace only the empty, never-bound claim `backup` in namespace `vault` with a classless `1Gi` `ReadWriteOnce` claim for `cka-vault`.
+- Recreate Pod `reader` in namespace `vault` with container `app` (`busybox:1.36`) mounting volume `files` at `/data` from claim `backup`, preserving the original record.
 
 ---
 

@@ -1,6 +1,8 @@
-#### A client needs shelf.peers.catalog.svc.cluster.local to resolve to a Pod IP. The application should also be available via books.catalog. Keep the same backend and leave both Services unchanged.
+Create Pod `shelf` in namespace `catalog` with label `app=books`, `hostname` `shelf`, and `subdomain` `peers`:
+- Use container `nginx` with image `nginx:1.27` exposing container port `80` named `web`.
+- Ensure `shelf.peers.catalog.svc.cluster.local` resolves to the Pod IP and the Pod is also backed by Service `books` in namespace `catalog`.
 
-Create Pod catalog/shelf with container nginx using nginx:1.27 and port web on 80. Both Services and a BusyBox probe are supplied in catalog.
+Services `books` and `peers` and Pod `probe` are already created in namespace `catalog`. Leave both Services unchanged.
 
 ---
 

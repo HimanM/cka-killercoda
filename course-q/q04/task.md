@@ -1,14 +1,14 @@
-**Namespace** `place`
+**Namespace:** `place`
 
-#### Add an Equal toleration to Deployment batch for dedicated=batch:NoSchedule. Do not create a taint.
+Add an `Equal` toleration to Deployment `batch` in namespace `place` for taint `dedicated=batch:NoSchedule`. Do not create a taint.
 
-Use Deployment Pod templates. Wait for cache to be scheduled before Q1. Do not change nodes.
+Use Deployment Pod templates in namespace `place`. Wait for Pod `cache` to be scheduled before starting. Do not change nodes.
 
-Select **Check** or run `verifyexam q4`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Run each command separately. For the full set, grade with verifyexam cka-mock 1. See K17 for the answer key and check live behavior separately.
+Run each command separately. For the full set, grade with `verifyexam cka-mock 1` and check live behavior separately.
 
 </details>
 
@@ -26,7 +26,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-Answer A4   Add one specific toleration
+Add one specific toleration
 
 **batch-patch.yaml**
 
@@ -53,4 +53,4 @@ The task requests permission to run on a tainted node. Creating a new taint woul
 
 </details>
 
-Terminal help: `startexam help q4`
+Terminal help: startexam help q4

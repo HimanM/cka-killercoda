@@ -1,16 +1,16 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### In an isolated single-member lab, recover the snapshot from T4 after confirmed data loss. Keep the original data directory. The member is cp1 and its peer URL is https://10.0.0.11:2380.
+In an isolated single-member lab, restore a previously saved `etcd` snapshot after confirmed data loss while keeping the original data directory intact.
+- The member name is `controlplane` and its peer URL is `https://10.0.0.11:2380`.
+- Identify the restore flags that advance the revision and invalidate stale watches.
 
-#### Question
+### Question
 
 Give the etcdutl restore flags that advance revision and invalidate stale watches
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/T5.answer`.
 
-`vi ~/T5.answer`
-
-Select **Check** or run `verifyexam T5`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -40,7 +40,7 @@ Save this line in `~/T5.answer`
 
 **1   Confirm the recovery boundary**
 
-Single-member lab only. Use original PKI and compatible etcdutl. Preserve the latest state first. Keep T4’s root terminal open. Stop if /root/hold or /var/lib/etcd-restored already exists. With surviving quorum see T13.
+Single-member lab only. Use original PKI and compatible etcdutl. Preserve the latest state first. Keep the root terminal open. Stop if /root/hold or /var/lib/etcd-restored already exists. If quorum survives, replace only the failed member instead of restoring all members.
 
 ```bash
 cd /var/backups/cka
@@ -74,13 +74,13 @@ cd /var/backups/cka
 ```bash
 test ! -e /var/lib/etcd-restored && \
 etcdutl snapshot restore before.db --data-dir /var/lib/etcd-restored \
-  --name cp1 --initial-cluster cp1=https://10.0.0.11:2380 \
+  --name controlplane --initial-cluster controlplane=https://10.0.0.11:2380 \
   --initial-advertise-peer-urls https://10.0.0.11:2380 \
   --bump-revision 1000000000 --mark-compacted
 ```{{copy}}
 
-Stop on any error. Use unused paths for /root/hold and /var/lib/etcd-restored. Confirm the peer URL and member name. Keep this terminal open for T6.
+Stop on any error. Use unused paths for /root/hold and /var/lib/etcd-restored. Confirm the peer URL and member name. Update the static Pod manifest mount next.
 
 </details>
 
-Terminal help: `startexam help T5`
+Terminal help: startexam help T5

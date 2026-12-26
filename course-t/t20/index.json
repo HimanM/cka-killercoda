@@ -1,6 +1,6 @@
 {
   "title": "T20 · When snapshot status hides damage",
-  "description": "Native two-node lab · T20",
+  "description": "Two-node cluster lab · T20",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

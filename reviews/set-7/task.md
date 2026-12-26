@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### In an isolated directory, sign a one-day client certificate for jane in group developers. Verify both purpose and issuer. Do not use an existing cluster signing key or configure a real API to trust this exercise.
+In an isolated directory, create a disposable CA and sign a one-day client certificate for user `jane` in group `developers`. Verify both its client-authentication purpose and issuer without modifying cluster PKI.
 
-#### Question
+### Question
 
 OpenSSL verify purpose for client authentication and flag for the issuer file
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A14.answer`.
 
-`vi ~/A14.answer`
-
-Select **Check** or run `verifyexam A14`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -73,10 +71,10 @@ Expect jane.crt: OK, issuer Training Root and the requested subject. The common 
 
 **Variant   Issue a real lab identity**
 
-For a kubeadm practice cluster use A3 and A9. Submit the CSR, review the requested subject and usages before approval, retrieve the issued certificate and test the requested RBAC permissions.
+For a kubeadm cluster, submit a Kubernetes CertificateSigningRequest, review the requested subject and usages before approval, retrieve the issued certificate, and test the requested RBAC permissions in an isolated kubeconfig. Submit the CSR, review the requested subject and usages before approval, retrieve the issued certificate and test the requested RBAC permissions.
 
 A certificate signed by this disposable CA should fail against your ordinary cluster. Keep private keys out of shared files.
 
 </details>
 
-Terminal help: `startexam help A14`
+Terminal help: startexam help A14

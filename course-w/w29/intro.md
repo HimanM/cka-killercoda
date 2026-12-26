@@ -1,4 +1,8 @@
-#### Fix ~/health.yaml and create studio/health. Preserve app, nginx:1.27 and both periods. Readiness must test for /etc/nginx/nginx.conf with test -f. Liveness must connect to TCP 80. Keep the repaired file.
+Repair `~/health.yaml` and create Pod `health` in namespace `studio`:
+- Preserve container `app`, image `nginx:1.27`, and both existing `periodSeconds` settings.
+- Configure `readinessProbe` (`exec`) to check `/etc/nginx/nginx.conf` using command `test`, `-f`, `/etc/nginx/nginx.conf`.
+- Configure `livenessProbe` (`tcpSocket`) on port `80`.
+- Leave the corrected `~/health.yaml` file in place.
 
 ---
 

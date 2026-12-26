@@ -1,8 +1,8 @@
-#### Native two-node lab. Use controlplane and the original kubeadm files in /root/cka-recovery. Restore the API without changing the data or CA. This is a fresh incident. A startup error can leave port 6443 closed.
+On `controlplane`, use the original kubeadm files in `/root/cka-recovery` to restore the API server without changing cluster data or the CA. A startup error can leave port `6443` closed.
 
 Use the machines and files in this session. Inspect the current state before making changes.
 
-Select **Check** or run `verifyexam X2b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -52,4 +52,4 @@ command:
 
 </details>
 
-Terminal help: `startexam help X2b`
+Terminal help: startexam help X2b

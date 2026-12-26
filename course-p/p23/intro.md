@@ -1,6 +1,9 @@
-#### From the P4 base, set DB_PASSWORD on nginx in dev. Use a generated Secret and keep its reference current.
+Using the Kustomize base under `~/cka-mock/05/base`, build overlay `vault` at `~/cka-mock/05/vault` without modifying `base`:
+- Set namespace `dev` and `namePrefix` `demo-`.
+- Configure `secretGenerator` for Secret `login` with key `password` (`lab-only`, no trailing newline), retaining the generated hash suffix.
+- Set environment variable `DB_PASSWORD` on container `nginx` from key `password` of Secret `login`.
 
-Use ~/cka-mock/05. Build vault for dev. Generate login from password with dummy content lab-only and no newline. Prefix names with demo- and retain the hash. Check renders the overlay without applying it.
+Work from `~/cka-mock/05`; evaluation renders overlay `vault` without applying it.
 
 ---
 

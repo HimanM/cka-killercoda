@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A firewall change restored kubectl get pods but cross-node traffic still fails. Determine the protocol, source and destination before requesting any rule.
+A firewall change restored API access, but cross-node Pod traffic over standard Flannel VXLAN on Linux still fails. Identify the transport protocol and default destination port required between nodes.
 
-#### Question
+### Question
 
 For standard Flannel VXLAN on Linux give transport and default destination port
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/N19.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/N19.answer`.
 
 ---
 

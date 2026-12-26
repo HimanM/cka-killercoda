@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Label the intended worker, record the owner of web and change only a container image. Decide between a named edit and a patch before you type.
+In namespace `shop`, determine how to inspect which controller owns a Pod of Deployment `web` and how to update only its container image without replacing unrelated fields.
 
-#### Question
+### Question
 
 Which metadata list links the child to its controller, then which kubectl two-word operation changes an image by container name?
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/F8.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/F8.answer`.
 
 ---
 

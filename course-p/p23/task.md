@@ -1,8 +1,11 @@
-#### From the P4 base, set DB_PASSWORD on nginx in dev. Use a generated Secret and keep its reference current.
+Using the Kustomize base under `~/cka-mock/05/base`, build overlay `vault` at `~/cka-mock/05/vault` without modifying `base`:
+- Set namespace `dev` and `namePrefix` `demo-`.
+- Configure `secretGenerator` for Secret `login` with key `password` (`lab-only`, no trailing newline), retaining the generated hash suffix.
+- Set environment variable `DB_PASSWORD` on container `nginx` from key `password` of Secret `login`.
 
-Use ~/cka-mock/05. Build vault for dev. Generate login from password with dummy content lab-only and no newline. Prefix names with demo- and retain the hash. Check renders the overlay without applying it.
+Work from `~/cka-mock/05`; evaluation renders overlay `vault` without applying it.
 
-Select **Check** or run `verifyexam P23`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -75,7 +78,7 @@ spec:
 kubectl apply --dry-run=server -k vault
 ```{{copy}}
 
-The input file name becomes the Secret key. Use the dummy data only. Compare the generated name with secretKeyRef.name without printing the encoded value.
+The input file name becomes the Secret key. Use the literal `lab-only` value. Compare the generated name with secretKeyRef.name without printing the encoded value.
 
 ```bash
 kubectl kustomize vault | grep -E 'name: demo-login-|key: password'
@@ -83,4 +86,4 @@ kubectl kustomize vault | grep -E 'name: demo-login-|key: password'
 
 </details>
 
-Terminal help: `startexam help P23`
+Terminal help: startexam help P23

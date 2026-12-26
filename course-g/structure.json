@@ -1,6 +1,6 @@
 {
   "title": "Gateway API",
-  "description": "8 scenarios",
+  "description": "9 scenarios",
   "items": [
     {
       "path": "g1"
@@ -25,6 +25,9 @@
     },
     {
       "path": "g8"
+    },
+    {
+      "path": "g9"
     }
   ]
 }

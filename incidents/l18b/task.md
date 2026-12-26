@@ -1,8 +1,8 @@
-#### Repair 29   /   Render the chart with existing CRDs managed separately. A previous render still contains a CustomResourceDefinition.
+Render the Helm chart in `~/chart` as release `cd` in namespace `shop` to `~/render.yaml`, omitting the `CustomResourceDefinition` while retaining Deployment `server`.
 
-Adapted lab. Render ~/chart as cd in shop to ~/render.yaml. Omit the CRD but retain the Deployment. Inspect both the crds directory and the chart values.
+Inspect `~/chart/values.yaml` and `~/chart/templates` to omit the templated CRD during rendering.
 
-Select **Check** or run `verifyexam L18b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -48,4 +48,4 @@ status:
 
 </details>
 
-Terminal help: `startexam help L18b`
+Terminal help: startexam help L18b

@@ -1,14 +1,14 @@
-**Namespace** `pathlab`
+**Namespace:** `pathlab`
 
-#### Keep entry on TCP 80 and set its numeric targetPort to 80. Verify the endpoint port and inspect backend readiness.
+In namespace `pathlab`, keep Service `entry` on TCP port `80` and set its numeric `targetPort` to `80`. Verify the endpoint port and inspect backend readiness.
 
-Keep both clients and isolate. The DNS exercise assumes the standard kube-dns labels and a policy-capable cluster.
+Keep both client Pods and NetworkPolicy `isolate` in namespace `pathlab`. DNS checks assume standard `kube-dns` labels and a policy-capable cluster.
 
-Select **Check** or run `verifyexam q12`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-Run each command separately. For the full set, grade with verifyexam cka-mock 3. See K17 for the answer key and check live behavior separately.
+Run each command separately. For the full set, grade with `verifyexam cka-mock 3` and check live behavior separately.
 
 </details>
 
@@ -26,7 +26,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-02   Retain the Service IP and frontend port
+Retain the Service IP and frontend port
 
 ```bash
 alias k=kubectl
@@ -36,7 +36,7 @@ k -n pathlab get endpointslices -l kubernetes.io/service-name=entry -o yaml
 k -n pathlab exec outsider -- wget -T 3 -O- http://entry/
 ```{{copy}}
 
-Before C3 the outsider should receive the nginx page. The probe may still fail because isolate selects its egress. Keep this baseline so the later negative test has meaning.
+Before adding the ingress NetworkPolicy, `outsider` should receive the nginx page. The probe may still fail because isolate selects its egress. Keep this baseline so the later negative test has meaning.
 
 **Follow the Service port to the target port**
 
@@ -54,4 +54,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help q12`
+Terminal help: startexam help q12

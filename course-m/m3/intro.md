@@ -1,6 +1,6 @@
-#### Grant mira get and list on Pods and get on Pod logs in shop. Verify both log and list access. Check that deleting Pods, reading Secrets and listing Pods in data remain denied.
+Grant user `mira` `get` and `list` on Pods and `get` on Pod logs in namespace `shop`. Verify both log and list access, and confirm that deleting Pods, reading Secrets, and listing Pods in namespace `data` remain denied.
 
-Grant permissions to mira only in shop. The shop and data namespaces are ready. Assume mira has no existing grants. The admin may impersonate mira.
+Grant permissions to `mira` only in namespace `shop`. Namespaces `shop` and `data` are ready, and `mira` has no existing grants.
 
 ---
 

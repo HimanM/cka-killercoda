@@ -1,8 +1,8 @@
-**Namespace** `pathlab`
+**Namespace:** `pathlab`
 
-#### In probe-out allow role=probe to reach only Pods labeled k8s-app=kube-dns in kube-system on UDP and TCP 53. Use matchLabels and one combined peer. Keep the app=echo TCP 80 rule. Verify probe and outsider.
+In NetworkPolicy `probe-out` in namespace `pathlab`, allow `role=probe` to reach only Pods labeled `k8s-app=kube-dns` in namespace `kube-system` on UDP and TCP port `53`. Use `matchLabels` in one combined peer, keep the `app=echo` TCP port `80` rule, and verify `probe` and `outsider`.
 
-Keep both clients and isolate. The DNS exercise assumes the standard kube-dns labels and a policy-capable cluster.
+Keep both client Pods and NetworkPolicy `isolate` in namespace `pathlab`. DNS checks assume standard `kube-dns` labels and a policy-capable cluster.
 
 ---
 

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 13   /   The API container reports a TLS handshake error while local etcd is healthy.
+The API container reports a TLS handshake error while local etcd is healthy.
 
-#### Question
+### Question
 
 Give the API server flags for etcd CA and client certificate, in order
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L9a.answer`.
 
-`vi ~/L9a.answer`
-
-Select **Check** or run `verifyexam L9a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -48,4 +46,4 @@ A healthcheck identity may still work when the API client has expired. Trace the
 
 </details>
 
-Terminal help: `startexam help L9a`
+Terminal help: startexam help L9a

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Network 13   /   A LoadBalancer Service has a working ClusterIP but the external address remains Pending.
+A `LoadBalancer` Service has a working `ClusterIP` but the external address remains `Pending`.
 
-#### Question
+### Question
 
 Which Service status path would contain a provisioned address? Start at status
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L31a.answer`.
 
-`vi ~/L31a.answer`
-
-Select **Check** or run `verifyexam L31a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +47,4 @@ Look for provider events, class selection, address pools, quotas and a compatibl
 
 </details>
 
-Terminal help: `startexam help L31a`
+Terminal help: startexam help L31a

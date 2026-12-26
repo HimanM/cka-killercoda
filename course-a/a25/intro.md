@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A recovery checklist names phases but does not specify what to type. Match the confirmed missing output with its command. These are independent alternatives on the intended host. Never run the whole page as a sequence.
+Match a confirmed missing control-plane static Pod manifest with the exact kubeadm init phase arguments that regenerate only the API server manifest.
 
-#### Question
+### Question
 
 Two arguments after kubeadm init phase to rebuild only the API manifest
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/A25.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A25.answer`.
 
 ---
 

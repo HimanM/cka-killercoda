@@ -1,8 +1,8 @@
-#### Native two-node lab. Use controlplane and the original kubeadm files in /root/cka-recovery. Restore the API without changing the data or CA. This is a fresh incident. A startup error can leave port 6443 closed.
+`kubectl` fails to reach port `6443` on `controlplane`. Diagnose and restore the API server without modifying `etcd` data or the CA (reference manifests are in `/root/cka-recovery`).
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Inspect the current state on `controlplane` before making changes.
 
-Select **Check** or run `verifyexam T1`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +49,4 @@ staticPodPath: /etc/kubernetes/manifests
 
 </details>
 
-Terminal help: `startexam help T1`
+Terminal help: startexam help T1

@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 07   /   Slice addresses now exist. Requests to Service port 80 fail while a direct connection to Pod port 8080 succeeds.
+Slice addresses now exist. Requests to Service port `80` fail while a direct connection to Pod port `8080` succeeds.
 
-#### Question
+### Question
 
 Give the Service field and numeric target
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L4b.answer`.
 
-`vi ~/L4b.answer`
-
-Select **Check** or run `verifyexam L4b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ Use the same client throughout. A different source namespace can change both DNS
 
 </details>
 
-Terminal help: `startexam help L4b`
+Terminal help: startexam help L4b

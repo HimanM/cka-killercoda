@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### An upgrade of scout in tools selected a nonexistent image tag. Restore the known good revision 3 and preserve the release. A similarly named release exists in dev.
+An upgrade of Helm release `scout` in namespace `tools` selected a nonexistent image tag. Roll back to known good revision `3` while preserving the release. Leave the similarly named release in namespace `dev` untouched.
 
-#### Question
+### Question
 
 Give the shortest Helm rollback command with release, revision and namespace flag in that order
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/P3.answer`.
 
-`vi ~/P3.answer`
-
-Select **Check** or run `verifyexam P3`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -80,4 +78,4 @@ A manual kubectl image change can be overwritten by the next Helm upgrade. When 
 
 </details>
 
-Terminal help: `startexam help P3`
+Terminal help: startexam help P3

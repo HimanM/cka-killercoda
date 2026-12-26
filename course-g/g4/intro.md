@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Test three independent changes to G2. Replace only spec.rules for each attempt. Keep the same Route, hostname and parent. Before testing each change, read the latest parent conditions.
+On an `HTTPRoute` attached to `Gateway` `edge` for host `app.example.com` in namespace `cka-gw`, configure rules to match `/health` only, route header `X-Version: beta` to `canary`, and split traffic `80`/`20` between `web` and `canary`. Identify the path match type for `/health` only and the field for proportional backend weighting.
 
-#### Question
+### Question
 
 Path match type for /health only, then the field for proportional backend distribution
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/G4.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/G4.answer`.
 
 ---
 

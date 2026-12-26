@@ -1,6 +1,6 @@
 {
   "title": "T13 · Choose repair, replacement or restore",
-  "description": "Native two-node lab · T13",
+  "description": "Two-node cluster lab · T13",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

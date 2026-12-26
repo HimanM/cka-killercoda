@@ -1,12 +1,14 @@
-#### A client needs shelf.peers.catalog.svc.cluster.local to resolve to a Pod IP. The application should also be available via books.catalog. Keep the same backend and leave both Services unchanged.
+Create Pod `shelf` in namespace `catalog` with label `app=books`, `hostname` `shelf`, and `subdomain` `peers`:
+- Use container `nginx` with image `nginx:1.27` exposing container port `80` named `web`.
+- Ensure `shelf.peers.catalog.svc.cluster.local` resolves to the Pod IP and the Pod is also backed by Service `books` in namespace `catalog`.
 
-Create Pod catalog/shelf with container nginx using nginx:1.27 and port web on 80. Both Services and a BusyBox probe are supplied in catalog.
+Services `books` and `peers` and Pod `probe` are already created in namespace `catalog`. Leave both Services unchanged.
 
-Select **Check** or run `verifyexam N28`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
-One Ready backend means peers and shelf.peers return the same Pod address. The books name should return its Service IP. If both names resolve but only the direct request works, check J7. A DNS answer alone proves no HTTP exchange.
+One Ready backend means peers and shelf.peers return the same Pod address. The books name should return its Service IP. If both names resolve but only the direct request works, check `kube-proxy` or CNI forwarding between the client and Pod. A DNS answer alone proves no HTTP exchange.
 
 </details>
 
@@ -68,8 +70,8 @@ k -n catalog exec probe -- wget -T 3 -O- http://books.catalog/
 k -n catalog exec probe -- wget -T 3 -O- http://peers.catalog/
 ```{{copy}}
 
-One Ready backend means peers and shelf.peers return the same Pod address. The books name should return its Service IP. If both names resolve but only the direct request works, check J7. A DNS answer alone proves no HTTP exchange.
+One Ready backend means peers and shelf.peers return the same Pod address. The books name should return its Service IP. If both names resolve but only the direct request works, check `kube-proxy` or CNI forwarding between the client and Pod. A DNS answer alone proves no HTTP exchange.
 
 </details>
 
-Terminal help: `startexam help N28`
+Terminal help: startexam help N28

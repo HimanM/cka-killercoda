@@ -1,6 +1,6 @@
-#### Rebind Released PV db-old to data/db-storage. The old claim is gone. The 5Gi archive-class volume has Retain and ReadWriteOnce. Preserve the disk and its files.
+Rebind `Released` PersistentVolume `db-old` to PersistentVolumeClaim `db-storage` in namespace `data`. The old claim is gone; the `5Gi` `archive`-class volume uses `Retain` and `ReadWriteOnce`. Preserve the disk and its files.
 
-Only the binding is graded. Do not mount the dummy disk. Wait for Released. The example.invalid CSI driver is fictional. Never mount this PV. Check binding only and describe data checks separately.
+Only the binding is graded. Wait for `Released`, and never mount `db-old` because the `example.invalid` CSI driver is fictional.
 
 ---
 

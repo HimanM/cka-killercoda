@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Supply the archive volume used in S2 on worker w2. A 10Gi disk is already mounted at /mnt/archive. Preserve data after claim deletion. Do not create a dynamic storage class.
+Create a `10Gi` local PersistentVolume backed by a disk already mounted at `/mnt/archive` on a specific worker node, preserving data after claim deletion without creating a dynamic StorageClass. Identify the local path, the mandatory node-affinity field under `spec`, and the reclaim policy.
 
-#### Question
+### Question
 
 Local PV path, mandatory topology field under spec and required reclaim policy
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/S5.answer`.
 
-`vi ~/S5.answer`
-
-Select **Check** or run `verifyexam S5`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -61,7 +59,7 @@ spec:
             - key: kubernetes.io/hostname
               operator: In
               values:
-                - w2
+                - node01
 ```{{copy}}
 
 **Verify binding and placement separately**
@@ -81,4 +79,4 @@ The capacity field describes a real storage asset. It does not create a disk or 
 
 </details>
 
-Terminal help: `startexam help S5`
+Terminal help: startexam help S5

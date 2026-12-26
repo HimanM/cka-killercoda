@@ -1,6 +1,6 @@
 {
   "title": "T9 · Separate scheduler and controller faults",
-  "description": "Native two-node lab · T9",
+  "description": "Two-node cluster lab · T9",
   "backend": {
     "imageid": "kubernetes-kubeadm-2nodes"
   },

@@ -1,6 +1,9 @@
-#### Create a two-replica StatefulSet data/ledger and its headless Service ledger. Use app=ledger for both selectors. Expose port 80 as http.
+In namespace `data`, create a `2`-replica StatefulSet named `ledger` and its headless Service named `ledger`:
+- Use `app=ledger` for both selectors and expose port `80` named `http`.
+- Run image `nginx:1.27` in container `server`.
+- Define `volumeClaimTemplates` named `files` using StorageClass `fast` with `ReadWriteOnce` and `2Gi` per replica, mounted at `/data`.
 
-Run nginx:1.27 in container server. Each replica needs a separate 2Gi ReadWriteOnce claim from template files, class fast, mounted at /data. Only the definitions are graded.
+Only the StatefulSet `ledger` and headless Service `ledger` definitions in namespace `data` are evaluated.
 
 ---
 

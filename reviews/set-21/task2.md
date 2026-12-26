@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Repair 20   /   Pod init-shop shows Init:0/1 and no application logs. Its initializer waits for db on the wrong port.
+Pod `init-shop` shows `Init:0/1` and no application logs. Its initializer waits for `db` on the wrong port.
 
-#### Question
+### Question
 
 Give the two-word kubectl operation for reading the initializer output
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/L13b.answer`.
 
-`vi ~/L13b.answer`
-
-Select **Check** or run `verifyexam L13b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -51,4 +49,4 @@ A restartable init sidecar has different startup semantics. Read restartPolicy o
 
 </details>
 
-Terminal help: `startexam help L13b`
+Terminal help: startexam help L13b

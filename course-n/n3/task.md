@@ -1,8 +1,11 @@
-#### Expose app=web Pods in shop on Service port 80 and node port 30081. The containers listen on 80. Preserve the existing internal Service by creating a separate one.
+Create a `NodePort` Service named `web-public` in namespace `shop`:
+- Select Pods with label `app=web`.
+- Expose Service port `80` targeting container port `80` with `nodePort` `30081`.
+- Preserve the existing Service `web`.
 
-Create web-public. Keep web intact.
+Keep Service `web` in namespace `shop` unchanged.
 
-Select **Check** or run `verifyexam N3`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -67,4 +70,4 @@ A NodePort may work through forwarding rules without a process listening on that
 
 </details>
 
-Terminal help: `startexam help N3`
+Terminal help: startexam help N3

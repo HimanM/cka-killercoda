@@ -1,8 +1,8 @@
-#### Native two-node lab. Worker w2 is node01. Use ssh node01. Restore the original worker, a renewing lease and cka-proof/waiting. The broken rotation is modeled by a displaced client symlink in /root. Its target is still valid.
+Worker node `node01` is `NotReady`. Connect to `node01` via SSH and repair the broken kubelet client certificate symlink (displaced under `/root` with its target still valid) so `node01` returns to `Ready`, its lease renews, and Pod `waiting` in namespace `cka-proof` runs.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Keep the existing registration for `node01`, certificates, and ConfigMap `original` in namespace `cka-proof` intact.
 
-Select **Check** or run `verifyexam L11b`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -54,4 +54,4 @@ rotateCertificates: true
 
 </details>
 
-Terminal help: `startexam help L11b`
+Terminal help: startexam help L11b

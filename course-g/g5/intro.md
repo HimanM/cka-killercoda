@@ -1,14 +1,12 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Migrate app.example.com/app from an Ingress. Terminate TLS on edge. Preserve the original Service and the old Ingress while testing. The example files contain the approved leaf chain, private key and trusted CA.
+Migrate `app.example.com` path `/app` from an existing `Ingress` to `Gateway` `edge` in namespace `cka-gw` by terminating TLS on the `Gateway` listener using `Secret` `edge-tls`, while preserving Service `web` and the original `Ingress`.
 
-#### Question
+### Question
 
 TLS listener mode and secret reference array key
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/G5.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/G5.answer`.
 
 ---
 

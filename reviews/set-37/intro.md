@@ -1,16 +1,14 @@
 **P20 · The failed release contains the right image**
 
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### In the practice pack’s helm directory, agent is the working P13 chart. The bad copy changes the selector and matching template label to app=changed. Reproduce a failed upgrade and identify what actually changed. Use a fresh practice namespace.
+Helm release `pilot` is installed in namespace `flight` using `~/cka-mock/release/agent` (`2` replicas, `nginx:1.28`, selector `app=pilot`). Chart `~/cka-mock/release/bad` changes both the selector and Pod template label to `app=changed`, causing an upgrade to `1.29` to fail. Identify the immutable Deployment field that blocks the upgrade.
 
-#### Question
+### Question
 
 Which Deployment field cannot be changed by the broken upgrade? Give its path beginning with spec
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/P20.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/P20.answer`.
 
 ---
 

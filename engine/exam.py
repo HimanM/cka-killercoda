@@ -15,26 +15,26 @@ NS = ['place','repair','pathlab','release-lab']
 TOPICS = ['Placement','Application repair','Service traffic','Release handoff']
 HOST = 'kubernetes.io/hostname'
 PROMPTS = [
-'Find the node running Pod cache and its hostname label. Add a nodeSelector for that hostname to Deployment index. Do not set nodeName or edit nodes.',
-'Give Deployment near required Pod affinity for role=cache in its own namespace, using matchLabels and hostname topology. Do not hard-code a node.',
-'Give Deployment front a preferred Pod anti-affinity term of weight 100 against app=front in its namespace, on hostname. Retain two replicas. They must be allowed to share one worker.',
-'Add an Equal toleration to Deployment batch for dedicated=batch:NoSchedule. Do not create a taint.',
-'Add a hostname topology spread constraint to front with maxSkew 1, ScheduleAnyway and matchLabels app=front. Preserve the earlier anti-affinity when doing the whole set.',
-'Repair Service front in place. Keep its original cluster IP and type. Select only app=web and forward TCP 80 to numeric target 80. Test with a client.',
-'Change mode ConfigMap key MODE to prod. Inject only that key as MODE into the nginx container of Deployment web via configMapKeyRef. No literal values. Verify the new environment.',
-'Create Role observe with one rule for get and list on core Pods only. Bind it to ServiceAccount audit via RoleBinding audit-read. Confirm Pod list and denied Secret read.',
-'Create NetworkPolicy web-in for app=web. Permit ingress only from role=client Pods in this namespace on TCP 80. Use matchLabels. Leave egress untouched. Test good and bad clients.',
-'Set CPU request 100m and memory limit 128Mi on the nginx container of web. Retain the previous MODE reference when doing the full set. Verify the rollout.',
-'Preserve the Service entry and its IP. Change its selector to app=echo only. Inspect the EndpointSlice. The numeric backend port is a separate task.',
-'Keep entry on TCP 80 and set its numeric targetPort to 80. Verify the endpoint port and inspect backend readiness.',
-'Create echo-in, ingress only. Select app=echo, allow only role=probe from the same namespace on TCP port 80. Use matchLabels. Preserve isolate.',
-'Create Egress-only policy probe-out for role=probe. Use one rule allowing app=echo in the same namespace on TCP 80. Keep isolate. DNS is a separate rule in q15.',
-'In probe-out allow role=probe to reach only Pods labeled k8s-app=kube-dns in kube-system on UDP and TCP 53. Use matchLabels and one combined peer. Keep the app=echo TCP 80 rule. Verify probe and outsider.',
-'Install ./agent as beacon using lab.yaml in release-lab. Override image.tag as the string 1.28. Confirm two replicas and nginx:1.28. Do not uninstall between questions.',
-'Upgrade beacon to nginx:1.29 using ./agent. Retain two replicas without passing lab.yaml again. Confirm that release revision two is deployed.',
-'Save the manifest from beacon revision 2 as drill/base/app.yaml using helm get manifest. Add a kustomization.yaml referencing only app.yaml. Preserve original content, apart from whitespace and comments.',
-'Create drill/audit using ../base. Set namespace audit, prefix audit- and three replicas. Render to /tmp/audit.yaml. Keep nginx:1.29. Do not create the overlay namespace or modify the live release.',
-'Save an autoscaling/v2 HPA for Deployment beacon as /tmp/beacon-hpa.yaml. Name it beacon in release-lab. Use 2 to 7 replicas, CPU utilization 65% and scale-down stabilization 120 seconds. Validate without installing. Explain the missing CPU request.'
+'Find the node running Pod `cache` in namespace `place` and read its `kubernetes.io/hostname` label. Add a `nodeSelector` for that hostname to Deployment `index` in namespace `place`. Do not set `nodeName` or edit nodes.',
+'Give Deployment `near` in namespace `place` required Pod affinity for `role=cache` in its own namespace using `matchLabels` and `kubernetes.io/hostname` topology. Do not hard-code a node.',
+'Give Deployment `front` in namespace `place` a preferred Pod anti-affinity term of weight `100` against `app=front` in its own namespace using `kubernetes.io/hostname` topology. Retain `2` replicas and allow them to share one worker node.',
+'Add an `Equal` toleration to Deployment `batch` in namespace `place` for taint `dedicated=batch:NoSchedule`. Do not create a taint.',
+'Add a `kubernetes.io/hostname` topology spread constraint to Deployment `front` in namespace `place` with `maxSkew` `1`, `ScheduleAnyway`, and `matchLabels` `app=front`. Preserve the earlier anti-affinity when running the full set.',
+'Repair Service `front` in namespace `repair` in place. Keep its original `clusterIP` and type `ClusterIP`, select only `app=web`, and forward TCP port `80` to numeric `targetPort` `80`. Test with a client Pod.',
+'Change ConfigMap `mode` key `MODE` to `prod` in namespace `repair`. Inject only that key as `MODE` into container `nginx` of Deployment `web` via `configMapKeyRef`, with no literal values, and verify the new environment.',
+'In namespace `repair`, create Role `observe` with one rule for `get` and `list` on core `pods` only. Bind it to ServiceAccount `audit` via RoleBinding `audit-read`, and confirm Pod listing is allowed and Secret reading is denied.',
+'In namespace `repair`, create NetworkPolicy `web-in` for `app=web`. Permit ingress only from Pods with `role=client` in the same namespace on TCP port `80`. Use `matchLabels`, leave egress untouched, and test both allowed and denied client Pods.',
+'In namespace `repair`, set CPU request `100m` and memory limit `128Mi` on container `nginx` of Deployment `web`. Retain the previous `MODE` reference when running the full set, and verify the rollout.',
+'In namespace `pathlab`, preserve Service `entry` and its `clusterIP`. Change its selector to `app=echo` only and inspect the EndpointSlice; the numeric backend port is updated in a separate task.',
+'In namespace `pathlab`, keep Service `entry` on TCP port `80` and set its numeric `targetPort` to `80`. Verify the endpoint port and inspect backend readiness.',
+'In namespace `pathlab`, create ingress-only NetworkPolicy `echo-in` selecting `app=echo` and allowing only Pods with `role=probe` in the same namespace on TCP port `80`. Use `matchLabels` and preserve NetworkPolicy `isolate`.',
+'In namespace `pathlab`, create egress-only NetworkPolicy `probe-out` for `role=probe` with one rule allowing `app=echo` in the same namespace on TCP port `80`. Keep NetworkPolicy `isolate`; DNS egress is configured in a separate task.',
+'In NetworkPolicy `probe-out` in namespace `pathlab`, allow `role=probe` to reach only Pods labeled `k8s-app=kube-dns` in namespace `kube-system` on UDP and TCP port `53`. Use `matchLabels` in one combined peer, keep the `app=echo` TCP port `80` rule, and verify `probe` and `outsider`.',
+'Install `./agent` as Helm release `beacon` using `lab.yaml` in namespace `release-lab`. Override `image.tag` as the string `1.28`. Confirm `2` replicas and image `nginx:1.28`, and do not uninstall between tasks.',
+'Upgrade Helm release `beacon` in namespace `release-lab` to image `nginx:1.29` using `./agent`. Retain `2` replicas without passing `lab.yaml` again, and confirm release revision `2` is deployed.',
+'Save the Helm manifest output from release `beacon` revision `2` in namespace `release-lab` as `drill/base/app.yaml`. Add `drill/base/kustomization.yaml` referencing only `app.yaml`, preserving original content apart from whitespace and comments.',
+'Create Kustomize overlay `drill/audit` using `../base`. Set namespace `audit`, name prefix `audit-`, and `3` replicas, and render to `/tmp/audit.yaml`. Keep image `nginx:1.29`, and do not create namespace `audit` or modify the live release.',
+'Save an `autoscaling/v2` HorizontalPodAutoscaler for Deployment `beacon` in namespace `release-lab` as `/tmp/beacon-hpa.yaml`. Name it `beacon`, use `2` to `7` replicas, `65%` average CPU utilization, and scale-down stabilization `120` seconds. Validate without installing, and explain the missing CPU request.',
 ]
 CHART = {'agent/Chart.yaml': 'apiVersion: v2\nname: agent\nversion: 0.1.0\nappVersion: "1.27"\n',
  'agent/templates/deploy.yaml': 'apiVersion: apps/v1\n'
@@ -406,13 +406,15 @@ def install():
     target=Path('/usr/local/bin') if os.geteuid()==0 else HOME/'.local/bin'
     target.mkdir(exist_ok=True,parents=True)
     files=[target/n for n in ('startexam','starexam','verifyexam')]
-    if any(f.exists() or f.is_symlink() for f in files):
-        sys.exit('Existing command found. No files changed. Use python3 exam.py start cka-mock 1 directly.')
+    marker='SOURCE = Path('+repr(str(SOURCE))+')'
+    for f in files:
+        if f.exists() or f.is_symlink():
+            if f.is_symlink() or marker not in f.read_text(errors='ignore'):
+                sys.exit('Existing command found. No files changed. Use python3 exam.py start cka-mock 1 directly.')
     for path in files:
-        with path.open('xb') as f:
-            src=Path(__file__).read_text()
-            src=src.replace('SOURCE = Path(__file__).resolve().parent', 'SOURCE = Path('+repr(str(SOURCE))+')',1)
-            f.write(src.encode())
+        src=Path(__file__).read_text()
+        src=src.replace('SOURCE = Path(__file__).resolve().parent', marker,1)
+        path.write_bytes(src.encode())
         path.chmod(0o755)
     print('Installed startexam, starexam and verifyexam in',target)
     if str(target) not in os.environ.get('PATH','').split(':'):

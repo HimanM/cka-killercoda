@@ -1,8 +1,8 @@
-#### A   Publish shop/web through a provider-managed load balancer named web-lb, port 443 to a TLS listener on 8443. Keep the existing Service untouched and save a draft before applying.
+Expose Deployment `web` in namespace `shop` through a provider-managed `LoadBalancer` Service named `web-lb` on port `443` targeting port `8443`. Keep the existing Service untouched and save the manifest to `~/lb.yaml` before applying.
 
-Save ~/lb.yaml and create web-lb. External address allocation is outside this check.
+Save `~/lb.yaml` and create Service `web-lb` in namespace `shop`. External address allocation is outside this check.
 
-Select **Check** or run `verifyexam X16a`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -24,7 +24,7 @@ Use the exam VM browser. Skip external search results. Follow additional links o
 
 **Worked solution**
 
-**Answer A   Generate and review**
+**Generate and review**
 
 ```bash
 alias k=kubectl
@@ -54,4 +54,4 @@ spec:
 
 </details>
 
-Terminal help: `startexam help X16a`
+Terminal help: startexam help X16a

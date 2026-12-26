@@ -142,6 +142,8 @@ footer {font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddi
 article {overflow-wrap:anywhere}
 article h1 {font-size:clamp(29px,2.6vw,39px)}
 article p {margin:13px 0;line-height:1.75;max-width:100ch}
+article ul, article ol {margin:12px 0;padding-left:24px;max-width:100ch;line-height:1.7}
+article li+li {margin-top:6px}
 article h2 {margin:32px 0 12px}
 article h3 {margin:26px 0 12px}
 .crumb {gap:8px;color:var(--muted);margin-bottom:16px;flex-wrap:wrap;font-size:14px}
@@ -174,6 +176,9 @@ details[open] summary .icon:last-child {transform:rotate(180deg)}
 .answer ul {padding-left:24px}
 .answer li+li {margin-top:8px}
 code {font: .93em/1.6 var(--mono);background:var(--hover);color:var(--code-text);border-radius:4px;padding:2px 5px}
+article section > p code, article section > ul code, article section > ol code {cursor:pointer;transition:background .15s,color .15s}
+article section > p code:hover, article section > ul code:hover, article section > ol code:hover {background:var(--active)}
+article section code.copied {background:var(--complete-bg);color:var(--complete)}
 .snippet {background:var(--snippet);border-radius:7px;color:#eff5ff;overflow:hidden;margin:16px 0}
 .snippet>div {display:flex;align-items:center;justify-content:space-between;padding:8px 16px;background:var(--snippet-head);
   font-weight:600;font-size:13px;color:#cce0ff}

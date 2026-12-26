@@ -1,8 +1,8 @@
-#### Native two-node lab. Use the offline training copy /var/backups/cka/offline.db. Verify offline.sha256 and recover into trial there. Never switch the live cluster.
+Verify `/var/backups/cka/offline.db` against `/var/backups/cka/offline.sha256` and perform an offline restore into `/var/backups/cka/trial`. Never switch the live cluster to that directory.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Keep `/var/lib/etcd` and the running cluster unchanged.
 
-Select **Check** or run `verifyexam T27`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -52,4 +52,4 @@ volumes:
 
 </details>
 
-Terminal help: `startexam help T27`
+Terminal help: startexam help T27

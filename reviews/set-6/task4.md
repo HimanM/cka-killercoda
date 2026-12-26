@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### Prepare a two-document configuration for cp1 with local etcd, an API address of 10.0.0.11 and stable endpoint api.lab:6443. Validate it without initializing a new cluster.
+Prepare a two-document kubeadm configuration for node `controlplane` with local etcd, local API advertise address `10.0.0.11`, and stable endpoint `api.lab:6443`. Validate the file without initializing a cluster.
 
-#### Question
+### Question
 
 Two kubeadm configuration kinds in file order, node first
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A11.answer`.
 
-`vi ~/A11.answer`
-
-Select **Check** or run `verifyexam A11`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -47,7 +45,7 @@ localAPIEndpoint:
   advertiseAddress: 10.0.0.11
   bindPort: 6443
 nodeRegistration:
-  name: cp1
+  name: controlplane
   criSocket: unix:///run/containerd/containerd.sock
 ---
 apiVersion: kubeadm.k8s.io/v1beta4
@@ -75,10 +73,10 @@ kubeadm config images list --config "kubeadm.yaml"
 kubeadm init phase control-plane apiserver --config "kubeadm.yaml" --dry-run
 ```{{copy}}
 
-The v1.37.0 test binary accepted this file and selected registry.k8s.io/etcd:3.7.0-0. Its dry-run manifest used the local 2379 client endpoint. The T7 loopback restore also recovered blue at revision 1000000002 with etcd 3.7.0.
+The v1.37.0 test binary accepted this file and selected registry.k8s.io/etcd:3.7.0-0. Its dry-run manifest used the local 2379 client endpoint. A loopback restore with etcd 3.7.0 also recovers the test ConfigMap cleanly.
 
 Use kubeadm for this file. kubectl apply cannot create InitConfiguration. Match the installed etcd tools and real image versions, which may differ from these defaults.
 
 </details>
 
-Terminal help: `startexam help A11`
+Terminal help: startexam help A11

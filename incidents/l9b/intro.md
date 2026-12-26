@@ -1,9 +1,9 @@
-#### Native two-node lab. Use controlplane and the original kubeadm files in /root/cka-recovery. Restore the API without changing the data or CA. This is a fresh incident. A startup error can leave port 6443 closed.
+On `controlplane`, the Kubernetes API server is unavailable because it points to the wrong etcd endpoint. Inspect `/etc/kubernetes/manifests` and `/root/cka-recovery`, and restore API connectivity to local etcd without changing data or the CA.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Work on `controlplane` and preserve existing etcd data, PKI, and ConfigMap `original` in namespace `cka-proof`.
 
 ---
 
-**Native two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.
+**Two-node cluster.** Use the controlplane terminal. Setup stages the exercise on this disposable cluster. Wait for Ready before diagnosing it.
 
 Wait for **Ready** before working. Open the first step for **Check** and hints. If setup fails, inspect `~/.cka-start/setup.log`.

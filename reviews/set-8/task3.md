@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### In a failed bootstrap, upload-config completed but mark-control-plane could not find controlplane. An administrator can now list Nodes. Kubelet logs Unauthorized. Decide when it is safe to resume.
+During a resumed bootstrap, `upload-config` succeeded, but `mark-control-plane` failed to find node `controlplane` while `kubelet` logs `Unauthorized`. Determine what must be verified before resuming.
 
-#### Question
+### Question
 
 Node condition and kubelet service to check before marking the node
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A22.answer`.
 
-`vi ~/A22.answer`
-
-Select **Check** or run `verifyexam A22`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -80,4 +78,4 @@ Marking a node can apply a NoSchedule taint. Compare it with the intended playgr
 
 </details>
 
-Terminal help: `startexam help A22`
+Terminal help: startexam help A22

@@ -18,7 +18,7 @@ Pick a Kubernetes task, try it in a disposable cluster and check your work. Each
 | Goal | Where to start |
 | --- | --- |
 | Follow a study plan | [Hands-on CKA roadmap](https://cka.himanm.com/roadmap/) covers all five domains and two timed runs. Mark tasks done on the roadmap or exercise pages. Progress stays in this browser. |
-| Practice one skill | [Search 437 exercises](https://cka.himanm.com/) by ID, topic or keyword. |
+| Practice one skill | [Search 465 exercises](https://cka.himanm.com/) by ID, topic or keyword. |
 | Work through several tasks | [Choose from 60 sets](https://cka.himanm.com/sets/). Sets 1–4 and 53–60 use live tasks. Sets 5–52 are written reviews. |
 | Rehearse under time pressure | [Start the timed paper](https://cka.himanm.com/guide.pdf#page=635) and use the [16-case scoring guide](engine/answers/timed/M3.md) after your attempt. |
 | Study offline | [Download edition 21](docs/CKA-Field-Guide-v21.pdf). Use the chapter index and the **OPEN**, **LAB** and **DOCS** links in the 678-page PDF. |

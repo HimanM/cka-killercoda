@@ -1,8 +1,8 @@
-#### Run shop/encoder on a node that has disk label ssd or nvme and at least eight accelerator units, or on any node in pool=overflow. A key named lab.example/units contains the integer count as a string.
+Create Pod `encoder` in namespace `shop` using required node affinity so it runs on a node with label `disk` equal to `ssd` or `nvme` and `lab.example/units` greater than `7` (at least `8`), or on any node with `pool=overflow`.
 
-Create encoder using two required node affinity terms in shop. Pending is acceptable.
+Create Pod `encoder` in namespace `shop` with two `nodeSelectorTerms` under `requiredDuringSchedulingIgnoredDuringExecution`; `Pending` is acceptable.
 
-Select **Check** or run `verifyexam D3`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -69,4 +69,4 @@ Within one term, expressions mean AND. Separate terms mean OR. An additional nod
 
 </details>
 
-Terminal help: `startexam help D3`
+Terminal help: startexam help D3

@@ -1,8 +1,8 @@
-#### Place Pod shop/scanner only on nodes with disk=ssd and tier=compute. Do not pin the Pod to a node name or modify nodes.
+Create Pod `scanner` in namespace `shop` scheduled only onto nodes carrying labels `disk=ssd` and `tier=compute`. Do not set `nodeName` or modify node labels.
 
-Use both labels in the node selector. Pending is acceptable if no node qualifies.
+Use both labels in `nodeSelector`; `Pending` is acceptable if no node qualifies.
 
-Select **Check** or run `verifyexam D2`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -68,4 +68,4 @@ Keep numeric-looking label values quoted. A selector such as generation with val
 
 </details>
 
-Terminal help: `startexam help D2`
+Terminal help: startexam help D2

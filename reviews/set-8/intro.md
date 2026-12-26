@@ -1,16 +1,14 @@
 **A20 · Resume bootstrap through the first API response**
 
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### A single-control-plane lab stopped partway through init. You have a validated /root/recovery.yaml and a protected copy of the host. Find the first missing output. The commands below are alternatives selected by evidence.
+A single-control-plane kubeadm initialization stopped partway through. You have a validated `/root/recovery.yaml` and a protected host backup; identify the next kubeadm phase to wait for control-plane readiness.
 
-#### Question
+### Question
 
 After kubeadm init phase, name the phase that waits for the control plane
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
-
-`vi ~/A20.answer`
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/A20.answer`.
 
 ---
 

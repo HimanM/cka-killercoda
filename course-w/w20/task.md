@@ -1,16 +1,14 @@
-**Written checkpoint.** No resources are provisioned.
+**Written checkpoint.** No cluster resources are provisioned.
 
-#### The only worker in pool compact has 1000m of unreserved CPU. The application requests 100m, a native sidecar requests 350m and setup needs 800m. Preserve all requests. The observer is required only while the application is running.
+A worker node in pool `compact` has `1000m` of unreserved CPU. A Pod has a main container requesting `100m` CPU, a native sidecar (`initContainers` with `restartPolicy: Always`) requesting `350m` CPU, and a regular init container requesting `800m` CPU.
 
-#### Question
+### Question
 
 Peak CPU with observer first and then with setup first, including units
 
-Write only the requested values, separated by spaces, with the exact capitalization. Save the file before checking.
+Write only the requested values in order, separated by spaces with exact capitalization, and save them to `~/W20.answer`.
 
-`vi ~/W20.answer`
-
-Select **Check** or run `verifyexam W20`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -88,4 +86,4 @@ If the observer must capture setup logs, the reorder violates the requirement. F
 
 </details>
 
-Terminal help: `startexam help W20`
+Terminal help: startexam help W20

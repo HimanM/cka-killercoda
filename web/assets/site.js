@@ -165,6 +165,22 @@ document.addEventListener("click", async event => {
       status.textContent = "Selected · copy manually";
     }
     setTimeout(() => { status.textContent = "Copy"; }, 2200);
+    return;
+  }
+  const chip = event.target.closest("article section > p code, article section > ul code, article section > ol code");
+  if (chip && !chip.closest(".answer")) {
+    try {
+      await navigator.clipboard.writeText(chip.textContent);
+      chip.classList.add("copied");
+      chip.title = "Copied";
+      setTimeout(() => { chip.classList.remove("copied"); chip.removeAttribute("title"); }, 1200);
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(chip);
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
   }
 });
 

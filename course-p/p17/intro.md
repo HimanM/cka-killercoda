@@ -1,6 +1,10 @@
-#### Use F2’s web Deployment and the base/kustomization.yaml from P4. Create west-web and a matching Service in dev. Add team=orders to the template, set HOST to the final Service name and read a generated ConfigMap. Keep base unchanged.
+Using the Kustomize base under `~/cka-mock/05/base`, build an overlay at `~/cka-mock/05/west` without modifying `base`:
+- Produce Deployment `west-web` and a matching Service `west-web` in namespace `dev`, keeping selector `app=web` on both.
+- Add label `team=orders` to the Pod template without altering selectors.
+- Generate ConfigMap `flags` with `COLOR=blue` and import it via `envFrom` on container `nginx`.
+- Populate environment variable `HOST` on container `nginx` from the final Service name using a Kustomize replacement.
 
-Work from ~/cka-mock/05. Build west with COLOR=blue, envFrom and a replacement from the Service name to HOST. Check the complete render. The full overlay is in the solution.
+Work from `~/cka-mock/05` and build overlay `west` with `COLOR=blue`, `envFrom`, and a `replacements` rule setting `HOST` from the final Service name.
 
 ---
 

@@ -1,6 +1,6 @@
-#### From drill/probe, restore access by name to kubernetes.default.svc.cluster.local. Keep the original client and Service. Investigate before making changes.
+From Pod `probe` in namespace `drill`, name resolution for `kubernetes.default.svc.cluster.local` fails while direct access to the API server address works. Investigate the cluster DNS workload and configuration in namespace `kube-system`, restore name resolution without replacing the cluster, and verify a fresh lookup from Pod `probe`.
 
-Restore the original lookup path without replacing the cluster. Verify a fresh lookup from the affected client. Use only kind-exam. Run `source ~/fault/env` in every terminal. Enter the node with `docker exec -it exam-control-plane bash` or `docker exec -it exam-worker bash`. Use the actual lab names and IPs.
+Use cluster context `kind-exam` (environment file `~/fault/env`) on single node `exam-control-plane`. Keep Pod `probe` in namespace `drill` intact.
 
 ---
 

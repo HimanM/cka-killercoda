@@ -1,8 +1,8 @@
-#### Native two-node lab. The operator ServiceAccount in cka-proof can get individual Pods. Adjust only Role read to allow get and list on Pods in this namespace.
+ServiceAccount `operator` in namespace `cka-proof` can currently `get` individual Pods. Update only Role `read` in namespace `cka-proof` to allow `get` and `list` on `pods` in that namespace.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Keep the existing RoleBinding in namespace `cka-proof` unchanged.
 
-Select **Check** or run `verifyexam T18`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -48,4 +48,4 @@ contexts:
 
 </details>
 
-Terminal help: `startexam help T18`
+Terminal help: startexam help T18

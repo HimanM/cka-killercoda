@@ -1,8 +1,8 @@
-#### Native two-node lab. Compare before.db and second.db in /var/backups/cka against trusted.sha256. Copy only the verified snapshot to selected.db.
+Compare `before.db` and `second.db` in `/var/backups/cka` against `/var/backups/cka/trusted.sha256`. Copy only the verified snapshot to `/var/backups/cka/selected.db`.
 
-Use the machines and files in this session. Inspect the current state before making changes.
+Do not modify the running cluster or `/var/lib/etcd`.
 
-Select **Check** or run `verifyexam T20`.
+Select **Check** when finished.
 
 <details><summary>Tip</summary>
 
@@ -49,4 +49,4 @@ command:
 
 </details>
 
-Terminal help: `startexam help T20`
+Terminal help: startexam help T20
